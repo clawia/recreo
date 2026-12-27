@@ -1,8 +1,8 @@
 # P0104 - Le plafond de 40 % par famille n'est pas tenable au sprint 4
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, le 2026-12-27, sprint s00
-- Propriétaire : `sofia-sm`, à soumettre à l'utilisatrice
+- Propriétaire : `sofia-sm`
 
 ## Symptôme
 
@@ -30,5 +30,4 @@ paquets à choix convertibles sans perdre la compétence n'a pas été vérifié
 
 ## Correction
 
-Proposition, **non adoptée** : au plus 70 % de « choisir » par niveau à la clôture du sprint 4, et 40 %
-quand les lignes CP et CM1 sont couvertes.
+Plafond en deux temps, décidé par l'utilisatrice : `DEC-0003`.

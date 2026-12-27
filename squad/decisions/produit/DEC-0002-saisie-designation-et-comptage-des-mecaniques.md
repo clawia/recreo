@@ -3,7 +3,7 @@
 - **Type** : décision de produit
 - **Date** : 2026-12-27
 - **Auteur** : `camille-po`
-- **Statut** : Acceptée
+- **Statut** : Acceptée, section 3 remplacée par `DEC-0003`
 
 ## 1. La saisie et la désignation sont reprises, au sprint 1
 
