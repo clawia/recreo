@@ -1,0 +1,289 @@
+# Critères préalables de nadia-prof
+
+Écrits le 2026-12-27, avant tout code. Un refus de ma part cite un numéro de ce fichier. Ce que je
+découvre en plus devient une réserve datée, jamais un refus.
+
+**Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
+huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
+`round-two`. Les largeurs citées pour `main` sont calculées depuis `app.css`.
+
+**Fenêtres d'audit** : 360 x 640 et 744 x 551, les deux références de `round-two`.
+
+## 1. Vies
+
+Dans `main`, chaque erreur retire un cœur et la partie s'arrête à l'erreur qui suit le dernier cœur, sans
+indice et sans donner la réponse. L'enfant qui a le plus besoin de s'exercer joue le moins et part sans
+savoir. **Je refuse cette règle et j'accepte les cœurs sous la suivante.**
+
+| N° | Critère | CP | CM1 |
+|---|---|---|---|
+| V1 | Cœurs au départ | 3 | 3 |
+| V2 | Un cœur est perdu quand la réponse doit être révélée (E3), pas à chaque erreur. Un cœur au plus par question | oui | oui |
+| V3 | Une question trouvée du premier coup rend un cœur, sans dépasser 3 | oui | non |
+| V4 | À 0 cœur | la partie continue jusqu'à la dernière question | la partie s'arrête, après la révélation et son bouton "Continuer" |
+
+- **V5** Les cœurs perdus restent visibles, vidés. Pas de cœur brisé. Le nombre restant est lisible sans la
+  couleur et annoncé aux lecteurs d'écran.
+- **V6** Aucun texte ne dit "perdu", "game over" ou "plus de cœur".
+- **V7** Une réponse déjà essayée, une validation incomplète ou un double appui ne coûtent rien.
+- **V8** Le memory n'a pas de cœurs : retourner une carte inconnue relève du hasard, pas d'une erreur.
+- **V9** La règle est choisie par le niveau du jeu et calculée côté serveur.
+
+Pourquoi l'arrêt au CM1 et pas au CP : trois questions ratées malgré l'aide indiquent à un élève de CM1
+qu'il doit revoir ces réponses et recommencer. À 6 ans, l'arrêt coupe surtout l'entraînement à la lecture.
+
+## 2. Erreur, indice, révélation, fin de partie
+
+Communs à toutes les mécaniques, sauf exception écrite en M3 pour le memory.
+
+- **E1** Première erreur : la question reste, l'indice de l'item s'affiche, l'enfant peut réessayer.
+  Un indice neuf aide à chercher et ne contient pas la réponse. Les indices déjà validés sur `round-two`
+  sont gardés tels quels.
+- **E2** Une proposition fausse déjà essayée reste lisible, marquée autrement que par la couleur, et n'est
+  plus active.
+- **E3** La réponse est révélée à la troisième erreur, ou dès qu'il ne reste qu'une proposition active.
+  Donc deux erreurs pour trois propositions et une seule pour deux propositions. Dans ce dernier cas,
+  l'indice s'affiche avec la révélation.
+- **E4** La révélation montre la bonne réponse à sa place, dans la question ou sur le plateau, avec
+  l'explication de l'item quand il en a une. L'enfant avance par un bouton "Continuer", sans minuterie.
+- **E5** Une bonne réponse est confirmée **sur sa propre question**, avec l'explication de l'item quand il en
+  a une, puis l'enfant appuie sur "Continuer".
+  Dans `main`, "Bravo" s'affiche sous la question suivante : refusé.
+- **E6** Le message dit vrai : "Presque" est interdit, sauf si le serveur a vérifié que la réponse est
+  partiellement juste. Aucun message ne juge l'enfant.
+- **E7** Après chaque réponse, le verdict et l'indice sont visibles sans que l'enfant défile. Un défilement
+  automatique convient si la question reste atteignable.
+- **E8** Sur un plateau (M2, M4, M5), les éléments bien placés restent en place après une erreur. "Valider"
+  n'est actif que lorsque tout est placé.
+- **E9** Une partie compte 10 questions au plus, sans répétition. Sur M2, M4 et M5, 3 à 5 plateaux ; au
+  memory, un seul. L'avancement s'écrit "Question 3 sur 10".
+- **E10** L'écran de fin dit combien de questions ont été trouvées du premier coup et combien ont été
+  jouées, en deux phrases séparées. Il montre les questions révélées avec leur réponse. Ni points, ni note,
+  ni fraction, ni pourcentage. Boutons "Rejouer" et "Les jeux".
+- **E11** Quitter une partie en cours demande une confirmation. Une session perdue affiche une phrase
+  simple et un chemin vers les jeux.
+- **E12** Le texte que l'adulte lit à voix haute est séparé de ce que l'enfant lit et porte la mention
+  "Adulte". Les textes supports, tableaux, images et mots désignés d'un item sont tous affichés.
+
+## 3. Contenu
+
+- **C1** Aucune erreur de fait. Une seule réponse juste, ou toutes les réponses justes acceptées.
+- **C2** La tâche travaille la compétence annoncée de la ligne du référentiel, au niveau annoncé.
+- **C3** Les distracteurs sont plausibles, de même nature que la réponse, et ne la trahissent pas par la
+  longueur ou la grammaire.
+- **C4** Une consigne neuve tient en une phrase, de 12 mots au plus au CP et de 20 mots au plus au CM1. Les
+  consignes déjà validées sur `round-two` ne sont pas concernées.
+- **C5** Pas de stéréotype, de contexte supposé commun à toutes les familles, ni de ton condescendant.
+- **C6** Le français est correct et accentué. Dans `main`, "Reessaie" et "coeur" : refusés.
+
+## 4. Design de main
+
+**Accepté** : fond crème, cartes blanches arrondies, couleurs vives, gros boutons, carte-question, cartes à
+retourner, tuiles, étoiles et cœurs, titres courts, animations brèves.
+
+- **D1** Contraste d'au moins 4,5 pour tout texte. **Le blanc sur les couleurs de `main` est refusé** :
+  2,78 sur le rouge, 2,48 sur le bleu, 2,01 sur le vert, 1,90 sur l'orange. L'encre `#2b2d42` convient sur
+  ces quatre fonds (4,86 à 7,09). Une bordure ou un repère nécessaire au jeu atteint 3.
+- **D2** Police embarquée dans l'application, identique sur tous les appareils, avec tous les accents et
+  "œ", où I, l et 1 se distinguent, ainsi que O et 0. Comic Sans est refusée comme police principale :
+  `main` la demande à l'appareil sans la fournir. Une police ronde du même esprit est acceptée.
+- **D3** Tailles minimales : 20 px pour tout texte lu par l'enfant, 24 px pour la consigne et la question,
+  28 px pour un mot ou un nombre isolé à lire. Les descriptions à 15 px de `main` sont refusées. Pas de
+  phrase en capitales ni de texte justifié.
+- **D4** Toute cible mesure au moins 48 x 48 px, avec 8 px entre deux cibles.
+- **D5** À 360 et 744 px : aucun défilement horizontal, aucun texte ni mot coupé, aucun élément superposé.
+  D'après le calcul, la flèche de retour de `main` recouvre le score : refusé.
+- **D6** À 360 x 640, la consigne, la question et toutes les propositions sont visibles sans défiler quand
+  l'item n'a ni texte support ni image, que son énoncé fait 80 caractères au plus et qu'il a trois
+  propositions de 12 caractères au plus.
+- **D7** Juste et faux se distinguent par un mot et une forme, pas seulement par la couleur.
+- **D8** Tout se joue au doigt et au clavier, avec un indicateur de focus visible.
+- **D9** Une animation dure 1,5 s au plus, ne bloque pas la réponse et disparaît si l'appareil demande moins
+  de mouvement. Aucun clignotement.
+- **D10** Emoji acceptés en décor, jamais seuls pour porter une information. Dans un contenu, seulement si
+  l'image ne peut recevoir qu'un nom pour l'enfant. Figures géométriques, quantités, monnaie et heures
+  sont dessinées en SVG ou CSS : `main` présente un carré orange comme "rectangle".
+- **D11** Pas de référence au jeu d'argent : ni pièce, ni diamant, ni "jackpot", ni "7" de casino, ni
+  enseigne de machine à sous.
+
+## 5. Mécaniques
+
+Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont acceptées sous condition**.
+
+| N° | Mécanique | Niveaux | Compétences servies |
+|---|---|---|---|
+| M1 | Bandit manchot | CP, CM1 | répondre à un calcul, un signe, un mot ou un son isolé |
+| M2 | Associer | CP, CM1 | classer, relier deux représentations, vocabulaire |
+| M3 | Memory | CP, CM1 | revoir des couples déjà appris ; ne couvre seul aucune ligne |
+| M4 | Puzzle | CP, CM1 | encoder ou orthographier un mot |
+| M5 | Glisser-déposer | CP, CM1 | ordonner nombres, mots d'une phrase, étapes, événements |
+| M6 | Texte à trou | CP, CM1 | mot juste, accord, conjugaison, homophones, compréhension d'une phrase |
+| M7 | Droite graduée | CP, CM1 | situer un nombre ; une fraction au CM1 |
+| M8 | Quiz aventure | CP, CM1 | question en phrase, texte support, document, image |
+
+**Gestes (M2, M4, M5)**. `main` n'offre que le glisser natif du navigateur.
+
+- **G1** Tout déplacement se fait aussi en deux appuis : l'élément, puis sa place. Un élément posé se
+  reprend.
+- **G2** Un geste manqué remet l'élément à sa place et ne compte pas comme une erreur.
+
+**Bandit manchot**
+
+- **M1a** Les rouleaux portent des éléments de 12 caractères au plus, visibles en entier. Une phrase va en
+  M6 ou M8, car le rouleau de `main` la coupe.
+- **M1b** Les rouleaux tournent à l'arrivée d'une question, jamais après une erreur. `main` les relance.
+- **M1c** Les symboles qui défilent ne sont ni des chiffres, ni des lettres, ni des signes.
+- **M1d** Le nom affiché à l'enfant n'est pas "bandit manchot".
+
+**Associer**
+
+- **M2a** Pour classer : 4 à 6 éléments et 2 ou 3 catégories au CP, 6 à 8 éléments et 2 à 4 catégories au
+  CM1.
+- **M2b** Pour relier un à un : 4 paires au plus au CP et 6 au CM1, avec au moins une cible en trop. Sans
+  elle, la dernière paire se trouve sans réfléchir.
+- **M2c** Un élément n'a qu'une cible juste dans son plateau.
+
+**Memory**
+
+- **M3a** 4 à 6 paires au CP, 6 à 8 au CM1, plateau entier visible sans défiler aux deux fenêtres. La grille
+  de `main` passe à deux colonnes à 360 px et dépasse l'écran avec 6 paires.
+- **M3b** Deux cartes différentes restent visibles jusqu'à l'appui suivant de l'enfant. Les 0,8 s de `main`
+  ne laissent pas à un élève de CP le temps de lire.
+- **M3c** Une paire trouvée reste affichée et se lit ensemble, par exemple "6 x 7 = 42".
+- **M3d** Après 6 essais de suite sans paire, un bouton propose de montrer une paire. E1 à E4 et E10 ne
+  s'appliquent pas : l'écran de fin dit seulement que toutes les paires sont trouvées.
+- **M3e** Deux cartes qui vont ensemble par le sens sont toujours acceptées.
+
+**Puzzle**
+
+- **M4a** Au CP, une tuile porte un graphème ou une syllabe : "ch" n'est pas séparé en "c" et "h". 2 à 5
+  tuiles. Le mot à écrire est donné par une image sans ambiguïté ou par la voix de l'adulte.
+- **M4b** Au CM1, une définition donne le mot et au moins une tuile en trop correspond à une erreur
+  d'orthographe plausible.
+- **M4c** Les emplacements d'un mot tiennent sur une seule ligne à 360 px. Sinon, le mot sort du paquet.
+- **M4d** L'image ou la définition est l'énoncé. L'indice de E1 est un autre texte.
+
+**Glisser-déposer**
+
+- **M5a** 3 à 5 éléments au CP, 4 à 6 au CM1. Une phrase peut avoir une tuile de plus.
+- **M5b** Pour un rangement, le sens est écrit aux deux bouts, par exemple "le plus petit" et "le plus
+  grand".
+- **M5c** Un seul ordre est juste, ou tous les ordres justes sont acceptés. Deux périodes historiques qui se
+  chevauchent ne sont pas dans le même plateau.
+- **M5d** La disposition de départ n'est jamais l'ordre juste.
+
+**Texte à trou**
+
+- **M6a** Un seul trou par question. Le mot juste s'affiche dans la phrase, à la confirmation et à la
+  révélation.
+- **M6b** La phrase reste entière à l'écran pendant tous les essais.
+- **M6c** Un distracteur est exclu par la compétence visée, pas par un mot voisin comme "l'" ou "une".
+
+**Droite graduée**
+
+- **M7a** Au CP, 11 graduations au plus, de 1 en 1 (0 à 10, 10 à 20) ou de 10 en 10 (0 à 100). La droite de
+  `main` de 0 à 20 donne 21 graduations d'environ 13 px à 360 px : refusée.
+- **M7b** Au CM1, entiers, dixièmes ou fractions, 11 graduations au plus et au moins deux repères écrits.
+- **M7c** L'enfant appuie près de la droite, un curseur se pose sur la graduation la plus proche, il le
+  corrige puis valide. D4 s'applique au curseur et à la bande d'appui, pas à chaque graduation.
+- **M7d** L'indice dit si le nombre est plus à gauche ou plus à droite, ou rappelle la valeur d'un pas.
+- **M7e** Les réponses trouvées ne restent pas écrites à la question suivante. Le nom d'une graduation pour
+  un lecteur d'écran donne sa position, pas sa valeur.
+- **M7f** Au moins 7 valeurs différentes à placer par paquet. La partie s'arrête quand elles sont épuisées.
+
+**Quiz aventure**
+
+- **M8a** Le mot "aventure" n'est pas affiché tant que rien n'avance dans une histoire ou un parcours.
+- **M8b** Avec un texte support, un document ou une image, la question et le support restent accessibles à
+  tous les essais.
+
+La saisie et la désignation de `round-two` ne sont pas dans `main`. Si elles sont reprises, les sections 1 à
+4 s'appliquent et j'écris leurs critères propres avant leur code.
+
+## 6. Reprise des verdicts de round-two
+
+**Texte**
+
+- **R1** Un paquet CP ou CM1 garde son verdict sur le texte à deux conditions : son dernier verdict
+  portant sur le contenu, écrit sur `round-two` (commit `69d13a14`), est VALIDE ou VALIDE SOUS RESERVE, et
+  une comparaison automatique ne trouve aucune différence dans la consigne, les champs lus par l'enfant ou
+  l'adulte, l'image et la bonne réponse.
+- **R2** Un item modifié est relu seul, les autres gardent leur verdict. Une correction d'orthographe est
+  relue par `relecteur-pedagogique`, pas par moi.
+- **R3** Dernier verdict sur le contenu REFUSE, absent ou introuvable : le paquet n'est pas repris comme
+  validé. Un REFUSE dont tous les motifs portent sur l'écran ou la mécanique commune ne compte pas ici : il
+  suit R7.
+- **R4** Changer un paquet de mécanique à choix (M1, M6, M8) sans changer un mot garde le verdict du texte.
+
+**VALIDE SOUS RESERVE**
+
+- **R5** Le paquet reste VALIDE SOUS RESERVE et peut être servi. `camille-po` recopie ses réserves ouvertes
+  sur le texte. Une réserve dont l'état est incertain est ouverte.
+- **R6** Une réserve qui touche l'exactitude (C1) est corrigée avant que le paquet soit servi.
+- **R7** Une réserve sur l'écran de `round-two` s'éteint : cet écran n'existe plus et les sections 1 à 5 la
+  remplacent. Une réserve sur l'ordre de tirage des questions reste ouverte, car aucun critère ne la
+  remplace. Une couverture partielle reste partielle.
+- **R8** Une réserve corrigée est relue seule. Quand toutes sont levées, le paquet passe à VALIDE.
+
+**Contenu réécrit**
+
+- **R9** Un contenu réécrit en paires, en plateau ou en droite est un **contenu neuf**. Il ne reprend pas le
+  verdict d'origine, qui reste attaché au paquet d'origine. Je relis toutes les paires, plateau par plateau,
+  car une paire juste seule peut devenir ambiguë à côté des autres. La couverture est prononcée à nouveau.
+- **R10** Un mot validé dans une phrase ne devient pas une paire de mots sans relecture du sens. Les
+  synonymes de CM1 ont été acceptés parce que la phrase fixait le sens.
+
+**Écran**
+
+- **R11** L'audit d'écran se fait par **mécanique et type d'item**, pas par paquet. Types : élément court,
+  phrase, texte support, tableau, image, œuvres au choix, lecture par l'adulte, paires, catégories, ordre,
+  droite. Un item qui en combine plusieurs est audité dans sa combinaison.
+- **R12** Pour chaque couple, je joue une partie complète aux deux fenêtres, avec erreur, indice, révélation
+  et fin, plus l'item le plus long du couple. Je joue la règle des vies au CP et au CM1. Mon verdict est
+  écrit dans `squad/conformite/ecran-<mecanique>.md`.
+- **R13** Un contrôle automatique affiche tous les items de tous les paquets servis aux deux largeurs, avant
+  réponse, avec l'indice et à la révélation, et vérifie D5. Sans ce contrôle, je rejoue paquet par paquet.
+- **R14** Un paquet ajouté à un couple validé n'est pas rejoué. Un changement du gabarit, du style ou des
+  règles d'une mécanique fait rejouer les couples touchés.
+- **R15** Le Done d'un paquet repris est acquis quand son texte est repris (R1) et son couple validé (R12).
+  Avant cela, sa ligne de matrice n'est pas couverte dans `round-three`.
+
+**Cinq paquets de CP refusés le 2026-08-13 (P0102)**
+
+Les cinq textes sont **repris**. Le refus avait un seul motif bloquant, commun au bandit manchot : au clavier,
+la partie pouvait être détruite depuis l'écran de révélation. Je l'ai levé le 2026-08-14 après avoir rejoué
+une révélation sur chacun des sept jeux d'alors, dont ces cinq
+(`FICHE-bandit-manchot-additions-cp.md`, "Reverification exigee par DEC-0026"). La levée n'avait pas été
+recopiée dans leurs fiches. E11 et D8 reprennent ce point dans `round-three`. Depuis le verdict sur le
+contenu, les items et les consignes n'ont pas changé, sauf une virgule ajoutée dans un indice de
+`cp-comparer-nombres`.
+
+| Paquet | Verdict repris | Réserves ouvertes sur le contenu |
+|---|---|---|
+| `cp-complements-10` | **VALIDE** (2026-08-12) | aucune |
+| `cp-comparer-nombres` | VALIDE SOUS RESERVE (2026-08-12) | 1. Une seule inégalité à dizaines égales (`45 ___ 40`). 2. Aucune paire aux chiffres inversés, comme 24 et 42. 3. Les 8 égalités se trouvent sans comparer. Le paquet ne couvre que "comparer" |
+| `cp-soustractions` | VALIDE SOUS RESERVE (2026-08-12) | 1. Dans la consigne, "en" ne renvoie à rien. 2. Aucun distracteur ne vise l'inversion des termes. 3. Difficulté constante dans une partie. 4. "1 seul" au lieu de "un seul" dans trois indices |
+| `cp-problemes-additifs` | VALIDE SOUS RESERVE (2026-08-12) | 1. Dans les 11 additions, la réponse est toujours le plus grand nombre proposé. 2. "fanent" est trop difficile. 3. Métiers tous masculins, et une grand-mère aux gâteaux. 4. Deux énoncés où un chiffre suit une virgule |
+| `cp-le-bon-son` | VALIDE SOUS RESERVE (2026-08-10) | 1. TIMBRE, MONTRE, NOMBRE et MANTEAU sont longs. 2. Une exception peut être tirée avant la règle. 5. DENT et VENT, OMBRE et NOMBRE riment deux à deux. 7. L'explication répète l'indice. Le paquet ne couvre que trois sons |
+
+Les numéros sont ceux des fiches de `round-two`. Aucune de ces réserves ne relève de R6.
+
+## 7. Lignes non couvrables que les mécaniques de main pourraient débloquer
+
+| Ligne | Réponse | Motif |
+|---|---|---|
+| `MAT-CM1-11` figures planes | **Non** | Aucune mécanique de `main` ne fait tracer à la règle, à l'équerre ou au compas, et c'est la part propre au CM1. Reconnaître et nommer un carré est l'exercice de CP |
+| `MAT-CM1-12` symétrie axiale | **Sous condition** | Poser des éléments sur un quadrillage fait utiliser la symétrie sans tracer. Conditions L1 à L4 |
+| `FRA-CM1-05` relire son texte | **Non** | L'enfant corrigerait une phrase donnée, pas son propre texte. Cette tâche est déjà la ligne `FRA-CM1-10`, où un jeu à trou ou à tuiles peut servir |
+| `ART-CP-07` raconter par des images | **Non** | Remettre des images dans l'ordre fait retrouver l'histoire d'un autre, pas raconter la sienne, et une histoire libre n'a pas de réponse vérifiable. Un tel jeu peut servir `QLM-CP-14` |
+
+Pour `MAT-CM1-12`, qui peut alors être couverte en entier :
+
+- **L1** L'enfant complète lui-même la figure en posant au moins 3 éléments sur un quadrillage. Choisir parmi
+  des figures déjà complétées ne suffit pas.
+- **L2** Les axes verticaux et horizontaux sont tous deux présents, et des éléments sont à des distances
+  différentes de l'axe.
+- **L3** Au moins un tiers des questions porte sur la reconnaissance : dire si une droite est un axe de
+  symétrie, avec des contre-exemples comme la diagonale d'un rectangle.
+- **L4** Le quadrillage respecte D4 et D5 à 360 px, et les gestes G1 et G2. Un élément posé par glissement au
+  lieu de symétrie reçoit un indice sur la distance à l'axe.
