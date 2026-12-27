@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [round-three, "s[0-9]*"]
+  pull_request:
+    branches: [round-three]
+
+permissions:
+  contents: read
+
+jobs:
+  depot:
+    name: Garde-fous du depot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tests des outils
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(squad/outils/*/*-test.py squad/outils/*/*-test.sh)
+          [ "${#tests[@]}" -gt 0 ] || { echo "::error::aucun test d'outil trouve"; exit 1; }
+          for t in "${tests[@]}"; do
+            echo "--- $t"
+            case "$t" in *.py) python3 "$t" ;; *) bash "$t" ;; esac
+          done
+      - name: Verifier le depot
+        run: python3 squad/outils/commun/verifier-depot.py

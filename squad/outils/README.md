@@ -1,0 +1,14 @@
+# Outils de la squad
+
+**À lire avant d'écrire un script.** Si un outil proche existe, demande à son propriétaire de l'étendre.
+
+- Chaque agent a son dossier. `commun/` contient les outils partagés.
+- Tout le monde peut lancer un outil, seul son propriétaire le modifie.
+- La CI refuse un outil absent de cette table.
+- Un outil dont le résultat sert à un Done a un test, `<nom>-test.py` ou `<nom>-test.sh`, lancé par la CI.
+- Aucun script jetable dans les autres dossiers de `squad/`.
+
+| Outil | Usage | Commande | Propriétaire |
+|---|---|---|---|
+| `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
+| `commun/gh-perso.sh` | Lancer `gh` avec le compte du dépôt | `bash squad/outils/commun/gh-perso.sh run list` | `sofia-sm` |
