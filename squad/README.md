@@ -33,8 +33,8 @@ Un sprint s'arrête et se découpe à 2 millions de tokens générés.
 - **Technique** : tous les jobs de la CI GitHub sont verts sur le commit. Le lien du run est noté dans
   `sNN.md`. Un résultat local ne vaut pas Done.
 - **Pédagogique** : verdict VALIDE, VALIDE SOUS RESERVE ou REFUSE. Le texte d'un contenu est jugé dans
-  `squad/conformite/<jeu>.md`, l'écran dans `squad/conformite/ecran-<mecanique>.md`. `nadia-prof` joue à 360 et 744 px de large, avec erreurs, jusqu'à la révélation et à la fin
-  de partie. Un refus porte un motif complet.
+  `squad/conformite/<jeu>.md`, l'écran dans `squad/conformite/ecran-<mecanique>.md`. `nadia-prof` joue à 360 et 744 px
+  de large, avec erreurs, jusqu'à la révélation et à la fin de partie. Un refus porte un motif complet.
 - Après **deux refus**, la story retourne à Camille pour être redécoupée.
 
 ## Problèmes

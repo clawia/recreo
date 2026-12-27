@@ -13,3 +13,4 @@
 | `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, tests dédiés à un paquet, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
 | `commun/gh-perso.sh` | Lancer `gh` avec le compte du dépôt | `bash squad/outils/commun/gh-perso.sh run list` | `sofia-sm` |
 | `camille-po/totaux-couverture.py` | Totaux CP et CM1 des lignes et des paquets, coherence matrice, referentiels, paquets | `python squad/outils/camille-po/totaux-couverture.py` | `camille-po` |
+| `sofia-sm/compter-tokens.py` | Tokens d'un sprint par agent et par modèle, échec au-delà du plafond de 2 millions | `python squad/outils/sofia-sm/compter-tokens.py <session.jsonl> <début UTC> [fin UTC]` | `sofia-sm` |
