@@ -1,0 +1,158 @@
+# Paquets de contenu CP et CM1 de round-two
+
+Source : `round-two` à `69d13a14`, lecture seule. Chemins
+`adapters/adapter-content/src/main/resources/contenu/<paquet>.yaml`, catalogue `catalogue.yaml`.
+
+- **Verdict** : dernier verdict écrit de `nadia-prof` sur le paquet. Des réserves levées sans nouveau
+  statut global laissent « validé sous réserve ». Sans verdict trouvé : « non validé ».
+- **Preuve** : `fichier:ligne` sous `squad/conformite/` de `round-two`
+  (`git show round-two:squad/conformite/<fichier>`).
+- L'en-tête « Statut global » de plusieurs fiches contredit la ligne citée : voir `P0101` et `P0102`.
+- Les seuls changements de paquet postérieurs à la fiche sont la déclaration `lignesDeReferentiel`
+  (`1619d060`) et le rétablissement de ligatures (`85a21c94`, `24599866`).
+
+## CP
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-additions-jusqu-a-10 | MAT-CP-03 | validé sous réserve | FICHE-bandit-manchot-additions-cp.md:9 | oui |
+| cp-anglais-culture | LVE-CP-06 | validé sous réserve | FICHE-bandit-manchot-culture-anglophone-cp.md:16 | oui |
+| cp-arts-couleurs | ART-CP-05 | validé | FICHE-bandit-manchot-couleurs-arts-cp.md:10 | oui |
+| cp-arts-oeuvres-familles | ART-CP-10 | validé | FICHE-bandit-manchot-familles-d-oeuvres-cp.md:17 | oui |
+| cp-arts-outils | ART-CP-11 | validé | FICHE-bandit-manchot-outils-arts-cp.md:10 | oui |
+| cp-assemblage-syllabique | FRA-CP-05 | non validé | aucune fiche trouvée | non |
+| cp-comparer-nombres | MAT-CP-02 | validé sous réserve | FICHE-bandit-manchot-comparer-nombres-cp.md:148 | oui |
+| cp-comparer | MAT-CP-08 | validé sous réserve | FICHE-bandit-manchot-comparer-cp.md:325 | oui |
+| cp-complements-10-saisie | MAT-CP-05 | validé | FICHE-saisie-complements-10-cp.md:263 | oui |
+| cp-complements-10 | MAT-CP-05 | validé sous réserve | FICHE-bandit-manchot-complements-10-cp.md:134 | oui |
+| cp-decrire-une-oeuvre | ART-CP-09 | validé | FICHE-bandit-manchot-decrire-une-oeuvre-cp.md:432 | oui |
+| cp-deplacements-quadrillage | MAT-CP-10 | validé sous réserve | FICHE-bandit-manchot-deplacements-quadrillage-cp.md:12 | oui |
+| cp-digraphe-du-son | FRA-CP-04 | validé | FICHE-bandit-manchot-digraphe-du-son-cp.md:13 | oui |
+| cp-emc-alerte | EMC-CP-14 | validé | FICHE-bandit-manchot-alerte-cp.md:301 | oui |
+| cp-emc-devise | EMC-CP-09 | validé sous réserve | FICHE-bandit-manchot-devise-cp.md:10 | oui |
+| cp-emc-droits-enfant | EMC-CP-10 | validé sous réserve | FICHE-bandit-manchot-droits-enfant-cp.md:10 | oui |
+| cp-emc-emotions-autrui | EMC-CP-01 | validé sous réserve | FICHE-bandit-manchot-emotions-autrui-cp.md:5 | oui |
+| cp-emc-exclusion | EMC-CP-03 | validé sous réserve | FICHE-bandit-manchot-exclusion-cp.md:5 | oui |
+| cp-emc-formules-de-politesse | EMC-CP-05 | validé sous réserve | FICHE-bandit-manchot-formules-de-politesse-cp.md:5 | oui |
+| cp-emc-permis-interdit | EMC-CP-02 | validé sous réserve | FICHE-bandit-manchot-permis-interdit-cp.md:12 | oui |
+| cp-emc-personnes-differentes | EMC-CP-04 | non validé | aucune fiche trouvée | non |
+| cp-emc-regle-souhait-loi | EMC-CP-07 | validé sous réserve | FICHE-bandit-manchot-regle-souhait-loi-cp.md:5 | oui |
+| cp-emc-regles-de-vie | EMC-CP-06 | validé sous réserve | FICHE-bandit-manchot-regles-de-vie-cp.md:12 | oui |
+| cp-emc-roles-ecole-commune | EMC-CP-13 | validé | FICHE-bandit-manchot-roles-ecole-commune-cp.md:11 | oui |
+| cp-emc-symboles | EMC-CP-08 | validé | FICHE-bandit-manchot-symboles-cp.md:10 | oui |
+| cp-eps-corps-effort | EPS-CP-10, EPS-CP-11 | validé sous réserve | FICHE-bandit-manchot-corps-effort-eps-cp.md:5 | oui |
+| cp-eps-regles-de-securite | EPS-CP-04 | validé sous réserve | FICHE-bandit-manchot-regles-securite-eps-cp.md:479 | oui |
+| cp-eps-regles-jeu-collectif | EPS-CP-08 | validé sous réserve | FICHE-bandit-manchot-regles-jeu-collectif-eps-cp.md:560 | oui |
+| cp-figures-planes | MAT-CP-11 | validé sous réserve | FICHE-bandit-manchot-figures-planes-cp.md:15 | oui |
+| cp-frise-de-la-journee | QLM-CP-14 | validé sous réserve | FICHE-designation-frise-de-la-journee.md:5 | oui |
+| cp-le-bon-son | FRA-CP-04 | validé sous réserve | FICHE-bandit-manchot-le-bon-son-cp.md:9 | oui |
+| cp-lettre-du-son | FRA-CP-04 | validé | FICHE-bandit-manchot-lettre-du-son-cp.md:13 | oui |
+| cp-monnaie | MAT-CP-07 | validé | FICHE-bandit-manchot-monnaie-cp.md:320 | oui |
+| cp-mot-dicte | FRA-CP-09 | validé | FICHE-saisie-mot-dicte-cp.md:13 | oui |
+| cp-mot-manquant | FRA-CP-12 | validé sous réserve | FICHE-bandit-manchot-mot-manquant-cp.md:728 | oui |
+| cp-musique-instruments | MUS-CP-05 | validé sous réserve | FICHE-bandit-manchot-instruments-musicaux-cp.md:15 | oui |
+| cp-musique-vocabulaire | MUS-CP-11 | validé sous réserve | FICHE-bandit-manchot-vocabulaire-musical-cp.md:14 | oui |
+| cp-nature-mot | FRA-CP-11 | validé | FICHE-bandit-manchot-nature-mot-cp.md:12 | oui |
+| cp-nombres-jusqu-a-100 | MAT-CP-01 | validé | FICHE-bandit-manchot-nombres-jusqu-a-100-cp.md:10 | oui |
+| cp-plan-de-la-classe | QLM-CP-11 | validé sous réserve | FICHE-designation-plan-de-la-classe.md:5 | oui |
+| cp-pluriel | FRA-CP-10 | validé | FICHE-bandit-manchot-pluriel-cp.md:25 | oui |
+| cp-position-syllabe | FRA-CP-02 | validé | FICHE-bandit-manchot-position-syllabe-cp.md:11 | oui |
+| cp-problemes-additifs | MAT-CP-06 | validé sous réserve | FICHE-bandit-manchot-problemes-additifs-cp.md:146 | oui |
+| cp-qlm-autrefois-aujourdhui | QLM-CP-15 | validé | FICHE-bandit-manchot-autrefois-aujourdhui-cp.md:15 | oui |
+| cp-qlm-corps-sens | QLM-CP-03 | validé sous réserve | FICHE-bandit-manchot-corps-sens-cp.md:6 | oui |
+| cp-qlm-cycle-de-vie | QLM-CP-02 | validé sous réserve | FICHE-bandit-manchot-cycle-de-vie-cp.md:209 | oui |
+| cp-qlm-etats-eau | QLM-CP-05 | validé sous réserve | FICHE-bandit-manchot-etats-eau-cp.md:223 | oui |
+| cp-qlm-hygiene | QLM-CP-04 | validé | FICHE-bandit-manchot-hygiene-cp.md:10 | oui |
+| cp-qlm-matiere | QLM-CP-06 | validé sous réserve | FICHE-bandit-manchot-matiere-objets-cp.md:10 | oui |
+| cp-qlm-modes-de-vie | QLM-CP-16 | non validé | aucune fiche trouvée | non |
+| cp-qlm-objet-technique | QLM-CP-07 | validé | FICHE-bandit-manchot-objet-technique-cp.md:170 | oui |
+| cp-qlm-objets-numeriques | QLM-CP-08 | validé sous réserve | FICHE-bandit-manchot-objets-numeriques-cp.md:64 | oui |
+| cp-qlm-saisons | QLM-CP-13 | validé | FICHE-bandit-manchot-saisons-cp.md:10 | oui |
+| cp-qlm-situer-la-france | QLM-CP-12 | non validé | aucune fiche trouvée | non |
+| cp-qlm-vivant-non-vivant | QLM-CP-01 | validé sous réserve | FICHE-bandit-manchot-vivant-non-vivant-cp.md:6 | oui |
+| cp-qlm-vocabulaire-de-position | QLM-CP-10 | non validé | aucune fiche trouvée | non |
+| cp-ranger-nombres | MAT-CP-02 | validé | FICHE-bandit-manchot-ranger-nombres-cp.md:159 | oui |
+| cp-rapprocher-deux-oeuvres | ART-CP-10 | validé | FICHE-bandit-manchot-rapprocher-deux-oeuvres-cp.md:372 | oui |
+| cp-semaine | MAT-CP-09 | validé sous réserve | FICHE-bandit-manchot-semaine-cp.md:155 | oui |
+| cp-son-dans-mot | FRA-CP-03 | validé | FICHE-bandit-manchot-son-dans-mot-cp.md:11 | oui |
+| cp-soustractions | MAT-CP-04 | validé sous réserve | FICHE-bandit-manchot-soustractions-cp.md:137 | oui |
+| cp-syllabes | FRA-CP-01 | validé sous réserve | FICHE-bandit-manchot-syllabes-cp.md:343 | oui |
+| cp-texte-narratif | FRA-CP-07 | validé | FICHE-bandit-manchot-texte-narratif-cp.md:160 | oui |
+| cp-voyelle-du-son | FRA-CP-04 | validé | FICHE-bandit-manchot-voyelle-du-son-cp.md:6 | oui |
+
+## CM1
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-accord-sujet-verbe | FRA-CM1-06 | validé sous réserve | FICHE-bandit-manchot-accord-sujet-verbe-cm1.md:227 | oui |
+| cm1-accords-groupe-nominal | FRA-CM1-07 | validé sous réserve | FICHE-bandit-manchot-accords-groupe-nominal-cm1.md:80 | oui |
+| cm1-anglais-ecrire-mots | LVE-CM1-06 | non validé | aucune fiche trouvée | non |
+| cm1-anglais-lire-texte | LVE-CM1-05 | non validé | aucune fiche trouvée | non |
+| cm1-anglais | LVE-CM1-04, LVE-CM1-07 | validé sous réserve | FICHE-bandit-manchot-anglais-cm1.md:7 | oui |
+| cm1-antonymes | FRA-CM1-11 | validé sous réserve | FICHE-bandit-manchot-antonymes-cm1.md:100 | oui |
+| cm1-arts-decrire-une-oeuvre-lexique | ART-CM1-08 | non validé | aucune fiche trouvée | non |
+| cm1-comprehension | FRA-CM1-02 | validé | FICHE-bandit-manchot-comprehension-cm1.md:721 | oui |
+| cm1-conjugaison-present | FRA-CM1-09 | validé sous réserve | FICHE-bandit-manchot-conjugaison-present-cm1.md:234 | oui |
+| cm1-division-posee | MAT-CM1-05 | validé sous réserve | FICHE-bandit-manchot-division-posee-cm1.md:451 | oui |
+| cm1-emc-atteinte-autrui | EMC-CM1-02 | validé | FICHE-bandit-manchot-atteinte-autrui-cm1.md:14 | oui |
+| cm1-emc-droit-devoir | EMC-CM1-07 | validé sous réserve | FICHE-bandit-manchot-droit-devoir-cm1.md:348 | oui |
+| cm1-emc-emotion-ressentir-agir | EMC-CM1-01 | validé sous réserve | FICHE-bandit-manchot-emotion-ressentir-agir-cm1.md:19 | oui |
+| cm1-emc-fait-opinion | EMC-CM1-11 | validé sous réserve | FICHE-bandit-manchot-fait-opinion-cm1.md:410 | oui |
+| cm1-emc-institutions | EMC-CM1-09 | validé sous réserve | FICHE-bandit-manchot-institutions-cm1.md:20 | oui |
+| cm1-emc-principes-republique | EMC-CM1-06 | validé sous réserve | FICHE-bandit-manchot-principes-republique-cm1.md:14 | oui |
+| cm1-emc-regle-loi | EMC-CM1-08 | validé | FICHE-bandit-manchot-regle-loi-cm1.md:10 | oui |
+| cm1-emc-regles-vie-collective | EMC-CM1-04 | validé | FICHE-bandit-manchot-regles-vie-collective-cm1.md:10 | oui |
+| cm1-emc-respect-differences | EMC-CM1-03 | validé sous réserve | FICHE-bandit-manchot-respect-differences-cm1.md:15 | oui |
+| cm1-emc-symboles | EMC-CM1-05 | validé sous réserve | FICHE-bandit-manchot-symboles-cm1.md:10 | oui |
+| cm1-emc-vote-election | EMC-CM1-10 | validé | FICHE-bandit-manchot-vote-election-cm1.md:21 | oui |
+| cm1-eps-effets-activite | EPS-CM1-10 | validé sous réserve | FICHE-bandit-manchot-effets-activite-eps-cm1.md:88 | oui |
+| cm1-eps-roles | EPS-CM1-09 | validé sous réserve | FICHE-bandit-manchot-roles-eps-cm1.md:15 | oui |
+| cm1-fractions | MAT-CM1-06 | validé | FICHE-bandit-manchot-fractions-cm1.md:169 | oui |
+| cm1-grands-nombres | MAT-CM1-01 | validé sous réserve | FICHE-bandit-manchot-grands-nombres-cm1.md:687 | oui |
+| cm1-hda-caracteristiques-techniques | HDA-CM1-02 | non validé | aucune fiche trouvée | non |
+| cm1-hda-decrire-lexique | HDA-CM1-01 | non validé | aucune fiche trouvée | non |
+| cm1-hda-epoque-civilisation | HDA-CM1-04 | non validé | aucune fiche trouvée | non |
+| cm1-hda-materiaux-mise-en-forme | HDA-CM1-03 | non validé | aucune fiche trouvée | non |
+| cm1-hda-musee-reperes-regles | HDA-CM1-09 | non validé | aucune fiche trouvée | non |
+| cm1-hda-reperes-patrimoine | HDA-CM1-06 | non validé | aucune fiche trouvée | non |
+| cm1-histoire-des-arts-relier-contexte | HDA-CM1-05 | validé | FICHE-bandit-manchot-histoire-des-arts-relier-contexte-cm1.md:10 | oui |
+| cm1-histoire-geographie-carte-et-planisphere | HG-CM1-09 | non validé | aucune fiche trouvée | non |
+| cm1-histoire-geographie-echelles-du-lieu-de-vie | HG-CM1-10 | non validé | aucune fiche trouvée | non |
+| cm1-histoire-geographie-lire-un-document | HG-CM1-14 | validé | FICHE-bandit-manchot-histoire-geographie-lire-un-document-cm1.md:19 | oui |
+| cm1-histoire-geographie-nommer-en-geographie | HG-CM1-11, HG-CM1-12, HG-CM1-13 | validé | FICHE-bandit-manchot-histoire-geographie-nommer-en-geographie-cm1.md:19 | oui |
+| cm1-histoire-geographie-nommer-en-histoire | HG-CM1-03, HG-CM1-04, HG-CM1-05, HG-CM1-06, HG-CM1-07, HG-CM1-08 | validé | FICHE-bandit-manchot-histoire-geographie-nommer-en-histoire-cm1.md:19 | oui |
+| cm1-histoire-geographie-situer-dans-le-temps | HG-CM1-01, HG-CM1-02, HG-CM1-05, HG-CM1-07 | validé | FICHE-bandit-manchot-histoire-geographie-situer-dans-le-temps-cm1.md:19 | oui |
+| cm1-homophones | FRA-CM1-08 | validé sous réserve | FICHE-bandit-manchot-homophones-cm1.md:1747 | oui |
+| cm1-lire-et-restituer | FRA-CM1-01 | non validé | aucune fiche trouvée | non |
+| cm1-mesures | MAT-CM1-08 | validé sous réserve | FICHE-bandit-manchot-conversions-unites-cm1.md:174 | oui |
+| cm1-mots-de-liaison | FRA-CM1-12 | validé | FICHE-bandit-manchot-mots-de-liaison-cm1.md:345 | oui |
+| cm1-multiplication-posee | MAT-CM1-04 | validé | FICHE-bandit-manchot-multiplication-posee-cm1.md:8 | oui |
+| cm1-multiplications-divisions-10-100 | MAT-CM1-03 | validé | FICHE-bandit-manchot-multiplications-divisions-cm1.md:275 | oui |
+| cm1-perimetre | MAT-CM1-09 | validé sous réserve | FICHE-bandit-manchot-perimetre-cm1.md:345 | oui |
+| cm1-problemes-durees | MAT-CM1-10 | validé sous réserve | FICHE-bandit-manchot-problemes-durees-cm1.md:423 | oui |
+| cm1-problemes-etapes | MAT-CM1-07 | validé | FICHE-bandit-manchot-problemes-etapes-cm1.md:348 | oui |
+| cm1-reperes | FRA-CM1-10 | validé sous réserve | FICHE-bandit-manchot-reperes-cm1.md:321 | oui |
+| cm1-sciences-activite-humaine | SCI-CM1-18 | non validé | FICHE-bandit-manchot-activite-humaine-cm1.md:17 | non |
+| cm1-sciences-chaine-alimentaire | SCI-CM1-17 | validé sous réserve | FICHE-bandit-manchot-chaine-alimentaire-cm1.md:8 | oui |
+| cm1-sciences-classer-etres-vivants | SCI-CM1-06 | validé | FICHE-bandit-manchot-classer-etres-vivants-cm1.md:11 | oui |
+| cm1-sciences-corps | SCI-CM1-10 | validé | FICHE-bandit-manchot-corps-cm1.md:26 | oui |
+| cm1-sciences-energie | SCI-CM1-04 | validé | FICHE-bandit-manchot-energie-cm1.md:10 | oui |
+| cm1-sciences-environnement-activite-humaine | SCI-CM1-18 | validé | FICHE-bandit-manchot-environnement-cm1.md:17 | oui |
+| cm1-sciences-etapes-developpement | SCI-CM1-08 | validé sous réserve | FICHE-bandit-manchot-etapes-developpement-cm1.md:9 | oui |
+| cm1-sciences-etats-matiere | SCI-CM1-01 | validé | FICHE-bandit-manchot-etats-matiere-cm1.md:9 | oui |
+| cm1-sciences-evolution-objet-technique | SCI-CM1-13 | validé sous réserve | FICHE-bandit-manchot-evolution-objet-technique-cm1.md:16 | oui |
+| cm1-sciences-extraire-information | SCI-CM1-20 | validé | FICHE-bandit-manchot-sciences-extraire-information-cm1.md:11 | oui |
+| cm1-sciences-familles-materiaux | SCI-CM1-11 | validé sous réserve | FICHE-bandit-manchot-familles-materiaux-cm1.md:9 | oui |
+| cm1-sciences-melanges | SCI-CM1-02 | validé sous réserve | FICHE-bandit-manchot-melanges-cm1.md:8 | oui |
+| cm1-sciences-mouvement | SCI-CM1-03 | validé sous réserve | FICHE-bandit-manchot-mouvement-cm1.md:17 | oui |
+| cm1-sciences-nutrition | SCI-CM1-09 | validé | FICHE-bandit-manchot-nutrition-cm1.md:10 | oui |
+| cm1-sciences-objet-technique | SCI-CM1-12 | validé sous réserve | FICHE-bandit-manchot-objet-technique-cm1.md:8 | oui |
+| cm1-sciences-phenomenes | SCI-CM1-16 | validé | FICHE-bandit-manchot-phenomenes-naturels-cm1.md:27 | oui |
+| cm1-sciences-regimes-alimentaires | SCI-CM1-07 | validé sous réserve | FICHE-bandit-manchot-regimes-alimentaires-cm1.md:9 | oui |
+| cm1-sciences-signal-information | SCI-CM1-05 | validé sous réserve | FICHE-bandit-manchot-signal-information-cm1.md:8 | oui |
+| cm1-sciences-terre-jour-nuit-saisons | SCI-CM1-15 | validé | FICHE-bandit-manchot-jour-nuit-saisons-cm1.md:17 | oui |
+| cm1-sciences-terre | SCI-CM1-15 | non validé | FICHE-bandit-manchot-terre-cm1.md:15 | non |
+| cm1-sciences-usages-numeriques | SCI-CM1-14 | validé sous réserve | FICHE-bandit-manchot-usages-numeriques-cm1.md:25 | oui |
+| cm1-substituts | FRA-CM1-03 | validé | FICHE-bandit-manchot-substituts-cm1.md:212 | oui |
+| cm1-synonymes | FRA-CM1-11 | validé sous réserve | FICHE-bandit-manchot-synonymes-cm1.md:1507 | oui |
+| cm1-tables-multiplication | MAT-CM1-02 | validé | FICHE-bandit-manchot-tables-multiplication-cm1.md:90 | oui |
