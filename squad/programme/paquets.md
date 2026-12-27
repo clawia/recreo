@@ -15,8 +15,8 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
-| cp-additions-jusqu-a-10 | MAT-CP-03 | validé sous réserve | FICHE-bandit-manchot-additions-cp.md:9 | oui |
-| cp-anglais-culture | LVE-CP-06 | validé sous réserve | FICHE-bandit-manchot-culture-anglophone-cp.md:16 | oui |
+| cp-additions-jusqu-a-10 | MAT-CP-03 | validé | FICHE-bandit-manchot-additions-cp.md:661 | oui |
+| cp-anglais-culture | LVE-CP-06 | validé | FICHE-bandit-manchot-culture-anglophone-cp.md:206 | oui |
 | cp-arts-couleurs | ART-CP-05 | validé | FICHE-bandit-manchot-couleurs-arts-cp.md:10 | oui |
 | cp-arts-oeuvres-familles | ART-CP-10 | validé | FICHE-bandit-manchot-familles-d-oeuvres-cp.md:17 | oui |
 | cp-arts-outils | ART-CP-11 | validé | FICHE-bandit-manchot-outils-arts-cp.md:10 | oui |
@@ -24,7 +24,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cp-comparer-nombres | MAT-CP-02 | validé sous réserve | FICHE-bandit-manchot-comparer-nombres-cp.md:148 | oui |
 | cp-comparer | MAT-CP-08 | validé sous réserve | FICHE-bandit-manchot-comparer-cp.md:325 | oui |
 | cp-complements-10-saisie | MAT-CP-05 | validé | FICHE-saisie-complements-10-cp.md:263 | oui |
-| cp-complements-10 | MAT-CP-05 | validé sous réserve | FICHE-bandit-manchot-complements-10-cp.md:134 | oui |
+| cp-complements-10 | MAT-CP-05 | validé | FICHE-bandit-manchot-complements-10-cp.md:134 | oui |
 | cp-decrire-une-oeuvre | ART-CP-09 | validé | FICHE-bandit-manchot-decrire-une-oeuvre-cp.md:432 | oui |
 | cp-deplacements-quadrillage | MAT-CP-10 | validé sous réserve | FICHE-bandit-manchot-deplacements-quadrillage-cp.md:12 | oui |
 | cp-digraphe-du-son | FRA-CP-04 | validé | FICHE-bandit-manchot-digraphe-du-son-cp.md:13 | oui |

@@ -1,6 +1,6 @@
 # P0102 - Cinq jeux de CP : la levée d'un refus n'est pas écrite dans leur fiche
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, le 2026-12-27, sprint s00
 - Propriétaire : `nadia-prof`
 
@@ -22,5 +22,6 @@ Le refus portait sur la mécanique commune, sa levée n'est écrite que dans une
 
 ## Correction
 
-Les cinq paquets sont classés « validé sous réserve » : la matrice de `round-two` tient leurs lignes pour
-validées. `nadia-prof` confirme ou non ce classement.
+`nadia-prof` a tranché (section 6 de `squad/conformite/criteres-prealables.md`, R3 et R7) :
+`cp-complements-10` est VALIDE, les quatre autres restent VALIDE SOUS RESERVE. `paquets.md` et
+`matrice.md` suivent. Les réserves ouvertes sur le contenu sont listées dans la même section.

@@ -110,4 +110,10 @@ Si le sprint atteint 2 millions de tokens générés, S1-6 et S1-7 passent au sp
 | 2 | Associer et memory (M2, M3, G1, G2), premiers contenus neufs (R9) |
 | 3 | Glisser-déposer, puzzle, texte à trou (M4, M5, M6) |
 | 4 | Droite graduée et quiz avec support (M7, M8), mesure du plafond de familles (`P0104`) |
-| 5 et suivants | Les 20 lignes restantes, puis les hypothèses sur les lignes non couvrables |
+| 5 et suivants | Les 20 lignes restantes, puis `MAT-CM1-12` si elle est faisable |
+
+## Questions ouvertes
+
+| Question | Pour | Avant |
+|---|---|---|
+| `MAT-CM1-12` : une mécanique peut-elle faire poser au moins 3 éléments sur un quadrillage, à axes verticaux et horizontaux, en tenant L1 et L4 ? | `theo-archi` | le planning du sprint 5 |

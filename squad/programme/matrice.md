@@ -42,22 +42,16 @@ Vingt lignes atteignables. « Paquet sans verdict » : le YAML existe, hors cata
 
 71 lignes, 33 en CP et 38 en CM1, marquées « non couvrable » dans la colonne round-two.
 
-## Hypothèses à soumettre à `nadia-prof`
+## Lignes non couvrables et mécaniques de `main`
 
-Aucune n'est acquise. La ligne reste « non couvrable » tant qu'elle n'a pas répondu.
+Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md`.
 
-| Hypothèse | Ligne et mécanique | Ce qui resterait hors de portée |
-|---|---|---|
-| H1 | `MAT-CM1-11`, associer ou glisser-déposer | tracer avec des outils |
-| H2 | `MAT-CM1-12`, puzzle ou glisser-déposer : compléter une figure par symétrie | tracer la figure symétrique |
-| H3 | `FRA-CM1-05`, texte à trou ou glisser-déposer de majuscules et de ponctuation | relire son propre texte |
-| H4 | `ART-CP-07`, glisser-déposer : ordonner des images | produire les images |
+- `MAT-CM1-12` : sous les conditions L1 à L4. Elle reste « non couvrable » tant que la question du
+  [backlog](backlog.md) à `theo-archi` est sans réponse.
+- `MAT-CM1-11`, `FRA-CM1-05`, `ART-CP-07` : non.
 
-Les autres lignes non couvrables butent sur le son, le geste, la production libre ou un motif que ces
-mécaniques ne changent pas. La droite graduée n'en débloque aucune.
-
-Sur des lignes restantes, à lui soumettre aussi : le glisser-déposer pour `MAT-CP-01` (dénombrer des
-objets) et `MAT-CP-10` (se déplacer sur un quadrillage).
+Sur des lignes restantes, à lui soumettre : le glisser-déposer pour `MAT-CP-01` (dénombrer des objets)
+et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 ## Mathématiques CP
 
@@ -65,9 +59,9 @@ objets) et `MAT-CP-10` (se déplacer sur un quadrillage).
 |---|---|---|---|---|
 | MAT-CP-01 | Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100. | en cours | cp-nombres-jusqu-a-100 | non couverte |
 | MAT-CP-02 | Comparer et ranger des nombres jusqu'à 100 (`<`, `>`, `=`). | validé sous réserve | cp-comparer-nombres, cp-ranger-nombres | non couverte |
-| MAT-CP-03 | Calcul mental - additions dans la limite de 10 (puis 20). | validé sous réserve | cp-additions-jusqu-a-10 | non couverte |
+| MAT-CP-03 | Calcul mental - additions dans la limite de 10 (puis 20). | validé | cp-additions-jusqu-a-10 | non couverte |
 | MAT-CP-04 | Calcul mental - soustractions dans la limite de 10. | validé sous réserve | cp-soustractions | non couverte |
-| MAT-CP-05 | Compléments à 10. | validé sous réserve | cp-complements-10-saisie, cp-complements-10 | non couverte |
+| MAT-CP-05 | Compléments à 10. | validé | cp-complements-10-saisie, cp-complements-10 | non couverte |
 | MAT-CP-06 | Résoudre des problèmes simples d'addition/soustraction en situation (1 étape). | validé sous réserve | cp-problemes-additifs | non couverte |
 | MAT-CP-07 | Reconnaître et utiliser la monnaie (pièces/billets simples) dans des problèmes concrets. | validé | cp-monnaie | non couverte |
 | MAT-CP-08 | Comparer des longueurs, des masses, des contenances (sans instrument gradué). | validé sous réserve | cp-comparer | non couverte |
@@ -122,7 +116,7 @@ objets) et `MAT-CP-10` (se déplacer sur un quadrillage).
 | LVE-CP-03 | Se présenter oralement et répondre à une question simple sur soi. | non couvrable | - | non couverte |
 | LVE-CP-04 | Reconnaître à l'écrit des mots familiers déjà rencontrés à l'oral, dans les champs lexicaux du cycle 2 (nombres, couleurs, animaux, corps, école, famille). | non couvrable | - | non couverte |
 | LVE-CP-05 | Copier des mots isolés et des expressions courtes. | non couvrable | - | non couverte |
-| LVE-CP-06 | Découvrir quelques aspects culturels des pays de la langue étudiée (fêtes, lieux, vie quotidienne). | validé sous réserve | cp-anglais-culture | non couverte |
+| LVE-CP-06 | Découvrir quelques aspects culturels des pays de la langue étudiée (fêtes, lieux, vie quotidienne). | validé | cp-anglais-culture | non couverte |
 
 ## Arts plastiques CP
 
