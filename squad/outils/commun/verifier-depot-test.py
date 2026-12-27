@@ -52,5 +52,20 @@ class Index(unittest.TestCase):
         self.assertEqual(1, len(list(depot.verifier_index(noms, ""))))
 
 
+class Tests(unittest.TestCase):
+    def erreurs(self, test, paquet=depot.CONTENU + "cm1-homophones.yaml"):
+        return list(depot.verifier_tests({paquet: "", "bootstrap/src/test/java/XTest.java": test}))
+
+    def test_paquet_nomme(self):
+        self.assertEqual(1, len(self.erreurs('charger("cm1-homophones")')))
+        self.assertEqual(1, len(self.erreurs('lire("contenu/cm1-homophones.yaml")')))
+
+    def test_conforme(self):
+        self.assertEqual([], self.erreurs('charger("exemple")'))
+        self.assertEqual([], self.erreurs('/* vu sur cm1-homophones */ charger("exemple") // cm1-homophones'))
+        self.assertEqual([], self.erreurs('charger("cm1-homophones-fictifs")'))
+        self.assertEqual([], self.erreurs('charger("cm1-homophones")', paquet="README.md"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,5 +10,5 @@
 
 | Outil | Usage | Commande | Propriétaire |
 |---|---|---|---|
-| `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
+| `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, tests dédiés à un paquet, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
 | `commun/gh-perso.sh` | Lancer `gh` avec le compte du dépôt | `bash squad/outils/commun/gh-perso.sh run list` | `sofia-sm` |

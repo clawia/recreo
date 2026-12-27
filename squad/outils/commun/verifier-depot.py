@@ -12,6 +12,8 @@ TAGS = "CAM|SOF|THEO|MARC|LEA|YAN|INES|REL|NAD"
 CHEMIN = re.compile(r"(?<![0-9A-Za-z/])(?:[A-Za-z]:[\\/]\w|/(?:home|Users)/\w|/[a-z]/\w+/)")
 JETON = re.compile(r"github_pat_\w{20}|gh[pousr]_\w{30}")
 OUTILS = "squad/outils/"
+COMMENTAIRE = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
+CONTENU = "adapters/adapter-content/src/main/resources/contenu/"
 
 
 def verifier_commits(commits):
@@ -44,6 +46,18 @@ def verifier_index(noms, index):
                 yield f"{nom} : outil absent de {OUTILS}README.md"
 
 
+def verifier_tests(textes):
+    """Un test qui nomme un paquet reel lui est dedie : il doit parcourir les paquets ou en fabriquer un."""
+    paquets = [Path(nom).stem for nom in textes if nom.startswith(CONTENU) and nom.endswith(".yaml")]
+    if not paquets:
+        return
+    nomme = re.compile(rf"(?<![\w-])({'|'.join(map(re.escape, paquets))})(?![\w-])")
+    for nom, texte in textes.items():
+        if "/src/test/" in nom:
+            for paquet in sorted(set(nomme.findall(COMMENTAIRE.sub("", texte)))):
+                yield f"{nom} : test dedie au paquet {paquet}"
+
+
 def git(*arguments):
     return subprocess.run(["git", *arguments], check=True, capture_output=True).stdout.decode("utf-8")
 
@@ -61,6 +75,7 @@ def principal(plage):
         if b"\0" not in octets and nom != f"{OUTILS}commun/verifier-depot-test.py":
             textes[nom] = octets.decode("utf-8", "replace")
     erreurs = [*verifier_commits(commits), *verifier_textes(textes),
+               *verifier_tests(textes),
                *verifier_index(noms, textes.get(f"{OUTILS}README.md", ""))]
     for erreur in erreurs:
         print(f"::error::{erreur}")
