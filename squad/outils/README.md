@@ -12,3 +12,4 @@
 |---|---|---|---|
 | `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
 | `commun/gh-perso.sh` | Lancer `gh` avec le compte du dépôt | `bash squad/outils/commun/gh-perso.sh run list` | `sofia-sm` |
+| `camille-po/totaux-couverture.py` | Totaux CP et CM1 des lignes et des paquets, coherence matrice, referentiels, paquets | `python squad/outils/camille-po/totaux-couverture.py` | `camille-po` |
