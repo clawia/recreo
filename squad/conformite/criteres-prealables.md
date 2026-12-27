@@ -37,7 +37,8 @@ qu'il doit revoir ces réponses et recommencer. À 6 ans, l'arrêt coupe surtout
 Communs à toutes les mécaniques, sauf exception écrite en M3 pour le memory.
 
 - **E1** Première erreur : la question reste, l'indice de l'item s'affiche, l'enfant peut réessayer.
-  L'indice aide à chercher et ne contient pas la réponse.
+  Un indice neuf aide à chercher et ne contient pas la réponse. Les indices déjà validés sur `round-two`
+  sont gardés tels quels.
 - **E2** Une proposition fausse déjà essayée reste lisible, marquée autrement que par la couleur, et n'est
   plus active.
 - **E3** La réponse est révélée à la troisième erreur, ou dès qu'il ne reste qu'une proposition active.
@@ -45,7 +46,8 @@ Communs à toutes les mécaniques, sauf exception écrite en M3 pour le memory.
   l'indice s'affiche avec la révélation.
 - **E4** La révélation montre la bonne réponse à sa place, dans la question ou sur le plateau, avec
   l'explication de l'item quand il en a une. L'enfant avance par un bouton "Continuer", sans minuterie.
-- **E5** Une bonne réponse est confirmée **sur sa propre question**, puis l'enfant appuie sur "Continuer".
+- **E5** Une bonne réponse est confirmée **sur sa propre question**, avec l'explication de l'item quand il en
+  a une, puis l'enfant appuie sur "Continuer".
   Dans `main`, "Bravo" s'affiche sous la question suivante : refusé.
 - **E6** Le message dit vrai : "Presque" est interdit, sauf si le serveur a vérifié que la réponse est
   partiellement juste. Aucun message ne juge l'enfant.
@@ -202,13 +204,15 @@ La saisie et la désignation de `round-two` ne sont pas dans `main`. Si elles so
 
 **Texte**
 
-- **R1** Un paquet CP ou CM1 garde son verdict sur le texte à deux conditions : son dernier verdict écrit sur
-  `round-two` (commit `69d13a14`) est VALIDE ou VALIDE SOUS RESERVE, et une comparaison automatique ne
-  trouve aucune différence dans la consigne, les champs lus par l'enfant ou l'adulte, l'image et la bonne
-  réponse.
+- **R1** Un paquet CP ou CM1 garde son verdict sur le texte à deux conditions : son dernier verdict
+  portant sur le contenu, écrit sur `round-two` (commit `69d13a14`), est VALIDE ou VALIDE SOUS RESERVE, et
+  une comparaison automatique ne trouve aucune différence dans la consigne, les champs lus par l'enfant ou
+  l'adulte, l'image et la bonne réponse.
 - **R2** Un item modifié est relu seul, les autres gardent leur verdict. Une correction d'orthographe est
   relue par `relecteur-pedagogique`, pas par moi.
-- **R3** Dernier verdict REFUSE, absent ou introuvable : le paquet n'est pas repris comme validé.
+- **R3** Dernier verdict sur le contenu REFUSE, absent ou introuvable : le paquet n'est pas repris comme
+  validé. Un REFUSE dont tous les motifs portent sur l'écran ou la mécanique commune ne compte pas ici : il
+  suit R7.
 - **R4** Changer un paquet de mécanique à choix (M1, M6, M8) sans changer un mot garde le verdict du texte.
 
 **VALIDE SOUS RESERVE**
@@ -217,7 +221,8 @@ La saisie et la désignation de `round-two` ne sont pas dans `main`. Si elles so
   sur le texte. Une réserve dont l'état est incertain est ouverte.
 - **R6** Une réserve qui touche l'exactitude (C1) est corrigée avant que le paquet soit servi.
 - **R7** Une réserve sur l'écran de `round-two` s'éteint : cet écran n'existe plus et les sections 1 à 5 la
-  remplacent. Une couverture partielle reste partielle.
+  remplacent. Une réserve sur l'ordre de tirage des questions reste ouverte, car aucun critère ne la
+  remplace. Une couverture partielle reste partielle.
 - **R8** Une réserve corrigée est relue seule. Quand toutes sont levées, le paquet passe à VALIDE.
 
 **Contenu réécrit**
@@ -242,3 +247,43 @@ La saisie et la désignation de `round-two` ne sont pas dans `main`. Si elles so
   règles d'une mécanique fait rejouer les couples touchés.
 - **R15** Le Done d'un paquet repris est acquis quand son texte est repris (R1) et son couple validé (R12).
   Avant cela, sa ligne de matrice n'est pas couverte dans `round-three`.
+
+**Cinq paquets de CP refusés le 2026-08-13 (P0102)**
+
+Les cinq textes sont **repris**. Le refus avait un seul motif bloquant, commun au bandit manchot : au clavier,
+la partie pouvait être détruite depuis l'écran de révélation. Je l'ai levé le 2026-08-14 après avoir rejoué
+une révélation sur chacun des sept jeux d'alors, dont ces cinq
+(`FICHE-bandit-manchot-additions-cp.md`, "Reverification exigee par DEC-0026"). La levée n'avait pas été
+recopiée dans leurs fiches. E11 et D8 reprennent ce point dans `round-three`. Depuis le verdict sur le
+contenu, les items et les consignes n'ont pas changé, sauf une virgule ajoutée dans un indice de
+`cp-comparer-nombres`.
+
+| Paquet | Verdict repris | Réserves ouvertes sur le contenu |
+|---|---|---|
+| `cp-complements-10` | **VALIDE** (2026-08-12) | aucune |
+| `cp-comparer-nombres` | VALIDE SOUS RESERVE (2026-08-12) | 1. Une seule inégalité à dizaines égales (`45 ___ 40`). 2. Aucune paire aux chiffres inversés, comme 24 et 42. 3. Les 8 égalités se trouvent sans comparer. Le paquet ne couvre que "comparer" |
+| `cp-soustractions` | VALIDE SOUS RESERVE (2026-08-12) | 1. Dans la consigne, "en" ne renvoie à rien. 2. Aucun distracteur ne vise l'inversion des termes. 3. Difficulté constante dans une partie. 4. "1 seul" au lieu de "un seul" dans trois indices |
+| `cp-problemes-additifs` | VALIDE SOUS RESERVE (2026-08-12) | 1. Dans les 11 additions, la réponse est toujours le plus grand nombre proposé. 2. "fanent" est trop difficile. 3. Métiers tous masculins, et une grand-mère aux gâteaux. 4. Deux énoncés où un chiffre suit une virgule |
+| `cp-le-bon-son` | VALIDE SOUS RESERVE (2026-08-10) | 1. TIMBRE, MONTRE, NOMBRE et MANTEAU sont longs. 2. Une exception peut être tirée avant la règle. 5. DENT et VENT, OMBRE et NOMBRE riment deux à deux. 7. L'explication répète l'indice. Le paquet ne couvre que trois sons |
+
+Les numéros sont ceux des fiches de `round-two`. Aucune de ces réserves ne relève de R6.
+
+## 7. Lignes non couvrables que les mécaniques de main pourraient débloquer
+
+| Ligne | Réponse | Motif |
+|---|---|---|
+| `MAT-CM1-11` figures planes | **Non** | Aucune mécanique de `main` ne fait tracer à la règle, à l'équerre ou au compas, et c'est la part propre au CM1. Reconnaître et nommer un carré est l'exercice de CP |
+| `MAT-CM1-12` symétrie axiale | **Sous condition** | Poser des éléments sur un quadrillage fait utiliser la symétrie sans tracer. Conditions L1 à L4 |
+| `FRA-CM1-05` relire son texte | **Non** | L'enfant corrigerait une phrase donnée, pas son propre texte. Cette tâche est déjà la ligne `FRA-CM1-10`, où un jeu à trou ou à tuiles peut servir |
+| `ART-CP-07` raconter par des images | **Non** | Remettre des images dans l'ordre fait retrouver l'histoire d'un autre, pas raconter la sienne, et une histoire libre n'a pas de réponse vérifiable. Un tel jeu peut servir `QLM-CP-14` |
+
+Pour `MAT-CM1-12`, qui peut alors être couverte en entier :
+
+- **L1** L'enfant complète lui-même la figure en posant au moins 3 éléments sur un quadrillage. Choisir parmi
+  des figures déjà complétées ne suffit pas.
+- **L2** Les axes verticaux et horizontaux sont tous deux présents, et des éléments sont à des distances
+  différentes de l'axe.
+- **L3** Au moins un tiers des questions porte sur la reconnaissance : dire si une droite est un axe de
+  symétrie, avec des contre-exemples comme la diagonale d'un rectangle.
+- **L4** Le quadrillage respecte D4 et D5 à 360 px, et les gestes G1 et G2. Un élément posé par glissement au
+  lieu de symétrie reçoit un indice sur la distance à l'axe.
