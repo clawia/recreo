@@ -2,8 +2,10 @@
 
 Usage : python squad/outils/marc-dev/comparer-contenu.py
 Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" de la section 6 de
-squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003) et la valeur
-"choix" de la mecanique au catalogue. Il faut PyYAML et un clone qui porte le commit de reference.
+squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003), la valeur
+"choix" de la mecanique au catalogue et, pour la designation (P0201), le tableau "Textes de la
+designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c).
+Il faut PyYAML et un clone qui porte le commit de reference.
 """
 import copy
 import re
@@ -22,6 +24,9 @@ PAQUETS = "squad/programme/paquets.md"
 CONJUGAISON = "cm1-conjugaison-present"
 CLE_RETIREE = "indicesNommentLaReponse"
 TYPES_A_CHOIX = {"question", "additions-bornees"}
+# Servis avec la mecanique de la reference.
+AUTRES_TYPES = {"designation"}
+PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 
 
 def paquets_valides(texte):
@@ -58,6 +63,45 @@ def corrections(texte):
     return lues
 
 
+def corrections_de_designation(texte, references):
+    """Section 5 : memes quadruplets que la section 6, le rang trouve dans la reference."""
+    debut = texte.index("**Textes de la désignation.**")
+    section = texte[debut:texte.index("\n## ", debut)]
+    lues = []
+    for ligne in section.splitlines():
+        cellules = [c.strip() for c in ligne.split("|")[1:-1]]
+        if len(cellules) != 4 or not cellules[0].startswith(("plan, ", "frise, ")):
+            continue
+        ou, quoi = cellules[0].split(", ", 1)
+        nom, valeur = PAQUETS_DE_DESIGNATION[ou], cellules[1].strip('"')
+        items = list(enumerate(references[nom]["items"], 1))
+        if indice := re.fullmatch(r"indice (?:du |de la |de l')(.+)", quoi):
+            zone = indice[1].replace(" ", "-")
+            champ, rangs = "indice", [rang for rang, item in items if item["bonneZone"] == zone]
+            annonces = 1
+        elif alt := re.fullmatch(r"texte alternatif du soir \((\d+) items\)", quoi):
+            champ = "illustrationTexteAlternatif"
+            rangs = [rang for rang, item in items if item["illustration"] == "frise-soir-routine"]
+            annonces = int(alt[1])
+        else:
+            raise ValueError(f"correction illisible : {ligne}")
+        if len(rangs) != annonces:
+            raise ValueError(f"{len(rangs)} items au lieu de {annonces} : {ligne}")
+        lues += [(nom, rang, champ, valeur) for rang in rangs]
+    if not lues:
+        raise ValueError("aucune correction lue dans la section 5")
+    return lues
+
+
+def sans_cadres(paquet):
+    """R1 ne porte pas sur les cadres des zones (M10c)."""
+    paquet = copy.deepcopy(paquet)
+    for item in paquet.get("items", []):
+        for zone in item.get("zones", []):
+            zone.pop("cadre", None)
+    return paquet
+
+
 def attendu(nom, reference, admises):
     """Le paquet de reference avec les seuls ecarts admis."""
     paquet = copy.deepcopy(reference)
@@ -89,12 +133,14 @@ def differences(chemin, voulu, lu):
         yield f"{chemin} : {lu!r} au lieu de {voulu!r}"
 
 
-def ecarts_catalogue(reference, lu, a_choix, valides):
-    """reference et lu : listes d'entrees. a_choix : les paquets a choix a servir."""
-    voulues = [{**jeu, "mecanique": "choix"} for jeu in reference if jeu["paquet"] in a_choix]
-    lues = [jeu for jeu in lu if jeu["paquet"] in a_choix]
+def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset()):
+    """reference et lu : listes d'entrees. a_choix et autres : les paquets a servir."""
+    servables = a_choix | autres
+    voulues = [{**jeu, "mecanique": "choix"} if jeu["paquet"] in a_choix else jeu
+               for jeu in reference if jeu["paquet"] in servables]
+    lues = [jeu for jeu in lu if jeu["paquet"] in servables]
     yield from differences("catalogue.jeux", voulues, lues)
-    for nom in sorted(a_choix - {jeu["paquet"] for jeu in lu}):
+    for nom in sorted(servables - {jeu["paquet"] for jeu in lu}):
         yield f"catalogue : aucun jeu pour {nom}"
     for jeu in lu:
         if not valides.get(jeu["paquet"]):
@@ -111,29 +157,36 @@ def principal():
         print(f"::error::commit {REFERENCE} absent du clone (fetch-depth: 0 en CI)")
         return 1
     valides = paquets_valides(Path(PAQUETS).read_text(encoding="utf-8"))
-    admises = corrections(Path(CRITERES).read_text(encoding="utf-8"))
+    criteres = Path(CRITERES).read_text(encoding="utf-8")
+    admises = corrections(criteres)
 
-    a_choix, references = set(), {}
+    a_choix, autres, references = set(), set(), {}
     for nom, valide in valides.items():
         if valide:
             references[nom] = yaml.safe_load(git_show(f"{RESSOURCES}contenu/{nom}.yaml"))
             if references[nom]["type"] in TYPES_A_CHOIX:
                 a_choix.add(nom)
+            elif references[nom]["type"] in AUTRES_TYPES:
+                autres.add(nom)
+    designation = corrections_de_designation(criteres, references)
     erreurs = [f"correction d'un paquet a choix inconnu : {nom}"
                for nom in sorted({c[0] for c in admises} - a_choix)]
 
     servis = {f.stem: f for f in Path(RESSOURCES, "contenu").glob("*.yaml")}
-    erreurs += [f"{nom} : paquet valide absent" for nom in sorted(a_choix - servis.keys())]
+    erreurs += [f"{nom} : paquet valide absent" for nom in sorted((a_choix | autres) - servis.keys())]
     for nom, fichier in sorted(servis.items()):
         if nom not in references:
             erreurs.append(f"{nom} : paquet sans validation")
             continue
         lu = yaml.safe_load(fichier.read_bytes())
-        erreurs += differences(nom, attendu(nom, references[nom], admises), lu)
+        voulu = attendu(nom, references[nom], admises + designation)
+        if references[nom]["type"] == "designation":
+            voulu, lu = sans_cadres(voulu), sans_cadres(lu)
+        erreurs += differences(nom, voulu, lu)
 
     catalogue = f"{RESSOURCES}catalogue.yaml"
     erreurs += ecarts_catalogue(yaml.safe_load(git_show(catalogue))["jeux"],
-                                yaml.safe_load(Path(catalogue).read_bytes())["jeux"], a_choix, valides)
+                                yaml.safe_load(Path(catalogue).read_bytes())["jeux"], a_choix, valides, autres)
 
     images = [f for dossier in DOSSIERS_D_IMAGES for f in sorted(Path(STATIQUE, dossier).glob("*"))]
     erreurs += [f"{f.as_posix()} : differe de {REFERENCE}" for f in images
@@ -141,7 +194,7 @@ def principal():
 
     for erreur in erreurs:
         print(f"::error::{erreur}")
-    print(f"{len(servis)} paquets, {len(images)} images et {len(admises)} corrections admises compares "
+    print(f"{len(servis)} paquets, {len(images)} images et {len(admises) + len(designation)} corrections admises compares "
           f"a {REFERENCE}, {len(erreurs)} ecart(s).")
     return 1 if erreurs else 0
 

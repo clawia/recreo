@@ -12,7 +12,14 @@
     <th:block th:unless="${bilan.aRevoir().isEmpty()}">
       <h2>Les réponses à revoir</h2>
       <ul class="revisions">
-        <li class="carte" th:each="q : ${bilan.aRevoir()}" th:with="images=${q.propositionsEnImages()}">
+        <!--/* La désignation relit ses questions sur le dessin (M10l). */-->
+        <th:block th:if="${bilan.jeu().mecanique().id() == 'designation'}">
+          <th:block th:each="q : ${bilan.aRevoir()}">
+            <li th:replace="~{jeu/designation :: revision(${q})}"></li>
+          </th:block>
+        </th:block>
+        <li class="carte" th:each="q : ${bilan.jeu().mecanique().id() == 'designation' ? {} : bilan.aRevoir()}"
+            th:with="images=${q.propositionsEnImages()}">
           <th:block th:if="${!images and q.illustration().isPresent()}">
             <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">
           </th:block>

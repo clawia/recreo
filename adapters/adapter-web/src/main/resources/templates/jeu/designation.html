@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Le dessin entier est avec l'énoncé (M10f). Avant la réponse, rien ne distingue les zones (M10d, M10e). */-->
+  <div th:fragment="question(ecran)" class="jeu"
+       th:with="encours=${ecran.question()}, q=${ecran.question().question()},
+                etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
+                indice=${ecran.question().indice().orElse(null)}">
+    <div class="jeu-question">
+      <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
+                th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
+                         phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|)">
+        <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+          <div class="details">
+            <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+          </div>
+        </div>
+      </th:block>
+
+      <th:block th:if="${ecran.jeu().consigneAdulte().isPresent()}">
+        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, null, false)}"></div>
+      </th:block>
+
+      <div class="enonce-nu" tabindex="-1" data-enonce>
+        <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
+        <p class="enonce" th:text="${q.enonce()}">énoncé</p>
+      </div>
+    </div>
+
+    <div class="jeu-reponses">
+      <form th:attr="hx-post=@{/partie/reponse}">
+        <input type="hidden" name="question" th:value="${ecran.numero()}">
+        <input type="hidden" name="essais" th:value="${erreurs.size()}">
+        <div class="dessin">
+          <img th:replace="~{jeu/supports :: image(${q.illustration().id()}, ${q.illustration().texteAlternatif()}, null)}">
+          <th:block th:each="z : ${q.zones()}"
+                    th:with="zEtat=${etat != 'A_REPONDRE' and q.juste(z.id()) ? 'juste' : (erreurs.contains(z.id()) ? 'essayee' : 'ouverte')}">
+            <button type="submit" name="reponse" th:value="${z.id()}" data-garde
+                    th:class="|zone zone--${zEtat}|" th:disabled="${zEtat != 'ouverte' or etat != 'A_REPONDRE'}"
+                    th:style="|left:${z.cadre().x()}%;top:${z.cadre().y()}%;width:${z.cadre().largeur()}%;height:${z.cadre().hauteur()}%|"
+                    th:aria-label="${zEtat == 'essayee'} ? |${z.libelle()}, déjà essayée| : (${zEtat == 'juste'} ? |${z.libelle()}, la bonne réponse| : ${z.libelle()})">
+              <svg th:if="${zEtat == 'essayee'}" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path class="trait" d="M1 1l8 8M9 1l-8 8"/></svg>
+              <th:block th:if="${zEtat == 'juste'}"><svg th:replace="~{commun/icones :: icone('juste')}"></svg></th:block>
+            </button>
+          </th:block>
+        </div>
+      </form>
+
+      <!--/* M10i : le libellé de la bonne zone, avec "Continuer" à sa droite (P5). */-->
+      <form class="dessin-suite" th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+        <input type="hidden" name="question" th:value="${ecran.numero()}">
+        <p class="libelle" th:text="${q.bonneZone().libelle()}">libellé</p>
+        <button type="submit" class="bouton bouton--vert" data-garde>Continuer</button>
+      </form>
+    </div>
+  </div>
+
+  <!--/* M10l : le dessin, la bonne zone marquée. */-->
+  <li th:fragment="revision(q)" class="carte" th:with="z=${q.bonneZone()}">
+    <p class="enonce" th:text="${q.enonce()}">énoncé</p>
+    <div class="dessin">
+      <img th:replace="~{jeu/supports :: image(${q.illustration().id()}, ${q.illustration().texteAlternatif()}, null)}">
+      <span class="zone zone--juste"
+            th:style="|left:${z.cadre().x()}%;top:${z.cadre().y()}%;width:${z.cadre().largeur()}%;height:${z.cadre().hauteur()}%|">
+        <svg th:replace="~{commun/icones :: icone('juste')}"></svg>
+      </span>
+    </div>
+    <p class="libelle" th:text="${z.libelle()}">libellé</p>
+  </li>
+</body>
+</html>

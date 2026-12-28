@@ -431,6 +431,18 @@ jeux:
     mecanique: choix
     paquet: cp-eps-corps-effort
     nombreDeManches: 10
+  - id: designation-frise-de-la-journee
+    titre: "La journée, moment par moment"
+    consigne: "Montre le moment qu'on te décrit."
+    mecanique: designation
+    paquet: cp-frise-de-la-journee
+    nombreDeManches: 10
+  - id: designation-plan-de-la-classe
+    titre: "Le plan de la classe"
+    consigne: "Montre l'endroit qu'on te décrit."
+    mecanique: designation
+    paquet: cp-plan-de-la-classe
+    nombreDeManches: 5
   - id: bandit-manchot-outils-arts-cp
     titre: "Les outils, supports et gestes"
     consigne: "Dis quel outil, quel support ou quel geste convient."

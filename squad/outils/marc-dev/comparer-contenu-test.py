@@ -78,6 +78,43 @@ class Comparaison(unittest.TestCase):
         self.assertIn(outil.CLE_RETIREE, outil.attendu("cp-fictif", paquet, []))
 
 
+class Designation(unittest.TestCase):
+
+    SECTION = """
+**Textes de la désignation.** Deux reserves.
+
+| Paquet, champ | Texte accepté | Réserve | Exigé avant de servir |
+|---|---|---|---|
+| plan, indice du tableau | "Neuf." | `X` | **oui** |
+| frise, texte alternatif du soir (1 items) | "Alt." | `Y` | **oui** |
+
+## 6. Suite
+"""
+    REFERENCES = {
+        "cp-plan-de-la-classe": {"items": [{"bonneZone": "bureau"}, {"bonneZone": "tableau"}]},
+        "cp-frise-de-la-journee": {"items": [{"illustration": "frise-soir-routine"}]},
+    }
+
+    def test_la_section_5_designe_les_items(self):
+        self.assertEqual([("cp-plan-de-la-classe", 2, "indice", "Neuf."),
+                          ("cp-frise-de-la-journee", 1, "illustrationTexteAlternatif", "Alt.")],
+                         outil.corrections_de_designation(self.SECTION, self.REFERENCES))
+
+    def test_un_nombre_d_items_qui_ne_correspond_pas_est_refuse(self):
+        with self.assertRaises(ValueError):
+            outil.corrections_de_designation(self.SECTION.replace("(1 items)", "(4 items)"), self.REFERENCES)
+
+    def test_seuls_les_cadres_sont_ignores(self):
+        def paquet(x, libelle):
+            return {"items": [{"zones": [{"libelle": libelle, "cadre": {"x": x}}]}]}
+
+        def ecarts(lu):
+            return list(outil.differences("p", outil.sans_cadres(paquet(1, "a")), outil.sans_cadres(lu)))
+
+        self.assertEqual([], ecarts(paquet(2.5, "a")))
+        self.assertEqual(1, len(ecarts(paquet(1, "b"))))
+
+
 class Catalogue(unittest.TestCase):
 
     REFERENCE = [{"id": "j", "mecanique": "bandit-manchot", "paquet": "cp-a"},
@@ -89,6 +126,10 @@ class Catalogue(unittest.TestCase):
 
     def test_le_catalogue_attendu(self):
         self.assertEqual([], self.ecarts([{"id": "j", "mecanique": "choix", "paquet": "cp-a"}]))
+
+    def test_une_autre_mecanique_reste_celle_de_la_reference(self):
+        reference = [{"id": "d", "mecanique": "designation", "paquet": "cp-a"}]
+        self.assertEqual([], list(outil.ecarts_catalogue(reference, reference, set(), self.VALIDES, {"cp-a"})))
 
     def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
         self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))

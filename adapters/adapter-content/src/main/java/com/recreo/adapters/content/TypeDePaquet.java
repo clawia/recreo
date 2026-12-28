@@ -19,6 +19,7 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
 
     static final Map<String, TypeDePaquet> TYPES = Map.of(
             "question", new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions),
+            "designation", new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions),
             "additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions));
 
     /** Le schéma de round-two n'a pas de clé pour des propositions en images : ce préfixe les désigne. */

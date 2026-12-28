@@ -230,6 +230,10 @@ summary { list-style: none; cursor: pointer; }
 .zone--essayee .trait { vector-effect: non-scaling-stroke; }
 .zone--juste { border: 6px double var(--vert-fonce); }
 .zone--juste > svg { position: absolute; top: 0; right: 0; background: var(--juste-fond); border-radius: 50%; }
+/* Le libellé de la bonne zone et "Continuer" sur une ligne, ou l'un sous l'autre (P5). */
+.dessin-suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 352px; margin: 0 auto; }
+.libelle { font-size: 24px; font-weight: 700; }
+.enonce-nu { text-align: center; }
 
 /* ---- Fin, quitter, session perdue ---- */
 .fin { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
