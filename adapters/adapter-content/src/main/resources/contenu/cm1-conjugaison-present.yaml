@@ -1,0 +1,110 @@
+schema: 1
+id: cm1-conjugaison-present
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Conjuguer les verbes fréquents au présent, futur et imparfait de l'indicatif"
+lignesDeReferentiel: ["FRA-CM1-09"]
+items:
+  - enonce: "Tous les jours, il ___ à l'école."
+    bonneReponse: "va"
+    distracteurs: ["vais", "vont", "allez"]
+    indice: "'Il' désigne une seule personne. Le verbe est 'aller' : avec 'ils', on dirait 'ils vont'."
+  - enonce: "Nous ___ une histoire."
+    bonneReponse: "lisons"
+    distracteurs: ["lit", "lisent", "lis"]
+    indice: "Avec 'nous', pense à 'nous dansons' : la fin du verbe est la même."
+  - enonce: "Vous ___ du chocolat."
+    bonneReponse: "mangez"
+    distracteurs: ["mange", "mangeons", "mangent"]
+    indice: "Avec 'vous', pense à 'vous dansez' : la fin du verbe est la même."
+  - enonce: "Je ___ mes devoirs."
+    bonneReponse: "fais"
+    distracteurs: ["fait", "faisons", "font"]
+    indice: "Avec 'je', pense à 'je dis' : la dernière lettre du verbe est la même."
+  - enonce: "Elles ___ dans le jardin."
+    bonneReponse: "jouent"
+    distracteurs: ["joue", "jouons", "jouez"]
+    indice: "Avec 'elles', pense à 'elles dansent' : la fin du verbe est la même."
+  - enonce: "Tu ___ un dessin."
+    bonneReponse: "dessines"
+    distracteurs: ["dessine", "dessinent", "dessinez"]
+    indice: "Avec 'tu', pense à 'tu danses' : la fin du verbe est la même."
+  - enonce: "Je ___ mon cahier dans mon sac."
+    bonneReponse: "cherche"
+    distracteurs: ["cherches", "cherchons", "cherchent"]
+    indice: "Avec 'je', pense à 'je danse' : la fin du verbe est la même."
+  - enonce: "Tu ___ ton exercice avant la récréation."
+    bonneReponse: "finis"
+    distracteurs: ["finit", "finissons", "finissent"]
+    indice: "Avec 'tu', pense à 'tu choisis' : la fin du verbe est la même."
+  - enonce: "Elle ___ toujours ses affaires avant de partir en récréation."
+    bonneReponse: "range"
+    distracteurs: ["ranges", "rangeons", "rangent"]
+    indice: "Avec 'elle', pense à 'elle danse' : la fin du verbe est la même."
+  - enonce: "Nous ___ dans la cour pendant la récréation."
+    bonneReponse: "courons"
+    distracteurs: ["cours", "court", "courent"]
+    indice: "Avec 'nous', pense à 'nous dansons' : la fin du verbe est la même."
+  - enonce: "Vous ___ vos cahiers avant de commencer."
+    bonneReponse: "prenez"
+    distracteurs: ["prend", "prenons", "prennent"]
+    indice: "Avec 'vous', pense à 'vous dansez' : la fin du verbe est la même."
+  - enonce: "Ils ___ une chanson en rentrant de l'école."
+    bonneReponse: "chantent"
+    distracteurs: ["chante", "chantons", "chantez"]
+    indice: "Avec 'ils', pense à 'ils dansent' : la fin du verbe est la même."
+  - enonce: "Demain, je ___ dans le jardin."
+    bonneReponse: "jouerai"
+    distracteurs: ["joueras", "jouera", "joueront"]
+    indice: "'Demain' annonce le futur. Avec 'je', pense à 'je danserai' : la fin du verbe est la même."
+  - enonce: "Demain, tu ___ tes camarades en classe."
+    bonneReponse: "aideras"
+    distracteurs: ["aiderai", "aidera", "aideront"]
+    indice: "'Demain' annonce le futur. Avec 'tu', pense à 'tu danseras' : la fin du verbe est la même."
+  - enonce: "Demain, elle ___ son dessin avant le goûter."
+    bonneReponse: "finira"
+    distracteurs: ["finirai", "finirons", "finiront"]
+    indice: "'Demain' annonce le futur. Avec 'elle', pense à 'elle dansera' : la fin du verbe est la même."
+  - enonce: "Demain, nous ___ un gâteau pour la fête."
+    bonneReponse: "ferons"
+    distracteurs: ["ferai", "fera", "feront"]
+    indice: "'Demain' annonce le futur. Avec 'nous', pense à 'nous danserons' : la fin du verbe est la même."
+  - enonce: "Demain, vous ___ à la piscine avec la classe."
+    bonneReponse: "irez"
+    distracteurs: ["irai", "ira", "iront"]
+    indice: "'Demain' annonce le futur. Avec 'vous', pense à 'vous danserez' : la fin du verbe est la même."
+  - enonce: "Demain, ils ___ une récréation plus longue."
+    bonneReponse: "auront"
+    distracteurs: ["avaient", "aurai", "aura"]
+    indice: "'Demain' annonce le futur. Avec 'ils', pense à 'ils danseront' : la fin du verbe est la même."
+  - enonce: "Autrefois, je ___ tous les jours dans le jardin."
+    bonneReponse: "jouais"
+    distracteurs: ["jouait", "jouions", "jouaient"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'je', pense à 'je dansais' : la fin du verbe est la même."
+  - enonce: "Autrefois, tu ___ tes camarades en classe."
+    bonneReponse: "aidais"
+    distracteurs: ["aidait", "aidions", "aidaient"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'tu', pense à 'tu dansais' : la fin du verbe est la même."
+  - enonce: "Autrefois, il ___ du vélo le dimanche."
+    bonneReponse: "faisait"
+    distracteurs: ["faisais", "faisions", "faisaient"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'il', pense à 'il dansait' : la fin du verbe est la même."
+  - enonce: "Autrefois, nous ___ toujours les premiers à l'école."
+    bonneReponse: "étions"
+    distracteurs: ["étais", "était", "étaient"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'nous', pense à 'nous dansions' : la fin du verbe est la même."
+  - enonce: "Autrefois, vous ___ moins de devoirs."
+    bonneReponse: "aviez"
+    distracteurs: ["avais", "avait", "avaient"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'vous', pense à 'vous dansiez' : la fin du verbe est la même."
+  - enonce: "Autrefois, ils ___ ce dessin animé chaque mercredi."
+    bonneReponse: "aimaient"
+    distracteurs: ["aimeront", "aimais", "aimait"]
+    indice: "'Autrefois' annonce l'imparfait. Avec 'ils', pense à 'ils dansaient' : la fin du verbe est la même."
+  - enonce: "Maintenant, elle ___ son frère avant l'école."
+    bonneReponse: "aide"
+    distracteurs: ["aidait", "aidera", "aidez"]
+    indice: "'Maintenant' annonce le présent. Avec 'elle', pense à 'elle danse' : la fin du verbe est la même."

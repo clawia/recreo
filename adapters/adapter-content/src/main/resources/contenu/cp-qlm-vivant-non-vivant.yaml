@@ -1,0 +1,128 @@
+schema: 1
+id: cp-qlm-vivant-non-vivant
+type: question
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Distinguer les êtres vivants des objets et de la matière inerte sur des exemples du quotidien."
+lignesDeReferentiel: ["QLM-CP-01"]
+#
+# S27-2 (backlog S27-2). Premier paquet de la matiere "Questionner le monde" (CP),
+# matiere neuve du produit. Referentiel copie conforme depuis l'arbitrage de nadia-prof
+# (squad/conformite/ARBITRAGE-PREALABLE-s27-les-matieres-absentes-du-programme.md, section 4,
+# ligne 1) : "un mot change, la ligne n'est plus la mienne" - le libelle de competence ci-dessus est
+# recopie a l'identique.
+#
+# Ligne 1 seule (vivant / non vivant) ; ni la ligne 4 (hygiene, BIA-4) ni la ligne 16 (ici/ailleurs,
+# BIA-1, BIA-2) ne sont servies par ce paquet - aucune condition de biais ne s'applique ici.
+#
+# Aucun recouvrement avec une ligne existante : les lignes "temps" (mois/saisons) et "espace"
+# (vocabulaire de position) de questionner le monde, qui recoupent des lignes de mathematiques CP
+# deja en matrice (cp-semaine ; quadrillage non couvert), ne sont pas servies par ce paquet.
+#
+# S28-1 (squad/conformite/ARBITRAGE-PREALABLE-s28-ce-qui-ferme-une-ligne-et-le-prix-des-quatre-lots.md,
+# section 3.1). Second passage sur cette ligne, pour tenir les trois conditions que nadia-prof a
+# ecrites d'avance le 2026-09-03 (section 2 du meme arbitrage). La fermeture elle-meme n'est
+# prononcee ni ici ni par ce commentaire : elle reste a nadia-prof, en jouant.
+#
+# FER-1 (extension) : la matiere inerte, absente du premier paquet, est desormais servie par trois
+# items (caillou, sable, neige), toujours dans l'opposition binaire que nadia-prof a maintenue en
+# l'ecrivant elle-meme : "la matiere inerte est une famille d'exemples du non-vivant, pas une
+# troisieme etiquette." Aucun changement de mecanique, aucune troisieme categorie de reponse.
+#
+# FER-2 (densite) : 14 items desormais (8 + 6), au-dessus du plancher de dix.
+#
+# FER-3 (deux taches) : la categorisation d'origine reste la tache principale (onze items -
+# "X, qu'est-ce que c'est ?" -> une categorie) et une selection neuve la complete (trois items -
+# "laquelle des trois choses est vivante ?" -> le nom de la chose). Ce n'est pas la meme operation
+# mentale : la premiere classe un element isole, la seconde repere l'element different parmi trois.
+#
+# Compte reel des items de categorisation (onze) : un être vivant : réponse 4 (36,4 %),
+# un objet : réponse 4 (36,4 %), ce n'est pas un être vivant : réponse 3 (27,3 %). Compte
+# reel des items de selection (trois) : un être vivant different a chaque fois (chien, fleur,
+# poisson), deux distracteurs non vivants pris parmi les objets fabriques et la matiere inerte deja
+# introduits.
+#
+# nombreDeManches revient au defaut de 10 (DEC-0064) dans le catalogue : DEC-0073 avait ratifie 7
+# sur le seul motif de huit items ("une partie de 10 en epuiserait le paquet") ; ce motif n'existe
+# plus a quatorze items.
+#
+# Correction du 2026-09-04 (nadia-prof, second passage s28, REFUSE puis corrige) : les trois items
+# de matiere inerte (caillou, sable, neige) repondaient "un objet", ce qui est faux - le libelle de
+# la ligne distingue "les objets" de "la matiere inerte", et le jeu felicitait l'enfant qui repondait
+# ainsi a "De la neige, qu'est-ce que c'est ?". L'opposition reste binaire (vivant / non-vivant),
+# comme nadia-prof le maintient ; seul le libelle du pole non-vivant change pour ces trois items,
+# qui repondent desormais "ce n'est pas un être vivant" au lieu de "un objet". Les quatre objets
+# fabriques (chaise, ballon, voiture, stylo) gardent "un objet", inchange. Titre du jeu corrige de
+# "Vivant ou objet" a "Vivant ou pas vivant" (catalogue.yaml).
+#
+# S30-3, bloc A (VIV-R2, nadia-prof, squad/conformite/FICHE-bandit-manchot-vivant-non-vivant-cp.md,
+# section 2 a 4) : sur les trois items de matiere inerte, les deux propositions ("ce n'est pas un
+# être vivant" / "un être vivant") ne se terminaient pas par des mots differents (double copule a
+# la revelation - "C'est ce n'est pas un être vivant. Appuie sur ce n'est pas un être vivant.",
+# cause de portee depot traitee sous REV-1). La forme d'identification devient une forme de
+# verification, sur les trois items de matiere inerte seuls, prescrite mot pour mot par nadia-prof :
+# "oui" et "non" sont lexicalement disjoints et l'enfant discrimine d'un coup d'oeil, comme sur les
+# six autres items de possession de cp-qlm-cycle-de-vie. L'opposition reste binaire (nadia-prof,
+# 2026-09-04) : "non" reste du cote non-vivant, la fermeture de QLM-CP-01 n'est pas remise en cause.
+# Indices inchanges : ils continuent de porter le critere, pas la reponse. FER-1, FER-2 et FER-3
+# restent tenues a l'identique - la categorisation garde huit items, la selection trois, la
+# verification neuve en porte trois de plus.
+items:
+  - enonce: "Un chat, qu'est-ce que c'est ?"
+    bonneReponse: "un être vivant"
+    distracteurs: ["un objet"]
+    indice: "Un chat naît, se nourrit, grandit et a des petits."
+  - enonce: "Un arbre, qu'est-ce que c'est ?"
+    bonneReponse: "un être vivant"
+    distracteurs: ["un objet"]
+    indice: "Un arbre naît, grandit et a des petits (ses graines)."
+  - enonce: "Un poisson, qu'est-ce que c'est ?"
+    bonneReponse: "un être vivant"
+    distracteurs: ["un objet"]
+    indice: "Un poisson naît, se nourrit et grandit."
+  - enonce: "Un oiseau, qu'est-ce que c'est ?"
+    bonneReponse: "un être vivant"
+    distracteurs: ["un objet"]
+    indice: "Un oiseau naît, se nourrit, grandit et a des petits."
+  - enonce: "Une chaise, qu'est-ce que c'est ?"
+    bonneReponse: "un objet"
+    distracteurs: ["un être vivant"]
+    indice: "Une chaise ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Un ballon, qu'est-ce que c'est ?"
+    bonneReponse: "un objet"
+    distracteurs: ["un être vivant"]
+    indice: "Un ballon ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Une voiture, qu'est-ce que c'est ?"
+    bonneReponse: "un objet"
+    distracteurs: ["un être vivant"]
+    indice: "Une voiture ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Un stylo, qu'est-ce que c'est ?"
+    bonneReponse: "un objet"
+    distracteurs: ["un être vivant"]
+    indice: "Un stylo ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Un caillou est-il un être vivant ?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "Un caillou ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Le sable est-il un être vivant ?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "Le sable ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "La neige est-elle un être vivant ?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "La neige ne naît pas, ne grandit pas et ne se nourrit pas."
+  - enonce: "Parmi ces trois choses, laquelle est un être vivant : le chien, la chaise, le caillou ?"
+    bonneReponse: "le chien"
+    distracteurs: ["la chaise", "le caillou"]
+    indice: "Un être vivant naît, grandit, se nourrit et peut avoir des petits."
+  - enonce: "Parmi ces trois choses, laquelle est un être vivant : la fleur, le ballon, le sable ?"
+    bonneReponse: "la fleur"
+    distracteurs: ["le ballon", "le sable"]
+    indice: "Un être vivant naît, grandit, se nourrit et peut avoir des petits."
+  - enonce: "Parmi ces trois choses, laquelle est un être vivant : le poisson, la voiture, la neige ?"
+    bonneReponse: "le poisson"
+    distracteurs: ["la voiture", "la neige"]
+    indice: "Un être vivant naît, grandit, se nourrit et peut avoir des petits."
