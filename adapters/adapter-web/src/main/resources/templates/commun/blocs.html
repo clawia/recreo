@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="entete(quitter, numero, total, coeurs)" class="entete">
+  <a class="quitter" th:href="${quitter}"><svg th:replace="~{commun/icones :: retour}"></svg>Quitter</a>
+  <p class="avancement" th:text="|Question ${numero} sur ${total}|"></p>
+  <p class="coeurs" role="img" th:aria-label="|${coeurs} ${coeurs > 1 ? 'cœurs' : 'cœur'} sur 3|">
+    <th:block th:each="rang : ${#numbers.sequence(1, 3)}">
+      <svg th:replace="~{commun/icones :: coeur(${rang <= coeurs})}"></svg>
+    </th:block>
+  </p>
+</header>
+
+<!-- type : juste, faux, revele ou info. -->
+<div th:fragment="verdict(type, phrase, details)" class="verdict" th:classappend="|verdict--${type}|"
+     role="status" tabindex="-1" data-verdict>
+  <p class="verdict-phrase">
+    <svg th:replace="~{commun/icones :: icone(${type})}"></svg>
+    <span th:text="${phrase}"></span>
+  </p>
+  <th:block th:replace="${details}"/>
+</div>
+
+<!-- etat : ouverte, essayee, juste ou fermee. -->
+<button th:fragment="proposition(texte, etat)" type="submit" name="reponse" th:value="${texte}" data-garde
+        class="proposition"
+        th:classappend="|proposition--${etat} ${#strings.length(texte) > 20 ? 'longue' : ''}|"
+        th:disabled="${etat != 'ouverte'}"
+        th:attr="aria-label=${etat == 'essayee'} ? |${texte}, déjà essayée| : (${etat == 'juste'} ? |${texte}, la bonne réponse| : null)">
+  <span class="bande" aria-hidden="true"><svg th:replace="~{commun/icones :: formes}"></svg></span>
+  <span class="proposition-texte" th:text="${texte}"></span>
+  <span th:if="${etat == 'essayee'}" class="marque"><svg th:replace="~{commun/icones :: icone('faux')}"></svg>Essayé</span>
+  <span th:if="${etat == 'juste'}" class="marque"><svg th:replace="~{commun/icones :: icone('juste')}"></svg>Réponse</span>
+</button>
+
+<div th:fragment="adulte(consigne, texte, replie)" class="adulte">
+  <p class="adulte-mention">Adulte</p>
+  <p th:if="${consigne != null}" th:text="${consigne}"></p>
+  <p th:unless="${replie}" th:text="${texte}"></p>
+  <details th:if="${replie}">
+    <summary class="bouton bouton--bleu">Voir le mot</summary>
+    <p class="mot" th:text="${texte}"></p>
+  </details>
+</div>
+</body>
+</html>

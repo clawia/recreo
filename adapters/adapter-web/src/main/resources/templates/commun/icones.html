@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<svg th:fragment="retour" class="icone" viewBox="0 0 24 24" aria-hidden="true"><path class="trait" d="M11 5l-7 7 7 7M4 12h16"/></svg>
+
+<svg th:fragment="coeur(plein)" class="coeur" th:classappend="${plein ? 'coeur--plein' : 'coeur--vide'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8.500A5 5 0 0 1 12 6a5 5 0 0 1 10 2.500c0 3.500-3 7-10 12.500z"/></svg>
+
+<svg th:fragment="icone(nom)" class="icone" th:classappend="|icone--${nom}|" viewBox="0 0 24 24" aria-hidden="true" th:switch="${nom}">
+  <path th:case="'juste'" class="trait" d="M4 13l5 5L20 6"/>
+  <path th:case="'faux'" class="trait" d="M6 6l12 12M18 6L6 18"/>
+  <path th:case="'revele'" class="trait" d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.700V18h8v-3.300A7 7 0 0 0 12 2z"/>
+  <path th:case="'info'" class="trait" d="M12 11v7M12 6v1M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22z"/>
+</svg>
+
+<svg th:fragment="etoile" class="etoile" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.500 7 .8-5.200 4.800 1.400 7L12 17.500 5.800 21.100l1.400-7L2 9.300l7-.8z"/></svg>
+
+<!-- Ni chiffre, ni lettre, ni signe (M1c). -->
+<svg th:fragment="formes" class="formes" viewBox="0 0 40 160" aria-hidden="true">
+  <circle cx="20" cy="20" r="14"/>
+  <path d="M20 46l15 28H5z"/>
+  <rect x="7" y="87" width="26" height="26"/>
+  <path d="M28 127a15 15 0 1 0 0 26 12 12 0 0 1 0-26z"/>
+</svg>
+</body>
+</html>

@@ -1,3 +1,4 @@
 * text=auto eol=lf
 **/static/vendor/** -text
 **/static/images/** -text
+**/static/fonts/** -text
