@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
+import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionEnCours;
@@ -63,6 +64,25 @@ class JeuxJouablesTest {
         int attendu = Math.min(jeu.nombreDeManches(), source.toutes(new Random(1)).size());
         assertEquals(attendu, tirage.size(), jeu.id());
         assertEquals(attendu, tirage.stream().map(Question::id).distinct().count(), jeu.id());
+    }
+
+    /** Les images des jeux fictifs n'existent pas : seuls les jeux servis sont lus. */
+    @Test
+    void chaqueImageDUnJeuServiEstLivree() {
+        var absentes = new CatalogueYaml("").jeux().stream()
+                .flatMap(jeu -> jeu.paquet().source().toutes(new Random(1)).stream())
+                .flatMap(question -> images((QuestionAChoix) question))
+                .distinct()
+                .map(id -> id.startsWith("oeuvre-") ? "/static/oeuvres/" + id + ".jpg"
+                        : "/static/illustrations/" + id + ".svg")
+                .filter(chemin -> JeuxJouablesTest.class.getResource(chemin) == null)
+                .toList();
+        assertEquals(List.of(), absentes);
+    }
+
+    private static Stream<String> images(QuestionAChoix question) {
+        return Stream.concat(question.illustration().stream().map(Illustration::id),
+                question.propositionsEnImages() ? question.propositions().stream() : Stream.empty());
     }
 
     @Test

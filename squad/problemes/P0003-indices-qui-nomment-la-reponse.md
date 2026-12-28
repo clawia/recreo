@@ -1,6 +1,6 @@
 # P0003 - Un paquet sans indice à montrer après une erreur
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, le 2026-12-28, dans le sprint 1
 - Propriétaire : `nadia-prof`
 
@@ -24,6 +24,6 @@ E1 garde « tels quels » les indices validés sur `round-two`, sans parler de c
 Décision de `nadia-prof`, 2026-12-28 : **les 25 indices sont réécrits** et s'affichent selon E1. Les cacher
 laisserait l'enfant sans aide après une erreur.
 
-Les textes et la clé à retirer du YAML sont dans la section 6 de
-`squad/conformite/criteres-prealables.md`. `marc-dev` les applique à l'import S1-4. Le problème est résolu
-quand le paquet importé affiche ces indices. D'ici là, le lecteur cache les anciens (`TypeDePaquet`).
+Les textes sont dans la section 6 de `squad/conformite/criteres-prealables.md`. `marc-dev` les a appliqués à
+l'import S1-4 et a retiré la clé `indicesNommentLaReponse` du YAML : le paquet servi affiche les nouveaux
+indices. `squad/outils/marc-dev/comparer-contenu.py` le vérifie en CI.

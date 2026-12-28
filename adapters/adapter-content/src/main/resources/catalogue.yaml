@@ -1,2 +1,685 @@
 schema: 1
-jeux: []
+jeux:
+  - id: bandit-manchot-additions-cp
+    titre: "Les petites additions"
+    consigne: "Combien ça fait ?"
+    mecanique: choix
+    paquet: cp-additions-jusqu-a-10
+    nombreDeManches: 10
+  - id: bandit-manchot-homophones-cm1
+    titre: "Le bon petit mot"
+    consigne: "Quel mot complète la phrase ?"
+    mecanique: choix
+    paquet: cm1-homophones
+    nombreDeManches: 10
+  - id: bandit-manchot-conjugaison-present-cm1
+    titre: "Le bon verbe"
+    consigne: "Quel verbe complète la phrase ?"
+    mecanique: choix
+    paquet: cm1-conjugaison-present
+    nombreDeManches: 10
+  - id: bandit-manchot-synonymes-cm1
+    titre: "Les synonymes"
+    consigne: "Quel mot peut remplacer le mot entre guillemets sans changer le sens ?"
+    mecanique: choix
+    paquet: cm1-synonymes
+    nombreDeManches: 10
+  - id: bandit-manchot-antonymes-cm1
+    titre: "Les antonymes"
+    consigne: "Quel mot veut dire le contraire du mot entre guillemets ?"
+    mecanique: choix
+    paquet: cm1-antonymes
+    nombreDeManches: 10
+  - id: bandit-manchot-accord-sujet-verbe-cm1
+    titre: "L'accord du verbe"
+    consigne: "Quelle est la bonne forme du verbe ?"
+    mecanique: choix
+    paquet: cm1-accord-sujet-verbe
+    nombreDeManches: 10
+  - id: bandit-manchot-le-bon-son-cp
+    titre: "Le bon son"
+    consigne: "Dis le mot. Quel son entends-tu ?"
+    mecanique: choix
+    paquet: cp-le-bon-son
+    nombreDeManches: 10
+  - id: bandit-manchot-soustractions-cp
+    titre: "Les petites soustractions"
+    consigne: "Combien en reste-t-il ?"
+    mecanique: choix
+    paquet: cp-soustractions
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-additifs-cp
+    titre: "Petits problèmes"
+    consigne: "Lis bien, puis trouve la réponse !"
+    mecanique: choix
+    paquet: cp-problemes-additifs
+    nombreDeManches: 10
+  - id: bandit-manchot-comparer-nombres-cp
+    titre: "Compare les nombres"
+    consigne: "Quel signe faut-il mettre ?"
+    mecanique: choix
+    paquet: cp-comparer-nombres
+    nombreDeManches: 10
+  - id: bandit-manchot-complements-10-cp
+    titre: "Les compléments à 10"
+    consigne: "Combien manque-t-il pour faire 10 ?"
+    mecanique: choix
+    paquet: cp-complements-10
+    nombreDeManches: 7
+  - id: bandit-manchot-tables-multiplication-cm1
+    titre: "Les tables de multiplication"
+    consigne: "Quel est le résultat ?"
+    mecanique: choix
+    paquet: cm1-tables-multiplication
+    nombreDeManches: 10
+  - id: bandit-manchot-perimetre-cm1
+    titre: "Le périmètre"
+    consigne: "Quel est le périmètre ?"
+    mecanique: choix
+    paquet: cm1-perimetre
+    nombreDeManches: 10
+  - id: bandit-manchot-conversions-unites-cm1
+    titre: "Les mesures"
+    consigne: "Convertis dans la bonne unité !"
+    mecanique: choix
+    paquet: cm1-mesures
+    nombreDeManches: 10
+  - id: bandit-manchot-grands-nombres-cm1
+    titre: "Les grands nombres"
+    consigne: "Lis, écris, décompose ou compare !"
+    mecanique: choix
+    paquet: cm1-grands-nombres
+    nombreDeManches: 10
+  - id: bandit-manchot-accords-groupe-nominal-cm1
+    titre: "Le bon accord"
+    consigne: "Quel mot complète la phrase ?"
+    mecanique: choix
+    paquet: cm1-accords-groupe-nominal
+    nombreDeManches: 10
+  - id: bandit-manchot-nature-mot-cp
+    titre: "Nom ou verbe ?"
+    consigne: "Le mot entre guillemets est-il un nom ou un verbe ?"
+    mecanique: choix
+    paquet: cp-nature-mot
+    nombreDeManches: 10
+  - id: bandit-manchot-reperes-cm1
+    titre: "Majuscule ou point ?"
+    consigne: "Que manque-t-il à cette phrase ?"
+    mecanique: choix
+    paquet: cm1-reperes
+    nombreDeManches: 10
+  - id: bandit-manchot-syllabes-cp
+    titre: "Les syllabes"
+    consigne: "Tape dans tes mains. Combien de syllabes ?"
+    mecanique: choix
+    paquet: cp-syllabes
+    nombreDeManches: 10
+  - id: bandit-manchot-mot-manquant-cp
+    titre: "Le mot qui manque"
+    consigne: "Trouve le mot qui complète la phrase."
+    mecanique: choix
+    paquet: cp-mot-manquant
+    nombreDeManches: 10
+  - id: bandit-manchot-comparer-cp
+    titre: "Compare les grandeurs"
+    consigne: "Regarde bien, puis compare."
+    mecanique: choix
+    paquet: cp-comparer
+    nombreDeManches: 10
+  - id: bandit-manchot-multiplications-divisions-10-100-cm1
+    titre: "Multiplier ou diviser par 10 et 100"
+    consigne: "Quel est le résultat ?"
+    mecanique: choix
+    paquet: cm1-multiplications-divisions-10-100
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-durees-cm1
+    titre: "Les durées et les horaires"
+    consigne: "Trouve la durée ou l'heure qui manque !"
+    mecanique: choix
+    paquet: cm1-problemes-durees
+    nombreDeManches: 10
+  - id: bandit-manchot-comprehension-cm1
+    titre: "Lis et comprends"
+    consigne: "Lis le texte, puis réponds à la question."
+    mecanique: choix
+    paquet: cm1-comprehension
+    nombreDeManches: 10
+  - id: bandit-manchot-mots-de-liaison-cm1
+    titre: "Le bon mot de liaison"
+    consigne: "Quel mot complète le texte ?"
+    mecanique: choix
+    paquet: cm1-mots-de-liaison
+    nombreDeManches: 10
+  - id: bandit-manchot-ranger-nombres-cp
+    titre: "Range les nombres"
+    consigne: "Choisis la liste rangée du plus petit au plus grand."
+    mecanique: choix
+    paquet: cp-ranger-nombres
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-etapes-cm1
+    titre: "Les problèmes à deux étapes"
+    consigne: "Lis bien, résous les deux étapes, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-problemes-etapes
+    nombreDeManches: 10
+  - id: bandit-manchot-texte-narratif-cp
+    titre: "Lis et réponds"
+    consigne: "Lis le petit texte, puis réponds à la question."
+    mecanique: choix
+    paquet: cp-texte-narratif
+    nombreDeManches: 10
+  - id: bandit-manchot-pluriel-cp
+    titre: "Un ou plusieurs ?"
+    consigne: "Choisis la bonne écriture pour compléter la phrase."
+    mecanique: choix
+    paquet: cp-pluriel
+    nombreDeManches: 10
+  - id: bandit-manchot-fractions-cm1
+    titre: "Les fractions simples"
+    consigne: "Lis bien la fraction, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-fractions
+    nombreDeManches: 10
+  - id: bandit-manchot-figures-planes-cp
+    titre: "Les figures"
+    consigne: "Regarde bien le dessin, puis choisis son nom."
+    mecanique: choix
+    paquet: cp-figures-planes
+    nombreDeManches: 10
+  - id: bandit-manchot-monnaie-cp
+    titre: "La monnaie"
+    consigne: "Regarde bien l'argent, puis réponds."
+    mecanique: choix
+    paquet: cp-monnaie
+    nombreDeManches: 10
+  - id: bandit-manchot-substituts-cm1
+    titre: "De qui parle le texte"
+    consigne: "Lis le texte, puis dis de qui on parle."
+    mecanique: choix
+    paquet: cm1-substituts
+    nombreDeManches: 10
+  - id: bandit-manchot-semaine-cp
+    titre: "La journée et la semaine"
+    consigne: "Choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-semaine
+    nombreDeManches: 10
+  - id: bandit-manchot-position-syllabe-cp
+    titre: "La position du son"
+    consigne: "Écoute l'adulte lire le mot, puis dis si le son cherché est au début, au milieu ou à la fin."
+    mecanique: choix
+    paquet: cp-position-syllabe
+    nombreDeManches: 10
+    consigneAdulte: "Dites le mot normalement, sans le couper. Ne montrez pas cette ligne à l'enfant."
+  - id: bandit-manchot-son-dans-mot-cp
+    titre: "Le son caché"
+    consigne: "Écoute le mot que l'adulte va dire, puis réponds oui ou non."
+    mecanique: choix
+    paquet: cp-son-dans-mot
+    nombreDeManches: 10
+    consigneAdulte: "Dites le mot normalement, sans appuyer sur aucun son. Ne montrez pas cette ligne à l'enfant."
+  - id: bandit-manchot-lettre-du-son-cp
+    titre: "La bonne lettre"
+    consigne: "Écoute l'adulte lire le mot, puis choisis la lettre qui fait le tout premier son."
+    mecanique: choix
+    paquet: cp-lettre-du-son
+    nombreDeManches: 10
+    consigneAdulte: "Dites le mot entier, jamais le son tout seul. Ne montrez pas cette ligne à l'enfant."
+  - id: bandit-manchot-digraphe-du-son-cp
+    titre: "Le bon groupe de lettres"
+    consigne: "Écoute l'adulte lire le mot, puis choisis le groupe de lettres qui fait ce son."
+    mecanique: choix
+    paquet: cp-digraphe-du-son
+    nombreDeManches: 10
+    consigneAdulte: "Dites le mot entier, jamais le son tout seul. Ne montrez pas cette ligne à l'enfant."
+  - id: bandit-manchot-voyelle-du-son-cp
+    titre: "La bonne voyelle"
+    consigne: "Écoute l'adulte lire le mot, puis choisis la lettre qui fait le tout premier son."
+    mecanique: choix
+    paquet: cp-voyelle-du-son
+    nombreDeManches: 10
+    consigneAdulte: "Dites le mot entier, jamais le son tout seul. Ne montrez pas cette ligne à l'enfant."
+  - id: bandit-manchot-vivant-non-vivant-cp
+    titre: "Vivant ou pas vivant"
+    consigne: "Lis bien, puis dis si c'est un être vivant, ou lequel des trois l'est."
+    mecanique: choix
+    paquet: cp-qlm-vivant-non-vivant
+    nombreDeManches: 10
+  - id: bandit-manchot-corps-sens-cp
+    titre: "Le corps et les sens"
+    consigne: "Lis bien, puis nomme la partie du corps."
+    mecanique: choix
+    paquet: cp-qlm-corps-sens
+    nombreDeManches: 10
+  - id: bandit-manchot-etats-eau-cp
+    titre: "L'eau solide ou liquide"
+    consigne: "Lis bien, puis dis si l'eau est solide ou liquide, ou nomme le changement d'état."
+    mecanique: choix
+    paquet: cp-qlm-etats-eau
+    nombreDeManches: 10
+  - id: bandit-manchot-cycle-de-vie-cp
+    titre: "Le cycle de la vie"
+    consigne: "Lis bien, puis dis ce que fait l'être vivant, ou réponds par oui ou par non."
+    mecanique: choix
+    paquet: cp-qlm-cycle-de-vie
+    nombreDeManches: 10
+  - id: bandit-manchot-objet-technique-cp
+    titre: "Les objets de tous les jours"
+    consigne: "Lis bien, puis dis à quoi sert l'objet, ou nomme sa partie."
+    mecanique: choix
+    paquet: cp-qlm-objet-technique
+    nombreDeManches: 10
+  - id: bandit-manchot-histoire-geographie-situer-dans-le-temps-cm1
+    titre: "Situer dans le temps"
+    consigne: "Situe le fait dans le temps, ou remets les faits dans l'ordre."
+    mecanique: choix
+    paquet: cm1-histoire-geographie-situer-dans-le-temps
+    nombreDeManches: 10
+  - id: bandit-manchot-histoire-geographie-nommer-en-histoire-cm1
+    titre: "Nommer, en histoire"
+    consigne: "Nomme ce que l'énoncé décrit."
+    mecanique: choix
+    paquet: cm1-histoire-geographie-nommer-en-histoire
+    nombreDeManches: 10
+  - id: bandit-manchot-histoire-geographie-nommer-en-geographie-cm1
+    titre: "Nommer, en géographie"
+    consigne: "Nomme ce que l'énoncé décrit."
+    mecanique: choix
+    paquet: cm1-histoire-geographie-nommer-en-geographie
+    nombreDeManches: 10
+  - id: bandit-manchot-histoire-geographie-lire-un-document-cm1
+    titre: "Lire un document"
+    consigne: "Lis le document fourni, puis réponds à la question."
+    mecanique: choix
+    paquet: cm1-histoire-geographie-lire-un-document
+    nombreDeManches: 7
+  - id: bandit-manchot-anglais-cm1
+    titre: "Anglais"
+    consigne: "Traduis le mot, ou réponds à la question sur les pays anglophones."
+    mecanique: choix
+    paquet: cm1-anglais
+    nombreDeManches: 10
+  - id: bandit-manchot-multiplication-posee-cm1
+    titre: "La multiplication posée"
+    consigne: "Pose l'opération, puis choisis le bon résultat."
+    mecanique: choix
+    paquet: cm1-multiplication-posee
+    nombreDeManches: 10
+  - id: bandit-manchot-division-posee-cm1
+    titre: "La division posée"
+    consigne: "Pose l'opération, puis choisis le bon quotient et le bon reste."
+    mecanique: choix
+    paquet: cm1-division-posee
+    nombreDeManches: 10
+  - id: bandit-manchot-regles-de-vie-cp
+    titre: "Les règles de l'école"
+    consigne: "Lis bien, puis dis ce qu'il faut faire, ou pourquoi."
+    mecanique: choix
+    paquet: cp-emc-regles-de-vie
+    nombreDeManches: 10
+  - id: bandit-manchot-permis-interdit-cp
+    titre: "Permis ou interdit"
+    consigne: "Lis bien, puis dis ce que fait la personne, ou pourquoi c'est interdit."
+    mecanique: choix
+    paquet: cp-emc-permis-interdit
+    nombreDeManches: 10
+  - id: bandit-manchot-fait-opinion-cm1
+    titre: "Fait ou opinion"
+    consigne: "Lis bien, puis dis si c'est un fait ou une opinion, ou comment vérifier une information."
+    mecanique: choix
+    paquet: cm1-emc-fait-opinion
+    nombreDeManches: 10
+  - id: bandit-manchot-droit-devoir-cm1
+    titre: "Droits et devoirs"
+    consigne: "Lis bien, puis dis si c'est un droit ou un devoir, ou à quoi ça sert."
+    mecanique: choix
+    paquet: cm1-emc-droit-devoir
+    nombreDeManches: 10
+  - id: bandit-manchot-signal-information-cm1
+    titre: "Signal et information"
+    consigne: "Lis bien, puis dis quel est le signal, ou ce qu'il veut dire."
+    mecanique: choix
+    paquet: cm1-sciences-signal-information
+    nombreDeManches: 10
+  - id: bandit-manchot-chaine-alimentaire-cm1
+    titre: "Qui mange qui ?"
+    consigne: "Lis bien, puis dis qui mange qui, ou ce qui pourrait arriver."
+    mecanique: choix
+    paquet: cm1-sciences-chaine-alimentaire
+    nombreDeManches: 10
+  - id: bandit-manchot-energie-cm1
+    titre: "Les sources et les formes d'énergie"
+    consigne: "Lis bien, puis dis quelle est la source ou la forme, ou comment l'énergie se transforme."
+    mecanique: choix
+    paquet: cm1-sciences-energie
+    nombreDeManches: 10
+  - id: bandit-manchot-melanges-cm1
+    titre: "Mélanges et séparations"
+    consigne: "Lis bien, puis dis si le mélange est homogène ou hétérogène, ou choisis le bon moyen de le séparer."
+    mecanique: choix
+    paquet: cm1-sciences-melanges
+    nombreDeManches: 10
+  - id: bandit-manchot-objet-technique-cm1
+    titre: "Comment ça marche ?"
+    consigne: "Lis bien, puis dis à quoi sert l'objet, ou nomme sa pièce."
+    mecanique: choix
+    paquet: cm1-sciences-objet-technique
+    nombreDeManches: 10
+  - id: bandit-manchot-emotions-autrui-cp
+    titre: "Ce que ressent l'autre"
+    consigne: "Lis bien, puis dis ce que ressent la personne, ou ce que montre son geste."
+    mecanique: choix
+    paquet: cp-emc-emotions-autrui
+    nombreDeManches: 10
+  - id: bandit-manchot-formules-de-politesse-cp
+    titre: "Les mots de politesse"
+    consigne: "Lis bien, puis dis quel mot employer, ou quelle règle n'est pas respectée."
+    mecanique: choix
+    paquet: cp-emc-formules-de-politesse
+    nombreDeManches: 10
+  - id: bandit-manchot-exclusion-cp
+    titre: "Une moquerie qui se répète"
+    consigne: "Lis bien, puis dis ce qui se passe, ou à quel adulte en parler."
+    mecanique: choix
+    paquet: cp-emc-exclusion
+    nombreDeManches: 10
+  - id: bandit-manchot-regle-souhait-loi-cp
+    titre: "Règle, souhait ou loi"
+    consigne: "Lis bien, puis dis ce que c'est, ou qui doit la respecter."
+    mecanique: choix
+    paquet: cp-emc-regle-souhait-loi
+    nombreDeManches: 10
+  - id: bandit-manchot-etats-matiere-cm1
+    titre: "États et changements d'état"
+    consigne: "Lis bien, puis dis dans quel état se trouve la matière, ou nomme le changement d'état."
+    mecanique: choix
+    paquet: cm1-sciences-etats-matiere
+    nombreDeManches: 10
+  - id: bandit-manchot-regimes-alimentaires-cm1
+    titre: "Quel est son régime ?"
+    consigne: "Lis bien, puis dis quel est le régime de l'animal, ou à quoi sert sa nourriture."
+    mecanique: choix
+    paquet: cm1-sciences-regimes-alimentaires
+    nombreDeManches: 10
+  - id: bandit-manchot-familles-materiaux-cm1
+    titre: "De quoi c'est fait ?"
+    consigne: "Lis bien, puis dis de quelle famille de matériau il s'agit, ou quel matériau choisir."
+    mecanique: choix
+    paquet: cm1-sciences-familles-materiaux
+    nombreDeManches: 10
+  - id: bandit-manchot-etapes-developpement-cm1
+    titre: "Naître, grandir, vieillir"
+    consigne: "Lis bien, puis dis quelle étape vient après, ou ce qui la caractérise."
+    mecanique: choix
+    paquet: cm1-sciences-etapes-developpement
+    nombreDeManches: 10
+  - id: bandit-manchot-regles-securite-eps-cp
+    titre: "Les règles de sécurité"
+    consigne: "Lis bien, puis dis quelle règle de sécurité s'applique, ou pourquoi elle existe."
+    mecanique: choix
+    paquet: cp-eps-regles-de-securite
+    nombreDeManches: 10
+  - id: bandit-manchot-regles-jeu-collectif-eps-cp
+    titre: "Les règles du jeu collectif"
+    consigne: "Lis bien, puis dis quelle est la règle du jeu, ou ce qui se passe dans la situation."
+    mecanique: choix
+    paquet: cp-eps-regles-jeu-collectif
+    nombreDeManches: 10
+  - id: bandit-manchot-corps-effort-eps-cp
+    titre: "Le corps et l'effort"
+    consigne: "Lis bien, puis dis ce que l'effort fait au corps, ou quelle règle l'entoure."
+    mecanique: choix
+    paquet: cp-eps-corps-effort
+    nombreDeManches: 10
+  - id: bandit-manchot-outils-arts-cp
+    titre: "Les outils, supports et gestes"
+    consigne: "Dis quel outil, quel support ou quel geste convient."
+    mecanique: choix
+    paquet: cp-arts-outils
+    nombreDeManches: 10
+  - id: bandit-manchot-nombres-jusqu-a-100-cp
+    titre: "Les nombres jusqu'à 100"
+    consigne: "Lis le nombre, écris-le, ou trouve ses dizaines et ses unités."
+    mecanique: choix
+    paquet: cp-nombres-jusqu-a-100
+    nombreDeManches: 10
+  - id: bandit-manchot-histoire-des-arts-relier-contexte-cm1
+    titre: "L'art dans son contexte"
+    consigne: "Lis bien, puis relie l'œuvre décrite à son époque, sa civilisation ou son usage."
+    mecanique: choix
+    paquet: cm1-histoire-des-arts-relier-contexte
+    nombreDeManches: 10
+  - id: bandit-manchot-nutrition-cm1
+    titre: "Le corps qui se nourrit"
+    consigne: "Lis bien, puis dis quel organe, ou quelle fonction du corps."
+    mecanique: choix
+    paquet: cm1-sciences-nutrition
+    nombreDeManches: 10
+  - id: bandit-manchot-regles-vie-collective-cm1
+    titre: "Les règles de la vie collective"
+    consigne: "Lis bien, puis dis ce qu'il faut faire à l'école, ou pourquoi cette règle existe."
+    mecanique: choix
+    paquet: cm1-emc-regles-vie-collective
+    nombreDeManches: 10
+  - id: bandit-manchot-regle-loi-cm1
+    titre: "Règle ou loi"
+    consigne: "Lis bien, puis dis si c'est une règle ou une loi, ou ce que fait cette loi."
+    mecanique: choix
+    paquet: cm1-emc-regle-loi
+    nombreDeManches: 10
+  - id: bandit-manchot-devise-cp
+    titre: "La devise de la France"
+    consigne: "Lis bien, puis dis la devise, ou choisis le bon exemple."
+    mecanique: choix
+    paquet: cp-emc-devise
+    nombreDeManches: 10
+  - id: bandit-manchot-sciences-extraire-information-cm1
+    titre: "Lis le document scientifique"
+    consigne: "Lis le texte ou le tableau, puis réponds à la question."
+    mecanique: choix
+    paquet: cm1-sciences-extraire-information
+    nombreDeManches: 10
+  - id: bandit-manchot-roles-ecole-commune-cp
+    titre: "Les rôles de l'école et de la commune"
+    consigne: "Lis bien, puis dis à qui s'adresser, ou ce que fait cette personne."
+    mecanique: choix
+    paquet: cp-emc-roles-ecole-commune
+    nombreDeManches: 10
+  - id: bandit-manchot-classer-etres-vivants-cm1
+    titre: "Classer les êtres vivants"
+    consigne: "Lis bien, puis dis lequel des trois ne partage pas le même caractère."
+    mecanique: choix
+    paquet: cm1-sciences-classer-etres-vivants
+    nombreDeManches: 10
+  - id: bandit-manchot-hygiene-cp
+    titre: "Les règles d'hygiène de vie"
+    consigne: "Lis bien, puis dis quelle règle suivre, ou pourquoi elle est bonne pour la santé."
+    mecanique: choix
+    paquet: cp-qlm-hygiene
+    nombreDeManches: 10
+  - id: bandit-manchot-saisons-cp
+    titre: "Les mois et les saisons"
+    consigne: "Lis bien, puis nomme le mois ou la saison, ou dis lequel vient avant ou après."
+    mecanique: choix
+    paquet: cp-qlm-saisons
+    nombreDeManches: 10
+  - id: bandit-manchot-symboles-cp
+    titre: "Les symboles de la République"
+    consigne: "Lis bien, puis dis le nom du symbole, ou ce qu'il représente."
+    mecanique: choix
+    paquet: cp-emc-symboles
+    nombreDeManches: 10
+  - id: bandit-manchot-droits-enfant-cp
+    titre: "Les droits de l'enfant"
+    consigne: "Lis bien, puis dis quel droit c'est, ou ce qu'il garantit."
+    mecanique: choix
+    paquet: cp-emc-droits-enfant
+    nombreDeManches: 10
+  - id: bandit-manchot-deplacements-quadrillage-cp
+    titre: "Décrire un déplacement"
+    consigne: "Lis bien, puis dis sur quelle case l'enfant se trouve."
+    mecanique: choix
+    paquet: cp-deplacements-quadrillage
+    nombreDeManches: 10
+  - id: bandit-manchot-couleurs-arts-cp
+    titre: "Les couleurs et les mélanges"
+    consigne: "Dis le nom de la couleur, ou ce qu'on obtient en mélangeant deux couleurs."
+    mecanique: choix
+    paquet: cp-arts-couleurs
+    nombreDeManches: 10
+  - id: bandit-manchot-symboles-cm1
+    titre: "L'histoire des symboles de la République"
+    consigne: "Lis bien, puis dis d'où vient ce symbole, où on le voit, ou ce que c'est."
+    mecanique: choix
+    paquet: cm1-emc-symboles
+    nombreDeManches: 10
+  - id: bandit-manchot-matiere-objets-cp
+    titre: "La matière des objets"
+    consigne: "Lis bien, puis dis en quelle matière est fait l'objet, ou trie les matières selon leurs propriétés."
+    mecanique: choix
+    paquet: cp-qlm-matiere
+    nombreDeManches: 10
+  - id: bandit-manchot-objets-numeriques-cp
+    titre: "Les objets numériques du quotidien"
+    consigne: "Lis bien, puis dis quel objet est numérique, ou quelle règle simple d'usage s'applique."
+    mecanique: choix
+    paquet: cp-qlm-objets-numeriques
+    nombreDeManches: 10
+  - id: bandit-manchot-effets-activite-eps-cm1
+    titre: "Les effets de l'activité physique"
+    consigne: "Lis bien, puis dis la cause commune, l'effort qui se distingue, ou la conduite de sécurité."
+    mecanique: choix
+    paquet: cm1-eps-effets-activite
+    nombreDeManches: 10
+  - id: bandit-manchot-vocabulaire-musical-cp
+    titre: "Les mots de la musique"
+    consigne: "Lis bien, puis dis le mot juste, ou ce qu'il veut dire."
+    mecanique: choix
+    paquet: cp-musique-vocabulaire
+    nombreDeManches: 10
+  - id: bandit-manchot-evolution-objet-technique-cm1
+    titre: "Comment ça a changé ?"
+    consigne: "Lis bien, puis dis ce qui a changé, ou ce qui n'a pas changé."
+    mecanique: choix
+    paquet: cm1-sciences-evolution-objet-technique
+    nombreDeManches: 10
+  - id: bandit-manchot-instruments-musicaux-cp
+    titre: "Les instruments de musique"
+    consigne: "Lis bien, puis dis l'instrument, ou sa famille."
+    mecanique: choix
+    paquet: cp-musique-instruments
+    nombreDeManches: 10
+  - id: bandit-manchot-usages-numeriques-cm1
+    titre: "Se protéger en ligne"
+    consigne: "Lis bien, puis dis la bonne pratique, ou pourquoi c'est risqué."
+    mecanique: choix
+    paquet: cm1-sciences-usages-numeriques
+    nombreDeManches: 10
+  - id: bandit-manchot-roles-eps-cm1
+    titre: "Arbitre, observateur, marqueur"
+    consigne: "Lis bien, puis dis ce que décide l'arbitre, ce que relève l'observateur, ou le score que donne le marqueur."
+    mecanique: choix
+    paquet: cm1-eps-roles
+    nombreDeManches: 10
+  - id: bandit-manchot-institutions-cm1
+    titre: "Les institutions de ma commune"
+    consigne: "Lis bien, puis dis à quelle institution s'adresser, ou quel est son rôle."
+    mecanique: choix
+    paquet: cm1-emc-institutions
+    nombreDeManches: 10
+  - id: bandit-manchot-phenomenes-naturels-cm1
+    titre: "Les risques naturels"
+    consigne: "Lis bien, puis dis quel phénomène, ou quel geste protège."
+    mecanique: choix
+    paquet: cm1-sciences-phenomenes
+    nombreDeManches: 10
+  - id: bandit-manchot-emotion-ressentir-agir-cm1
+    titre: "Ressentir et agir"
+    consigne: "Lis bien, puis dis quelle émotion ressent la personne, ou distingue ce qu'elle ressent de ce qu'elle fait."
+    mecanique: choix
+    paquet: cm1-emc-emotion-ressentir-agir
+    nombreDeManches: 10
+  - id: bandit-manchot-mouvement-cm1
+    titre: "Trajectoire et vitesse"
+    consigne: "Lis bien, puis dis la trajectoire, le repère, ou qui va le plus vite."
+    mecanique: choix
+    paquet: cm1-sciences-mouvement
+    nombreDeManches: 10
+  - id: bandit-manchot-culture-anglophone-cp
+    titre: "Le monde anglophone"
+    consigne: "Lis bien, puis dis de quel pays on parle, ou réponds à la question."
+    mecanique: choix
+    paquet: cp-anglais-culture
+    nombreDeManches: 10
+  - id: bandit-manchot-vote-election-cm1
+    titre: "Le vote et la représentation"
+    consigne: "Lis bien, puis trouve le bon mot, ou dis qui vote, qui est élu, ou ce que fait un délégué."
+    mecanique: choix
+    paquet: cm1-emc-vote-election
+    nombreDeManches: 10
+  - id: bandit-manchot-autrefois-aujourdhui-cp
+    titre: "Autrefois et aujourd'hui"
+    consigne: "Lis bien, puis dis si c'est autrefois ou aujourd'hui, ou par quoi c'est remplacé."
+    mecanique: choix
+    paquet: cp-qlm-autrefois-aujourdhui
+    nombreDeManches: 10
+  - id: bandit-manchot-alerte-cp
+    titre: "Donner l'alerte"
+    consigne: "Lis bien, puis dis le bon numéro, ou ce qu'il faut faire."
+    mecanique: choix
+    paquet: cp-emc-alerte
+    nombreDeManches: 10
+  - id: bandit-manchot-decrire-une-oeuvre-cp
+    titre: "Décrire une œuvre"
+    consigne: "Regarde l'œuvre, puis dis ce que tu vois."
+    mecanique: choix
+    paquet: cp-decrire-une-oeuvre
+    nombreDeManches: 7
+  - id: bandit-manchot-rapprocher-deux-oeuvres-cp
+    titre: "Des œuvres faites de la même façon"
+    consigne: "Regarde l'œuvre, puis trouve celle qui est faite de la même façon."
+    mecanique: choix
+    paquet: cp-rapprocher-deux-oeuvres
+    nombreDeManches: 5
+  - id: bandit-manchot-corps-cm1
+    titre: "Prendre soin de son corps"
+    consigne: "Lis bien, puis dis ce qui est bon pour le corps, ou à quoi cela sert."
+    mecanique: choix
+    paquet: cm1-sciences-corps
+    nombreDeManches: 10
+  - id: bandit-manchot-environnement-cm1
+    titre: "L'être humain et l'environnement"
+    consigne: "Lis bien, puis dis quel est l'effet, ou quel geste préserve."
+    mecanique: choix
+    paquet: cm1-sciences-environnement-activite-humaine
+    nombreDeManches: 10
+  - id: bandit-manchot-jour-nuit-saisons-cm1
+    titre: "Le jour, la nuit et les saisons"
+    consigne: "Lis bien, puis dis pourquoi il y a le jour et la nuit, ou les saisons."
+    mecanique: choix
+    paquet: cm1-sciences-terre-jour-nuit-saisons
+    nombreDeManches: 10
+  - id: bandit-manchot-atteinte-autrui-cm1
+    titre: "Ce qui blesse les autres"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-emc-atteinte-autrui
+    nombreDeManches: 10
+  - id: bandit-manchot-respect-differences-cm1
+    titre: "Ce que le respect interdit"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-emc-respect-differences
+    nombreDeManches: 10
+  - id: bandit-manchot-principes-republique-cm1
+    titre: "Les principes de la République"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-emc-principes-republique
+    nombreDeManches: 10
+  - id: bandit-manchot-familles-d-oeuvres-cp
+    titre: "Les familles d'œuvres"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-arts-oeuvres-familles
+    nombreDeManches: 10

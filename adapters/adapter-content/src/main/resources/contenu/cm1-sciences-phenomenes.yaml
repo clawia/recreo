@@ -1,0 +1,146 @@
+schema: 1
+id: cm1-sciences-phenomenes
+type: question
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "La planète Terre. Les êtres vivants dans leur environnement"
+  competence: "Identifier quelques phénomènes géologiques et météorologiques (séisme, éruption, tempête, inondation) et les risques associés."
+lignesDeReferentiel: ["SCI-CM1-16"]
+#
+# S46-SCI-PHENOMENES-CM1 (docs/backlog/backlog.md, sprint 46), ligne SCI-CM1-16 de "Sciences et
+# technologie" (CM1). Referentiel copie conforme
+# (squad/programme/sciences-et-technologie/competences-cm1.md, SCI-CM1-16). Avis de faisabilite de
+# theo-archi (squad/rapports/avis-faisabilite-s46-cinq-lots.md, section 7) : meme regime que les
+# paquets de sciences CM1 deja fermes, paquet statique de type "question", aucun ADR neuf.
+#
+# Arbitrage pedagogique prealable cite integralement depuis sa source
+# (ARBITRAGE-PREALABLE-s30-ce-qui-ferme-une-ligne-de-sciences-et-le-prix-des-quinze-reserves.md,
+# section 2.2, ligne 16) : parenthese exemplative ("quelques phenomenes"), le couple "geologiques et
+# meteorologiques" conjonctif ; trois elements exiges par FER-1 - un phenomene geologique, un
+# phenomene meteorologique, un risque associe ; deux taches pour FER-3 - reconnaitre le phenomene
+# decrit / dire quel geste protege.
+#
+# FER-1 : marqueur par item (# element: geologique, meteorologique ou risque), les trois presents.
+# - geologique : items 1, 2, 5 (seisme, eruption volcanique) ;
+# - meteorologique : items 3, 4, 6 (tempete, inondation) ;
+# - risque : items 7 a 12 (geste qui protege).
+#
+# FER-3 : deux taches distinctes - tache A, reconnaitre le phenomene decrit (items 1 a 6, bonne
+# reponse un nom de phenomene) ; tache B, dire quel geste protege du risque associe (items 7 a 12,
+# bonne reponse un geste, jamais un nom de phenomene).
+#
+# BIA-2 : marqueur par item (valeur france, europe, ailleurs ou non-situe apres "lieu:"). Items
+# situes : item 1 (Japon - ailleurs), item 2 (La Reunion, piton de la Fournaise - france), item 3
+# (cotes bretonnes - france), item 4 (sud de la France - france). Les huit autres items sont
+# non-situes (description generique, sans pays). Parmi les quatre items situes, trois sont en
+# France : le paquet ne situe jamais systematiquement les phenomenes decrits ailleurs qu'en France
+# ou en Europe. PHN-CM1-R3 (nadia-prof, 2026-10-02, refus du 2026-10-02) : au moins un phenomene
+# geologique situe en France - tenu par l'item 2, qui remplace aussi le Vesuve par un volcan dont
+# les eruptions sont bien actuelles (motif du refus).
+#
+# SCI-2 : aucun item ne fait porter une responsabilite sur l'enfant ou son foyer face a un risque
+# naturel - chaque enonce reste impersonnel ou decrit un geste general, jamais une adresse a la
+# deuxieme personne qui presuppose une faute de l'enfant.
+#
+# SCI-1, simplification assumee (meme patron que cm1-sciences-usages-numeriques) : chaque indice
+# compte une phrase, ne nomme jamais la bonne reponse de son item et ne dit jamais "ta reponse".
+#
+# SCI-3 : aucune bonne reponse ne porte de valeur numerique a restituer (0 item sur 12, largement
+# sous le plafond floor(12/6) = 2).
+#
+# SCI-4 : chaque item porte deux distracteurs (trois propositions).
+#
+# HIS-3 (chaque fait porte sa source) : marque en commentaire sur chaque ligne d'item, jamais le
+# marqueur HIS-1, reserve au lot d'histoire-geographie.
+#
+# CON-1 : les propositions sont masquees par la mecanique bandit-manchot, l'item ne se repond pas
+# sans l'enonce complet.
+#
+# CYC-1 : non due (verifie par DEC-0102, section 5, et repris dans la story) - aucune ligne de cycle
+# 2 deja servie ne porte sur un seisme, une eruption ou une tempete.
+#
+# Adjacence signalee, sans collision (avis de faisabilite, section 7) : cm1-comprehension (francais
+# CM1) porte deja un item d'inference dont la bonne reponse est "une grosse tempete". Un item ne
+# sert qu'une ligne (ADR-0081, clause 5) : rien n'est compte deux fois, rien a corriger ici.
+#
+# FER-2 : douze items, strictement superieur aux dix manches par defaut (DEC-0064).
+#
+# Reprise S46 (squad/conformite/FICHE-bandit-manchot-phenomenes-naturels-cm1.md, refus
+# nadia-prof du 2026-10-02) : un motif de refus et quatre reserves, corriges dans le meme diff.
+# - Motif : l'item 2 presentait le Vesuve comme un lieu distinct du volcan en eruption, et l'enonce
+#   au present suggerait une eruption actuelle alors que le Vesuve n'est pas entre en eruption
+#   depuis 1944. Remplace par le piton de la Fournaise (La Reunion), volcan aux eruptions
+#   frequentes et bien actuelles.
+# - PHN-CM1-R1 : les indices des items 7, 8, 9, 11 et 12 donnaient la reponse par paraphrase ou en
+#   ecartant nommement les distracteurs. Reecrits sur le modele de l'item 10 : ils disent pourquoi
+#   le geste faux est dangereux, sans reprendre les mots de la bonne reponse.
+# - PHN-CM1-R2 : les distracteurs des items 11 et 12 n'etaient pas plausibles pour un enfant de 9
+#   ans. Remplaces par des comportements qu'un enfant curieux pourrait reellement avoir (prendre
+#   l'ascenseur pour aller plus vite, s'approcher de l'eau qui monte pour regarder).
+# - PHN-CM1-R3 : aucun phenomene geologique n'etait situe en France. Tenu par le nouvel item 2
+#   (La Reunion).
+# - PHN-CM1-R4 : la consigne ("quel phenomene, ou quel geste protege") ne couvrait pas les
+#   questions "pourquoi" des items 11 et 12. Les deux items sont reformules en choix de geste
+#   plutot que la consigne modifiee, pour rester dans ce fichier (la consigne est declaree dans
+#   catalogue.yaml).
+#
+# Second passage S46 (squad/conformite/FICHE-bandit-manchot-phenomenes-naturels-cm1.md, refus
+# nadia-prof du 2026-10-02, instance B) : motif neuf introduit par la reformulation de l'item 11
+# pour PHN-CM1-R4. L'item placait la bonne reponse (prendre l'escalier) pendant les secousses, ce
+# que l'item 7 et les consignes de securite civile interdisent, et un distracteur ("rester a
+# l'interieur en attendant que ca passe") etait la bonne conduite a ce moment-la. Corrige en
+# deplacant l'item apres les secousses, au moment de l'evacuation d'un immeuble endommage : il ne
+# contredit plus l'item 7 et aucun distracteur n'est une conduite correcte. L'indice ne dit plus
+# "du jour au lendemain" (lu au sens propre par un enfant de CM1 alors que le danger est immediat)
+# et la question n'est plus "quel geste faut-il adopter avec l'ascenseur" (tournure maladroite) ;
+# HIS-3 corrige en consequence.
+items:
+  - enonce: "Au Japon, le sol tremble fortement pendant plusieurs secondes et des objets tombent des étagères. Quel phénomène décrit cette situation ?"  # element: geologique # HIS-3: séisme défini par une secousse du sol due à un mouvement des plaques terrestres, le Japon est une région fréquemment touchée par ce phénomène géologique enseigné au cycle 3 # lieu: ailleurs
+    bonneReponse: "un séisme"
+    distracteurs: ["une tempête", "une inondation"]
+    indice: "Les secousses viennent du sol lui-même, pas du ciel."
+  - enonce: "À La Réunion, le piton de la Fournaise entre en éruption et rejette de la lave, des cendres et des gaz brûlants. Quel phénomène décrit cette situation ?"  # element: geologique # HIS-3: éruption volcanique définie par l'expulsion de lave, de cendres et de gaz par un volcan, le piton de la Fournaise à La Réunion est l'un des volcans les plus actifs au monde avec des éruptions fréquentes, phénomène enseigné au cycle 3 # lieu: france
+    bonneReponse: "une éruption volcanique"
+    distracteurs: ["une inondation", "une tempête"]
+    indice: "La matière brûlante vient de l'intérieur de la Terre."
+  - enonce: "Sur les côtes bretonnes, le vent souffle très fort, la pluie tombe en abondance et certains arbres se couchent. Quel phénomène décrit cette situation ?"  # element: meteorologique # HIS-3: tempête définie par des vents violents accompagnés de fortes précipitations, les côtes bretonnes sont régulièrement touchées par ce phénomène météorologique enseigné au cycle 3 # lieu: france
+    bonneReponse: "une tempête"
+    distracteurs: ["un séisme", "une éruption volcanique"]
+    indice: "Ce phénomène vient du ciel et de l'air en mouvement."
+  - enonce: "Dans le sud de la France, après plusieurs jours de pluies très abondantes, une rivière sort de son lit et recouvre les rues d'un village. Quel phénomène décrit cette situation ?"  # element: meteorologique # HIS-3: inondation définie par une montée des eaux qui recouvre des terrains habituellement secs, le sud de la France connaît régulièrement des épisodes de ce type après de fortes pluies, phénomène enseigné au cycle 3 # lieu: france
+    bonneReponse: "une inondation"
+    distracteurs: ["un séisme", "une éruption volcanique"]
+    indice: "L'eau monte à cause d'une accumulation de pluie, pas d'un mouvement du sol."
+  - enonce: "Une secousse fait vibrer les vitres des maisons pendant quelques secondes, sans qu'aucun nuage ne soit visible dans le ciel. Quel phénomène décrit le mieux cette situation ?"  # element: geologique # HIS-3: séisme défini par une secousse du sol indépendante des conditions météorologiques, phenomene geologique enseigné au cycle 3 # lieu: non-situe
+    bonneReponse: "un séisme"
+    distracteurs: ["une tempête", "une inondation"]
+    indice: "Un ciel dégagé pendant la secousse écarte une origine météorologique."
+  - enonce: "Le ciel devient très sombre, le vent forcit soudainement et des rafales arrachent des tuiles sur les toits. Quel phénomène décrit cette situation ?"  # element: meteorologique # HIS-3: tempête définie par des vents violents et un assombrissement rapide du ciel, phénomène météorologique enseigné au cycle 3 # lieu: non-situe
+    bonneReponse: "une tempête"
+    distracteurs: ["une éruption volcanique", "un séisme"]
+    indice: "Les rafales et l'assombrissement du ciel sont des signes du vent et de la pluie."
+  - enonce: "Pendant un séisme, quel geste permet de se protéger ?"  # element: risque # HIS-3: s'abriter sous un meuble solide loin des vitres est le geste de protection recommandé pendant un séisme, consigne de sécurité civile enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "s'abriter sous une table solide, loin des fenêtres"
+    distracteurs: ["sortir en courant par l'escalier", "rester debout près d'une fenêtre pour regarder dehors"]
+    indice: "Pendant les secousses, des objets peuvent tomber et un escalier devient dangereux à descendre."
+  - enonce: "Pendant une tempête, quel geste permet de se protéger ?"  # element: risque # HIS-3: rester à l'abri loin des fenêtres et des objets susceptibles de s'envoler est la consigne de sécurité recommandée pendant une tempête, enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "rester à l'intérieur, loin des fenêtres et des objets qui pourraient s'envoler"
+    distracteurs: ["sortir ramasser les objets emportés par le vent", "ouvrir grand les fenêtres pour aérer la maison"]
+    indice: "Un objet emporté par le vent peut blesser une personne qu'il touche."
+  - enonce: "En cas d'inondation, quel geste permet de se protéger ?"  # element: risque # HIS-3: monter sur un point haut loin de l'eau qui monte est la consigne de sécurité recommandée en cas d'inondation, enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "monter à l'étage ou sur un point haut, loin de l'eau qui monte"
+    distracteurs: ["descendre à la cave pour mettre les affaires à l'abri", "traverser une rue inondée pour rentrer chez soi"]
+    indice: "L'eau qui monte peut piéger ou emporter une personne prise au dépourvu."
+  - enonce: "Après une éruption volcanique proche, quel geste permet de se protéger des cendres ?"  # element: risque # HIS-3: rester à l'intérieur et fermer portes et fenêtres est la consigne de sécurité recommandée face à des retombées de cendres volcaniques, enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "rester à l'intérieur et fermer portes et fenêtres"
+    distracteurs: ["sortir observer le volcan de près", "ouvrir les fenêtres pour que les cendres s'évacuent"]
+    indice: "Les cendres volcaniques peuvent gêner la respiration si on les respire."
+  - enonce: "Après un séisme, les secousses sont terminées et les habitants doivent quitter un immeuble endommagé. Que faut-il faire avec l'ascenseur ?"  # element: risque # HIS-3: ne pas utiliser l'ascenseur et emprunter l'escalier est la consigne de sécurité recommandée après un séisme pour quitter un immeuble endommagé, un ascenseur pouvant rester bloqué par une panne d'électricité ou des dégâts de structure, consigne enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "ne pas le prendre, et utiliser l'escalier"
+    distracteurs: ["le prendre pour descendre plus vite", "attendre qu'il remarche pour sortir"]
+    indice: "Même après les secousses, un ascenseur peut rester bloqué à cause d'une panne d'électricité ou de dégâts dans le bâtiment."
+  - enonce: "De fortes pluies font monter le niveau d'un cours d'eau. Quel geste faut-il adopter près de l'eau ?"  # element: risque # HIS-3: s'éloigner d'un cours d'eau et de ses berges pendant de fortes pluies est la consigne de sécurité recommandée, le niveau pouvant monter très vite et sans prévenir, consigne enseignée au cycle 3 # lieu: non-situe
+    bonneReponse: "s'éloigner du cours d'eau et de ses berges"
+    distracteurs: ["s'approcher pour observer la montée de l'eau", "rester sur la berge pour surveiller le niveau"]
+    indice: "Une personne surprise près de l'eau peut être entraînée sans avoir le temps de réagir."

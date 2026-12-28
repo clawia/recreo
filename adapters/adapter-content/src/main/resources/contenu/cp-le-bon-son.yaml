@@ -1,0 +1,91 @@
+schema: 1
+id: cp-le-bon-son
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Lecture et compréhension de l'écrit"
+  competence: "Associer les graphèmes aux phonèmes (voyelles, consonnes simples, puis digraphes ch, ou, on...)"
+lignesDeReferentiel: ["FRA-CP-04"]
+items:
+  - enonce: "MAMAN"
+    bonneReponse: "an"
+    distracteurs: ["on", "in"]
+    graphie: "an"
+    indice: "On entend aussi ce son dans le mot grand."
+  - enonce: "MANTEAU"
+    bonneReponse: "an"
+    distracteurs: ["on", "in"]
+    graphie: "an"
+    indice: "On entend aussi ce son dans le mot maman."
+  - enonce: "BANC"
+    bonneReponse: "an"
+    distracteurs: ["on", "in"]
+    graphie: "an"
+    indice: "On entend aussi ce son dans le mot manteau."
+  - enonce: "DENT"
+    bonneReponse: "an"
+    distracteurs: ["on", "in"]
+    graphie: "en"
+    indice: "Regarde : les lettres e et n font ce son."
+    explication: "Dans DENT, ce sont les lettres e et n qui font le son an."
+  - enonce: "VENT"
+    bonneReponse: "an"
+    distracteurs: ["on", "in"]
+    graphie: "en"
+    indice: "Regarde : les lettres e et n font ce son."
+    explication: "Dans VENT, ce sont les lettres e et n qui font le son an."
+  - enonce: "PONT"
+    bonneReponse: "on"
+    distracteurs: ["an", "in"]
+    graphie: "on"
+    indice: "On entend aussi ce son dans le mot bonbon."
+  - enonce: "BALLON"
+    bonneReponse: "on"
+    distracteurs: ["an", "in"]
+    graphie: "on"
+    indice: "On entend aussi ce son dans le mot pont."
+  - enonce: "MONTRE"
+    bonneReponse: "on"
+    distracteurs: ["an", "in"]
+    graphie: "on"
+    indice: "On entend aussi ce son dans le mot ballon."
+  - enonce: "OMBRE"
+    bonneReponse: "on"
+    distracteurs: ["an", "in"]
+    graphie: "om"
+    indice: "Regarde : les lettres o et m font ce son."
+    explication: "Dans OMBRE, ce sont les lettres o et m qui font le son on."
+  - enonce: "NOMBRE"
+    bonneReponse: "on"
+    distracteurs: ["an", "in"]
+    graphie: "om"
+    indice: "Regarde : les lettres o et m font ce son."
+    explication: "Dans NOMBRE, ce sont les lettres o et m qui font le son on."
+  - enonce: "LAPIN"
+    bonneReponse: "in"
+    distracteurs: ["an", "on"]
+    graphie: "in"
+    indice: "On entend aussi ce son dans le mot jardin."
+  - enonce: "SAPIN"
+    bonneReponse: "in"
+    distracteurs: ["an", "on"]
+    graphie: "in"
+    indice: "On entend aussi ce son dans le mot lapin."
+  - enonce: "JARDIN"
+    bonneReponse: "in"
+    distracteurs: ["an", "on"]
+    graphie: "in"
+    indice: "On entend aussi ce son dans le mot sapin."
+  - enonce: "TIMBRE"
+    bonneReponse: "in"
+    distracteurs: ["an", "on"]
+    graphie: "im"
+    indice: "Regarde : les lettres i et m font ce son."
+    explication: "Dans TIMBRE, ce sont les lettres i et m qui font le son in."
+  - enonce: "LUNDI"
+    bonneReponse: "in"
+    distracteurs: ["an", "on"]
+    graphie: "un"
+    indice: "Regarde : les lettres u et n font ce son."
+    explication: "Dans LUNDI, ce sont les lettres u et n qui font le son in."

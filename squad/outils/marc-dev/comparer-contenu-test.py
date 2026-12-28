@@ -1,0 +1,101 @@
+"""Tests de comparer-contenu.py, sur des donnees fabriquees : ils ne demandent pas l'historique."""
+import importlib.util
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("outil", Path(__file__).with_name("comparer-contenu.py"))
+outil = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(outil)
+
+CRITERES = """
+**Textes corrigés avant de servir (R6)**
+
+| Réserve | R6 | Motif |
+|---|---|---|
+| `X-1` | **oui** | "cite" |
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cp-fictif` | `X-1` | 1, 2 | `indice` | "Neuf." |
+| `cp-fictif` | `X-2` | 2 | `distracteurs` | "c", "d" |
+
+| Item | Champ | Texte accepté |
+|---|---|---|
+| 1 | `indice` | "Avec 'tu'." |
+
+## 7. Suite
+"""
+
+REFERENCE = {"id": "cp-fictif", "items": [{"indice": "a", "bonneReponse": "b"},
+                                          {"indice": "a", "distracteurs": ["x", "y"]}]}
+
+
+class Lecture(unittest.TestCase):
+
+    def test_les_deux_tableaux_de_la_section_6(self):
+        self.assertEqual([("cp-fictif", 1, "indice", "Neuf."), ("cp-fictif", 2, "indice", "Neuf."),
+                          ("cp-fictif", 2, "distracteurs", ["c", "d"]),
+                          (outil.CONJUGAISON, 1, "indice", "Avec 'tu'.")], outil.corrections(CRITERES))
+
+    def test_deux_textes_pour_un_indice_sont_refuses(self):
+        with self.assertRaises(ValueError):
+            outil.corrections(CRITERES.replace('"Neuf."', '"Neuf.", "Autre."'))
+
+    def test_les_verdicts(self):
+        lignes = "\n".join(f"| cp-{nom} | X | {verdict} | p | oui |" for nom, verdict in
+                           [("a", "validé"), ("b", "validé sous réserve"), ("c", "non validé")])
+        self.assertEqual({"cp-a": True, "cp-b": True, "cp-c": False}, outil.paquets_valides(lignes))
+
+
+class Comparaison(unittest.TestCase):
+
+    def ecarts(self, lu):
+        voulu = outil.attendu("cp-fictif", REFERENCE, outil.corrections(CRITERES))
+        return list(outil.differences("cp-fictif", voulu, lu))
+
+    def corrige(self):
+        return {"id": "cp-fictif", "items": [{"indice": "Neuf.", "bonneReponse": "b"},
+                                             {"indice": "Neuf.", "distracteurs": ["c", "d"]}]}
+
+    def test_les_corrections_appliquees_ne_sont_pas_des_ecarts(self):
+        self.assertEqual([], self.ecarts(self.corrige()))
+
+    def test_une_correction_oubliee_est_un_ecart(self):
+        self.assertEqual(4, len(self.ecarts(REFERENCE)))
+
+    def test_un_autre_changement_est_un_ecart(self):
+        for champ, valeur in [("bonneReponse", "B"), ("enonce", "ajoute")]:
+            lu = self.corrige()
+            lu["items"][0][champ] = valeur
+            self.assertEqual(1, len(self.ecarts(lu)), champ)
+        lu = self.corrige()
+        lu["items"].pop()
+        self.assertEqual(1, len(self.ecarts(lu)))
+
+    def test_la_cle_d_indices_caches_n_est_retiree_que_de_la_conjugaison(self):
+        paquet = {outil.CLE_RETIREE: True, "items": []}
+        self.assertNotIn(outil.CLE_RETIREE, outil.attendu(outil.CONJUGAISON, paquet, []))
+        self.assertIn(outil.CLE_RETIREE, outil.attendu("cp-fictif", paquet, []))
+
+
+class Catalogue(unittest.TestCase):
+
+    REFERENCE = [{"id": "j", "mecanique": "bandit-manchot", "paquet": "cp-a"},
+                 {"id": "k", "mecanique": "bandit-manchot", "paquet": "cp-c"}]
+    VALIDES = {"cp-a": True, "cp-c": False}
+
+    def ecarts(self, lu):
+        return list(outil.ecarts_catalogue(self.REFERENCE, lu, {"cp-a"}, self.VALIDES))
+
+    def test_le_catalogue_attendu(self):
+        self.assertEqual([], self.ecarts([{"id": "j", "mecanique": "choix", "paquet": "cp-a"}]))
+
+    def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
+        self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))
+        lu = [{"id": "j", "mecanique": "choix", "paquet": "cp-a"},
+              {"id": "k", "mecanique": "choix", "paquet": "cp-c"}]
+        self.assertEqual(["catalogue : cp-c n'est pas un paquet valide"], self.ecarts(lu))
+
+
+if __name__ == "__main__":
+    unittest.main()
