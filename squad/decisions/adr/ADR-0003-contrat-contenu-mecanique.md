@@ -2,7 +2,7 @@
 
 - **Date** : 2026-12-28
 - **Auteur** : `theo-archi`
-- **Statut** : Acceptée
+- **Statut** : Remplacée par `ADR-0005`
 
 ## Contexte
 
