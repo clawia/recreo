@@ -1,0 +1,250 @@
+schema: 1
+id: cp-frise-de-la-journee
+type: designation
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans le temps"
+  competence: "Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps)"
+lignesDeReferentiel: ["QLM-CP-14"]
+items:
+  - enonce: "Montre le lever."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: lever
+    indice: "C'est le moment où l'on se réveille, avant tout le reste."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre le petit-déjeuner."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: petit-dejeuner
+    indice: "C'est le repas du matin."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre l'école du matin."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: ecole-matin
+    indice: "C'est là qu'on apprend, avant de manger à midi."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre le déjeuner."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: dejeuner
+    indice: "C'est le repas du milieu de journée."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre ce qui vient juste avant l'école du matin."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: petit-dejeuner
+    indice: "Cherche d'abord l'école du matin, puis regarde juste avant."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre ce qui vient juste après le déjeuner."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: ecole-apres-midi
+    indice: "Cherche d'abord le déjeuner, puis regarde juste après."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre ce qui vient juste avant le petit-déjeuner."
+    illustration: frise-journee-ecole
+    illustrationTexteAlternatif: "Frise de la journée d'école, six moments de gauche à droite."
+    bonneZone: lever
+    indice: "Cherche d'abord le petit-déjeuner, puis regarde juste avant."
+    zones:
+      - id: lever
+        libelle: "le premier"
+        cadre: { x: 0, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: petit-dejeuner
+        libelle: "le deuxième"
+        cadre: { x: 17, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: ecole-matin
+        libelle: "le troisième"
+        cadre: { x: 34, y: 10, largeur: 14.6, hauteur: 75 }
+      - id: dejeuner
+        libelle: "le quatrième"
+        cadre: { x: 51, y: 10, largeur: 15.3, hauteur: 75 }
+      - id: ecole-apres-midi
+        libelle: "le cinquième"
+        cadre: { x: 68.7, y: 10, largeur: 14.3, hauteur: 75 }
+      - id: gouter
+        libelle: "le sixième"
+        cadre: { x: 85.4, y: 10, largeur: 14.4, hauteur: 75 }
+  - enonce: "Montre le dîner."
+    illustration: frise-soir-routine
+    illustrationTexteAlternatif: "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre."
+    bonneZone: diner
+    indice: "C'est le repas du soir."
+    zones:
+      - id: diner
+        libelle: "le premier"
+        cadre: { x: 5, y: 10, largeur: 26, hauteur: 75 }
+      - id: brosse-dents
+        libelle: "le deuxième, en haut"
+        cadre: { x: 38, y: 10, largeur: 26, hauteur: 41.3 }
+      - id: pyjama
+        libelle: "le deuxième, en bas"
+        cadre: { x: 38, y: 56.1, largeur: 26, hauteur: 29.9 }
+      - id: coucher
+        libelle: "le troisième"
+        cadre: { x: 70.4, y: 10, largeur: 26.6, hauteur: 75 }
+  - enonce: "Montre le coucher."
+    illustration: frise-soir-routine
+    illustrationTexteAlternatif: "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre."
+    bonneZone: coucher
+    indice: "C'est le moment où l'on s'endort, après tout le reste."
+    zones:
+      - id: diner
+        libelle: "le premier"
+        cadre: { x: 5, y: 10, largeur: 26, hauteur: 75 }
+      - id: brosse-dents
+        libelle: "le deuxième, en haut"
+        cadre: { x: 38, y: 10, largeur: 26, hauteur: 41.3 }
+      - id: pyjama
+        libelle: "le deuxième, en bas"
+        cadre: { x: 38, y: 56.1, largeur: 26, hauteur: 29.9 }
+      - id: coucher
+        libelle: "le troisième"
+        cadre: { x: 70.4, y: 10, largeur: 26.6, hauteur: 75 }
+  - enonce: "Montre ce qui se passe en même temps que se brosser les dents."
+    illustration: frise-soir-routine
+    illustrationTexteAlternatif: "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre."
+    bonneZone: pyjama
+    indice: "Ce n'est ni avant, ni après - cherche ce qui se passe au même moment."
+    zones:
+      - id: diner
+        libelle: "le premier"
+        cadre: { x: 5, y: 10, largeur: 26, hauteur: 75 }
+      - id: brosse-dents
+        libelle: "le deuxième, en haut"
+        cadre: { x: 38, y: 10, largeur: 26, hauteur: 41.3 }
+      - id: pyjama
+        libelle: "le deuxième, en bas"
+        cadre: { x: 38, y: 56.1, largeur: 26, hauteur: 29.9 }
+      - id: coucher
+        libelle: "le troisième"
+        cadre: { x: 70.4, y: 10, largeur: 26.6, hauteur: 75 }
+  - enonce: "Montre ce qui se passe en même temps que mettre son pyjama."
+    illustration: frise-soir-routine
+    illustrationTexteAlternatif: "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre."
+    bonneZone: brosse-dents
+    indice: "Ce n'est ni avant, ni après - cherche ce qui se passe au même moment."
+    zones:
+      - id: diner
+        libelle: "le premier"
+        cadre: { x: 5, y: 10, largeur: 26, hauteur: 75 }
+      - id: brosse-dents
+        libelle: "le deuxième, en haut"
+        cadre: { x: 38, y: 10, largeur: 26, hauteur: 41.3 }
+      - id: pyjama
+        libelle: "le deuxième, en bas"
+        cadre: { x: 38, y: 56.1, largeur: 26, hauteur: 29.9 }
+      - id: coucher
+        libelle: "le troisième"
+        cadre: { x: 70.4, y: 10, largeur: 26.6, hauteur: 75 }

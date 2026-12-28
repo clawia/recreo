@@ -41,6 +41,10 @@ final class Champs {
         return contient(cle) ? Optional.of(texte(cle)) : Optional.empty();
     }
 
+    double nombre(String cle) {
+        return lire(cle, Number.class).doubleValue();
+    }
+
     int entier(String cle) {
         return lire(cle, Integer.class);
     }

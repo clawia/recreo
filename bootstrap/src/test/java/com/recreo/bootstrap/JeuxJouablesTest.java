@@ -9,6 +9,7 @@ import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
@@ -93,7 +94,7 @@ class JeuxJouablesTest {
     void chaqueImageDUnJeuServiEstLivree() {
         var absentes = new CatalogueYaml("").jeux().stream()
                 .flatMap(jeu -> jeu.paquet().source().toutes(new Random(1)).stream())
-                .flatMap(question -> images((QuestionAChoix) question))
+                .flatMap(JeuxJouablesTest::images)
                 .distinct()
                 .map(id -> id.startsWith("oeuvre-") ? "/static/oeuvres/" + id + ".jpg"
                         : "/static/illustrations/" + id + ".svg")
@@ -102,9 +103,13 @@ class JeuxJouablesTest {
         assertEquals(List.of(), absentes);
     }
 
-    private static Stream<String> images(QuestionAChoix question) {
-        return Stream.concat(question.illustration().stream().map(Illustration::id),
-                question.propositionsEnImages() ? question.propositions().stream() : Stream.empty());
+    private static Stream<String> images(Question question) {
+        return switch (question) {
+            case QuestionAChoix choix -> Stream.concat(choix.illustration().stream().map(Illustration::id),
+                    choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
+            case QuestionADesignation designation -> Stream.of(designation.illustration().id());
+            default -> throw new AssertionError("dire ici les images de " + question.getClass());
+        };
     }
 
     @Test
@@ -134,6 +139,10 @@ class JeuxJouablesTest {
             case QuestionAChoix choix -> choix.propositions().stream()
                     .filter(proposition -> !choix.juste(proposition))
                     .limit(choix.erreursAvantRevelation()).toList();
+            case QuestionADesignation designation -> designation.zones().stream()
+                    .map(QuestionADesignation.Zone::id)
+                    .filter(zone -> !designation.juste(zone))
+                    .limit(designation.erreursAvantRevelation()).toList();
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
     }

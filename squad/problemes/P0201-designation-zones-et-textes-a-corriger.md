@@ -1,6 +1,6 @@
 # P0201 - Désignation : zones et textes de round-two à corriger avant import
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-28, sprint s01
 - Propriétaire : `marc-dev`, dans S1-7
 
@@ -40,3 +40,8 @@ Les points 1 à 3 et 6 viennent des cadres écrits dans les YAML. Les points 4 e
   d'écart et au moins 48 px de haut.
 - Points 4 et 5 : reprendre les textes du tableau « Textes de la désignation » de
   `squad/conformite/criteres-prealables.md`.
+
+Fait dans S1-7 : les cadres sont corrigés dans les deux YAML et les quatre textes du tableau sont repris,
+dont les deux non exigés. `comparer-contenu.py` compare 115 paquets à `69d13a14` sans écart. La chaise du
+bureau dépasse sa zone de 0,4 % sans le trait, comme prévu ci-dessus, et de 0,8 % (2,7 px à 360 px) trait
+compris, au-delà des 2 px de P4 : à juger par `nadia-prof` à l'audit.

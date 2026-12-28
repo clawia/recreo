@@ -1,6 +1,6 @@
 # P0202 - Deux distracteurs vrais que les fiches de round-two ne signalent pas
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-28, sprint s01
 - Propriétaire : `marc-dev`, dans S1-4
 
@@ -26,3 +26,6 @@ pour R6. Les autres paquets n'ont pas été relus pour ce défaut.
 
 Reprendre les textes du tableau « Textes corrigés avant de servir » de
 `squad/conformite/criteres-prealables.md`, qui dit aussi quand les réserves sont levées.
+
+Fait à l'import (commit `56367e68`) : les deux listes `distracteurs` sont celles du tableau, et
+`comparer-contenu.py` compare 113 paquets avec 64 corrections admises et 0 écart.
