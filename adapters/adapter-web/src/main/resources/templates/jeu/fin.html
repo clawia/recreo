@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* E10 : ni points, ni note, ni fraction. */-->
+  <th:block th:fragment="fin(bilan)">
+    <th:block th:with="trouvees=${bilan.trouveesDuPremierCoup()}, jouees=${bilan.jouees()}">
+      <svg class="etoile" width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m12 2 3 7h7l-6 4 2 8-6-5-6 5 2-8-6-4h7Z" fill="currentColor"/>
+      </svg>
+      <h1 tabindex="-1" data-focus>La partie est finie</h1>
+      <p class="trouvees"
+         th:text="${trouvees == 0} ? 'Tu n’as trouvé aucune question du premier coup.'
+                  : |Tu as trouvé ${trouvees} ${trouvees > 1 ? 'questions' : 'question'} du premier coup.|">trouvées</p>
+      <p class="jouees" th:text="|Tu as joué ${jouees} ${jouees > 1 ? 'questions' : 'question'}.|">jouées</p>
+      <th:block th:unless="${bilan.aRevoir().isEmpty()}">
+        <h2>Les réponses à revoir</h2>
+        <ul class="a-revoir">
+          <li th:each="q : ${bilan.aRevoir()}">
+            <p th:text="${q.enonce()}">énoncé</p>
+            <p>La réponse&#160;: <th:block th:replace="~{jeu/reponse :: reponse(${q})}"/></p>
+          </li>
+        </ul>
+      </th:block>
+      <form method="post" th:action="@{/jeux/{id}(id=${bilan.jeu().id()})}">
+        <button type="submit" class="bouton secondaire">Rejouer</button>
+      </form>
+      <a class="bouton secondaire" th:href="@{/jeux}">Les jeux</a>
+    </th:block>
+  </th:block>
+</body>
+</html>

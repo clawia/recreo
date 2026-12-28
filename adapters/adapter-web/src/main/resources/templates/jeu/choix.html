@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Le verdict est le premier bloc sous l'en-tête (E7). jeu.js pose le focus sur data-focus (A8). */-->
+  <th:block th:fragment="question(ecran)"
+            th:with="encours=${ecran.question()}, q=${ecran.question().question()},
+                     etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
+                     indice=${ecran.question().indice().orElse(null)}">
+    <th:block th:with="repondu=${etat != 'A_REPONDRE' or !erreurs.isEmpty()}">
+      <div th:if="${repondu}" id="verdict" role="status" tabindex="-1" data-focus class="verdict"
+           th:classappend="${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')}">
+        <th:block th:if="${etat == 'A_REPONDRE'}">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/>
+          </svg>
+          <p><strong>Ce n'est pas ça. Essaie encore.</strong></p>
+        </th:block>
+        <th:block th:if="${etat == 'TROUVEE'}">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m4 13 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/>
+          </svg>
+          <p><strong>C'est juste&#160;!</strong></p>
+        </th:block>
+        <th:block th:if="${etat == 'REVELEE'}">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 21h6M9 17h6c0-3 3-4 3-8A6 6 0 0 0 6 9c0 4 3 5 3 8Z" fill="none" stroke="currentColor"
+                  stroke-width="2"/>
+          </svg>
+          <p><strong>Voici la réponse.</strong></p>
+          <p>La réponse&#160;: <th:block th:replace="~{jeu/reponse :: reponse(${q})}"/></p>
+        </th:block>
+        <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+        <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
+           th:text="${q.explication().orElse(null)}">explication</p>
+        <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+          <input type="hidden" name="question" th:value="${ecran.numero()}">
+          <button type="submit" class="bouton continuer" data-attente>Continuer</button>
+        </form>
+      </div>
+
+      <div id="enonce" tabindex="-1" th:attr="data-focus=${repondu ? null : 'oui'}">
+        <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
+        <p class="enonce" th:text="${q.enonce()}">énoncé</p>
+      </div>
+    </th:block>
+
+    <form class="propositions" th:attr="hx-post=@{/partie/reponse}">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+      <th:block th:each="p, it : ${q.propositions()}">
+        <th:block th:with="libelle=${q.propositionsEnImages()} ? |Image ${it.count}| : ${p},
+                           essayee=${erreurs.contains(p)},
+                           bonne=${etat != 'A_REPONDRE' and q.juste(p)}">
+          <button type="submit" name="reponse" th:value="${p}" data-attente class="proposition"
+                  th:disabled="${essayee or etat != 'A_REPONDRE'}"
+                  th:classappend="${bonne ? 'bonne' : (essayee ? 'essayee' : '')}"
+                  th:attr="aria-label=${bonne ? libelle + ', la bonne réponse' : (essayee ? libelle + ', déjà essayée' : null)}">
+            <span class="libelle" th:text="${libelle}">proposition</span>
+            <span class="marque" th:if="${essayee}">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/>
+              </svg>
+              Essayé
+            </span>
+            <span class="marque" th:if="${bonne}">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m4 13 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/>
+              </svg>
+              Réponse
+            </span>
+          </button>
+        </th:block>
+      </th:block>
+    </form>
+  </th:block>
+</body>
+</html>

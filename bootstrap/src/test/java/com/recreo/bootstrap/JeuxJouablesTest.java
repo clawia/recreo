@@ -49,7 +49,7 @@ class JeuxJouablesTest {
             for (var reponse : mauvaisesReponses(question)) {
                 assertEquals(Etat.A_REPONDRE, enCours.etat(), ou);
                 enCours = enCours.repondre(reponse);
-                assertEquals(question.indice(), enCours.indice(), ou);
+                assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
             assertEquals(Etat.REVELEE, enCours.etat(), ou);
         }
