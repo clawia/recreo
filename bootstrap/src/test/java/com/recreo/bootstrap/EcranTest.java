@@ -116,7 +116,12 @@ class EcranTest {
                 Arguments.of("cible de", "<input style='width:200px;height:40px'>"),
                 Arguments.of("image absente", "<img src='data:,' alt='x' style='width:60px;height:60px'>"),
                 Arguments.of("superposition", "<p>dessus</p><p style='margin-top:-40px'>dessous</p>"),
-                Arguments.of("texte de 15", "<p style='font-size:15px'>petit</p>"));
+                Arguments.of("texte de 15", "<p style='font-size:15px'>petit</p>"),
+                Arguments.of("texte de 22 px, 24 attendus",
+                        "<div class='jeu'><p class='enonce' style='font-size:22px'>a</p></div>"),
+                Arguments.of("texte de 24 px, 28 attendus",
+                        "<span class='proposition-texte' style='font-size:24px'>loup</span>"),
+                Arguments.of("verdict a ", "<div data-verdict style='margin-top:620px'>bas</div>"));
     }
 
     @ParameterizedTest

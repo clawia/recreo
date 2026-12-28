@@ -29,6 +29,12 @@
         if (taille < 20) {
             defauts.push(`texte de ${taille} px : ${nom(parent)}`);
         }
+        // D3 : 24 px pour la consigne et la question, 28 px pour une proposition courte (A4).
+        const minimum = parent.matches('.jeu .consigne, .jeu .enonce, .jeu .enonce *') ? 24
+            : (parent.matches('.proposition-texte') && texte.textContent.trim().length <= 20 ? 28 : 20);
+        if (taille >= 20 && taille < minimum) {
+            defauts.push(`texte de ${taille} px, ${minimum} attendus : ${nom(parent)}`);
+        }
         const bloc = parent.closest('button, a, p, li, td, th, summary, h1, h2, div, body');
         const cadre = bloc.getBoundingClientRect();
         // La zone des glyphes d'Andika dépasse l'interligne : on mesure la hauteur de ligne.
@@ -55,6 +61,13 @@
                     defauts.push(`mot coupe : ${mot[0]}`);
                 }
             }
+        }
+    }
+    // E7 : après une réponse, le verdict entier, indice compris, se voit sans défiler.
+    for (const verdict of document.querySelectorAll('[data-verdict]')) {
+        const bas = verdict.getBoundingClientRect().bottom + window.scrollY;
+        if (bas > window.innerHeight + 1) {
+            defauts.push(`verdict a ${Math.round(bas)} px pour ${window.innerHeight}`);
         }
     }
     for (const e of document.body.querySelectorAll('*')) {

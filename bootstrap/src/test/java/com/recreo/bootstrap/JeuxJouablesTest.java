@@ -17,6 +17,7 @@ import com.recreo.domain.mechanic.QuestionEnCours.Etat;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
@@ -98,6 +99,14 @@ class JeuxJouablesTest {
                 }
             }
         }
+    }
+
+    /** M1d et M8a : ni le titre ni la consigne ne nomment la machine ou une aventure. */
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void aucunTitreNeNommeLaMachineNiUneAventure(Jeu jeu) {
+        var lu = (jeu.titre() + " " + jeu.consigne()).toLowerCase(Locale.FRENCH);
+        assertFalse(lu.matches("(?s).*(bandit|manchot|jackpot|aventure).*"), jeu.id() + " : " + lu);
     }
 
     @ParameterizedTest
