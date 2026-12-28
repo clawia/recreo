@@ -23,3 +23,7 @@ items:
     distracteurs: ["au marché", "à la plage"]
     indice: "Elle va à l'école."
     texteSupport: "Léa prend son cartable et part à l'école."
+  - enonce: "___, il pleut ce matin sur la grande place du village."
+    bonneReponse: "parce que le ciel est couvert de gros nuages gris"
+    distracteurs: ["parce que les oiseaux chantent très fort", "Auvergne-Rhône-Alpes"]
+    indice: "Regarde le ciel."

@@ -14,16 +14,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.server.ResponseStatusException;
 
-/**
- * Les écrans d'une partie. Les envois de htmx ({@code /partie/reponse}, {@code /partie/suite}) reçoivent le
- * seul fragment {@code #jeu}.
- */
+/** Les écrans d'une partie. htmx ne garde que {@code #ecran} des pages qu'il reçoit (commun/page). */
 @Controller
 class JeuController {
 
     private static final String SESSION = "partie";
     private static final String PAGE = "jeu/page";
-    private static final String FRAGMENT = "jeu/page :: jeu";
 
     private final Catalogue catalogue;
     private final Parties parties;
@@ -62,7 +58,7 @@ class JeuController {
             enSession.repondre(question, essais, reponse);
         }
         afficher(enSession, modele);
-        return FRAGMENT;
+        return PAGE;
     }
 
     @PostMapping("/partie/suite")
@@ -72,7 +68,7 @@ class JeuController {
             enSession.continuer(question);
         }
         afficher(enSession, modele);
-        return FRAGMENT;
+        return PAGE;
     }
 
     @GetMapping("/partie/quitter")

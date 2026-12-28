@@ -30,3 +30,5 @@ items:
     bonneReponse: "oeuvre-fictive-1"
     distracteurs: ["oeuvre-fictive-2", "oeuvre-fictive-3"]
     indice: "Cherche les vagues."
+    illustration: oeuvre-fictive-4
+    illustrationTexteAlternatif: "Un tableau."

@@ -1,77 +1,70 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
-  <!--/* Le verdict est le premier bloc sous l'en-tête (E7). jeu.js pose le focus sur data-focus (A8). */-->
-  <th:block th:fragment="question(ecran)"
-            th:with="encours=${ecran.question()}, q=${ecran.question().question()},
-                     etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
-                     indice=${ecran.question().indice().orElse(null)}">
-    <th:block th:with="repondu=${etat != 'A_REPONDRE' or !erreurs.isEmpty()}">
-      <div th:if="${repondu}" id="verdict" role="status" tabindex="-1" data-focus class="verdict"
-           th:classappend="${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')}">
-        <th:block th:if="${etat == 'A_REPONDRE'}">
-          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/>
-          </svg>
-          <p><strong>Ce n'est pas ça. Essaie encore.</strong></p>
-        </th:block>
-        <th:block th:if="${etat == 'TROUVEE'}">
-          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="m4 13 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/>
-          </svg>
-          <p><strong>C'est juste&#160;!</strong></p>
-        </th:block>
-        <th:block th:if="${etat == 'REVELEE'}">
-          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M9 21h6M9 17h6c0-3 3-4 3-8A6 6 0 0 0 6 9c0 4 3 5 3 8Z" fill="none" stroke="currentColor"
-                  stroke-width="2"/>
-          </svg>
-          <p><strong>Voici la réponse.</strong></p>
-          <p>La réponse&#160;: <th:block th:replace="~{jeu/reponse :: reponse(${q})}"/></p>
-        </th:block>
-        <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
-        <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
-           th:text="${q.explication().orElse(null)}">explication</p>
-        <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
-          <input type="hidden" name="question" th:value="${ecran.numero()}">
-          <button type="submit" class="bouton continuer" data-attente>Continuer</button>
-        </form>
-      </div>
+  <!--/* Le verdict est le premier bloc sous l'en-tête (E7). recreo.js y pose le focus (A8). */-->
+  <div th:fragment="question(ecran)" class="jeu"
+       th:with="encours=${ecran.question()}, q=${ecran.question().question()},
+                etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
+                indice=${ecran.question().indice().orElse(null)},
+                disposition=${ecran.disposition().name()}, images=${ecran.question().question().propositionsEnImages()}">
+    <div class="jeu-question">
+      <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
+                th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
+                         phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|)">
+        <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+          <div class="details">
+            <p th:if="${etat == 'REVELEE'}">La réponse&#160;: <th:block th:replace="~{jeu/reponse :: reponse(${q})}"/></p>
+            <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+            <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
+               th:text="${q.explication().orElse(null)}">explication</p>
+            <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+              <input type="hidden" name="question" th:value="${ecran.numero()}">
+              <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+            </form>
+          </div>
+        </div>
+      </th:block>
 
-      <div id="enonce" tabindex="-1" th:attr="data-focus=${repondu ? null : 'oui'}">
+      <th:block th:if="${ecran.jeu().consigneAdulte().isPresent() or q.texteAVoixHaute().isPresent()}">
+        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, false)}"></div>
+      </th:block>
+      <p class="support" th:if="${q.texteSupport().isPresent()}" th:text="${q.texteSupport().orElse(null)}"></p>
+      <th:block th:if="${q.tableau().isPresent()}">
+        <table th:replace="~{jeu/supports :: tableau(${q.tableau().get()})}"></table>
+      </th:block>
+      <th:block th:if="${q.illustration().isPresent()}">
+        <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">
+      </th:block>
+
+      <div class="enonce-carte" tabindex="-1" data-enonce>
         <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
-        <p class="enonce" th:text="${q.enonce()}">énoncé</p>
+        <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 ? 'enonce--court' : ''}"><th:block th:replace="~{jeu/supports :: enonce(${encours.segments()})}"/></p>
       </div>
-    </th:block>
+    </div>
 
-    <form class="propositions" th:attr="hx-post=@{/partie/reponse}">
+    <form class="jeu-reponses" th:attr="hx-post=@{/partie/reponse}">
       <input type="hidden" name="question" th:value="${ecran.numero()}">
       <input type="hidden" name="essais" th:value="${erreurs.size()}">
-      <th:block th:each="p, it : ${q.propositions()}">
-        <th:block th:with="libelle=${q.propositionsEnImages()} ? |Image ${it.count}| : ${p},
-                           essayee=${erreurs.contains(p)},
-                           bonne=${etat != 'A_REPONDRE' and q.juste(p)}">
-          <button type="submit" name="reponse" th:value="${p}" data-attente class="proposition"
-                  th:disabled="${essayee or etat != 'A_REPONDRE'}"
-                  th:classappend="${bonne ? 'bonne' : (essayee ? 'essayee' : '')}"
-                  th:attr="aria-label=${bonne ? libelle + ', la bonne réponse' : (essayee ? libelle + ', déjà essayée' : null)}">
-            <span class="libelle" th:text="${libelle}">proposition</span>
-            <span class="marque" th:if="${essayee}">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3"/>
-              </svg>
-              Essayé
-            </span>
-            <span class="marque" th:if="${bonne}">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="m4 13 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/>
-              </svg>
-              Réponse
-            </span>
-          </button>
+      <div th:class="${images ? 'choix oeuvres' : (disposition == 'CARTE' ? 'choix' : 'rouleaux')}"
+           th:classappend="${images or disposition == 'CARTE' ? '' : ((disposition == 'ROULEAUX_EN_LIGNE' ? 'rouleaux--ligne' : '') + (encours.neuve() ? ' rouleaux--arrivee' : ''))}">
+        <th:block th:each="p, it : ${q.propositions()}">
+          <th:block th:with="pEtat=${etat != 'A_REPONDRE' and q.juste(p) ? 'juste' : (erreurs.contains(p) ? 'essayee' : (etat != 'A_REPONDRE' ? 'fermee' : 'ouverte'))}">
+            <th:block th:unless="${images}">
+              <button th:replace="~{commun/blocs :: proposition(${p}, ${pEtat})}"></button>
+            </th:block>
+            <!--/* Une œuvre proposée se désigne par son rang, jamais par son identifiant, qui la nomme. */-->
+            <button th:if="${images}" type="submit" name="reponse" th:value="${p}" data-garde
+                    th:class="|proposition proposition--${pEtat}|" th:disabled="${pEtat != 'ouverte'}"
+                    th:attr="aria-label=${pEtat == 'essayee'} ? |Image ${it.count}, déjà essayée| : (${pEtat == 'juste'} ? |Image ${it.count}, la bonne réponse| : |Image ${it.count}|)">
+              <img th:replace="~{jeu/supports :: image(${p}, '', null)}">
+              <span th:text="${it.count}"></span>
+              <span th:if="${pEtat == 'essayee'}" class="marque"><svg th:replace="~{commun/icones :: icone('faux')}"></svg>Essayé</span>
+              <span th:if="${pEtat == 'juste'}" class="marque"><svg th:replace="~{commun/icones :: icone('juste')}"></svg>Réponse</span>
+            </button>
+          </th:block>
         </th:block>
-      </th:block>
+      </div>
     </form>
-  </th:block>
+  </div>
 </body>
 </html>
