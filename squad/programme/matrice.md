@@ -301,10 +301,10 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 |---|---|---|---|---|
 | EMC-CM1-01 | Identifier et nommer l'émotion d'une personne dans une situation donnée, et distinguer ce que l'on ressent de ce que l'on fait. | validé sous réserve | cm1-emc-emotion-ressentir-agir | non couverte |
 | EMC-CM1-02 | Reconnaître ce qui porte atteinte à la personne d'autrui (moquerie, insulte, mise à l'écart, harcèlement) et savoir à qui s'adresser. | validé | cm1-emc-atteinte-autrui | non couverte |
-| EMC-CM1-03 | Identifier ce qu'interdit le respect d'autrui dans ses différences (apparence, origine, convictions, situation de handicap). | validé sous réserve | cm1-emc-respect-differences | non couverte |
+| EMC-CM1-03 | Identifier ce qu'interdit le respect d'autrui dans ses différences (apparence, origine, convictions, situation de handicap). | validé | cm1-emc-respect-differences | non couverte |
 | EMC-CM1-04 | Connaître les règles de la vie collective à l'école et dire à quoi elles servent. | validé | cm1-emc-regles-vie-collective | non couverte |
 | EMC-CM1-05 | Reconnaître les symboles de la République française et dire ce qu'ils représentent (drapeau, devise, Marianne, hymne, fête nationale). | validé sous réserve | cm1-emc-symboles | non couverte |
-| EMC-CM1-06 | Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations. | validé sous réserve | cm1-emc-principes-republique | non couverte |
+| EMC-CM1-06 | Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations. | validé | cm1-emc-principes-republique | non couverte |
 | EMC-CM1-07 | Distinguer un droit d'un devoir, et connaître quelques droits et devoirs de l'élève et de l'enfant. | validé sous réserve | cm1-emc-droit-devoir | non couverte |
 | EMC-CM1-08 | Distinguer une règle d'une loi, et identifier ce que la loi autorise, interdit et protège. | validé | cm1-emc-regle-loi | non couverte |
 | EMC-CM1-09 | Identifier le rôle de quelques institutions proches (mairie, conseil municipal, école) et à qui s'adresser selon la situation. | validé sous réserve | cm1-emc-institutions | non couverte |

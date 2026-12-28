@@ -5,6 +5,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 
 - **Verdict** : dernier verdict écrit de `nadia-prof` sur le paquet. Des réserves levées sans nouveau
   statut global laissent « validé sous réserve ». Sans verdict trouvé : « non validé ».
+  `P0101` porte deux verdicts rendus par `nadia-prof` sur `round-three`.
 - **Preuve** : `fichier:ligne` sous `squad/conformite/` de `round-two`
   (`git show round-two:squad/conformite/<fichier>`).
 - L'en-tête « Statut global » de plusieurs fiches contredit la ligne citée : voir `P0101` et `P0102`.
@@ -99,10 +100,10 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cm1-emc-emotion-ressentir-agir | EMC-CM1-01 | validé sous réserve | FICHE-bandit-manchot-emotion-ressentir-agir-cm1.md:19 | oui |
 | cm1-emc-fait-opinion | EMC-CM1-11 | validé sous réserve | FICHE-bandit-manchot-fait-opinion-cm1.md:410 | oui |
 | cm1-emc-institutions | EMC-CM1-09 | validé sous réserve | FICHE-bandit-manchot-institutions-cm1.md:20 | oui |
-| cm1-emc-principes-republique | EMC-CM1-06 | validé sous réserve | FICHE-bandit-manchot-principes-republique-cm1.md:14 | oui |
+| cm1-emc-principes-republique | EMC-CM1-06 | validé | P0101 | oui |
 | cm1-emc-regle-loi | EMC-CM1-08 | validé | FICHE-bandit-manchot-regle-loi-cm1.md:10 | oui |
 | cm1-emc-regles-vie-collective | EMC-CM1-04 | validé | FICHE-bandit-manchot-regles-vie-collective-cm1.md:10 | oui |
-| cm1-emc-respect-differences | EMC-CM1-03 | validé sous réserve | FICHE-bandit-manchot-respect-differences-cm1.md:15 | oui |
+| cm1-emc-respect-differences | EMC-CM1-03 | validé | P0101 | oui |
 | cm1-emc-symboles | EMC-CM1-05 | validé sous réserve | FICHE-bandit-manchot-symboles-cm1.md:10 | oui |
 | cm1-emc-vote-election | EMC-CM1-10 | validé | FICHE-bandit-manchot-vote-election-cm1.md:21 | oui |
 | cm1-eps-effets-activite | EPS-CM1-10 | validé sous réserve | FICHE-bandit-manchot-effets-activite-eps-cm1.md:88 | oui |

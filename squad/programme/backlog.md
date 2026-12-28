@@ -66,7 +66,7 @@ En tant qu'élève, je veux retrouver les exercices déjà validés.
 - Les 113 paquets à choix validés sont importés, aucun paquet « non validé ».
 - Une comparaison automatique avec `69d13a14` ne trouve aucune différence sur les champs de R1.
 - Les validateurs sont génériques : aucune classe de test par paquet.
-- R5 et R6 sont tenus avec la liste de réserves de `camille-po`. R8 pour toute réserve corrigée.
+- R5 et R6 sont tenus avec la liste de réserves [`reserves.md`](reserves.md). R8 pour toute réserve corrigée.
 
 ### S1-5 - Contrôle d'écran de tous les items
 

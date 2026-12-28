@@ -1,6 +1,6 @@
 # P0101 - L'en-tête « Statut global » de fiches round-two contredit le dernier verdict
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, le 2026-12-27, sprint s00
 - Propriétaire : `camille-po`
 
@@ -48,7 +48,5 @@ Le verdict porte sur le texte ; l'écran suit R12. La mention de couverture des 
 comportement, aucun engagement et aucune participation à une décision collective ne sont servis par ce
 produit. »
 
-Reste à faire par `camille-po` avant S1-4 :
-
-- passer ces deux paquets et leurs lignes à « validé » dans `paquets.md` et `matrice.md` ;
-- relire les réserves des autres paquets « validé sous réserve », pour la liste de R5.
+Les deux paquets et leurs lignes sont « validé » dans `paquets.md` et `matrice.md`. Les réserves des autres
+paquets « validé sous réserve » sont dans `squad/programme/reserves.md`.
