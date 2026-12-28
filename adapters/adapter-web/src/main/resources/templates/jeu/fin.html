@@ -16,7 +16,7 @@
           <th:block th:if="${!images and q.illustration().isPresent()}">
             <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">
           </th:block>
-          <p class="enonce"><th:block th:replace="~{jeu/supports :: enonce(${q.segmentsSansReponse()})}"/></p>
+          <p class="enonce"><th:block th:replace="~{jeu/supports :: enonce(${q.segmentsARevoir()})}"/></p>
           <th:block th:if="${q.texteAVoixHaute().isPresent()}">
             <div th:replace="~{commun/blocs :: adulte(null, ${q.texteAVoixHaute().get()}, false)}"></div>
           </th:block>

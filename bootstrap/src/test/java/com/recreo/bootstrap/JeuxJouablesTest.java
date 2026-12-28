@@ -10,6 +10,7 @@ import com.recreo.domain.content.Niveau;
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
 import java.util.ArrayList;
@@ -93,7 +94,7 @@ class JeuxJouablesTest {
     void chaqueImageDUnJeuServiEstLivree() {
         var absentes = new CatalogueYaml("").jeux().stream()
                 .flatMap(jeu -> jeu.paquet().source().toutes(new Random(1)).stream())
-                .flatMap(question -> images((QuestionAChoix) question))
+                .flatMap(question -> question instanceof QuestionAChoix choix ? images(choix) : Stream.of())
                 .distinct()
                 .map(id -> id.startsWith("oeuvre-") ? "/static/oeuvres/" + id + ".jpg"
                         : "/static/illustrations/" + id + ".svg")
@@ -134,6 +135,8 @@ class JeuxJouablesTest {
             case QuestionAChoix choix -> choix.propositions().stream()
                     .filter(proposition -> !choix.juste(proposition))
                     .limit(choix.erreursAvantRevelation()).toList();
+            // M9k : 20 lettres larges, le pire cas du contrôle d'écran.
+            case QuestionASaisir saisie -> Stream.of("m", "w", "o").map(lettre -> lettre.repeat(20)).toList();
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
     }

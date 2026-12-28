@@ -57,6 +57,10 @@ final class Champs {
         return enTextes(lire(cle, Object.class), ou + "." + cle);
     }
 
+    List<String> textesOuVide(String cle) {
+        return lire(cle, List.class).isEmpty() ? List.of() : textes(cle);
+    }
+
     List<List<String>> lignes(String cle) {
         var lignes = new ArrayList<List<String>>();
         for (Object ligne : lire(cle, List.class)) {

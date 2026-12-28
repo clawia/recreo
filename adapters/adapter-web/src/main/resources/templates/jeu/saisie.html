@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* A1 : verdict, adulte, énoncé, réponses refusées, champ. La page n'active jamais le champ. */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--saisie"
+       th:with="encours=${ecran.question()}, q=${ecran.question().question()},
+                etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
+                indice=${ecran.question().indice().orElse(null)},
+                envoi=${ecran.reponseSansEffet().orElse(null)}">
+    <div class="jeu-question">
+      <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty() or envoi != null}"
+                th:with="ignoree=${etat == 'A_REPONDRE' and envoi != null},
+                         type=${ignoree ? 'info' : (etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux'))},
+                         phrase=${ignoree} ? (${q.vide(envoi ?: '')} ? |Écris ta réponse, puis appuie sur Valider.| : |Tu as déjà essayé cette réponse. Change-la.|)
+                                : (${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|))">
+        <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+          <div class="details">
+            <p class="mot" th:if="${etat == 'TROUVEE'}" th:text="${q.bonneReponse()}">la forme de référence</p>
+            <th:block th:if="${etat == 'REVELEE'}">
+              <p>Ta réponse&#160;: <span class="tapee" data-coupure-permise th:text="${erreurs.get(erreurs.size() - 1)}">la dernière</span></p>
+              <p>La bonne réponse&#160;: <span class="reponse" th:text="${q.bonneReponse()}">la réponse</span></p>
+            </th:block>
+            <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+            <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
+               th:text="${q.explication().orElse(null)}">explication</p>
+            <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+              <input type="hidden" name="question" th:value="${ecran.numero()}">
+              <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+            </form>
+          </div>
+        </div>
+      </th:block>
+
+      <th:block th:if="${ecran.jeu().consigneAdulte().isPresent() or q.texteAVoixHaute().isPresent()}">
+        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, true)}"></div>
+      </th:block>
+
+      <div class="enonce-carte" tabindex="-1" data-enonce>
+        <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
+        <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 ? 'enonce--court' : ''}"><th:block th:replace="~{jeu/supports :: enonce(${encours.segments()})}"/></p>
+      </div>
+    </div>
+
+    <form class="jeu-reponses" th:if="${etat == 'A_REPONDRE'}" th:attr="hx-post=@{/partie/reponse}">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+      <ul class="refus" th:unless="${erreurs.isEmpty()}">
+        <li th:each="refusee : ${erreurs}"><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise th:text="${refusee}">refusée</s></li>
+      </ul>
+      <input class="champ" type="text" name="reponse" aria-label="Ta réponse" data-saisie
+             autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+             th:attr="inputmode=${ecran.clavierNumerique()} ? 'numeric' : null"
+             th:value="${envoi != null and !q.vide(envoi)} ? ${envoi} : (${erreurs.isEmpty()} ? '' : ${erreurs.get(erreurs.size() - 1)})">
+      <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Valider</button>
+    </form>
+  </div>
+</body>
+</html>

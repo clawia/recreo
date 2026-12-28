@@ -210,7 +210,8 @@ summary { list-style: none; cursor: pointer; }
 .jeu--saisie { max-width: 480px; width: 100%; margin: 0 auto; padding-bottom: 50vh; }
 .refus { display: flex; flex-wrap: wrap; gap: 8px; }
 .refus li { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 28px; }
-.refus s { min-width: 0; overflow-wrap: anywhere; }
+.refus s { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tapee { overflow-wrap: anywhere; white-space: pre-wrap; }
 .champ {
     width: 100%;
     min-height: 56px;
@@ -219,6 +220,7 @@ summary { list-style: none; cursor: pointer; }
     border-radius: 14px;
     background: var(--carte);
     font-size: 28px;
+    line-height: normal; /* la zone des glyphes d'Andika dépasse 1,35 (P0301) */
 }
 
 /* ---- Désignation : contour identique pour toutes les zones ---- */

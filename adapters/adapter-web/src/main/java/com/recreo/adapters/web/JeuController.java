@@ -54,10 +54,12 @@ class JeuController {
     String repondre(@SessionAttribute(name = SESSION, required = false) PartieEnSession enSession,
             @RequestParam("partie") String id, @RequestParam int question, @RequestParam int essais,
             @RequestParam String reponse, Model modele) {
-        if (enSession != null && enSession.id().equals(id)) {
-            enSession.repondre(question, essais, reponse);
-        }
+        boolean sansEffet = enSession != null && enSession.id().equals(id)
+                && enSession.repondre(question, essais, reponse);
         afficher(enSession, modele);
+        if (sansEffet) {
+            modele.addAttribute("ecran", Parties.ecran(enSession.partie()).sansEffet(reponse));
+        }
         return PAGE;
     }
 

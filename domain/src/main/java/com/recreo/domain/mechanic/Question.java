@@ -48,6 +48,28 @@ public interface Question {
         return segments(Optional.empty());
     }
 
+    /** L'énoncé à relire à la fin, avec la réponse quand la mécanique la demande. */
+    default List<Segment> segmentsARevoir() {
+        return segmentsSansReponse();
+    }
+
+    /** Les supports d'un item, vides pour une mécanique qui n'en a pas : l'écran de fin les demande à toutes. */
+    default boolean propositionsEnImages() {
+        return false;
+    }
+
+    default Optional<String> texteSupport() {
+        return Optional.empty();
+    }
+
+    default Optional<Illustration> illustration() {
+        return Optional.empty();
+    }
+
+    default Optional<Tableau> tableau() {
+        return Optional.empty();
+    }
+
     /** Faux pour une réponse qui ne coûte rien (V7) : ce n'en est pas une, ou elle est déjà dans {@code erreurs}. */
     boolean recevable(String reponse, List<String> erreurs);
 

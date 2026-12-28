@@ -24,10 +24,14 @@ final class PartieEnSession {
         return partie;
     }
 
-    synchronized void repondre(int question, int essais, String reponse) {
-        if (partie.numero() == question && partie.question().erreurs().size() == essais) {
-            partie = partie.repondre(reponse);
+    /** Vrai quand l'envoi vient de l'écran en cours et n'a rien changé. */
+    synchronized boolean repondre(int question, int essais, String reponse) {
+        if (partie.numero() != question || partie.question().erreurs().size() != essais) {
+            return false;
         }
+        var avant = partie;
+        partie = partie.repondre(reponse);
+        return partie == avant;
     }
 
     synchronized void continuer(int question) {
