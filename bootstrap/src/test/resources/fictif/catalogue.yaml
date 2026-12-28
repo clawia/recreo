@@ -1,0 +1,21 @@
+schema: 1
+jeux:
+  - id: fictif-cp
+    titre: "Jeu fictif de CP"
+    consigne: "Quel est le bon mot ?"
+    consigneAdulte: "Lisez le mot à voix haute."
+    mecanique: choix
+    paquet: cp-fictif
+    nombreDeManches: 2
+  - id: fictif-additions
+    titre: "Additions fictives"
+    consigne: "Combien ça fait ?"
+    mecanique: choix
+    paquet: cp-additions-fictives
+    nombreDeManches: 10
+  - id: fictif-cm1
+    titre: "Jeu fictif de CM1"
+    consigne: "Lis le document et réponds."
+    mecanique: choix
+    paquet: cm1-fictif
+    nombreDeManches: 10

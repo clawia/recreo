@@ -1,0 +1,103 @@
+package com.recreo.adapters.content;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+
+/** Une correspondance YAML lue sans tolérance : clé inconnue, valeur absente ou mauvais type arrêtent tout. */
+final class Champs {
+
+    private final Map<?, ?> valeurs;
+    private final String ou;
+
+    Champs(Object brut, String ou) {
+        if (!(brut instanceof Map<?, ?> correspondance)) {
+            throw new IllegalArgumentException(ou + " : une correspondance clé-valeur est attendue");
+        }
+        this.valeurs = correspondance;
+        this.ou = ou;
+    }
+
+    Champs seulement(Set<String> connues) {
+        for (Object cle : valeurs.keySet()) {
+            if (!(cle instanceof String nom) || !connues.contains(nom)) {
+                throw new IllegalArgumentException(ou + " : clé inconnue '" + cle + "'");
+            }
+        }
+        return this;
+    }
+
+    boolean contient(String cle) {
+        return valeurs.containsKey(cle);
+    }
+
+    String texte(String cle) {
+        return enTexte(lire(cle, Object.class), ou + "." + cle);
+    }
+
+    Optional<String> texteFacultatif(String cle) {
+        return contient(cle) ? Optional.of(texte(cle)) : Optional.empty();
+    }
+
+    int entier(String cle) {
+        return lire(cle, Integer.class);
+    }
+
+    boolean vraiSiPresent(String cle) {
+        return contient(cle) && lire(cle, Boolean.class);
+    }
+
+    Champs champs(String cle) {
+        return new Champs(lire(cle, Object.class), ou + "." + cle);
+    }
+
+    List<String> textes(String cle) {
+        return enTextes(lire(cle, Object.class), ou + "." + cle);
+    }
+
+    List<List<String>> lignes(String cle) {
+        var lignes = new ArrayList<List<String>>();
+        for (Object ligne : lire(cle, List.class)) {
+            lignes.add(enTextes(ligne, ou + "." + cle));
+        }
+        return lignes;
+    }
+
+    /** Une liste de correspondances, vide acceptée. */
+    List<Champs> liste(String cle) {
+        var elements = new ArrayList<Champs>();
+        for (Object element : lire(cle, List.class)) {
+            elements.add(new Champs(element, ou + "." + cle + "[" + elements.size() + "]"));
+        }
+        return elements;
+    }
+
+    IllegalArgumentException erreur(String message, Exception cause) {
+        return new IllegalArgumentException(ou + " : " + message, cause);
+    }
+
+    private <T> T lire(String cle, Class<T> type) {
+        Object valeur = valeurs.get(cle);
+        if (!type.isInstance(valeur)) {
+            throw new IllegalArgumentException(ou + " : '" + cle + "' est absent ou n'a pas le bon type");
+        }
+        return type.cast(valeur);
+    }
+
+    /** Un nombre ou un booléen sans guillemets est refusé : YAML lit 010 comme 8 et non comme "010". */
+    private static String enTexte(Object brut, String ou) {
+        if (!(brut instanceof String texte) || texte.isBlank()) {
+            throw new IllegalArgumentException(ou + " : un texte non vide est attendu, entre guillemets");
+        }
+        return texte;
+    }
+
+    private static List<String> enTextes(Object brut, String ou) {
+        if (!(brut instanceof List<?> liste) || liste.isEmpty()) {
+            throw new IllegalArgumentException(ou + " : une liste non vide est attendue");
+        }
+        return liste.stream().map(element -> enTexte(element, ou)).toList();
+    }
+}
