@@ -29,7 +29,7 @@ Vingt lignes atteignables. « Paquet sans verdict » : le YAML existe, hors cata
 | LVE-CM1-06 | paquet sans verdict |
 | HG-CM1-09 | paquet sans verdict |
 | HG-CM1-10 | paquet sans verdict |
-| ART-CM1-07 | aucun paquet, image d'oeuvre requise |
+| ART-CM1-07 | aucun paquet, image d'œuvre requise |
 | ART-CM1-08 | paquet sans verdict |
 | HDA-CM1-01 | paquet sans verdict |
 | HDA-CM1-02 | paquet sans verdict |

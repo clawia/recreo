@@ -86,7 +86,7 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cp-emc-regles-de-vie | REG-R4 | Item 7 : la bonne réponse est la seule polie | |
 | cp-emc-regles-de-vie | REG-R5 | Amorce « pour montrer qu'on » propre à trois distracteurs | |
 | cp-eps-corps-effort | EFF-R1 | Deux propositions hors vocabulaire CP (« somnolent ») | |
-| cp-eps-corps-effort | EFF-R2 | Item 2 : « il s'arrête un instant » (le coeur) fait peur | |
+| cp-eps-corps-effort | EFF-R2 | Item 2 : « il s'arrête un instant » (le cœur) fait peur | |
 | cp-eps-corps-effort | EFF-R3 | Item 6 : la rougeur n'est pas visible sur toutes les peaux | |
 | cp-eps-corps-effort | EFF-R4 | Item 17 compté sur la mauvaise ligne | |
 | cp-eps-corps-effort | EFF-R5 | Deux indices ne disent pas quand la proposition choisie serait vraie | |

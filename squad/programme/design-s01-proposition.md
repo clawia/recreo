@@ -1,7 +1,8 @@
 # Proposition de design du sprint 1 (S1-1 à S1-3, S1-6, S1-7)
 
 - **Auteur** : `ines-design`, 2026-12-28
-- **Statut** : à accepter ou refuser par `nadia-prof`, avant le code
+- **Statut** : acceptée avec huit arbitrages, qui remplacent le texte ci-dessous :
+  [`design-s01.md`](../conformite/design-s01.md)
 - **Départ** : `main:adapters/adapter-web/src/main/resources/static/css/app.css` et ses gabarits
 - **Critères** : `squad/conformite/criteres-prealables.md` (V, E, D, M1, M8, M9, M10) et `ADR-0002`
 - **Non vérifié** : aucune maquette n'est rendue. Les hauteurs sont calculées à la main. Seules les largeurs

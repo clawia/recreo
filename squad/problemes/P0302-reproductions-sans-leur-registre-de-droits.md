@@ -1,4 +1,4 @@
-# P0302 - Les reproductions d'oeuvres sont servies sans leur registre de droits
+# P0302 - Les reproductions d'œuvres sont servies sans leur registre de droits
 
 - Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-28, sprint s01
