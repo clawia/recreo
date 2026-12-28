@@ -3,21 +3,37 @@ package com.recreo.bootstrap;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.Question;
+import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.lang.ArchCondition;
 import com.tngtech.archunit.lang.ArchRule;
-import java.util.EnumSet;
-import java.util.Set;
+import com.tngtech.archunit.lang.ConditionEvents;
+import com.tngtech.archunit.lang.SimpleConditionEvent;
+import java.util.Arrays;
 import java.util.function.Function;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /** Règles d'ADR-0001, appliquées à {@code com.recreo} et prouvées sur les classes fautives de {@code fautif}. */
 class ArchitectureTest {
+
+    /** Une mécanique porte sa famille (DEC-0002) : une question sans mécanique n'en a pas. */
+    static final ArchCondition<JavaClass> ETRE_JOUEE_PAR_UNE_MECANIQUE =
+            new ArchCondition<>("être jouée par une mécanique") {
+                @Override
+                public void check(JavaClass classe, ConditionEvents evenements) {
+                    boolean jouee = Arrays.stream(Mecanique.values())
+                            .anyMatch(mecanique -> classe.isEquivalentTo(mecanique.question()));
+                    evenements.add(new SimpleConditionEvent(classe, jouee,
+                            classe.getName() + (jouee ? " est" : " n'est pas") + " dans Mecanique"));
+                }
+            };
 
     enum Regle {
         TOUTE_CLASSE_EST_DANS_UNE_COUCHE("ClasseSansCouche", r -> classes()
@@ -46,7 +62,11 @@ class ArchitectureTest {
 
         MECANIQUE_IGNORE_LE_CONTENU("MecaniqueQuiVoitUnContenu", r -> noClasses()
                 .that().resideInAPackage(r + ".domain.mechanic..")
-                .should().dependOnClassesThat().resideInAPackage(r + ".domain.content.."));
+                .should().dependOnClassesThat().resideInAPackage(r + ".domain.content..")),
+
+        TOUTE_QUESTION_A_UNE_FAMILLE("QuestionSansFamille", r -> classes()
+                .that().resideInAPackage(r + "..").and().implement(Question.class)
+                .should(ETRE_JOUEE_PAR_UNE_MECANIQUE));
 
         final String classeFautive;
         final Function<String, ArchRule> pourRacine;
@@ -57,13 +77,6 @@ class ArchitectureTest {
         }
     }
 
-    /** Règles qui ne gardent encore aucune classe. Le test échoue dès qu'une classe arrive : retirer alors la règle d'ici. */
-    static final Set<Regle> SANS_CLASSE_A_GARDER = EnumSet.of(
-            Regle.DOMAIN_NE_CONNAIT_QUE_JAVA,
-            Regle.APPLICATION_NE_CONNAIT_QUE_DOMAIN,
-            Regle.SPRING_SEULEMENT_DANS_ADAPTERS_ET_BOOTSTRAP,
-            Regle.MECANIQUE_IGNORE_LE_CONTENU);
-
     static final JavaClasses RECREO = new ClassFileImporter()
             .withImportOption(new ImportOption.DoNotIncludeTests())
             .importPackages("com.recreo");
@@ -73,14 +86,7 @@ class ArchitectureTest {
     @ParameterizedTest
     @EnumSource
     void recreoRespecteLaRegle(Regle regle) {
-        ArchRule surRecreo = regle.pourRacine.apply("com.recreo");
-        if (SANS_CLASSE_A_GARDER.contains(regle)) {
-            var erreur = assertThrows(AssertionError.class, () -> surRecreo.check(RECREO),
-                    regle + " garde maintenant des classes : la retirer de SANS_CLASSE_A_GARDER");
-            assertTrue(erreur.getMessage().contains("failed to check any classes"), erreur::getMessage);
-        } else {
-            surRecreo.check(RECREO);
-        }
+        regle.pourRacine.apply("com.recreo").check(RECREO);
     }
 
     @ParameterizedTest

@@ -1,0 +1,25 @@
+schema: 1
+id: cm1-fictif
+type: question
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Un domaine"
+  competence: "Une compétence"
+lignesDeReferentiel: ["XXX-CM1-01", "XXX-CM1-02"]
+indicesNommentLaReponse: true
+items:
+  - enonce: "Que mange la vache ?"
+    bonneReponse: "de l'herbe"
+    distracteurs: ["de la viande", "du poisson", "des insectes"]
+    indice: "Elle mange de l'herbe."
+    tableauSupport:
+      enTete: ["Animal", "Régime"]
+      lignes:
+        - ["vache", "herbivore"]
+        - ["loup", "carnivore"]
+  - enonce: "Où va Léa ?"
+    bonneReponse: "à l'école"
+    distracteurs: ["au marché", "à la plage"]
+    indice: "Elle va à l'école."
+    texteSupport: "Léa prend son cartable et part à l'école."

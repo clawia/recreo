@@ -1,0 +1,98 @@
+package com.recreo.bootstrap;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+import com.recreo.adapters.content.CatalogueYaml;
+import com.recreo.domain.content.Jeu;
+import com.recreo.domain.content.Niveau;
+import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionEnCours;
+import com.recreo.domain.mechanic.QuestionEnCours.Etat;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+/** Joue tous les jeux servis, et des jeux fictifs qui emploient chaque clé affichée du schéma. */
+class JeuxJouablesTest {
+
+    static final List<Jeu> FICTIFS = new CatalogueYaml("/fictif").jeux();
+
+    static Stream<Jeu> jeux() {
+        return Stream.concat(FICTIFS.stream(), new CatalogueYaml("").jeux().stream());
+    }
+
+    @Test
+    void lesJeuxFictifsCouvrentLesDeuxNiveaux() {
+        assertEquals(EnumSet.allOf(Niveau.class), FICTIFS.stream()
+                .map(jeu -> jeu.paquet().descripteur().niveau()).collect(Collectors.toSet()));
+    }
+
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void chaqueQuestionSeJoueJusquALaReponseEtJusquALaRevelation(Jeu jeu) {
+        var toutes = jeu.paquet().source().toutes(new Random(1));
+        assertFalse(toutes.isEmpty(), jeu.id());
+        for (var question : toutes) {
+            String ou = jeu.paquet().id() + " " + question.id();
+            var depart = QuestionEnCours.nouvelle(question);
+            assertEquals(Etat.TROUVEE, depart.repondre(question.bonneReponse()).etat(), ou);
+
+            var enCours = depart;
+            for (var reponse : mauvaisesReponses(question)) {
+                assertEquals(Etat.A_REPONDRE, enCours.etat(), ou);
+                enCours = enCours.repondre(reponse);
+                assertEquals(question.indice(), enCours.indice(), ou);
+            }
+            assertEquals(Etat.REVELEE, enCours.etat(), ou);
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void unePartieNeRepetePasDeQuestion(Jeu jeu) {
+        var source = jeu.paquet().source();
+        var tirage = source.tirer(jeu.nombreDeManches(), new Random(1));
+        int attendu = Math.min(jeu.nombreDeManches(), source.toutes(new Random(1)).size());
+        assertEquals(attendu, tirage.size(), jeu.id());
+        assertEquals(attendu, tirage.stream().map(Question::id).distinct().count(), jeu.id());
+    }
+
+    @Test
+    void lesClesFacultativesArriventJusquALaQuestion() {
+        var cp = questions("cp-fictif");
+        assertEquals(Optional.of("Dans loup, on entend le son ou."), cp.get(0).explication());
+        assertEquals(Optional.of("Le mot est loup."), cp.get(0).texteAVoixHaute());
+        assertEquals("Un animal assis.", cp.get(1).illustration().orElseThrow().texteAlternatif());
+        assertEquals(Optional.of("arbre"), cp.get(2).partDesignee());
+        assertEquals(List.of(false, false, false, true),
+                cp.stream().map(QuestionAChoix::propositionsEnImages).toList());
+
+        var cm1 = questions("cm1-fictif");
+        assertEquals(List.of("loup", "carnivore"), cm1.get(0).tableau().orElseThrow().lignes().get(1));
+        assertEquals(Optional.of("Léa prend son cartable et part à l'école."), cm1.get(1).texteSupport());
+        assertEquals(Optional.empty(), cm1.get(0).indice(), "indicesNommentLaReponse");
+    }
+
+    private static List<QuestionAChoix> questions(String paquet) {
+        return FICTIFS.stream().map(Jeu::paquet).filter(p -> p.id().equals(paquet)).findFirst().orElseThrow()
+                .source().toutes(new Random(1)).stream().map(QuestionAChoix.class::cast).toList();
+    }
+
+    /** Juste assez de réponses fausses pour atteindre la révélation. */
+    static List<String> mauvaisesReponses(Question question) {
+        return switch (question) {
+            case QuestionAChoix choix -> choix.propositions().stream()
+                    .filter(proposition -> !choix.juste(proposition))
+                    .limit(choix.erreursAvantRevelation()).toList();
+            default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
+        };
+    }
+}

@@ -1,0 +1,32 @@
+schema: 1
+id: cp-fictif
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Un domaine"
+  competence: "Une compétence"
+lignesDeReferentiel: ["XXX-CP-01"]
+items:
+  - enonce: "Quel mot entends-tu ?"
+    bonneReponse: "loup"
+    distracteurs: ["lapin", "lune"]
+    indice: "Écoute la fin du mot."
+    explication: "Dans loup, on entend le son ou."
+    texteAVoixHaute: "Le mot est loup."
+    graphie: "ou"
+  - enonce: "Quel animal vois-tu ?"
+    bonneReponse: "un chat"
+    distracteurs: ["un chien"]
+    indice: "Regarde ses moustaches."
+    illustration: image-fictive
+    illustrationTexteAlternatif: "Un animal assis."
+  - enonce: "Quelle lettre commence le mot arbre ?"
+    bonneReponse: "a"
+    distracteurs: ["b", "r"]
+    indice: "Dis le mot lentement."
+    partDesignee: "arbre"
+  - enonce: "Quelle œuvre montre la mer ?"
+    bonneReponse: "oeuvre-fictive-1"
+    distracteurs: ["oeuvre-fictive-2", "oeuvre-fictive-3"]
+    indice: "Cherche les vagues."

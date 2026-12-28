@@ -1,0 +1,13 @@
+schema: 1
+id: cp-additions-fictives
+type: additions-bornees
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Un domaine"
+  competence: "Une compétence"
+lignesDeReferentiel: ["XXX-CP-02"]
+parametres:
+  sommeMaximale: 5
+  nombreDePropositions: 3
+  indice: "Compte sur tes doigts."
