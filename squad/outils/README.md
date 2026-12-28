@@ -14,4 +14,5 @@
 | `commun/gh-perso.sh` | Lancer `gh` avec le compte du dépôt | `bash squad/outils/commun/gh-perso.sh run list` | `sofia-sm` |
 | `camille-po/totaux-couverture.py` | Totaux CP et CM1 des lignes et des paquets, coherence matrice, referentiels, paquets | `python squad/outils/camille-po/totaux-couverture.py` | `camille-po` |
 | `marc-dev/comparer-contenu.py` | Contenu servi contre round-two à `69d13a14` (R1) : paquets, catalogue, images, seuls écarts admis en section 6 des critères | `python squad/outils/marc-dev/comparer-contenu.py` | `marc-dev` |
+| `marc-dev/couples-r11.py` | Couples mecanique et type d'item des jeux servis (R11), avec l'item le plus long de chacun (R12) | `python squad/outils/marc-dev/couples-r11.py` | `marc-dev` |
 | `sofia-sm/compter-tokens.py` | Tokens d'un sprint par agent et par modèle, échec au-delà du plafond de 2 millions | `python squad/outils/sofia-sm/compter-tokens.py <session.jsonl> <début UTC> [fin UTC]` | `sofia-sm` |
