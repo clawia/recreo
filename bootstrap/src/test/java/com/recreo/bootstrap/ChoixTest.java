@@ -20,6 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -120,6 +121,17 @@ class ChoixTest {
 
         aller("/controle/fictif-cp/2/AVANT");
         assertEquals("arbre", page.locator(".designe").textContent());
+    }
+
+    /** E12 et M8b : les supports restent après une erreur et à la révélation. */
+    @ParameterizedTest
+    @CsvSource({"fictif-cp, 0, .adulte", "fictif-cm1, 0, .tableau", "fictif-cm1, 1, .support",
+        "fictif-cp, 1, img.illustration", "fictif-cp, 2, .designe"})
+    void lesSupportsRestentAffiches(String jeu, int rang, String support) {
+        for (var etat : List.of("INDICE", "REVELATION")) {
+            aller("/controle/" + jeu + "/" + rang + "/" + etat);
+            assertTrue(page.locator(support).isVisible(), etat);
+        }
     }
 
     @Test
