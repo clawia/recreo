@@ -100,6 +100,8 @@ a { color: var(--encre); }
 .enonce--court { font-size: 40px; font-weight: 700; }
 .designe { font-weight: 700; text-decoration: underline 3px; background: var(--designe); }
 .reponse-placee { font-weight: 700; text-decoration: underline; }
+/* P0303 : souligné, "<" se lit "≤". */
+.reponse-placee--signe { text-decoration: none; background: var(--designe); }
 
 .adulte { border: 3px dashed var(--gris); }
 .adulte-mention { font-weight: 700; }
