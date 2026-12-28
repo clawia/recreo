@@ -1,8 +1,8 @@
 # P0302 - Les reproductions d'oeuvres sont servies sans leur registre de droits
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-28, sprint s01
-- Propriétaire : `sofia-sm`, à router
+- Propriétaire : `marc-dev`
 
 ## Symptôme
 
@@ -21,4 +21,6 @@ S1-4 demande le contenu et les images, pas le registre ni son garde-fou.
 
 ## Correction
 
-À décider : reprendre le registre et un contrôle générique sur `round-three`, ou y renvoyer par un document.
+Routé vers `marc-dev`. Le registre `squad/corpus/oeuvres-domaine-public.yaml` est repris de `69d13a14`, et
+`ReproductionsLibresTest` échoue si une reproduction servie n'a pas les deux preuves. Le registre ne donne pas
+d'empreinte : les octets des images sont comparés à `69d13a14` par `squad/outils/marc-dev/comparer-contenu.py`.
