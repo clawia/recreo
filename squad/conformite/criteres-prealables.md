@@ -328,6 +328,77 @@ contenu, les items et les consignes n'ont pas changé, sauf une virgule ajoutée
 
 Les numéros sont ceux des fiches de `round-two`. Aucune de ces réserves ne relève de R6.
 
+**Textes corrigés avant de servir (R6)**
+
+Écrits le 2026-12-28 pour S1-4, sur lecture des YAML et des fiches de `69d13a14`, sans jeu. Les réserves sont
+celles de `squad/programme/reserves.md`. La désignation a son propre tableau, en section 5.
+
+Classement des trois réserves laissées ouvertes :
+
+| Réserve | R6 | Motif |
+|---|---|---|
+| `MAT-R1` | **oui** | L'item 10 demande "un matériau imperméable" et compte le plastique faux. Il est imperméable, et l'item 9 le donne juste pour cette raison |
+| `RGA-R1` | **oui pour l'item 8**, non pour les items 9 à 11 | Item 8 : combler la faim n'est pas faux. Items 9 à 11 : les distracteurs sont faux mais peu plausibles, ce qui relève de C3 |
+| `EMC-CM1-R5` | non | Aux items 3, 5 et 11, une seule des trois propositions est défendable. L'absence de la peur ou de la tristesse rend le choix trop facile, ce qui relève de C3 |
+
+Application :
+
+- "Item" est le rang dans la liste `items` du YAML de `round-two`, à partir de 1.
+- Le texte entre guillemets droits remplace le champ entier, mot pour mot. Pour `distracteurs`, la liste
+  entière est donnée, dans l'ordre.
+- Un champ absent du tableau ne change pas. Ces lignes sont les seuls écarts admis dans la comparaison de R1
+  pour ces paquets. Toutes sont exigées avant de servir.
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cp-comparer` | `GRA-15` | 9 | `indice` | "Imagine que tu portes chaque animal dans tes bras." |
+| `cp-deplacements-quadrillage` | `DEP-CP-R1` | 1, 2, 3 | `indice` | "Ici, avancer, c'est ajouter une case. Compte bien." |
+| `cp-deplacements-quadrillage` | `DEP-CP-R1` | 4, 5, 6 | `indice` | "Ici, reculer, c'est retirer une case. Compte bien." |
+| `cp-deplacements-quadrillage` | `DEP-CP-R1` | 7, 8, 9 | `indice` | "Ici, aller à gauche, c'est retirer une case. Compte bien." |
+| `cp-deplacements-quadrillage` | `DEP-CP-R1` | 10, 11, 12 | `indice` | "Ici, aller à droite, c'est ajouter une case. Compte bien." |
+| `cp-eps-corps-effort` | `EFF-R8` (`P0202`) | 18 | `distracteurs` | "pour avoir des muscles plus gros", "pour avoir moins soif pendant l'effort" |
+| `cp-eps-corps-effort` | `EFF-R6` | 22 | `distracteurs` | "d'être moins fatigué", "d'avoir moins chaud" |
+| `cp-eps-regles-jeu-collectif` | `JEU-R11` | 6 | `indice` | "La règle du jeu oblige à faire le plus de passages possible." |
+| `cp-mot-manquant` | `PRE-9` | 11 | `enonce` | "Pour dormir dans le noir, Tom ___ la lumière." |
+| `cp-mot-manquant` | `PRE-9` | 11 | `indice` | "Il appuie sur le bouton, et la lampe ne brille plus." |
+| `cp-qlm-matiere` | `MOB-R4` | 3 | `enonce` | "Un crayon de couleur peut se tailler. En quelle matière est-il souvent fait ?" |
+| `cp-qlm-matiere` | `MOB-R4` | 3 | `indice` | "Cette matière vient des arbres." |
+| `cp-qlm-objets-numeriques` | `NUQ-CP-R1` | 11 | `bonneReponse` | "parce que l'eau peut abîmer l'intérieur du téléphone" |
+| `cp-qlm-objets-numeriques` | `NUQ-CP-R1`, `P0202` | 11 | `distracteurs` | "parce que l'eau peut faire fondre l'écran", "parce que l'eau peut faire rétrécir le téléphone" |
+| `cp-qlm-objets-numeriques` | `NUQ-CP-R1` | 11 | `indice` | "Le téléphone contient de petites pièces qui ne doivent pas être mouillées." |
+| `cm1-eps-roles` | `EPS-CM1-R5` | 5 | `enonce` | "À la balle au capitaine, l'observateur coche une case à chaque fois qu'une passe est attrapée sans que le ballon touche le sol. Le ballon de Léa rebondit une fois au sol, puis Malo l'attrape. Que fait l'observateur ?" |
+| `cm1-eps-roles` | `EPS-CM1-R5` | 6 | `enonce` | "Au basket-ball, l'observateur note une croix chaque fois qu'un joueur avance de plus de deux pas sans faire rebondir le ballon. Hugo avance de quatre pas en tenant le ballon sans le faire rebondir. Que note l'observateur ?" |
+| `cm1-grands-nombres` | E | 12 | `indice` | "Les trois derniers chiffres se lisent ensemble, comme un seul nombre." |
+| `cm1-grands-nombres` | E | 26 | `indice` | "Les centaines de mille sont les mêmes : compare le chiffre suivant." |
+| `cm1-sciences-etapes-developpement` | `DEV-R2` | 3 | `enonce` | "Une jument adulte donne naissance à son premier poulain. Quelle étape suivra, bien plus tard, dans sa vie ?" |
+| `cm1-sciences-evolution-objet-technique` | `EVO-CM1-R3` | 2 | `distracteurs` | "le courant électrique a laissé la place à la flamme", "la bougie a laissé la place au feu de cheminée" |
+| `cm1-sciences-evolution-objet-technique` | `EVO-CM1-R2` | 5 | `enonce` | "Autrefois, un moulin à farine tournait grâce à la force de l'eau d'une rivière. Qu'est-ce qui a changé dans la façon de faire tourner un moulin à farine ?" |
+| `cm1-sciences-evolution-objet-technique` | `EVO-CM1-R2` | 5 | `bonneReponse` | "la roue à eau a laissé la place à un moteur électrique" |
+| `cm1-sciences-evolution-objet-technique` | `EVO-CM1-R2` | 5 | `distracteurs` | "le moteur électrique a laissé la place à une roue à eau", "la roue à eau a laissé la place à un cheval" |
+| `cm1-sciences-evolution-objet-technique` | `EVO-CM1-R2` | 5 | `indice` | "Aujourd'hui, un moulin à farine peut fonctionner loin de toute rivière." |
+| `cm1-sciences-familles-materiaux` | `MAT-R1` | 10 | `enonce` | "On veut fabriquer une bouteille réutilisable des centaines de fois. Il faut un matériau qui ne garde pas le goût du dernier liquide versé. Lequel choisir ?" |
+| `cm1-sciences-familles-materiaux` | `MAT-R1` | 10 | `indice` | "Un pot de confiture bien lavé ne sent plus la confiture : il est souvent fait de ce matériau." |
+| `cm1-sciences-mouvement` | `MVT-CM1-R1` | 5 | `indice` | "Un objet avance par rapport à un repère quand il s'en éloigne ou s'en rapproche." |
+| `cm1-sciences-regimes-alimentaires` | `RGA-R1` | 8 | `distracteurs` | "à le faire grandir plus vite que les autres enfants", "à guérir une blessure" |
+| `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 7 | `distracteurs` | "parce que le site devient alors plus lent à charger", "parce que cette date ne pourra plus servir sur un autre site" |
+| `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 10 | `distracteurs` | "parce que l'appareil perd alors sa connexion à internet", "parce que cette application devient payante après quelques jours" |
+
+Trois textes s'écartent de la correction proposée dans la fiche :
+
+- `JEU-R11` : la phrase de la fiche donnait la réponse, ce que E1 interdit pour un indice neuf.
+- `EPS-CM1-R5`, item 6 : Hugo garde ses quatre pas au lieu de trois. L'écart avec la limite reste net.
+- `MOB-R4` : l'objet change, car "souvent" laissait la porte en métal défendable. L'indice suit l'objet.
+
+R8 est tenu ainsi :
+
+- **Relecture** : ce tableau est ma relecture de chaque texte corrigé, dans son item entier. Un texte importé
+  mot pour mot n'est pas relu une seconde fois. Tout autre texte revient à la relecture (R2).
+- **Levée** : une réserve est levée par le commit d'import, quand la comparaison de R1 y trouve ses lignes du
+  tableau et aucun autre écart.
+- **Levée partielle** : `RGA-R1` reste ouverte pour les items 9 à 11. `RGA-R2` ne porte plus que sur l'item 11,
+  car la phrase qu'elle visait à l'item 8 disparaît.
+- **Statut** : aucun de ces paquets ne passe à VALIDE, chacun garde au moins une autre réserve ouverte.
+
 ## 7. Lignes non couvrables que les mécaniques de main pourraient débloquer
 
 | Ligne | Réponse | Motif |
