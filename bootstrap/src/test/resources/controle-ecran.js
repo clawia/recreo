@@ -1,0 +1,95 @@
+// Lit la position réelle des textes et des éléments (ADR-0002) et rend la liste des défauts.
+() => {
+    const defauts = [];
+    const vue = document.documentElement.clientWidth;
+    const visible = (e) => e.checkVisibility({visibilityProperty: true});
+    const nom = (e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') ?? ''} "${e.textContent.trim().slice(0, 30)}"`;
+    const croisent = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+        && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+
+    if (document.documentElement.scrollWidth > vue) {
+        defauts.push('defilement horizontal');
+    }
+
+    // Textes : hors de l'écran, sortis de leur bloc, mot sur deux lignes, trop petits (D3, D5).
+    const boites = [];
+    const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let texte = marcheur.nextNode(); texte; texte = marcheur.nextNode()) {
+        const parent = texte.parentElement;
+        if (!texte.textContent.trim() || parent.closest('script') || !visible(parent)) {
+            continue;
+        }
+        const taille = parseFloat(getComputedStyle(parent).fontSize);
+        if (taille < 20) {
+            defauts.push(`texte de ${taille} px : ${nom(parent)}`);
+        }
+        const bloc = parent.closest('button, a, p, li, td, th, summary, h1, h2, div, body');
+        const cadre = bloc.getBoundingClientRect();
+        // La zone des glyphes d'Andika dépasse l'interligne : on mesure la hauteur de ligne.
+        const interligne = parseFloat(getComputedStyle(parent).lineHeight);
+        const plage = document.createRange();
+        plage.selectNodeContents(texte);
+        for (const glyphes of plage.getClientRects()) {
+            const marge = Math.max(0, (glyphes.height - (interligne || glyphes.height)) / 2);
+            const ligne = {left: glyphes.left, right: glyphes.right,
+                top: glyphes.top + marge, bottom: glyphes.bottom - marge};
+            boites.push({element: parent, rect: ligne});
+            if (ligne.left < -1 || ligne.right > vue + 1) {
+                defauts.push(`texte hors de l'ecran : ${nom(parent)}`);
+            }
+            if (ligne.left < cadre.left - 1 || ligne.right > cadre.right + 1) {
+                defauts.push(`texte sorti de son bloc : ${nom(bloc)}`);
+            }
+        }
+        if (!parent.closest('[data-coupure-permise]')) {
+            for (const mot of texte.textContent.matchAll(/[^\s-]+/g)) {
+                plage.setStart(texte, mot.index);
+                plage.setEnd(texte, mot.index + mot[0].length);
+                if (new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size > 1) {
+                    defauts.push(`mot coupe : ${mot[0]}`);
+                }
+            }
+        }
+    }
+    for (const e of document.body.querySelectorAll('*')) {
+        const style = getComputedStyle(e);
+        if (visible(e) && !e.closest('.bande')
+                && ((style.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1)
+                || (style.overflowY !== 'visible' && e.scrollHeight > e.clientHeight + 1))) {
+            defauts.push(`contenu masque : ${nom(e)}`);
+        }
+    }
+
+    // Cibles : 48 x 48 et 8 px d'écart (D4).
+    const cibles = [...document.querySelectorAll('button, a[href], summary, input')].filter(visible);
+    cibles.forEach((cible, i) => {
+        const a = cible.getBoundingClientRect();
+        if (a.width < 47.5 || a.height < 47.5) {
+            defauts.push(`cible de ${Math.round(a.width)} x ${Math.round(a.height)} : ${nom(cible)}`);
+        }
+        for (const autre of cibles.slice(i + 1)) {
+            const b = autre.getBoundingClientRect();
+            const ecart = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
+            if (ecart < 7.5) {
+                defauts.push(`cibles trop proches : ${nom(cible)} et ${nom(autre)}`);
+            }
+        }
+    });
+
+    // Superpositions. Seule exception : un bouton de zone, et ce qu'il porte, sur son dessin.
+    for (const e of document.querySelectorAll('button, a[href], input, img, svg, div:empty, span:empty')) {
+        if (visible(e) && !e.closest('.bande')) {
+            boites.push({element: e, rect: e.getBoundingClientRect()});
+        }
+    }
+    const zoneSurDessin = (x, y) => x.element.closest('.zone') && y.element.matches('.dessin > img');
+    boites.forEach((a, i) => {
+        for (const b of boites.slice(i + 1)) {
+            if (!a.element.contains(b.element) && !b.element.contains(a.element) && croisent(a.rect, b.rect)
+                    && !zoneSurDessin(a, b) && !zoneSurDessin(b, a)) {
+                defauts.push(`superposition : ${nom(a.element)} et ${nom(b.element)}`);
+            }
+        }
+    });
+    return [...new Set(defauts)];
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{commun/page :: page('essai', ~{::main})}">
+<body>
+<main id="ecran" class="ecran" th:with="saisie=${cas == 'saisie'}, hors=${cas == 'fin' or cas == 'quitter' or cas == 'jeux'}">
+  <th:block th:unless="${hors}">
+    <header th:replace="~{commun/blocs :: entete('/', 10, 10, 2)}"></header>
+  </th:block>
+
+  <div th:if="${cas == 'fin'}" class="fin">
+    <svg th:replace="~{commun/icones :: etoile}"></svg>
+    <h1>La partie est finie</h1>
+    <p>Tu as trouvé 7 questions du premier coup.</p>
+    <p>Tu as joué 10 questions.</p>
+    <h2>Les réponses à revoir</h2>
+    <ul class="revisions">
+      <li class="carte">
+        <img class="illustration" alt="Un rectangle" th:src="${image}">
+        <p>6 + 7 = ?</p>
+        <div th:replace="~{commun/blocs :: adulte(null, 'Six plus sept.', false)}"></div>
+        <details><summary class="bouton bouton--bleu">Revoir le texte</summary><p>Le chat dort.</p></details>
+        <p>La réponse : 13</p>
+      </li>
+    </ul>
+    <div class="boutons">
+      <a class="bouton bouton--bleu" href="/">Rejouer</a>
+      <a class="bouton bouton--bleu" href="/">Les jeux</a>
+    </div>
+  </div>
+
+  <div th:if="${cas == 'quitter'}" class="fin">
+    <p class="enonce">Tu veux arrêter la partie ?</p>
+    <button class="bouton bouton--vert bouton--large">Continuer à jouer</button>
+    <button class="bouton bouton--bleu bouton--large">Arrêter la partie</button>
+  </div>
+
+  <ul th:if="${cas == 'jeux'}" class="jeux">
+    <li th:each="n : ${#numbers.sequence(1, 3)}"><a class="carte" href="/">Les additions jusqu'à dix</a></li>
+  </ul>
+
+  <div th:unless="${hors}" class="jeu" th:classappend="${saisie ? 'jeu--saisie' : ''}">
+    <div class="jeu-question">
+      <th:block th:if="${verdict != null}">
+        <div th:replace="~{commun/blocs :: verdict(${verdict}, ${phrase}, ~{:: .details})}">
+          <th:block>
+            <div class="details">
+              <p th:if="${verdict == 'revele'}">La réponse : quatre-vingt-douze</p>
+              <p>Compte les dizaines d'abord, puis ajoute les unités une par une avec tes doigts.</p>
+              <p th:if="${verdict == 'revele'}">Huit dizaines et douze unités font quatre-vingt-douze.</p>
+              <form th:if="${verdict != 'faux'}" hx-post="/essai/continuer">
+                <button class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+              </form>
+            </div>
+          </th:block>
+        </div>
+      </th:block>
+
+      <th:block th:if="${saisie}">
+        <div th:replace="~{commun/blocs :: adulte('Lisez le mot sans le montrer.', 'vélo', true)}"></div>
+      </th:block>
+
+      <th:block th:if="${cas == 'support'}">
+        <div th:replace="~{commun/blocs :: adulte(null, 'Écoute bien la phrase que je lis.', false)}"></div>
+        <p class="support">Le matin, Léa prend son vélo pour aller à l'école avec son grand frère.</p>
+        <table class="tableau">
+          <tr><th>Jour</th><th>Activité</th><th>Heure</th></tr>
+          <tr><td>mercredi</td><td>bibliothèque</td><td>14 heures</td></tr>
+        </table>
+        <img class="illustration" alt="Un rectangle" th:src="${image}">
+      </th:block>
+
+      <div class="enonce-carte" tabindex="-1" data-enonce>
+        <p class="consigne" th:if="${saisie}">Écris le mot que tu entends.</p>
+        <p class="consigne" th:unless="${saisie}">Choisis la bonne réponse.</p>
+        <p class="enonce" th:unless="${saisie}">Léo range <span class="designe">douze</span> billes rouges dans sa boîte, puis il en ajoute encore dix-huit. ___</p>
+      </div>
+
+      <form th:if="${saisie}" class="jeu-reponses" hx-post="/essai/repondre">
+        <ul class="refus">
+          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise>mmmmmmmmmmmmmmmmmmmm</s></li>
+          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise>wwwwwwwwwwwwwwwwwwww</s></li>
+        </ul>
+        <input class="champ" type="text" name="reponse" aria-label="Ta réponse" data-saisie>
+        <button class="bouton bouton--vert bouton--large" data-garde>Valider</button>
+      </form>
+    </div>
+
+    <form th:unless="${saisie or cas == 'zones'}" class="jeu-reponses" hx-post="/essai/repondre">
+      <div th:class="${disposition}">
+        <th:block th:each="p, i : ${propositions}">
+          <button th:replace="~{commun/blocs :: proposition(${p}, ${etats[i.index]})}"></button>
+        </th:block>
+      </div>
+    </form>
+
+    <div th:if="${cas == 'zones'}" class="jeu-reponses">
+      <div class="dessin">
+        <img alt="Un rectangle" th:src="${image}">
+        <button class="zone" style="left:2%;top:5%;width:28%;height:40%" aria-label="a" data-garde></button>
+        <button class="zone zone--essayee" style="left:36%;top:5%;width:28%;height:40%" aria-label="b, déjà essayée" disabled>
+          <svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path class="trait" d="M1 1l8 8"/></svg>
+        </button>
+        <button class="zone zone--juste" style="left:70%;top:5%;width:28%;height:40%" aria-label="c" disabled>
+          <svg th:replace="~{commun/icones :: icone('juste')}"></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
