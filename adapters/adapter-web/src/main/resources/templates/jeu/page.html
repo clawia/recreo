@@ -1,51 +1,32 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>recreo</title>
-  <script th:src="@{/webjars/htmx.org/2.0.11/dist/htmx.min.js}" defer
-          integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"></script>
-  <script th:src="@{/js/jeu.js}" defer></script>
-</head>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{commun/page :: page('recreo', ~{::main})}">
 <body>
-  <main id="jeu" th:fragment="jeu"
-        th:attr="hx-vals=${valeursEnvoyees}"
-        hx-target="#jeu" hx-swap="outerHTML" hx-disabled-elt="#jeu button">
+  <main id="ecran" class="ecran" th:attr="hx-vals=${valeursEnvoyees}">
     <th:block th:switch="${vue}">
       <th:block th:case="'question'">
-        <header class="entete">
-          <a class="quitter" th:href="@{/partie/quitter}">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M11 4 3 12l8 8M3 12h18" fill="none" stroke="currentColor" stroke-width="3"/>
-            </svg>
-            Quitter
-          </a>
-          <p class="avancement" th:text="|Question ${ecran.numero()} sur ${ecran.total()}|">Question 1 sur 10</p>
-          <th:block th:replace="~{jeu/coeurs :: coeurs(${ecran.coeurs()})}"/>
-        </header>
+        <header th:replace="~{commun/blocs :: entete(@{/partie/quitter}, ${ecran.numero()}, ${ecran.total()}, ${ecran.coeurs()})}"></header>
         <th:block th:replace="~{|jeu/${ecran.jeu().mecanique().id()}| :: question(${ecran})}"/>
       </th:block>
       <th:block th:case="'fin'">
         <th:block th:replace="~{jeu/fin :: fin(${bilan})}"/>
       </th:block>
-      <th:block th:case="'quitter'">
+      <div th:case="'quitter'" class="fin">
         <h1>Tu veux arrêter la partie&#160;?</h1>
-        <a class="bouton continuer" th:href="@{/partie}">Continuer à jouer</a>
+        <a class="bouton bouton--vert bouton--large" th:href="@{/partie}">Continuer à jouer</a>
         <form method="post" th:action="@{/partie/arret}">
-          <button type="submit" class="bouton secondaire">Arrêter la partie</button>
+          <button type="submit" class="bouton bouton--bleu bouton--large">Arrêter la partie</button>
         </form>
-      </th:block>
-      <th:block th:case="'perdue'">
+      </div>
+      <div th:case="'perdue'" class="fin">
         <p>La partie s'est arrêtée.</p>
-        <a class="bouton secondaire" th:href="@{/jeux}">Les jeux</a>
-      </th:block>
+        <a class="bouton bouton--bleu bouton--large" th:href="@{/jeux}">Les jeux</a>
+      </div>
       <th:block th:case="'jeux'">
         <h1>Les jeux</h1>
         <ul class="jeux">
           <li th:each="j : ${jeux}">
             <form method="post" th:action="@{/jeux/{id}(id=${j.id()})}">
-              <button type="submit" class="bouton carte" th:text="${j.titre()}">Titre</button>
+              <button type="submit" class="carte" th:text="${j.titre()}">Titre</button>
             </form>
           </li>
         </ul>

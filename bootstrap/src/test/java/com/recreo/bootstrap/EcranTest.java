@@ -109,6 +109,7 @@ class EcranTest {
                 Arguments.of("mot coupe", "<p style='width:40px;overflow-wrap:anywhere'>anticonstitution</p>"),
                 Arguments.of("contenu masque", "<p style='height:10px;overflow:hidden'>un<br>deux</p>"),
                 Arguments.of("texte sorti de son bloc", "<p style='width:40px;white-space:nowrap'>une longue phrase</p>"),
+                Arguments.of("image absente", "<img src='data:,' alt='x' style='width:60px;height:60px'>"),
                 Arguments.of("superposition", "<p>dessus</p><p style='margin-top:-40px'>dessous</p>"),
                 Arguments.of("texte de 15", "<p style='font-size:15px'>petit</p>"));
     }

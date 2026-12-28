@@ -2,6 +2,7 @@ package com.recreo.bootstrap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.domain.content.Jeu;
@@ -10,6 +11,7 @@ import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
@@ -52,6 +54,26 @@ class JeuxJouablesTest {
                 assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
             assertEquals(Etat.REVELEE, enCours.etat(), ou);
+        }
+    }
+
+    /** D10 : un dessin ou une reproduction que le contenu nomme est servi. */
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void chaqueImageNommeeExiste(Jeu jeu) {
+        for (var question : jeu.paquet().source().toutes(new Random(1))) {
+            if (question instanceof QuestionAChoix choix) {
+                var images = new ArrayList<String>();
+                choix.illustration().ifPresent(illustration -> images.add(illustration.id()));
+                if (choix.propositionsEnImages()) {
+                    images.addAll(choix.propositions());
+                }
+                for (var image : images) {
+                    var chemin = image.startsWith("oeuvre-")
+                            ? "/static/oeuvres/" + image + ".jpg" : "/static/illustrations/" + image + ".svg";
+                    assertNotNull(getClass().getResource(chemin), jeu.paquet().id() + " " + chemin);
+                }
+            }
         }
     }
 

@@ -110,7 +110,7 @@ class PartieTest {
     @ValueSource(strings = {"trois-cp", "trois-cm1"})
     void avecTroisPropositionsErreurPuisRevelation(String jeu) {
         demarrer(jeu);
-        assertEquals(0, page.locator("#verdict").count());
+        assertEquals(0, page.locator("[data-verdict]").count());
         assertEquals("3 cœurs sur 3", coeurs());
 
         repondre("faux-a");
@@ -126,12 +126,12 @@ class PartieTest {
         assertEquals("juste, la bonne réponse", proposition("juste").getAttribute("aria-label"));
         assertTrue(proposition("juste").isDisabled());
         assertEquals("2 cœurs sur 3", coeurs());
-        assertEquals(2, page.locator(".coeur.plein").count());
-        assertEquals(1, page.locator(".coeur.vide").count());
+        assertEquals(2, page.locator(".coeur--plein").count());
+        assertEquals(1, page.locator(".coeur--vide").count());
 
         continuer();
         assertEquals("Question 2 sur 10", page.locator(".avancement").textContent());
-        assertEquals(0, page.locator("#verdict").count());
+        assertEquals(0, page.locator("[data-verdict]").count());
     }
 
     @ParameterizedTest
@@ -150,7 +150,7 @@ class PartieTest {
         repondre("juste");
         assertEquals("C'est juste ! Une explication. Continuer", verdict());
         assertEquals(enonce, page.locator(".enonce").textContent());
-        assertEquals(0, page.locator(".propositions button:enabled").count());
+        assertEquals(0, page.locator(".jeu-reponses button:enabled").count());
     }
 
     @ParameterizedTest
@@ -177,8 +177,8 @@ class PartieTest {
         assertEquals("Tu as trouvé " + trouvees + (trouvees > 1 ? " questions" : " question") + " du premier coup.",
                 page.locator(".trouvees").textContent());
         assertEquals("Tu as joué " + total + " questions.", page.locator(".jouees").textContent());
-        assertEquals(List.of(enonces.getFirst() + " La réponse : juste"), textes(".a-revoir li"));
-        assertFalse(Pattern.compile("\\d\\s*(/|%|points?)").matcher(page.locator("#jeu").innerText()).find());
+        assertEquals(List.of(enonces.getFirst() + " La réponse : juste"), textes(".revisions li"));
+        assertFalse(Pattern.compile("\\d\\s*(/|%|points?)").matcher(page.locator("#ecran").innerText()).find());
 
         page.getByText("Rejouer").click();
         assertEquals("Question 1 sur " + total, page.locator(".avancement").textContent());
@@ -191,12 +191,12 @@ class PartieTest {
         for (int i = 0; i < 3; i++) {
             repondre("faux-a");
             repondre("faux-b");
-            assertEquals("Voici la réponse.", page.locator("#verdict strong").textContent());
+            assertEquals("Voici la réponse.", page.locator("[data-verdict] .verdict-phrase span").textContent());
             continuer();
         }
         assertEquals("Tu n’as trouvé aucune question du premier coup.", page.locator(".trouvees").textContent());
         assertEquals("Tu as joué 3 questions.", page.locator(".jouees").textContent());
-        assertEquals(3, page.locator(".a-revoir li").count());
+        assertEquals(3, page.locator(".revisions li").count());
         sansMotInterdit();
     }
 
@@ -233,7 +233,7 @@ class PartieTest {
     @Test
     void unEnvoiPerimeNeCouteRien() {
         demarrer("trois-cp");
-        var valeurs = page.locator("#jeu").getAttribute("hx-vals");
+        var valeurs = page.locator("#ecran").getAttribute("hx-vals");
         var partie = valeurs.substring(valeurs.indexOf(":\"") + 2, valeurs.lastIndexOf('"'));
         repondre("faux-a");
         // Le second appui d'un double appui porte le nombre d'essais de l'écran précédent.
@@ -255,19 +255,19 @@ class PartieTest {
         page.clock().pauseAt(System.currentTimeMillis() + 60_000);
         page.clock().runFor(1000);
         page.waitForResponse("**/partie/reponse", () -> proposition("faux-a").click());
-        page.locator("#verdict").waitFor();
+        page.locator("[data-verdict]").waitFor();
         page.clock().runFor(100);
 
         proposition("faux-b").click();
         proposition("juste").press("Enter");
         proposition("juste").press(" ");
         page.clock().runFor(350);
-        assertEquals("Ce n'est pas ça. Essaie encore.", page.locator("#verdict strong").textContent());
+        assertEquals("Ce n'est pas ça. Essaie encore.", page.locator("[data-verdict] .verdict-phrase span").textContent());
         assertTrue(proposition("faux-b").isEnabled());
-        assertEquals(0, page.locator("#jeu[data-pret]").count());
+        assertEquals(0, page.locator("#ecran[data-pret]").count());
 
         page.clock().runFor(200);
-        assertEquals(1, page.locator("#jeu[data-pret]").count());
+        assertEquals(1, page.locator("#ecran[data-pret]").count());
         page.waitForResponse("**/partie/reponse", () -> proposition("faux-b").click());
         page.clock().runFor(100);
         page.getByText("Voici la réponse.").waitFor();
@@ -280,13 +280,13 @@ class PartieTest {
         pret();
         proposition("faux-a").focus();
         page.keyboard().press("Enter");
-        page.waitForFunction("document.activeElement.id === 'verdict'");
+        page.waitForFunction("document.activeElement.hasAttribute('data-verdict')");
         assertEquals(0, ((Number) page.evaluate("window.scrollY")).intValue());
 
         repondre("juste");
-        page.waitForFunction("document.activeElement.id === 'verdict'");
+        page.waitForFunction("document.activeElement.hasAttribute('data-verdict')");
         continuer();
-        page.waitForFunction("document.activeElement.id === 'enonce'");
+        page.waitForFunction("document.activeElement.hasAttribute('data-enonce')");
         assertEquals(0, ((Number) page.evaluate("window.scrollY")).intValue());
     }
 
@@ -298,7 +298,7 @@ class PartieTest {
 
     /** A2 : l'écran n'accepte un appui qu'après son délai. */
     private void pret() {
-        page.locator("#jeu[data-pret]").waitFor();
+        page.locator("#ecran[data-pret]").waitFor();
     }
 
     private void repondre(String reponse) {
@@ -309,7 +309,7 @@ class PartieTest {
 
     private void continuer() {
         pret();
-        page.waitForResponse("**/partie/suite", () -> page.locator("#verdict button").click());
+        page.waitForResponse("**/partie/suite", () -> page.locator("[data-verdict] button").click());
         page.waitForFunction(REPOS);
     }
 
@@ -319,7 +319,7 @@ class PartieTest {
 
     private String verdict() {
         sansMotInterdit();
-        return normalise(page.locator("#verdict").textContent());
+        return normalise(page.locator("[data-verdict]").textContent());
     }
 
     private String coeurs() {

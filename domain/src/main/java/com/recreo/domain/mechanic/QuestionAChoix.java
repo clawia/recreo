@@ -43,6 +43,11 @@ public record QuestionAChoix(
     }
 
     @Override
+    public Optional<String> reponseAPlacer() {
+        return propositionsEnImages ? Optional.empty() : Optional.of(bonneReponse);
+    }
+
+    @Override
     public boolean recevable(String reponse, List<String> erreurs) {
         return propositions.contains(reponse) && !erreurs.contains(reponse);
     }

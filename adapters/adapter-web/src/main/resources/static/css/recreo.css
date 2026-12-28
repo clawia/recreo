@@ -118,6 +118,7 @@ summary { list-style: none; cursor: pointer; }
 .verdict--revele { background: var(--revele-fond); border-color: var(--bleu-fonce); }
 .verdict-phrase { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .verdict .icone { width: 32px; height: 32px; }
+.details { display: flex; flex-direction: column; gap: 4px; }
 
 /* ---- Boutons ---- */
 .bouton {
@@ -168,9 +169,12 @@ summary { list-style: none; cursor: pointer; }
     border-radius: 24px;
     background: linear-gradient(var(--jaune), var(--orange));
 }
-.rouleaux--ligne { flex-direction: row; }
-.rouleaux--ligne > .proposition { flex: 1; }
-.rouleaux .proposition { min-height: 84px; border-width: 4px; background: var(--vitre); overflow: hidden; }
+.rouleaux--ligne { flex-direction: row; flex-wrap: wrap; padding: 12px 8px; }
+.rouleaux--ligne > .proposition { flex: 1 1 96px; }
+/* Trop étroit pour la marque à côté de son mot : elle passe dessous, sans dépasser les 84 px (A3). */
+.rouleaux--ligne > .proposition { padding: 0 2px; line-height: 1.1; }
+.rouleaux--ligne .marque { flex-direction: column; gap: 0; line-height: 1.1; }
+.rouleaux .proposition { min-height: 84px; border-width: 4px; background: var(--vitre); }
 
 .proposition:disabled { cursor: default; }
 .choix .proposition--essayee, .rouleaux .proposition--essayee { background: var(--essaye-fond); border: 3px dashed var(--gris); }
@@ -187,6 +191,7 @@ summary { list-style: none; cursor: pointer; }
     position: absolute;
     inset: 0;
     overflow: hidden;
+    border-radius: 10px;
     background: var(--vitre);
     visibility: hidden;
 }
@@ -237,7 +242,8 @@ summary { list-style: none; cursor: pointer; }
 
 /* ---- Les jeux ---- */
 .jeux { display: grid; gap: 14px; }
-.jeux .carte { display: block; min-height: 56px; font-size: 24px; }
+.jeux .carte { display: block; width: 100%; min-height: 56px; border: 0; font-size: 24px; cursor: pointer; }
+.fin > form, .fin > .revisions { width: 100%; }
 
 @media (min-width: 700px) {
     .entete { grid-template-areas: "quitter avancement coeurs"; }

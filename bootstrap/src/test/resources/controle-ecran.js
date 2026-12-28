@@ -11,6 +11,12 @@
         defauts.push('defilement horizontal');
     }
 
+    for (const image of document.images) {
+        if (visible(image) && image.naturalWidth === 0) {
+            defauts.push(`image absente : ${image.getAttribute('src').slice(0, 60)}`);
+        }
+    }
+
     // Textes : hors de l'écran, sortis de leur bloc, mot sur deux lignes, trop petits (D3, D5).
     const boites = [];
     const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

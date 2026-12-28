@@ -1,0 +1,124 @@
+# Provenance des reproductions de ce dossier, reprise de round-two (69d13a14).
+# Une oeuvre est ici si son auteur est mort avant 1900, ou si elle est anonyme et anterieure a 1900,
+# et si l'institution a publie sa photographie sous CC0 1.0.
+
+schema: 1
+oeuvres:
+  - identifiant: oeuvre-hippopotame
+    titre: "Hippopotame dit \"William\""
+    auteur: "anonyme"
+    anneeDeLOeuvre: -1878
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "17.9.1"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/544227"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-moissonneurs
+    titre: "The Harvesters (Les Moissonneurs)"
+    auteur: "Pieter Bruegel l'Ancien"
+    anneeDeLOeuvre: 1565
+    anneeDeMortDeLAuteur: 1569
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "19.164"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/435809"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-quatre-saisons
+    titre: "Four Seasons in One Head (Les Quatre Saisons en une tete)"
+    auteur: "Giuseppe Arcimboldo"
+    anneeDeLOeuvre: 1590
+    anneeDeMortDeLAuteur: 1593
+    lieuDeConservation: "National Gallery of Art, Washington"
+    identifiantDObjet: "2010.77.1"
+    urlDeLaSource: "https://www.nga.gov/artworks/142008-four-seasons-one-head"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-grande-vague
+    titre: "Under the Wave off Kanagawa (Sous la vague au large de Kanagawa)"
+    auteur: "Katsushika Hokusai"
+    anneeDeLOeuvre: 1831
+    anneeDeMortDeLAuteur: 1849
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "JP1847"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/45434"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-marche-aux-chevaux
+    titre: "The Horse Fair (Le Marche aux chevaux)"
+    auteur: "Rosa Bonheur"
+    anneeDeLOeuvre: 1855
+    anneeDeMortDeLAuteur: 1899
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "87.25"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/435702"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-femme-au-luth
+    titre: "Young Woman with a Lute (Jeune femme au luth), remplace oeuvre-laitiere (licence refusee)"
+    auteur: "Johannes Vermeer"
+    anneeDeLOeuvre: 1663
+    anneeDeMortDeLAuteur: 1675
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "25.110.24"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/437880"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-chambre
+    titre: "The Bedroom (La Chambre)"
+    auteur: "Vincent van Gogh"
+    anneeDeLOeuvre: 1889
+    anneeDeMortDeLAuteur: 1890
+    lieuDeConservation: "Art Institute of Chicago"
+    identifiantDObjet: "1926.417"
+    urlDeLaSource: "https://www.artic.edu/artworks/28560/the-bedroom"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-rue-sous-la-pluie
+    titre: "Paris Street; Rainy Day (Rue de Paris, temps de pluie)"
+    auteur: "Gustave Caillebotte"
+    anneeDeLOeuvre: 1877
+    anneeDeMortDeLAuteur: 1894
+    lieuDeConservation: "Art Institute of Chicago"
+    identifiantDObjet: "1964.336"
+    urlDeLaSource: "https://www.artic.edu/artworks/20684/paris-street-rainy-day"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-champ-de-ble
+    titre: "Wheat Field with Cypresses (Champ de ble avec cypres)"
+    auteur: "Vincent van Gogh"
+    anneeDeLOeuvre: 1889
+    anneeDeMortDeLAuteur: 1890
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "1993.132"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/436535"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-averse-sur-le-pont
+    titre: "Sudden Shower over Shin-Ohashi Bridge and Atake (Averse soudaine sur le pont Shin-Ohashi)"
+    auteur: "Utagawa Hiroshige"
+    anneeDeLOeuvre: 1857
+    anneeDeMortDeLAuteur: 1858
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "JP2522"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/55433"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-jeune-femme-aiguiere
+    titre: "Young Woman with a Water Pitcher (Jeune femme a l'aiguiere)"
+    auteur: "Johannes Vermeer"
+    anneeDeLOeuvre: 1662
+    anneeDeMortDeLAuteur: 1675
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "89.15.21"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/437881"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-autoportrait-leyster
+    titre: "Self-Portrait (Autoportrait)"
+    auteur: "Judith Leyster"
+    anneeDeLOeuvre: 1630
+    anneeDeMortDeLAuteur: 1660
+    lieuDeConservation: "National Gallery of Art, Washington"
+    identifiantDObjet: "1949.6.1"
+    urlDeLaSource: "https://www.nga.gov/collection/art-object-page.37003.html"
+    licenceDeLaReproduction: CC0-1.0

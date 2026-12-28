@@ -29,7 +29,7 @@
     document.addEventListener('htmx:afterSettle', () => {
         armer();
         // Jamais sur "Continuer" : une touche Entrée maintenue passerait l'explication.
-        const bloc = ecran()?.querySelector('[data-verdict]') ?? ecran()?.querySelector('[data-enonce]');
+        const bloc = ecran()?.querySelector('[data-verdict]') ?? ecran()?.querySelector('[data-enonce], h1[tabindex]');
         bloc?.focus({preventScroll: true});
         window.scrollTo(0, 0);
     });

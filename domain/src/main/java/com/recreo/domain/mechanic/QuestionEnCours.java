@@ -68,6 +68,16 @@ public final class QuestionEnCours {
         return montre ? question.indice() : Optional.empty();
     }
 
+    /** M1b : la question vient d'arriver, sans réponse de l'enfant. */
+    public boolean neuve() {
+        return etat() == Etat.A_REPONDRE && erreurs.isEmpty();
+    }
+
+    /** E4 et E5 : la réponse prend sa place dans l'énoncé à la confirmation et à la révélation. */
+    public List<Segment> segments() {
+        return question.segments(etat() == Etat.A_REPONDRE ? Optional.empty() : question.reponseAPlacer());
+    }
+
     public boolean trouveeDuPremierCoup() {
         return trouvee && erreurs.isEmpty();
     }

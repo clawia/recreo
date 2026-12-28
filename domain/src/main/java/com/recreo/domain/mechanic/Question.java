@@ -28,6 +28,26 @@ public interface Question {
     /** La réponse à montrer à la révélation. */
     String bonneReponse();
 
+    /** La partie de l'énoncé à mettre en évidence. */
+    default Optional<String> partDesignee() {
+        return Optional.empty();
+    }
+
+    /** La réponse qui peut s'écrire dans l'énoncé une fois la question finie. */
+    default Optional<String> reponseAPlacer() {
+        return Optional.of(bonneReponse());
+    }
+
+    /** L'énoncé à afficher, avec {@code reponse} à sa place quand elle est donnée. */
+    default List<Segment> segments(Optional<String> reponse) {
+        return Segment.decouper(enonce(), partDesignee(), reponse);
+    }
+
+    /** L'énoncé à relire à la fin : le mot désigné, sans la réponse. */
+    default List<Segment> segmentsSansReponse() {
+        return segments(Optional.empty());
+    }
+
     /** Faux pour une réponse qui ne coûte rien (V7) : ce n'en est pas une, ou elle est déjà dans {@code erreurs}. */
     boolean recevable(String reponse, List<String> erreurs);
 
