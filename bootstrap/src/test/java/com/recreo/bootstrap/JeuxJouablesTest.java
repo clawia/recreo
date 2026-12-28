@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -56,6 +57,25 @@ class JeuxJouablesTest {
                 assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
             assertEquals(Etat.REVELEE, enCours.etat(), ou);
+        }
+    }
+
+    /** M9b sur tous les items de saisie : toute forme acceptée est juste, rien d'autre ne l'est. */
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void chaqueFormeAccepteeEstJusteEtElleSeule(Jeu jeu) {
+        for (var question : jeu.paquet().source().toutes(new Random(1))) {
+            if (question instanceof QuestionASaisir saisie) {
+                String ou = jeu.paquet().id() + " " + question.id();
+                var formes = new ArrayList<>(saisie.formesAcceptees());
+                formes.add(saisie.formeDeReference());
+                formes.forEach(forme -> assertEquals(Etat.TROUVEE,
+                        QuestionEnCours.nouvelle(saisie).repondre(forme).etat(), ou + " " + forme));
+                var autres = new ArrayList<>(List.of("10-3", "je ne sais pas"));
+                IntStream.rangeClosed(0, 20).mapToObj(String::valueOf)
+                        .filter(nombre -> !formes.contains(nombre)).forEach(autres::add);
+                autres.forEach(autre -> assertFalse(saisie.juste(autre), ou + " " + autre));
+            }
         }
     }
 
