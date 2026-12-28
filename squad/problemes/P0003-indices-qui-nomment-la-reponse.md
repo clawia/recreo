@@ -21,5 +21,9 @@ E1 garde « tels quels » les indices validés sur `round-two`, sans parler de c
 
 ## Correction
 
-Le lecteur suit `round-two` : ces indices ne sont pas transmis à l'écran (`TypeDePaquet`). `nadia-prof`
-décide avant S1-4 : garder ce comportement, ou faire réécrire les indices (R2, R8).
+Décision de `nadia-prof`, 2026-12-28 : **les 25 indices sont réécrits** et s'affichent selon E1. Les cacher
+laisserait l'enfant sans aide après une erreur.
+
+Les textes et la clé à retirer du YAML sont dans la section 6 de
+`squad/conformite/criteres-prealables.md`. `marc-dev` les applique à l'import S1-4. Le problème est résolu
+quand le paquet importé affiche ces indices. D'ici là, le lecteur cache les anciens (`TypeDePaquet`).

@@ -383,6 +383,38 @@ Application :
 | `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 7 | `distracteurs` | "parce que le site devient alors plus lent à charger", "parce que cette date ne pourra plus servir sur un autre site" |
 | `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 10 | `distracteurs` | "parce que l'appareil perd alors sa connexion à internet", "parce que cette application devient payante après quelques jours" |
 
+Pour `cm1-conjugaison-present` (`P0003`), les 25 indices sont remplacés aux mêmes conditions, et la clé
+`indicesNommentLaReponse` est retirée du YAML pour qu'ils s'affichent. C'est aussi un écart admis. L'enfant
+part d'un verbe qu'il sait conjuguer et trouve lui-même la terminaison.
+
+| Item | Champ | Texte accepté |
+|---|---|---|
+| 1 | `indice` | "'Il' désigne une seule personne. Le verbe est 'aller' : avec 'ils', on dirait 'ils vont'." |
+| 2, 10 | `indice` | "Avec 'nous', pense à 'nous dansons' : la fin du verbe est la même." |
+| 3, 11 | `indice` | "Avec 'vous', pense à 'vous dansez' : la fin du verbe est la même." |
+| 4 | `indice` | "Avec 'je', pense à 'je dis' : la dernière lettre du verbe est la même." |
+| 5 | `indice` | "Avec 'elles', pense à 'elles dansent' : la fin du verbe est la même." |
+| 6 | `indice` | "Avec 'tu', pense à 'tu danses' : la fin du verbe est la même." |
+| 7 | `indice` | "Avec 'je', pense à 'je danse' : la fin du verbe est la même." |
+| 8 | `indice` | "Avec 'tu', pense à 'tu choisis' : la fin du verbe est la même." |
+| 9 | `indice` | "Avec 'elle', pense à 'elle danse' : la fin du verbe est la même." |
+| 12 | `indice` | "Avec 'ils', pense à 'ils dansent' : la fin du verbe est la même." |
+| 13 | `indice` | "'Demain' annonce le futur. Avec 'je', pense à 'je danserai' : la fin du verbe est la même." |
+| 14 | `indice` | "'Demain' annonce le futur. Avec 'tu', pense à 'tu danseras' : la fin du verbe est la même." |
+| 15 | `indice` | "'Demain' annonce le futur. Avec 'elle', pense à 'elle dansera' : la fin du verbe est la même." |
+| 16 | `indice` | "'Demain' annonce le futur. Avec 'nous', pense à 'nous danserons' : la fin du verbe est la même." |
+| 17 | `indice` | "'Demain' annonce le futur. Avec 'vous', pense à 'vous danserez' : la fin du verbe est la même." |
+| 18 | `indice` | "'Demain' annonce le futur. Avec 'ils', pense à 'ils danseront' : la fin du verbe est la même." |
+| 19 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'je', pense à 'je dansais' : la fin du verbe est la même." |
+| 20 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'tu', pense à 'tu dansais' : la fin du verbe est la même." |
+| 21 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'il', pense à 'il dansait' : la fin du verbe est la même." |
+| 22 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'nous', pense à 'nous dansions' : la fin du verbe est la même." |
+| 23 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'vous', pense à 'vous dansiez' : la fin du verbe est la même." |
+| 24 | `indice` | "'Autrefois' annonce l'imparfait. Avec 'ils', pense à 'ils dansaient' : la fin du verbe est la même." |
+| 25 | `indice` | "'Maintenant' annonce le présent. Avec 'elle', pense à 'elle danse' : la fin du verbe est la même." |
+
+Ces indices lèvent trois réserves du paquet : n° 2 du 2026-08-10, n° 2 et n° 3 du 2026-08-11.
+
 Trois textes s'écartent de la correction proposée dans la fiche :
 
 - `JEU-R11` : la phrase de la fiche donnait la réponse, ce que E1 interdit pour un indice neuf.
@@ -391,7 +423,7 @@ Trois textes s'écartent de la correction proposée dans la fiche :
 
 R8 est tenu ainsi :
 
-- **Relecture** : ce tableau est ma relecture de chaque texte corrigé, dans son item entier. Un texte importé
+- **Relecture** : chaque tableau est ma relecture de chaque texte corrigé, dans son item entier. Un texte importé
   mot pour mot n'est pas relu une seconde fois. Tout autre texte revient à la relecture (R2).
 - **Levée** : une réserve est levée par le commit d'import, quand la comparaison de R1 y trouve ses lignes du
   tableau et aucun autre écart.
