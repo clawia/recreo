@@ -22,8 +22,35 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 - Sont omises : les réserves levées, sur l'écran ou la mécanique (R7), sur les tests, les commentaires du
   YAML ou `nombreDeManches`, et les mentions de couverture partielle, qui suivent la matrice.
 - Les codes sont ceux des fiches. « n° » désigne une réserve numérotée sans code.
-- Colonne R6 : **oui** = à corriger avant de servir (C1). **?** = `nadia-prof` doit dire si C1 est touché.
-  Le classement R6 est le mien, les fiches ne l'écrivent pas. Vide = non.
+- Colonne R6 : **oui** = à corriger avant de servir (C1). Vide = non. Les fiches n'écrivent pas ce
+  classement. `MAT-R1`, `RGA-R1` et `EMC-CM1-R5` sont classées par `nadia-prof` (section 6 des critères), les
+  autres par moi.
+
+## Levées par S1-4
+
+Commit `56367e68`. Condition de levée (R8) : section 6 des critères, vérifiée par
+`python squad/outils/marc-dev/comparer-contenu.py` (64 corrections admises, 0 écart).
+
+| Paquet | Réserves levées |
+|---|---|
+| cp-comparer | GRA-15 |
+| cp-deplacements-quadrillage | DEP-CP-R1 |
+| cp-eps-corps-effort | EFF-R6, EFF-R8 (`P0202`, ouverte et levée par cet import) |
+| cp-eps-regles-jeu-collectif | JEU-R11 |
+| cp-mot-manquant | PRE-9 |
+| cp-qlm-matiere | MOB-R4 |
+| cp-qlm-objets-numeriques | NUQ-CP-R1 (avec le distracteur de `P0202`) |
+| cm1-conjugaison-present | n° 2 (2026-08-10), n° 2 et n° 3 (2026-08-11), par `P0003` |
+| cm1-eps-roles | EPS-CM1-R5 |
+| cm1-grands-nombres | E |
+| cm1-sciences-etapes-developpement | DEV-R2 |
+| cm1-sciences-evolution-objet-technique | EVO-CM1-R2, EVO-CM1-R3 |
+| cm1-sciences-familles-materiaux | MAT-R1 (R6 : oui) |
+| cm1-sciences-mouvement | MVT-CM1-R1 |
+| cm1-sciences-regimes-alimentaires | RGA-R1, item 8 seul (R6 : oui) |
+| cm1-sciences-usages-numeriques | USN-CM1-R5 |
+
+Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouverte.
 
 ## CP
 
@@ -33,10 +60,8 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cp-comparer | GRA-12 | Titre « Compare les grandeurs », mot d'adulte | |
 | cp-comparer | GRA-13 | Quatre énoncés servis trois fois chacun | |
 | cp-comparer | GRA-14 | Deux paires d'items font double emploi | |
-| cp-comparer | GRA-15 | Indice faux : la taille d'un animal donnerait son poids | oui |
 | cp-comparer | GRA-16 | Deux indices reformulent l'énoncé | |
 | cp-comparer | GRA-17 | La consigne ne dit pas quoi comparer | |
-| cp-deplacements-quadrillage | DEP-CP-R1 | Indices « aller à droite, c'est ajouter une case » présentés comme règle générale, vrais sur une bande seulement | oui |
 | cp-deplacements-quadrillage | DEP-CP-R2 | L'enfant lit un déplacement, ne le décrit pas | |
 | cp-deplacements-quadrillage | DEP-CP-R3 | Aucune progression, toujours un pas | |
 | cp-deplacements-quadrillage | DEP-CP-R4 | Six énoncés au plafond de 15 mots | |
@@ -65,15 +90,12 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cp-eps-corps-effort | EFF-R3 | Item 6 : la rougeur n'est pas visible sur toutes les peaux | |
 | cp-eps-corps-effort | EFF-R4 | Item 17 compté sur la mauvaise ligne | |
 | cp-eps-corps-effort | EFF-R5 | Deux indices ne disent pas quand la proposition choisie serait vraie | |
-| cp-eps-corps-effort | EFF-R6 | Item 22 : « transpirer moins vite » est vrai et marqué faux | oui |
 | cp-eps-corps-effort | EFF-R7 | La consigne n'annonce pas le genre de réponse attendu | |
 | cp-eps-regles-de-securite | SEC-R6 | Item 3 : l'indice n'écarte aucun des deux distracteurs | |
-| cp-eps-regles-jeu-collectif | JEU-R11 | Item 6 : l'indice dit qu'un seul objet va plus vite que deux | oui |
 | cp-eps-regles-jeu-collectif | JEU-R12 | Seul un garçon enfreint les règles | |
 | cp-frise-de-la-journee | FRI-R3 | Image : le pictogramme du dîner ne représente pas le repas du soir | |
 | cp-frise-de-la-journee | FRI-R6 | Texte alternatif de la frise du soir. Texte accepté d'avance : `P0201` | oui |
 | cp-frise-de-la-journee | FRI-R7 | Item 9 : l'indice nomme un rang absent des libellés. Texte accepté d'avance : `P0201` | |
-| cp-mot-manquant | PRE-9 | Item 11 : « allume la lumière avant de dormir » se défend | oui |
 | cp-mot-manquant | PRE-10 | Trois items aux distracteurs faibles | |
 | cp-mot-manquant | PRE-12 | Items 13 et 15 : même triplet | |
 | cp-mot-manquant | PRE-13 | « salé » toujours distracteur | |
@@ -89,8 +111,6 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cp-qlm-matiere | MOB-R1 | « propriétés » dans la consigne | |
 | cp-qlm-matiere | MOB-R2 | Item 11 : « reste légère même en grand objet » | |
 | cp-qlm-matiere | MOB-R3 | Item 6 : première phrase sans verbe | |
-| cp-qlm-matiere | MOB-R4 | Item 3 : une porte peinte peut être en métal, proposé comme faux | oui |
-| cp-qlm-objets-numeriques | NUQ-CP-R1 | Item 11 : « l'écran devient tout noir » est vrai et marqué faux. « circuits » hors CP | oui |
 | cp-qlm-objets-numeriques | NUQ-CP-R2 | Items 8 et 10 : distracteurs de poids sans rapport | |
 | cp-qlm-vivant-non-vivant | CONS-2 | Consigne de 14 mots, pronom « l'est » | |
 | cp-semaine | n° 1 (2026-09-24) | Deux paires d'items aux mêmes propositions et même réponse | |
@@ -108,17 +128,14 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cm1-accords-groupe-nominal | AGN-3 | Mots cités entre apostrophes droites dans les indices | |
 | cm1-anglais | ANG-R8 | Deux gloses entre parenthèses écartent les distracteurs | |
 | cm1-conjugaison-present | n° 1 (2026-08-10) | Sujet toujours pronominal, collé au trou | |
-| cm1-conjugaison-present | n° 2 (2026-08-10) | L'indice donne la réponse | |
 | cm1-conjugaison-present | n° 4 (2026-08-10) | La seule fille sujet range ses affaires | |
 | cm1-conjugaison-present | n° 5 (2026-08-10) | « récréation » dans trois items | |
 | cm1-conjugaison-present | n° 1 (2026-08-11) | Imparfait sans verbe du 2e groupe | |
-| cm1-conjugaison-present | n° 2 (2026-08-11) | Trois indices disent « irrégulier » et masquent la régularité | |
-| cm1-conjugaison-present | n° 3 (2026-08-11) | Cinq indices de futur ne citent pas « Demain » | |
 | cm1-conjugaison-present | n° 4 (2026-08-11) | Le premier mot de la phrase donne le temps | |
 | cm1-division-posee | POS-R3 | La bonne réponse se devine par le reste unique | |
 | cm1-emc-droit-devoir | DRO-R4 | Trois indices résolvent un autre item | |
 | cm1-emc-droit-devoir | sans code | Enseignante toujours au féminin | |
-| cm1-emc-emotion-ressentir-agir | EMC-CM1-R5 | Items 3, 5, 11 : l'émotion la plus évidente n'est pas proposée | ? |
+| cm1-emc-emotion-ressentir-agir | EMC-CM1-R5 | Items 3, 5, 11 : l'émotion la plus évidente n'est pas proposée || |
 | cm1-emc-emotion-ressentir-agir | EMC-CM1-R6 | Items 8 et 10 : la réponse se reconnaît à son ton | |
 | cm1-emc-fait-opinion | FOP-R4 | L'amorce des distracteurs les désigne | |
 | cm1-emc-institutions | EMC-CM1-R7 | Items 10 et 11 redisent le CP | |
@@ -129,11 +146,9 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cm1-eps-effets-activite | EPS-CM1-R2 | Item 4 : réponse circulaire, reconnaissable à sa longueur | |
 | cm1-eps-effets-activite | EPS-CM1-R3 | Aucun item sur l'échauffement | |
 | cm1-eps-effets-activite | EPS-CM1-R4 | Items 5 à 7 : seule la réponse parle de durée | |
-| cm1-eps-roles | EPS-CM1-R5 | Items 5 et 6 : volley-ball avec ballon attrapé, trois pas permis au basket | oui |
 | cm1-eps-roles | EPS-CM1-R6 | Items 1, 4, 8 : un distracteur que personne ne choisit | |
 | cm1-grands-nombres | B (2026-08-15) | `=` n'est jamais la réponse | |
 | cm1-grands-nombres | D | Deux distracteurs non plausibles | |
-| cm1-grands-nombres | E | Indices inexacts : « un seul chiffre change de position » (deux changent), zéro « au milieu » (il est à la fin) | oui |
 | cm1-grands-nombres | F | « un million » posé deux fois | |
 | cm1-grands-nombres | G | Aucun nombre ne désigne quelque chose | |
 | cm1-grands-nombres | H | Séparateur de milliers : U+202F attendu | |
@@ -159,27 +174,21 @@ Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 
 | cm1-reperes | REP-10 | Indice de l'item 15 trop proche de la réponse | |
 | cm1-sciences-chaine-alimentaire | CHA-R1 | Distracteurs impossibles (une mésange mangeant un lapin) | |
 | cm1-sciences-etapes-developpement | DEV-R1 | Deux items enseignent le même fait | |
-| cm1-sciences-etapes-developpement | DEV-R2 | Item de l'arbre : « la croissance » est vraie et marquée fausse | oui |
 | cm1-sciences-evolution-objet-technique | EVO-CM1-R1 | L'amorce désigne la bonne réponse | |
-| cm1-sciences-evolution-objet-technique | EVO-CM1-R2 | Item 5 : oppose l'eau à l'électricité, contredit `cm1-sciences-energie` | oui |
-| cm1-sciences-evolution-objet-technique | EVO-CM1-R3 | Item 2 : « la bougie a laissé la place à la lampe à huile » est vrai et marqué faux | oui |
 | cm1-sciences-evolution-objet-technique | EVO-CM1-R4 | Item 8 : « pendant longtemps » présente l'ancien comme pénible | |
-| cm1-sciences-familles-materiaux | MAT-R1 | Bouteille : « imperméable » ne départage pas le verre du plastique | ? |
 | cm1-sciences-familles-materiaux | MAT-R2 | Tuyau d'arrosage : aucune alternative sérieuse | |
 | cm1-sciences-melanges | MEL-R4 | Item 10 : l'énoncé élimine les distracteurs | |
-| cm1-sciences-mouvement | MVT-CM1-R1 | Item 5 : l'indice écarte les deux distracteurs et dit qu'un repère doit être immobile | oui |
 | cm1-sciences-mouvement | MVT-CM1-R2 | Quatre items sur six se répondent sans lire l'observation | |
 | cm1-sciences-mouvement | MVT-CM1-R3 | Consigne « le plus vite », deux items demandent « le moins vite » | |
 | cm1-sciences-mouvement | MVT-CM1-R4 | Formulations des items 3 et 9 | |
-| cm1-sciences-regimes-alimentaires | RGA-R1 | Tâche B : une seule proposition sérieuse. Item 8 : un distracteur « n'est pas faux, il est incomplet » | ? |
-| cm1-sciences-regimes-alimentaires | RGA-R2 | « esthétique » et « seulement » hors registre CM1 | |
+| cm1-sciences-regimes-alimentaires | RGA-R1 | Items 9 à 11 : distracteurs faux mais peu plausibles (C3). Item 8 levé | |
+| cm1-sciences-regimes-alimentaires | RGA-R2 | Item 11 : « esthétique » et « seulement » hors registre CM1 | |
 | cm1-sciences-signal-information | SIG-R1 | La tâche A donne la réponse dans l'énoncé | |
 | cm1-sciences-signal-information | SIG-R2 | « un signal qui se sent » : troisième proposition sans valeur | |
 | cm1-sciences-usages-numeriques | USN-CM1-R1 | Items 4 et 9 : même règle | |
 | cm1-sciences-usages-numeriques | USN-CM1-R2 | Items 3, 5, 6 : l'indice ne vaut que pour un distracteur | |
 | cm1-sciences-usages-numeriques | USN-CM1-R3 | Items 7, 8, 10 : l'indice redit la réponse | |
 | cm1-sciences-usages-numeriques | USN-CM1-R4 | « peut » et les absolus désignent la réponse | |
-| cm1-sciences-usages-numeriques | USN-CM1-R5 | Items 7 et 10 : un distracteur vrai (batterie, publicité) | oui |
 | cm1-sciences-usages-numeriques | USN-CM1-R6 | Item 7 : suppose qu'on donne une fausse date de naissance | |
 | cm1-sciences-usages-numeriques | USN-CM1-R7 | Item 2 : distracteur contradictoire | |
 | cm1-sciences-usages-numeriques | USN-CM1-R8 | Item 6 : réponse reconnaissable à sa longueur | |
