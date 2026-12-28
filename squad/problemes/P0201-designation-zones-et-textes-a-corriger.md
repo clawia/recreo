@@ -1,0 +1,35 @@
+# P0201 - Désignation : zones et textes de round-two à corriger avant import
+
+- Statut : ouvert
+- Trouvé par `nadia-prof`, le 2026-12-28, sprint s01
+- Propriétaire : `marc-dev`, dans S1-7
+
+## Symptôme
+
+Importés tels quels, `cp-plan-de-la-classe` et `cp-frise-de-la-journee` ne tiennent ni D4, ni M10b, ni R6.
+
+## Preuve
+
+Lu dans `round-two` à `69d13a14` : les deux YAML, `illustrations/plan-classe.svg`,
+`illustrations/frise-soir-routine.svg` et les deux fiches `FICHE-designation-*`. Tailles calculées pour un
+dessin de 336 px de large, soit 12 px de marge à 360 px.
+
+1. **Fenêtre du plan** : elle est dessinée de x = 94 à 100, sa zone va de 68 à 86. L'enfant qui touche la
+   fenêtre dessinée touche hors de la zone.
+2. **Coin lecture** : la pile de livres commence à y = 72, sa zone à y = 76.
+3. **Écarts de 2 %** entre zones : 6,7 px entre bureau et armoire, entre armoire et porte, et entre les six
+   moments de la journée ; 3,4 px entre brosse à dents et pyjama. D4 en demande 8.
+4. **Indice du tableau** (`PCL-R2`) : « C'est ce que la maîtresse regarde le plus souvent. » est faux.
+5. **Texte alternatif de la frise du soir** (`FRI-R6`) : il annonce quatre moments de gauche à droite, le
+   dessin en montre deux l'un au-dessus de l'autre, et c'est la relation demandée aux items 10 et 11.
+
+## Cause
+
+Les points 1 à 3 viennent des cadres écrits dans les YAML. Les points 4 et 5 sont des réserves de
+`round-two` restées ouvertes ; elles touchent l'exactitude, donc R6 s'applique.
+
+## Correction
+
+- Points 1 à 3 : corriger les cadres selon M10b et M10c. Le dessin ne change pas.
+- Points 4 et 5 : reprendre les textes du tableau « Textes de la désignation » de
+  `squad/conformite/criteres-prealables.md`.

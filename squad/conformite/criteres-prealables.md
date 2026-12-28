@@ -1,7 +1,8 @@
 # Critères préalables de nadia-prof
 
 Écrits le 2026-12-27, avant tout code. Un refus de ma part cite un numéro de ce fichier. Ce que je
-découvre en plus devient une réserve datée, jamais un refus.
+découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M10 (désignation) sont ajoutés le
+2026-12-28, avant leur code.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
@@ -120,6 +121,8 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 | M6 | Texte à trou | CP, CM1 | mot juste, accord, conjugaison, homophones, compréhension d'une phrase |
 | M7 | Droite graduée | CP, CM1 | situer un nombre ; une fraction au CM1 |
 | M8 | Quiz aventure | CP, CM1 | question en phrase, texte support, document, image |
+| M9 | Saisie | CP | écrire un mot dicté, écrire le résultat d'un calcul |
+| M10 | Désignation | CP | situer un objet sur un plan, un moment sur une frise |
 
 **Gestes (M2, M4, M5)**. `main` n'offre que le glisser natif du navigateur.
 
@@ -197,8 +200,65 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 - **M8b** Avec un texte support, un document ou une image, la question et le support restent accessibles à
   tous les essais.
 
-La saisie et la désignation de `round-two` ne sont pas dans `main`. Si elles sont reprises, les sections 1 à
-4 s'appliquent et j'écris leurs critères propres avant leur code.
+**Saisie**
+
+Reprise de `round-two` (`DEC-0002`), absente de `main`. Paquets : `cp-mot-dicte`,
+`cp-complements-10-saisie`. « Test » : test automatique. « Jeu » : partie jouée aux deux fenêtres.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M9a | Sont sans effet sur le verdict : majuscules, accents, espaces, point final. "VELO", "vé lo" et "velo." valent "vélo" | Test |
+| M9b | Toute forme de `formesAcceptees` est acceptée : pour 7, "7", "07" et "sept". Un autre nombre, une opération ("10-3") ou une phrase sont refusés | Test sur tous les items |
+| M9c | Une réponse juste est confirmée avec la forme de référence : "velo" est accepté et l'écran montre "vélo" | Test |
+| M9d | V7 en saisie : un champ vide, ou une réponse déjà refusée au sens de M9a, ne compte pas comme une erreur. Une phrase dit quoi faire | Test |
+| M9e | E2 en saisie : les réponses refusées restent lisibles au-dessus du champ, marquées par une forme. La dernière reste dans le champ, où l'enfant la corrige | Test et jeu |
+| M9f | E3 en saisie : révélation à la troisième erreur. Le champ disparaît, la dernière réponse de l'enfant et la bonne sont l'une sous l'autre. Pour un calcul, la bonne réponse prend aussi la place du "?" | Test et jeu |
+| M9g | Ce que l'enfant a tapé est montré tel quel, seul dans son élément : aucun point ajouté, aucun caractère interprété (`<b>` s'affiche `<b>`) | Test |
+| M9h | Avant la fin de la question, le mot dicté n'apparaît que dans le bloc "Adulte", replié à chaque affichage, y compris après une erreur. L'adulte l'ouvre et le referme d'un appui. La consigne à l'adulte reste visible quand il est replié. E12 est alors tenu | Test et jeu |
+| M9i | La page demande à l'appareil de ne pas aider : `autocomplete="off"`, `autocorrect="off"`, `autocapitalize="none"`, `spellcheck="false"`. Aucun texte fantôme dans le champ | Test sur le HTML servi |
+| M9j | Si toutes les réponses de référence du paquet sont en chiffres, le champ demande le clavier numérique (`inputmode="numeric"`) et reste de type texte. Sinon, clavier de lettres | Test sur le HTML servi |
+| M9k | Le champ mesure au moins 48 px de haut, le texte tapé au moins 28 px. Une réponse de 20 lettres se lit en entier dans la liste de M9e à 360 px, au besoin sur deux lignes | Test d'écran |
+| M9l | Dans une fenêtre de 360 x 360, qui imite le clavier ouvert, l'énoncé et le champ actif sont visibles ensemble. La touche Entrée valide comme le bouton | Test d'écran et jeu |
+| M9m | À l'arrivée d'une question dictée, le champ n'est pas activé d'office : le clavier cacherait le bloc de l'adulte | Jeu |
+| M9n | L'écran de fin montre, pour une dictée révélée, le mot à écrire, et pour un calcul, l'égalité complète | Test et jeu |
+
+Limite : aucun test ne voit le clavier de l'appareil. Les mots proposés au-dessus du clavier d'une tablette
+restent une réserve ouverte de `cp-mot-dicte` (2026-10-21), jamais un motif de refus de S1-6.
+
+**Désignation**
+
+Reprise de `round-two` (`DEC-0002`), absente de `main`. Paquets : `cp-plan-de-la-classe`,
+`cp-frise-de-la-journee`.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M10a | L'enfant répond d'un seul appui sur une zone. Un appui hors de toute zone, ou un défilement commencé sur le dessin, ne fait rien et ne compte pas | Test et jeu |
+| M10b | Chaque zone couvre entièrement l'élément dessiné qu'elle désigne et aucune partie d'un autre. Aucune zone n'en recouvre une autre | Jeu, zones affichées |
+| M10c | D4 s'applique à chaque zone à 360 px : 48 x 48 px et 8 px d'écart. Les cadres du YAML peuvent être corrigés pour cela sans perdre le verdict du texte : R1 ne porte pas sur eux | Test sur toutes les zones |
+| M10d | Avant la réponse, toutes les zones ont le même contour visible (contraste 3) et rien ne distingue la bonne, ni au survol, ni au focus | Test et jeu |
+| M10e | Ni libellé, ni numéro, ni légende sur le dessin ou à côté avant la réponse. Le libellé du YAML est le nom accessible de la zone | Test et jeu |
+| M10f | L'énoncé et le dessin entier sont visibles ensemble sans défiler aux deux fenêtres, à l'arrivée de la question | Test d'écran |
+| M10g | E2 en désignation : une zone essayée porte une marque de forme, reste reconnaissable, n'est plus active et s'annonce "déjà essayée". Les marques disparaissent à la question suivante | Test et jeu |
+| M10h | E3 en désignation : révélation à la troisième erreur, avec quatre zones comme avec six. La bonne zone est marquée sur le dessin par une forme différente de M10g, visible après un appui au doigt, sans dépendre du focus | Test et jeu |
+| M10i | À la confirmation et à la révélation, le libellé de la bonne zone est écrit sous le dessin, par exemple "en haut, au centre" | Test et jeu |
+| M10j | Au clavier, les zones se parcourent dans l'ordre du YAML et se valident par Entrée ou Espace | Jeu |
+| M10k | Le texte alternatif décrit la disposition réelle du dessin sans nommer aucune zone. Aucun indice ne contient le libellé de la bonne zone | Test pour les noms, lecture pour la disposition |
+| M10l | L'écran de fin montre chaque question révélée avec le dessin et la bonne zone marquée | Jeu |
+
+**Textes de la désignation.** Deux réserves de `round-two` touchent l'exactitude : R6 les fait corriger avant
+que les paquets soient servis (`P0201`). Les textes ci-dessous sont acceptés d'avance, mot pour mot. Ils sont
+les seuls écarts admis dans la comparaison automatique de R1 pour ces deux paquets.
+
+| Paquet, champ | Texte accepté | Réserve | Exigé avant de servir |
+|---|---|---|---|
+| plan, indice du tableau | "On y écrit pour que toute la classe puisse lire." | `PCL-R2` | **oui** |
+| plan, indice du bureau | "C'est là que le maître ou la maîtresse pose ses affaires." | `PCL-R2` | non |
+| frise, texte alternatif du soir (4 items) | "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre." | `FRI-R6` | **oui** |
+| frise, indice du coucher | "C'est le moment où l'on s'endort, après tout le reste." | `FRI-R7` | non |
+
+Restent ouvertes selon R5 : `PCL-R1` (les indices du plan disent à quoi sert l'objet, pas comment lire le
+plan) et `FRI-R3` (le bol du dîner évoque mal le repas du soir). `PCL-R3` à `PCL-R6`, `FRI-R4` et `FRI-R5`
+portent sur l'écran de `round-two` et s'éteignent (R7) : M10e, M10g, M10h et M10i les remplacent.
 
 ## 6. Reprise des verdicts de round-two
 

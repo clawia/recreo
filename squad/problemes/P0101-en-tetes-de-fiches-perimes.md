@@ -33,8 +33,22 @@ Les verdicts sont ajoutés dans la fiche sans réécrire l'en-tête.
 verdict retenu, et R1 retient le dernier verdict portant sur le contenu.
 
 `paquets.md` avait repris l'en-tête à tort pour `cp-additions-jusqu-a-10` et `cp-anglais-culture`, corrigés
-en « validé ». Reste à faire avant S1-4, avec la liste des réserves (R5) :
+en « validé ».
 
-- relire les réserves des autres paquets « validé sous réserve » ;
-- appliquer R8 à `cm1-emc-principes-republique` et `cm1-emc-respect-differences`, dont les fiches disent
-  « plus aucune réserve ouverte » et « statut global inchangé ».
+**`cm1-emc-principes-republique` et `cm1-emc-respect-differences` : VALIDE** (`nadia-prof`, 2026-12-28), par
+R8. Chacun n'avait qu'une réserve, levée après rejeu le 2026-10-11 :
+
+| Paquet | Réserve | Levée, dans la fiche de `round-two` | Texte corrigé, présent à `69d13a14` |
+|---|---|---|---|
+| `cm1-emc-principes-republique` | `EMC-CM1-R9` | `FICHE-bandit-manchot-principes-republique-cm1.md:167` | indice de l'item 3 (`02b938bd`) |
+| `cm1-emc-respect-differences` | `EMC-CM1-R8` | `FICHE-bandit-manchot-respect-differences-cm1.md:178` | indices des items 10 et 11 (`1d1d3ae6`) |
+
+Le verdict porte sur le texte ; l'écran suit R12. La mention de couverture des deux fiches reste attachée à
+`EMC-CM1-03` et `EMC-CM1-06` : « connaissances civiques et reconnaissance de situations seules ; aucun
+comportement, aucun engagement et aucune participation à une décision collective ne sont servis par ce
+produit. »
+
+Reste à faire par `camille-po` avant S1-4 :
+
+- passer ces deux paquets et leurs lignes à « validé » dans `paquets.md` et `matrice.md` ;
+- relire les réserves des autres paquets « validé sous réserve », pour la liste de R5.
