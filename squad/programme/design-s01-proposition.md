@@ -52,7 +52,9 @@ Variables CSS de `recreo.css`, seules couleurs autorisées. L'encre `#2b2d42` po
 |---|---|---|---:|
 | `--creme` | `#fff7e6` | page | 12,65 |
 | `--carte` | `#ffffff` | cartes, champ, zones | 13,49 |
-| `--corail` | `#ff6b6b` | propositions des rouleaux et de la carte-question | 4,86 |
+| `--corail` | `#ff6b6b` | propositions de la carte-question | 4,86 |
+| `--vitre` | `#fffdf5` | rouleaux | 13,25 |
+| `--designe` | `#ffe066` | mot désigné | 10,35 |
 | `--bleu` | `#4dabf7` | boutons secondaires (Rejouer, Les jeux, Voir le mot) | 5,45 |
 | `--vert` | `#51cf66` | Continuer, Valider | 6,72 |
 | `--orange` | `#ff922b` | bas du carter | 6,04 |
@@ -114,7 +116,7 @@ sans défiler (E7), et la question reste dessous. La saisie et la désignation o
   dans les jeux à choix. Replié en saisie (M9h).
 - **Texte support** : carte blanche, 20 px, en entier, sans zone à défilement propre.
 - **Tableau** : toute la largeur, cellules 20 px bordées, retour à la ligne entre les mots.
-- **Mot désigné** : gras, souligné de 3 px, fond `#ffe066` (encre 10,35).
+- **Mot désigné** : gras, souligné de 3 px, fond `--designe`.
 - **Image** : au plus 200 px de haut à 360, 240 px à 744, jamais rognée.
 
 ### 4.3 Verdicts
@@ -155,7 +157,7 @@ part (M8a), ni aucun nom de mécanique (M1d).
 +===================================+
 ```
 
-- Un rouleau : bouton blanc crème `#fffdf5` (encre 13,23), bord `--rouge-fonce` de 4 px, 72 px de haut, texte
+- Un rouleau : bouton blanc crème `#fffdf5` (`--vitre`), bord `--rouge-fonce` de 4 px, 72 px de haut, texte
   28 px sur une ligne. Le corail reste sur le bord : le texte en mouvement se lit sur fond clair.
 - **Rotation** : à l'arrivée d'une question seulement (M1b). Des formes (rond, triangle, carré, croissant)
   défilent puis laissent la proposition ; les rouleaux s'arrêtent l'un après l'autre, le dernier à 0,8 s. Le
@@ -184,9 +186,12 @@ Les positions ne changent pas entre les essais.
 
 Calcul pour D6 (énoncé de 80 caractères, trois propositions courtes) à 360 x 640 :
 
-| En-tête et marge | Énoncé | Carte-question | Rouleaux en colonne |
-|---:|---:|---:|---:|
-| 104 | 154 | 184 (total 450) | 256 (total 522) |
+| Bloc | Carte-question | Rouleaux en colonne |
+|---|---:|---:|
+| En-tête et marges | 104 | 104 |
+| Énoncé et écart | 154 | 154 |
+| Propositions | 184 | 256 |
+| **Total sur 640** | **442** | **514** |
 
 À 744 x 551, l'en-tête fait 68 px et les deux colonnes tiennent. Un texte support de 300 caractères fait
 défiler la page ; le verdict et l'indice restent en haut (E7).
@@ -244,7 +249,7 @@ libellé            [Continuer]
 | Juste ou révélée | double trait `--vert-fonce` 6 px et pastille à coche dans le coin (M10h) |
 
 - Sous le dessin, à la confirmation et à la révélation : le libellé de la bonne zone (M10i), sur la ligne de
-  "Continuer". Le verdict est au-dessus. À 360 x 640, verdict, énoncé, dessin et "Continuer" font 636 px.
+  "Continuer". Le verdict est au-dessus, sans la ligne "La réponse" : ce libellé la remplace. À 360 x 640, verdict, énoncé, dessin et "Continuer" font 636 px.
 - Zones dans l'ordre du YAML au clavier (M10j). Textes alternatifs et indices : `nadia-prof`, M10k.
 
 ## 9. Fin de partie, quitter, session perdue
