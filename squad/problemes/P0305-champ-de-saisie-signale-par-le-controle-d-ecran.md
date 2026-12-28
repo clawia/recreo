@@ -1,6 +1,6 @@
 # P0305 - Le contrôle d'écran refuse le champ de saisie qui porte une réponse
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-28, sprint s01
 - Propriétaire : `theo-archi`
 
@@ -22,5 +22,4 @@ fait défiler un texte plus large que lui.
 
 `.champ` passe à `line-height: normal`. `controle-ecran.js` admet le seul défilement horizontal de
 `input[data-saisie]` ; la réponse se lit en entier dans la liste des refus. Un autre champ trop étroit reste
-signalé (`EcranTest`). Cette exception n'est pas écrite dans `ADR-0002` : à `theo-archi` de l'y porter ou de
-la refuser.
+signalé (`EcranTest`). `theo-archi` accepte cette exception : `ADR-0004`.
