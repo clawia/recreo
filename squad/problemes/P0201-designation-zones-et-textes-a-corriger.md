@@ -22,14 +22,21 @@ dessin de 336 px de large, soit 12 px de marge à 360 px.
 4. **Indice du tableau** (`PCL-R2`) : « C'est ce que la maîtresse regarde le plus souvent. » est faux.
 5. **Texte alternatif de la frise du soir** (`FRI-R6`) : il annonce quatre moments de gauche à droite, le
    dessin en montre deux l'un au-dessus de l'autre, et c'est la relation demandée aux items 10 et 11.
+6. **Quatre dessins dépassent de leur zone**, positions lues dans Chromium, en % du dessin et sans l'épaisseur
+   du trait : la chaise du bureau descend à 47 (zone jusqu'à 46), le déjeuner va jusqu'à 66,3 (66), la brosse à
+   dents descend à 51,2 (50), la lune du coucher commence à 70,7 (71).
 
 ## Cause
 
-Les points 1 à 3 viennent des cadres écrits dans les YAML. Les points 4 et 5 sont des réserves de
+Les points 1 à 3 et 6 viennent des cadres écrits dans les YAML. Les points 4 et 5 sont des réserves de
 `round-two` restées ouvertes ; elles touchent l'exactitude, donc R6 s'applique.
 
 ## Correction
 
-- Points 1 à 3 : corriger les cadres selon M10b et M10c. Le dessin ne change pas.
+- Points 1 à 3 et 6 : corriger les cadres selon M10b et M10c. Le dessin ne change pas. Entre la chaise et
+  l'armoire, il n'y a que 6,7 px : la tolérance P4 de `squad/conformite/design-s01.md` s'applique, avec une zone
+  du bureau qui finit à 46,6 et une zone de l'armoire qui commence à 49.
+- Frise du soir, cadres possibles : brosse à dents de y = 10 à 51,3, pyjama de y = 56,1 à 86. Ils font 8,06 px
+  d'écart et au moins 48 px de haut.
 - Points 4 et 5 : reprendre les textes du tableau « Textes de la désignation » de
   `squad/conformite/criteres-prealables.md`.
