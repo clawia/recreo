@@ -55,9 +55,17 @@ public final class QuestionEnCours {
         return erreurs.size() >= question.erreursAvantRevelation() ? Etat.REVELEE : Etat.A_REPONDRE;
     }
 
-    /** L'indice à afficher : aucun avant la première erreur (E1). */
+    /**
+     * L'indice à afficher : après une erreur tant qu'on peut répondre (E1), et avec la révélation seulement
+     * quand une seule erreur suffit à la déclencher (E3).
+     */
     public Optional<String> indice() {
-        return erreurs.isEmpty() ? Optional.empty() : question.indice();
+        boolean montre = switch (etat()) {
+            case A_REPONDRE -> !erreurs.isEmpty();
+            case REVELEE -> question.erreursAvantRevelation() == 1;
+            case TROUVEE -> false;
+        };
+        return montre ? question.indice() : Optional.empty();
     }
 
     public boolean trouveeDuPremierCoup() {

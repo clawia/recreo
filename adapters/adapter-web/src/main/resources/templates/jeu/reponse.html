@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* La réponse à montrer. Une proposition en image se désigne par son rang, jamais par son identifiant. */-->
+  <span th:fragment="reponse(q)" class="reponse"
+        th:text="${q.propositionsEnImages()} ? |l’image ${q.propositions().indexOf(q.bonneReponse()) + 1}| : ${q.bonneReponse()}">la réponse</span>
+</body>
+</html>
