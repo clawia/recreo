@@ -1,0 +1,15 @@
+schema: 1
+jeux:
+  - id: dictee
+    titre: "Dictée fictive"
+    consigne: "Écoute le mot que l'adulte va dire, puis écris-le."
+    consigneAdulte: "Dites le mot, sans l'épeler. Ne montrez pas cette ligne à l'enfant."
+    mecanique: saisie
+    paquet: cp-dictee-fictive
+    nombreDeManches: 1
+  - id: calcul
+    titre: "Calcul fictif"
+    consigne: "Écris le nombre qui manque pour faire 10."
+    mecanique: saisie
+    paquet: cp-calcul-fictif
+    nombreDeManches: 1

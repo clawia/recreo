@@ -6,6 +6,7 @@ import com.recreo.domain.content.Source;
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.Tableau;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,8 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
     static final Map<String, TypeDePaquet> TYPES = Map.of(
             "question", new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions),
             "designation", new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions),
-            "additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions));
+            "additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions),
+            "saisie", new TypeDePaquet(Set.of("items", "exigenceDeForme"), TypeDePaquet::saisies));
 
     /** Le schéma de round-two n'a pas de clé pour des propositions en images : ce préfixe les désigne. */
     private static final String PREFIXE_D_UNE_OEUVRE = "oeuvre-";
@@ -75,6 +77,30 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
         }
         var tableau = item.champs("tableauSupport").seulement(Set.of("enTete", "lignes"));
         return Optional.of(new Tableau(tableau.textes("enTete"), tableau.lignes("lignes")));
+    }
+
+    private static Source saisies(Champs paquet) {
+        // Seule la tolérance de M9a est jouée : une autre exigence serait ignorée sans le dire.
+        if (!"libre".equals(paquet.texte("exigenceDeForme"))) {
+            throw paquet.erreur("exigence de forme inconnue : " + paquet.texte("exigenceDeForme"), null);
+        }
+        var questions = new ArrayList<Question>();
+        for (var item : paquet.liste("items")) {
+            item.seulement(Set.of("enonce", "formeDeReference", "formesAcceptees", "indice", "explication",
+                    "texteAVoixHaute"));
+            try {
+                questions.add(new QuestionASaisir("item-" + questions.size(), item.texte("enonce"),
+                        item.texte("formeDeReference"), item.textesOuVide("formesAcceptees"),
+                        item.texteFacultatif("indice"), item.texteFacultatif("explication"),
+                        item.texteFacultatif("texteAVoixHaute")));
+            } catch (IllegalArgumentException e) {
+                throw item.erreur(e.getMessage(), e);
+            }
+        }
+        if (questions.isEmpty()) {
+            throw paquet.erreur("aucun item", null);
+        }
+        return new ItemsEcrits(questions);
     }
 
     private static Source additions(Champs paquet) {

@@ -1,4 +1,4 @@
-# P0305 - Deux agents ont écrit le même journal de build
+# P0307 - Deux agents ont écrit le même journal de build
 
 - Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-28, sprint s01

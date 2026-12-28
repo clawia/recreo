@@ -5,7 +5,8 @@ import java.util.Arrays;
 /** Les façons de jouer. {@code id} est la valeur de {@code mecanique} dans le catalogue. */
 public enum Mecanique {
     CHOIX("choix", Famille.CHOISIR, QuestionAChoix.class),
-    DESIGNATION("designation", Famille.DESIGNER, QuestionADesignation.class);
+    DESIGNATION("designation", Famille.DESIGNER, QuestionADesignation.class),
+    SAISIE("saisie", Famille.ECRIRE, QuestionASaisir.class);
 
     private final String id;
     private final Famille famille;

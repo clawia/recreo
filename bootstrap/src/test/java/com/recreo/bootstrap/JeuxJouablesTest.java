@@ -11,6 +11,7 @@ import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -56,6 +58,25 @@ class JeuxJouablesTest {
                 assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
             assertEquals(Etat.REVELEE, enCours.etat(), ou);
+        }
+    }
+
+    /** M9b sur tous les items de saisie : toute forme acceptée est juste, rien d'autre ne l'est. */
+    @ParameterizedTest
+    @MethodSource("jeux")
+    void chaqueFormeAccepteeEstJusteEtElleSeule(Jeu jeu) {
+        for (var question : jeu.paquet().source().toutes(new Random(1))) {
+            if (question instanceof QuestionASaisir saisie) {
+                String ou = jeu.paquet().id() + " " + question.id();
+                var formes = new ArrayList<>(saisie.formesAcceptees());
+                formes.add(saisie.formeDeReference());
+                formes.forEach(forme -> assertEquals(Etat.TROUVEE,
+                        QuestionEnCours.nouvelle(saisie).repondre(forme).etat(), ou + " " + forme));
+                var autres = new ArrayList<>(List.of("10-3", "je ne sais pas"));
+                IntStream.rangeClosed(0, 20).mapToObj(String::valueOf)
+                        .filter(nombre -> !formes.contains(nombre)).forEach(autres::add);
+                autres.forEach(autre -> assertFalse(saisie.juste(autre), ou + " " + autre));
+            }
         }
     }
 
@@ -107,7 +128,8 @@ class JeuxJouablesTest {
         return switch (question) {
             case QuestionAChoix choix -> Stream.concat(choix.illustration().stream().map(Illustration::id),
                     choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
-            case QuestionADesignation designation -> Stream.of(designation.illustration().id());
+            case QuestionADesignation designation -> Stream.of(designation.dessin().id());
+            case QuestionASaisir saisie -> Stream.empty();
             default -> throw new AssertionError("dire ici les images de " + question.getClass());
         };
     }
@@ -143,6 +165,8 @@ class JeuxJouablesTest {
                     .map(QuestionADesignation.Zone::id)
                     .filter(zone -> !designation.juste(zone))
                     .limit(designation.erreursAvantRevelation()).toList();
+            // M9k : 20 lettres larges, le pire cas du contrôle d'écran.
+            case QuestionASaisir saisie -> Stream.of("m", "w", "o").map(lettre -> lettre.repeat(20)).toList();
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
     }

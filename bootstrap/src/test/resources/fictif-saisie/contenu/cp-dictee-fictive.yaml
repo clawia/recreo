@@ -1,0 +1,12 @@
+schema: 1
+id: cp-dictee-fictive
+type: saisie
+descripteur: { matiere: "Français", niveau: "CP", domaine: "Écriture", competence: "Fictive" }
+lignesDeReferentiel: ["XXX-CP-01"]
+exigenceDeForme: libre
+items:
+  - enonce: "Écris le mot que tu entends."
+    formeDeReference: "vélo"
+    formesAcceptees: []
+    indice: "Demande à l'adulte de redire le mot autant de fois que tu en as besoin."
+    texteAVoixHaute: "Le mot est vélo."

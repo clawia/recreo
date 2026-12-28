@@ -2,7 +2,9 @@ package com.recreo.application;
 
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.mechanic.Disposition;
+import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
+import java.util.Optional;
 import java.util.Random;
 
 /**
@@ -11,7 +13,22 @@ import java.util.Random;
  *
  * @param numero rang de la question, à partir de 1
  */
-public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours question) {
+public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours question,
+        Optional<String> reponseSansEffet) {
+
+    public Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours question) {
+        this(jeu, numero, total, coeurs, question, Optional.empty());
+    }
+
+    /** Le même écran après un envoi qui n'a rien coûté (V7). */
+    public Ecran sansEffet(String reponse) {
+        return new Ecran(jeu, numero, total, coeurs, question, Optional.of(reponse));
+    }
+
+    /** M9j, lu sur tout le paquet. */
+    public boolean clavierNumerique() {
+        return QuestionASaisir.clavierNumerique(jeu.paquet().source().toutes(new Random(0)));
+    }
 
     /** Lue sur tout le paquet. L'ordre du tirage n'y change rien, d'où la graine fixe. */
     public Disposition disposition() {

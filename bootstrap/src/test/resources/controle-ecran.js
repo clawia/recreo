@@ -59,8 +59,10 @@
     }
     for (const e of document.body.querySelectorAll('*')) {
         const style = getComputedStyle(e);
+        // Le champ de saisie fait défiler une réponse longue : elle se lit en entier dans la liste des refus (M9k).
+        const defile = e.matches('input[data-saisie]');
         if (visible(e) && !e.closest('.bande')
-                && ((style.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1)
+                && ((!defile && style.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1)
                 || (style.overflowY !== 'visible' && e.scrollHeight > e.clientHeight + 1))) {
             defauts.push(`contenu masque : ${nom(e)}`);
         }

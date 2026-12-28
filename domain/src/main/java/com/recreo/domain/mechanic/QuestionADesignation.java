@@ -13,7 +13,7 @@ import java.util.random.RandomGenerator;
 public record QuestionADesignation(
         String id,
         String enonce,
-        Illustration illustration,
+        Illustration dessin,
         List<Zone> zones,
         String bonneReponse,
         Optional<String> indice) implements Question {
@@ -58,7 +58,7 @@ public record QuestionADesignation(
             throw new IllegalArgumentException("l'indice contient le libellé de la bonne zone");
         }
         for (var zone : zones) {
-            if (contient(illustration.texteAlternatif(), zone.libelle())) {
+            if (contient(dessin.texteAlternatif(), zone.libelle())) {
                 throw new IllegalArgumentException("le texte alternatif nomme la zone " + zone.id());
             }
         }
@@ -66,6 +66,11 @@ public record QuestionADesignation(
 
     private static boolean contient(String texte, String libelle) {
         return texte.toLowerCase(Locale.FRENCH).contains(libelle.toLowerCase(Locale.FRENCH));
+    }
+
+    @Override
+    public Optional<Illustration> illustration() {
+        return Optional.of(dessin);
     }
 
     public Zone bonneZone() {

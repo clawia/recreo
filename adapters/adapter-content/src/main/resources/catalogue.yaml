@@ -695,3 +695,16 @@ jeux:
     mecanique: choix
     paquet: cp-arts-oeuvres-familles
     nombreDeManches: 10
+  - id: saisie-complements-10-cp
+    titre: "Écris le complément à 10"
+    consigne: "Écris le nombre qui manque pour faire 10."
+    mecanique: saisie
+    paquet: cp-complements-10-saisie
+    nombreDeManches: 7
+  - id: saisie-mot-dicte-cp
+    titre: "Écris le mot dicté"
+    consigne: "Écoute le mot que l'adulte va dire, puis écris-le."
+    mecanique: saisie
+    paquet: cp-mot-dicte
+    nombreDeManches: 7
+    consigneAdulte: "Dites le mot autant de fois qu'il le demande, mais ne l'épelez jamais. Ne montrez pas cette ligne à l'enfant."

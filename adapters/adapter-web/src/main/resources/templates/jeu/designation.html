@@ -32,7 +32,7 @@
         <input type="hidden" name="question" th:value="${ecran.numero()}">
         <input type="hidden" name="essais" th:value="${erreurs.size()}">
         <div class="dessin">
-          <img th:replace="~{jeu/supports :: image(${q.illustration().id()}, ${q.illustration().texteAlternatif()}, null)}">
+          <img th:replace="~{jeu/supports :: image(${q.dessin().id()}, ${q.dessin().texteAlternatif()}, null)}">
           <th:block th:each="z : ${q.zones()}"
                     th:with="zEtat=${etat != 'A_REPONDRE' and q.juste(z.id()) ? 'juste' : (erreurs.contains(z.id()) ? 'essayee' : 'ouverte')}">
             <button type="submit" name="reponse" th:value="${z.id()}" data-garde
@@ -59,7 +59,7 @@
   <li th:fragment="revision(q)" class="carte" th:with="z=${q.bonneZone()}">
     <p class="enonce" th:text="${q.enonce()}">énoncé</p>
     <div class="dessin">
-      <img th:replace="~{jeu/supports :: image(${q.illustration().id()}, ${q.illustration().texteAlternatif()}, null)}">
+      <img th:replace="~{jeu/supports :: image(${q.dessin().id()}, ${q.dessin().texteAlternatif()}, null)}">
       <span class="zone zone--juste"
             th:style="|left:${z.cadre().x()}%;top:${z.cadre().y()}%;width:${z.cadre().largeur()}%;height:${z.cadre().hauteur()}%|">
         <svg th:replace="~{commun/icones :: icone('juste')}"></svg>
