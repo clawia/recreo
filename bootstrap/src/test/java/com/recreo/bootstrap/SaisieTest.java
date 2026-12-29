@@ -149,7 +149,11 @@ class SaisieTest {
         assertEquals("Écris ta réponse, puis appuie sur Valider.", phrase());
         assertEquals("vello", page.locator(".champ").inputValue());
 
-        assertEquals(List.of("vello"), page.locator(".refus s").allTextContents());
+        assertEquals(List.of("vello"), page.locator(".refus span").allTextContents());
+        // P0423 : la croix marque le refus, aucun trait ne barre le mot.
+        assertEquals("none", page.locator(".refus span")
+                .evaluate("e => getComputedStyle(e).textDecorationLine"));
+        assertEquals(0, page.locator(".refus s, .refus del, .refus strike").count());
         assertEquals(1, page.locator(".refus li svg").count());
         assertEquals("3 cœurs sur 3", page.locator(".coeurs").getAttribute("aria-label"));
     }

@@ -212,7 +212,7 @@ summary { list-style: none; cursor: pointer; }
 .jeu--saisie { max-width: 480px; width: 100%; margin: 0 auto; padding-bottom: 50vh; }
 .refus { display: flex; flex-wrap: wrap; gap: 8px; }
 .refus li { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 28px; }
-.refus s { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.refus span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tapee { overflow-wrap: anywhere; white-space: pre-wrap; }
 .champ {
     width: 100%;
