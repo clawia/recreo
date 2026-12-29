@@ -8,9 +8,8 @@ descripteur:
   competence: "Distinguer un fait d'une opinion, et vérifier l'origine d'une information avant de la partager."
 lignesDeReferentiel: ["EMC-CM1-11"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-emc-fait-opinion-associer.md.
 # Matiere premiere : cm1-emc-fait-opinion.
-# Entree proposee au catalogue : titre "Fait ou opinion", consigne "Range chaque phrase : est-ce un fait ou une opinion ?", nombreDeManches 3.
 plateaux:
   - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
     explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."

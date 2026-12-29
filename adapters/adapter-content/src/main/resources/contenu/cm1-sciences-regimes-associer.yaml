@@ -8,9 +8,8 @@ descripteur:
   competence: "Identifier les besoins des êtres vivants pour se nourrir et distinguer les régimes alimentaires (herbivore, carnivore, omnivore)."
 lignesDeReferentiel: ["SCI-CM1-07"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-regimes-associer.md.
 # Matiere premiere : cm1-sciences-regimes-alimentaires.
-# Entree proposee au catalogue : titre "Les régimes alimentaires", consigne "Range chaque animal selon ce qu'il mange.", nombreDeManches 3.
 plateaux:
   - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
     explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."

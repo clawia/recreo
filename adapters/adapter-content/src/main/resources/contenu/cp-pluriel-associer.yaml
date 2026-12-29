@@ -8,9 +8,8 @@ descripteur:
   competence: "Reconnaître et utiliser les marques du pluriel les plus fréquentes (-s)"
 lignesDeReferentiel: ["FRA-CP-10"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-pluriel-associer.md.
 # Matiere premiere : cp-pluriel.
-# Entree proposee au catalogue : titre "Un ou plusieurs", consigne "Range : un seul, ou plusieurs ?", nombreDeManches 3.
 plateaux:
   - indice: "Lis le petit mot du début. Regarde aussi la fin du mot."
     explication: "Avec les ou des, il y en a plusieurs, et le mot finit par s."

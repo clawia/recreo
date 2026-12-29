@@ -8,9 +8,8 @@ descripteur:
   competence: "Utiliser des synonymes et antonymes pour préciser ou nuancer un propos"
 lignesDeReferentiel: ["FRA-CM1-11"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-synonymes-associer.md.
 # Matiere premiere : cm1-synonymes.
-# Entree proposee au catalogue : titre "Les synonymes", consigne "Relie chaque mot au mot qui veut dire presque la même chose.", nombreDeManches 3.
 # Les mots sont tous au masculin singulier : l'accord ne designe pas la cible (C3).
 # R10 : les mots sont sortis de leur phrase, a relire.
 plateaux:

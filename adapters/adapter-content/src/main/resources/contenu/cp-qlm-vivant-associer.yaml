@@ -8,9 +8,8 @@ descripteur:
   competence: "Distinguer les êtres vivants des objets et de la matière inerte sur des exemples du quotidien."
 lignesDeReferentiel: ["QLM-CP-01"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-vivant-associer.md.
 # Matiere premiere : cp-qlm-vivant-non-vivant.
-# Entree proposee au catalogue : titre "Vivant ou pas", consigne "Range : être vivant, objet ou matière ?", nombreDeManches 3.
 plateaux:
   - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
     explication: "Le chat et l'arbre grandissent. La chaise et le ballon sont fabriqués."

@@ -8,9 +8,8 @@ descripteur:
   competence: "Distinguer un mélange homogène d'un mélange hétérogène et identifier un moyen de séparer les constituants d'un mélange."
 lignesDeReferentiel: ["SCI-CM1-02"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-melanges-associer.md.
 # Matiere premiere : cm1-sciences-melanges.
-# Entree proposee au catalogue : titre "Les mélanges", consigne "Range chaque mélange, remué puis laissé au repos : homogène ou hétérogène ?", nombreDeManches 3.
 # Peu de sel et de sucre sont supposes : tout se dissout.
 plateaux:
   - indice: "Après un moment de repos, voit-on encore deux choses différentes ?"

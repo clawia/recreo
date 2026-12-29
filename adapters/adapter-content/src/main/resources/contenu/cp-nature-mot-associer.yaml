@@ -8,9 +8,8 @@ descripteur:
   competence: "Distinguer les principaux types de mots (nom, verbe) dans une phrase très simple"
 lignesDeReferentiel: ["FRA-CP-11"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-nature-mot-associer.md.
 # Matiere premiere : cp-nature-mot.
-# Entree proposee au catalogue : titre "Nom ou verbe", consigne "Le mot entre guillemets est-il un nom ou un verbe ?", nombreDeManches 4.
 # Chaque mot reste dans sa phrase (R10).
 plateaux:
   - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"

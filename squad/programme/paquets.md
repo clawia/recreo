@@ -157,3 +157,27 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cm1-substituts | FRA-CM1-03 | validé | FICHE-bandit-manchot-substituts-cm1.md:212 | oui |
 | cm1-synonymes | FRA-CM1-11 | validé sous réserve | FICHE-bandit-manchot-synonymes-cm1.md:1507 | oui |
 | cm1-tables-multiplication | MAT-CM1-02 | validé | FICHE-bandit-manchot-tables-multiplication-cm1.md:90 | oui |
+
+## Paquets neufs de round-three, à associer (S2-4)
+
+Contenu neuf (R9), hors de `round-two`. **Preuve** : `fichier:ligne` sous `squad/conformite/` de cette branche.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-complements-10-associer | MAT-CP-05 | validé | cp-complements-10-associer.md:7 | oui |
+| cp-nature-mot-associer | FRA-CP-11 | validé sous réserve | cp-nature-mot-associer.md:7 | oui |
+| cp-nombres-collections-associer | MAT-CP-01 | validé | cp-nombres-collections-associer.md:7 | oui |
+| cp-pluriel-associer | FRA-CP-10 | validé | cp-pluriel-associer.md:7 | oui |
+| cp-qlm-matiere-associer | QLM-CP-06 | validé sous réserve | cp-qlm-matiere-associer.md:7 | oui |
+| cp-qlm-modes-de-vie-associer | QLM-CP-16 | non validé | cp-qlm-modes-de-vie-associer.md:7 | non |
+| cp-qlm-vivant-associer | QLM-CP-01 | validé sous réserve | cp-qlm-vivant-associer.md:7 | oui |
+| cp-syllabes-associer | FRA-CP-01 | validé sous réserve | cp-syllabes-associer.md:7 | oui |
+| cm1-emc-fait-opinion-associer | EMC-CM1-11 | validé sous réserve | cm1-emc-fait-opinion-associer.md:7 | oui |
+| cm1-fractions-associer | MAT-CM1-06 | validé sous réserve | cm1-fractions-associer.md:7 | oui |
+| cm1-hda-decrire-associer | HDA-CM1-01 | non validé | cm1-hda-decrire-associer.md:7 | non |
+| cm1-histoire-traces-associer | HG-CM1-03 | non validé | cm1-histoire-traces-associer.md:7 | non |
+| cm1-mesures-associer | MAT-CM1-08 | non validé | cm1-mesures-associer.md:7 | non |
+| cm1-sciences-etats-associer | SCI-CM1-01 | validé sous réserve | cm1-sciences-etats-associer.md:7 | oui |
+| cm1-sciences-melanges-associer | SCI-CM1-02 | validé sous réserve | cm1-sciences-melanges-associer.md:7 | oui |
+| cm1-sciences-regimes-associer | SCI-CM1-07 | validé | cm1-sciences-regimes-associer.md:7 | oui |
+| cm1-synonymes-associer | FRA-CM1-11 | validé sous réserve | cm1-synonymes-associer.md:7 | oui |

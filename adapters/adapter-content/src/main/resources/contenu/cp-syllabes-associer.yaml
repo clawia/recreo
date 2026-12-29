@@ -8,9 +8,8 @@ descripteur:
   competence: "Dénombrer les syllabes orales d'un mot (segmentation syllabique)"
 lignesDeReferentiel: ["FRA-CP-01"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-syllabes-associer.md.
 # Matiere premiere : cp-syllabes.
-# Entree proposee au catalogue : titre "Les syllabes", consigne "Range chaque mot selon son nombre de syllabes.", nombreDeManches 3.
 plateaux:
   - indice: "Dis le mot et tape dans tes mains à chaque morceau."
     explication: "PA-PA a 2 syllabes, ES-CAR-GOT en a 3."

@@ -708,3 +708,81 @@ jeux:
     paquet: cp-mot-dicte
     nombreDeManches: 7
     consigneAdulte: "Dites le mot autant de fois qu'il le demande, mais ne l'épelez jamais. Ne montrez pas cette ligne à l'enfant."
+  - id: associer-emc-fait-opinion-cm1
+    titre: "Fait ou opinion"
+    consigne: "Range chaque phrase : est-ce un fait ou une opinion ?"
+    mecanique: associer
+    paquet: cm1-emc-fait-opinion-associer
+    nombreDeManches: 3
+  - id: associer-fractions-cm1
+    titre: "Les fractions"
+    consigne: "Relie chaque fraction à son écriture en lettres."
+    mecanique: associer
+    paquet: cm1-fractions-associer
+    nombreDeManches: 3
+  - id: associer-sciences-etats-cm1
+    titre: "Les états de la matière"
+    consigne: "Range chaque corps : solide, liquide ou gaz."
+    mecanique: associer
+    paquet: cm1-sciences-etats-associer
+    nombreDeManches: 3
+  - id: associer-sciences-melanges-cm1
+    titre: "Les mélanges"
+    consigne: "Range chaque mélange, remué puis laissé au repos : homogène ou hétérogène ?"
+    mecanique: associer
+    paquet: cm1-sciences-melanges-associer
+    nombreDeManches: 3
+  - id: associer-sciences-regimes-cm1
+    titre: "Les régimes alimentaires"
+    consigne: "Range chaque animal selon ce qu'il mange."
+    mecanique: associer
+    paquet: cm1-sciences-regimes-associer
+    nombreDeManches: 3
+  - id: associer-synonymes-cm1
+    titre: "Les synonymes"
+    consigne: "Relie chaque mot au mot qui veut dire presque la même chose."
+    mecanique: associer
+    paquet: cm1-synonymes-associer
+    nombreDeManches: 3
+  - id: associer-complements-10-cp
+    titre: "Pour faire 10"
+    consigne: "Relie les deux nombres qui font 10."
+    mecanique: associer
+    paquet: cp-complements-10-associer
+    nombreDeManches: 3
+  - id: associer-nature-mot-cp
+    titre: "Nom ou verbe"
+    consigne: "Le mot entre guillemets est-il un nom ou un verbe ?"
+    mecanique: associer
+    paquet: cp-nature-mot-associer
+    nombreDeManches: 4
+  - id: associer-nombres-collections-cp
+    titre: "Les jetons"
+    consigne: "Relie chaque dessin à son nombre."
+    mecanique: associer
+    paquet: cp-nombres-collections-associer
+    nombreDeManches: 4
+  - id: associer-pluriel-cp
+    titre: "Un ou plusieurs"
+    consigne: "Range : un seul, ou plusieurs ?"
+    mecanique: associer
+    paquet: cp-pluriel-associer
+    nombreDeManches: 3
+  - id: associer-qlm-matiere-cp
+    titre: "Les matières"
+    consigne: "Range chaque objet selon sa matière."
+    mecanique: associer
+    paquet: cp-qlm-matiere-associer
+    nombreDeManches: 3
+  - id: associer-qlm-vivant-cp
+    titre: "Vivant ou pas"
+    consigne: "Range : être vivant, objet ou matière ?"
+    mecanique: associer
+    paquet: cp-qlm-vivant-associer
+    nombreDeManches: 3
+  - id: associer-syllabes-cp
+    titre: "Les syllabes"
+    consigne: "Range chaque mot selon son nombre de syllabes."
+    mecanique: associer
+    paquet: cp-syllabes-associer
+    nombreDeManches: 3

@@ -8,9 +8,8 @@ descripteur:
   competence: "Décrire les états de la matière et les changements d'état (solide, liquide, gaz ; fusion, solidification, vaporisation, condensation)."
 lignesDeReferentiel: ["SCI-CM1-01"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-etats-associer.md.
 # Matiere premiere : cm1-sciences-etats-matiere.
-# Entree proposee au catalogue : titre "Les états de la matière", consigne "Range chaque corps : solide, liquide ou gaz.", nombreDeManches 3.
 plateaux:
   - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."

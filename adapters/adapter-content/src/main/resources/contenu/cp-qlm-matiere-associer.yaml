@@ -8,9 +8,8 @@ descripteur:
   competence: "Identifier de quelle matière un objet est fait et trier des matériaux selon une propriété simple."
 lignesDeReferentiel: ["QLM-CP-06"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-matiere-associer.md.
 # Matiere premiere : cp-qlm-matiere.
-# Entree proposee au catalogue : titre "Les matières", consigne "Range chaque objet selon sa matière.", nombreDeManches 3.
 plateaux:
   - indice: "Pense à ce que tu sens quand tu touches l'objet."
     explication: "Le clou est en métal, la bûche en bois, le drap en tissu."

@@ -8,9 +8,8 @@ descripteur:
   competence: "Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique"
 lignesDeReferentiel: ["MAT-CM1-06"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-fractions-associer.md.
 # Matiere premiere : cm1-fractions.
-# Entree proposee au catalogue : titre "Les fractions", consigne "Relie chaque fraction à son écriture en lettres.", nombreDeManches 3.
 plateaux:
   - indice: "En haut : les parts prises. En bas : les parts égales en tout."
     explication: "Dans 3/8, on prend 3 parts sur 8 : trois huitièmes."
