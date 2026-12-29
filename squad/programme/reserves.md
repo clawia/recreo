@@ -142,6 +142,7 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cm1-conjugaison-present | n° 1 (2026-08-11) | Imparfait sans verbe du 2e groupe | |
 | cm1-conjugaison-present | n° 4 (2026-08-11) | Le premier mot de la phrase donne le temps | |
 | cm1-division-posee | POS-R3 | La bonne réponse se devine par le reste unique | |
+| cm1-division-posee | [`P0430`](../problemes/P0430-egalite-d-une-division-avec-reste.md) | Après la réponse, « 224 ÷ 6 = 37 reste 2 » : le signe « = » est faux avec un reste (11 items). Réserve de `round-three`, non bloquante pour `nadia-prof` | |
 | cm1-emc-droit-devoir | DRO-R4 | Trois indices résolvent un autre item | |
 | cm1-emc-droit-devoir | sans code | Enseignante toujours au féminin | |
 | cm1-emc-emotion-ressentir-agir | EMC-CM1-R5 | Items 3, 5, 11 : l'émotion la plus évidente n'est pas proposée || |
