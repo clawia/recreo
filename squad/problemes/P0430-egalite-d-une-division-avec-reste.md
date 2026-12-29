@@ -26,3 +26,5 @@ change : la consigne demande déjà le quotient et le reste, et sans "=" l'écra
 s'ajoutent au tableau "Textes corrigés avant de servir (R6)" de `criteres-prealables.md` dans le même commit que le YAML.
 
 Réserve non bloquante : le quotient et le reste affichés sont justes, et l'énoncé est un texte déjà validé (R1).
+
+Pas de correction au sprint 1.

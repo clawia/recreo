@@ -24,3 +24,5 @@ Proposition acceptée d'avance : ne plus afficher la consigne dès la première 
 L'énoncé reste. Le gain est à mesurer sur les 6 items.
 
 Réserve non bloquante : M10f ne vise que l'arrivée de la question, E7 est tenu, et la page défile.
+
+Pas de correction au sprint 1.
