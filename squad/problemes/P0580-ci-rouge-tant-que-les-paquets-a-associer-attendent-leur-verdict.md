@@ -1,6 +1,6 @@
 # P0580 - La CI est rouge tant que les paquets à associer attendent leur verdict
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `sofia-sm`
 
@@ -23,3 +23,5 @@ verdict dans `paquets.md`. C'est le critère de S2-1.
 Aucune dans l'outil. Après le jugement : une ligne par paquet validé dans `paquets.md`, puis son entrée au catalogue,
 proposée en tête de chaque YAML. Un paquet refusé est corrigé ou retiré avec ses images. Pas de fusion dans
 `round-three` avant.
+
+Fait : les 17 paquets ont un verdict dans `paquets.md` et sont au catalogue. `comparer-contenu.py` : 0 écart.

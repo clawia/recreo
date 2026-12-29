@@ -786,3 +786,28 @@ jeux:
     mecanique: associer
     paquet: cp-syllabes-associer
     nombreDeManches: 3
+  - id: associer-qlm-modes-de-vie-cp
+    titre: "Deux enfants"
+    consigne: "Range : les deux, ou un seul des deux ?"
+    consigneAdulte: "Lisez les deux portraits et les noms des cases à voix haute."
+    mecanique: associer
+    paquet: cp-qlm-modes-de-vie-associer
+    nombreDeManches: 3
+  - id: associer-hda-decrire-cm1
+    titre: "Décrire une œuvre"
+    consigne: "Regarde l'œuvre, puis range les mots qui la décrivent."
+    mecanique: associer
+    paquet: cm1-hda-decrire-associer
+    nombreDeManches: 4
+  - id: associer-histoire-traces-cm1
+    titre: "Les traces du passé"
+    consigne: "Range chaque trace selon le peuple qui l'a laissée."
+    mecanique: associer
+    paquet: cm1-histoire-traces-associer
+    nombreDeManches: 3
+  - id: associer-mesures-cm1
+    titre: "Les mesures"
+    consigne: "Relie les deux écritures d'une même mesure."
+    mecanique: associer
+    paquet: cm1-mesures-associer
+    nombreDeManches: 3

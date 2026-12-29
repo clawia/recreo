@@ -8,9 +8,8 @@ descripteur:
   competence: "Identifier les traces d'une occupation ancienne du territoire et ce que les Gaulois, les Grecs et les Romains y ont laissé."
 lignesDeReferentiel: ["HG-CM1-03"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-histoire-traces-associer.md.
 # Matiere premiere : cm1-histoire-geographie-nommer-en-histoire.
-# Entree proposee au catalogue : titre "Les traces du passé", consigne "Range chaque trace selon le peuple qui l'a laissée.", nombreDeManches 3.
 plateaux:
   - indice: "Les Gaulois vivaient là avant la conquête. Les Grecs sont venus par la mer. Les Romains ont conquis la Gaule."
     explication: "Chêne est un mot gaulois. Bibracte était une ville gauloise. Massalia, c'est Marseille."

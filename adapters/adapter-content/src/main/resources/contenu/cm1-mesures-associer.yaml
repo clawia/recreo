@@ -8,9 +8,8 @@ descripteur:
   competence: "Convertir des unités de longueur, masse, contenance dans le système métrique"
 lignesDeReferentiel: ["MAT-CM1-08"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-mesures-associer.md.
 # Matiere premiere : cm1-mesures.
-# Entree proposee au catalogue : titre "Les mesures", consigne "Relie les deux écritures d'une même mesure.", nombreDeManches 3.
 plateaux:
   - indice: "1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m."
     explication: "5 cm = 50 mm, 5 m = 500 cm, 5 km = 5000 m, 50 cm = 500 mm."

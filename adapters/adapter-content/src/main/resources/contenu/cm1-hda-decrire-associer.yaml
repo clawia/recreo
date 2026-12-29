@@ -8,9 +8,8 @@ descripteur:
   competence: "Décrire une œuvre d'art en employant un lexique simple et adapté : support, format, matière, couleur, sujet (référentiel CM1, ligne HDA-CM1-01)."
 lignesDeReferentiel: ["HDA-CM1-01"]
 #
-# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-hda-decrire-associer.md.
 # Matiere premiere : cm1-hda-decrire-lexique (round-two, sans verdict).
-# Entree proposee au catalogue : titre "Décrire une œuvre", consigne "Regarde l'œuvre, puis range les mots qui la décrivent.", nombreDeManches 4.
 # Support et matiere : fiches du musee, adresses au registre squad/corpus/oeuvres-domaine-public.yaml.
 # Grande vague : estampe sur papier. Moissonneurs : huile sur chene. Hippopotame : faience.
 # Jeune femme a l'aiguiere : huile sur toile, 45,7 cm de haut pour 40,6 de large.
