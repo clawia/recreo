@@ -1,0 +1,65 @@
+schema: 1
+id: cp-qlm-modes-de-vie-associer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Explorer les organisations du monde"
+  competence: "Comparer des modes de vie ici et ailleurs (habitat, alimentation, école, déplacements)."
+lignesDeReferentiel: ["QLM-CP-16"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cp-qlm-modes-de-vie (round-two, sans verdict).
+# Entree proposee au catalogue : titre "Deux enfants", consigne "Range : les deux, ou un seul des deux ?", nombreDeManches 3.
+# consigneAdulte proposee : "Lisez les deux portraits et les noms des cases à voix haute."
+# Sources des faits sur un pays (Q5), lues le 2026-12-29 :
+#   France, cantine : https://en.wikipedia.org/wiki/School_meal
+#   Japon, chaussons d'interieur a l'ecole : https://en.wikipedia.org/wiki/Uwabaki
+#   Japon, repas de midi a l'ecole : https://en.wikipedia.org/wiki/Elementary_schools_in_Japan et https://en.wikipedia.org/wiki/School_meal
+#   Japon, cartable (randoseru) : https://en.wikipedia.org/wiki/Randoseru
+#   Pays-Bas, maisons-bateaux a Amsterdam : https://en.wikipedia.org/wiki/Houseboat
+#   Pays-Bas, trajet a velo (49 % des eleves du primaire) : https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands
+#   Cambodge, maisons sur pilotis de Kampong Phluk : https://en.wikipedia.org/wiki/Kampong_Phluk
+#   Cambodge, riz autour du lac Tonle Sap : https://en.wikipedia.org/wiki/Cambodian_cuisine
+#   Mongolie, yourte : https://en.wikipedia.org/wiki/Yurt
+#   Mongolie, internat des enfants de la campagne : https://en.wikipedia.org/wiki/Education_in_Mongolia
+#   Mongolie, lait et laitages : https://en.wikipedia.org/wiki/Mongolian_cuisine
+# Les enfants des portraits sont inventes : ce qui n est pas liste ci-dessus est un trait de cet enfant, pas un fait sur le pays.
+# Aucune fiche de nadia-prof ne couvre la source (P0103).
+plateaux:
+  - support:
+      - "Léa vit à Lyon, en France, dans un immeuble. Elle porte un cartable sur le dos. Elle prend le métro. À midi, elle mange à la cantine de l'école."
+      - "Haruto vit à Osaka, au Japon, dans une maison. Il porte un cartable sur le dos. Il va à l'école à pied. Il y met des chaussons et il y mange à midi."
+    indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
+    explication: "Léa et Haruto mangent à l'école. Seul Haruto y met des chaussons."
+    categories:
+      - nom: "Les deux"
+        elements: ["mange à midi à l'école", "porte un cartable"]
+      - nom: "Seulement Léa"
+        elements: ["prend le métro", "vit dans un immeuble"]
+      - nom: "Seulement Haruto"
+        elements: ["met des chaussons à l'école", "va à l'école à pied"]
+  - support:
+      - "Sanne vit à Amsterdam, aux Pays-Bas. Sa maison est un bateau sur un canal. Elle va à l'école à vélo. Elle aime lire."
+      - "Dara vit à Kampong Phluk, au Cambodge, près d'un grand lac. Sa maison est haute, sur des pilotis. Il mange du riz. Il aime lire."
+    indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
+    explication: "Le canal et le lac, c'est de l'eau. Le bateau flotte, les pilotis portent la maison."
+    categories:
+      - nom: "Les deux"
+        elements: ["vit près de l'eau", "aime lire"]
+      - nom: "Seulement Sanne"
+        elements: ["vit sur un bateau", "va à l'école à vélo"]
+      - nom: "Seulement Dara"
+        elements: ["vit sur des pilotis", "mange du riz"]
+  - support:
+      - "Temuulen vit à la campagne, en Mongolie. Sa famille a une yourte, une maison ronde. La semaine, il dort à l'internat de l'école. Il boit du lait."
+      - "Sofia vit dans un village, au Portugal. Sa maison est en pierre. Elle dort chez elle tous les soirs. Elle boit du lait."
+    indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
+    explication: "Les deux boivent du lait. Seul Temuulen dort à l'internat la semaine."
+    categories:
+      - nom: "Les deux"
+        elements: ["boit du lait"]
+      - nom: "Seulement Temuulen"
+        elements: ["a une maison ronde", "dort à l'internat"]
+      - nom: "Seulement Sofia"
+        elements: ["a une maison en pierre", "dort chez elle chaque soir"]
