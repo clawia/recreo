@@ -1,6 +1,6 @@
 # P0501 - ADR-0006 : hauteur en paysage, clavier à 360 px, états des plateaux
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `ines-design`, le 2026-12-29, sprint s02
 - Propriétaire : `theo-archi`
 
@@ -30,11 +30,12 @@ L'ADR a été écrit avant les plateaux, à partir de tailles d'écran.
 
 ## Correction
 
-Proposée, à décider par `theo-archi` et `nadia-prof` :
+`ADR-0007` remplace `ADR-0006`, avec les réponses de `nadia-prof` :
 
-1. Contrôler le paysage à une hauteur réduite, par exemple 1024 x 552 (marge sans source), ou faire mesurer la
-   hauteur utile sur un appareil.
-2. Fixer une fenêtre clavier de tablette. Je n'ai pas de source pour sa hauteur.
-3. Lister les états : plateau vide, partiel, complet, après erreur, trouvé, révélé ; memory caché, deux cartes
-   différentes, paire trouvée, offre de montrer une paire, fin.
+1. La fenêtre reste 1024 x 640, et ce qui doit être visible sans défiler finit à 551 px au plus (F1, B1).
+2. La fenêtre du clavier est 1024 x 360 (F2).
+3. Les états sont ceux de R13.
 4. S2-0 change les 9 classes.
+
+551 et 360 px ne sont mesurés sur aucun appareil : `nadia-prof` garde cette réserve ouverte dans
+`criteres-prealables.md`. Le code reste à écrire dans S2-0.

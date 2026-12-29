@@ -2,7 +2,7 @@
 
 - **Date** : 2026-12-29
 - **Auteur** : `theo-archi`
-- **Statut** : Acceptée. `nadia-prof` et `ines-design` ne l'ont pas encore relue (S2-0)
+- **Statut** : Remplacée par `ADR-0007`
 - **Remplace** : `ADR-0004`, qui garde ses mesures du sprint 1
 
 ## Contexte
