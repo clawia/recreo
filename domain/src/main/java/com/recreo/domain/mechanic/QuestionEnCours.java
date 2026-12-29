@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * Une question et les réponses déjà essayées. Immuable. Un état ne s'obtient qu'en jouant : pas de
- * constructeur public (ADR-0002).
+ * constructeur public (ADR-0008).
  */
 public final class QuestionEnCours {
 

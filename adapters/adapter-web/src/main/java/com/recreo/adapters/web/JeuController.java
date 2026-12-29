@@ -94,7 +94,7 @@ class JeuController {
             return;
         }
         var partie = enSession.partie();
-        // Hors des gabarits de question, qui ne reçoivent qu'un Ecran (ADR-0003) : htmx en hérite.
+        // Hors des gabarits de question, qui ne reçoivent qu'un Ecran (ADR-0008) : htmx en hérite.
         modele.addAttribute("valeursEnvoyees", "{\"partie\":\"" + enSession.id() + "\"}");
         if (partie.finie()) {
             modele.addAttribute("vue", "fin");

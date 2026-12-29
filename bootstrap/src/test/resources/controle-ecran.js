@@ -1,4 +1,4 @@
-// Lit la position réelle des textes et des éléments (ADR-0002) et rend la liste des défauts.
+// Lit la position réelle des textes et des éléments (ADR-0007) et rend la liste des défauts.
 () => {
     const defauts = [];
     const vue = document.documentElement.clientWidth;

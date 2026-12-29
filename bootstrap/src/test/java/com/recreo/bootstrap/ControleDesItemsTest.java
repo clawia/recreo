@@ -40,7 +40,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
 /**
- * R13 et ADR-0002 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
+ * R13 et ADR-0007 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
  * révélation, aux deux fenêtres. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
