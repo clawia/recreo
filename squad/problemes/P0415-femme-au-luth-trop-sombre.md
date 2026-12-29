@@ -22,3 +22,5 @@ Le tableau est sombre et la figure y est petite. L'écran n'y ajoute rien.
 À décider : une question sur un élément visible, par exemple l'instrument, ou une autre œuvre. Un texte neuf revient à
 la relecture (R2). Réserve sur cet item seul. Dans `cp-rapprocher-deux-oeuvres`, la même image convient : la question
 porte sur la lumière.
+
+Réserve non bloquante : pas de correction au sprint 1.

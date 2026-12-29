@@ -20,3 +20,5 @@ Proposition, icône et mot remplissent les 84 px (A3, `P0304`).
 
 À faire : un écart visible entre les lettres et la bordure. A3 peut monter jusqu'à 92 px pour ces rouleaux si D6 reste
 tenu. La hauteur reste la même avant et après la réponse.
+
+Réserve non bloquante : pas de correction au sprint 1.

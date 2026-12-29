@@ -21,3 +21,5 @@ la même taille, la même graisse et la même carte que la question.
 ## Correction
 
 À proposer : distinguer la question de la consigne sans descendre sous 24 px (D3) ni sortir de D6.
+
+Réserve non bloquante : pas de correction au sprint 1.
