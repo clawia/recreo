@@ -46,26 +46,26 @@ lignesDeReferentiel: ["SCI-CM1-09"]
 items:
   - enonce: "Quel organe assure surtout la digestion des aliments ?"
     bonneReponse: "l'estomac"
-    distracteurs: ["les poumons", "le coeur"]
+    distracteurs: ["les poumons", "le cœur"]
     indice: "C'est l'organe qui reçoit les aliments juste après l'œsophage."
   - enonce: "Quel organe permet surtout de respirer ?"
     bonneReponse: "les poumons"
-    distracteurs: ["l'estomac", "le coeur"]
+    distracteurs: ["l'estomac", "le cœur"]
     indice: "Cet organe se remplit et se vide d'air à chaque souffle."
   - enonce: "Quel organe fait circuler le sang dans tout le corps ?"
-    bonneReponse: "le coeur"
+    bonneReponse: "le cœur"
     distracteurs: ["l'estomac", "les poumons"]
     indice: "Cet organe bat sans arrêt, jour et nuit, dans la poitrine."
   - enonce: "Après un repas, quel organe transforme les aliments avalés ?"
     bonneReponse: "l'estomac"
-    distracteurs: ["les poumons", "le coeur"]
+    distracteurs: ["les poumons", "le cœur"]
     indice: "Cet organe malaxe les aliments pour commencer à les transformer."
   - enonce: "Quand on court vite, quel organe se remplit d'air plus vite ?"
     bonneReponse: "les poumons"
-    distracteurs: ["l'estomac", "le coeur"]
+    distracteurs: ["l'estomac", "le cœur"]
     indice: "Cet organe a besoin de plus d'air quand le corps fait un effort."
   - enonce: "Quel organe pompe le sang vers tout le corps ?"
-    bonneReponse: "le coeur"
+    bonneReponse: "le cœur"
     distracteurs: ["l'estomac", "les poumons"]
     indice: "Cet organe envoie le sang dans tout le corps à chaque battement."
   - enonce: "L'estomac sert surtout à quelle fonction du corps ?"

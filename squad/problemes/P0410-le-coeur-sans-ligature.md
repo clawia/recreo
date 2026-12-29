@@ -1,6 +1,6 @@
 # P0410 - "le coeur" écrit sans ligature dans `cm1-sciences-nutrition`
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `marc-dev` pour la correction, `relecteur-pedagogique` pour la relecture (R2)
 
@@ -25,3 +25,7 @@ inchangé, il n'oblige pas à garder une faute, et R2 prévoit la correction d'o
 Texte accepté, mot pour mot : "le cœur", aux six places ci-dessus. Rien d'autre ne change. Le même commit ajoute ces
 six lignes au tableau "Textes corrigés avant de servir (R6)" de `criteres-prealables.md`, avec la réserve `P0410` :
 `comparer-contenu.py` y lit les écarts admis, donc le tableau et le YAML changent ensemble.
+
+Fait par `marc-dev` : les six places portent "le cœur" et le tableau R6 les admet, en trois lignes (items groupés
+par texte). `comparer-contenu.py` : 0 écart. Restent la relecture par `relecteur-pedagogique` (R2) et le verdict de
+`nadia-prof` sur le paquet.

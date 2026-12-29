@@ -354,6 +354,9 @@ Application :
 | Paquet | Réserve | Item | Champ | Texte accepté |
 |---|---|---|---|---|
 | `cp-comparer` | `GRA-15` | 9 | `indice` | "Imagine que tu portes chaque animal dans tes bras." |
+| `cm1-sciences-nutrition` | `P0410` | 1, 4 | `distracteurs` | "les poumons", "le cœur" |
+| `cm1-sciences-nutrition` | `P0410` | 2, 5 | `distracteurs` | "l'estomac", "le cœur" |
+| `cm1-sciences-nutrition` | `P0410` | 3, 6 | `bonneReponse` | "le cœur" |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 1, 2, 3 | `indice` | "Ici, avancer, c'est ajouter une case. Compte bien." |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 4, 5, 6 | `indice` | "Ici, reculer, c'est retirer une case. Compte bien." |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 7, 8, 9 | `indice` | "Ici, aller à gauche, c'est retirer une case. Compte bien." |
