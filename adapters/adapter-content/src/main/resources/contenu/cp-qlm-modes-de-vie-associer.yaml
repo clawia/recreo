@@ -20,7 +20,7 @@ lignesDeReferentiel: ["QLM-CP-16"]
 #   Pays-Bas, maisons-bateaux a Amsterdam : https://en.wikipedia.org/wiki/Houseboat
 #   Pays-Bas, trajet a velo (49 % des eleves du primaire) : https://en.wikipedia.org/wiki/Cycling_in_the_Netherlands
 #   Cambodge, maisons sur pilotis de Kampong Phluk : https://en.wikipedia.org/wiki/Kampong_Phluk
-#   Cambodge, riz autour du lac Tonle Sap : https://en.wikipedia.org/wiki/Cambodian_cuisine
+#   Cambodge, riz : https://en.wikipedia.org/wiki/Cambodian_cuisine
 #   Mongolie, yourte : https://en.wikipedia.org/wiki/Yurt
 #   Mongolie, internat des enfants de la campagne : https://en.wikipedia.org/wiki/Education_in_Mongolia
 #   Mongolie, lait et laitages : https://en.wikipedia.org/wiki/Mongolian_cuisine
@@ -41,9 +41,9 @@ plateaux:
         elements: ["met des chaussons à l'école", "va à l'école à pied"]
   - support:
       - "Sanne vit à Amsterdam, aux Pays-Bas. Sa maison est un bateau sur un canal. Elle va à l'école à vélo. Elle aime lire."
-      - "Dara vit à Kampong Phluk, au Cambodge, près d'un grand lac. Sa maison est haute, sur des pilotis. Il mange du riz. Il aime lire."
+      - "Dara vit à Kampong Phluk, au Cambodge, au bord d'une rivière. Sa maison est haute, sur des pilotis. Il mange du riz. Il aime lire."
     indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
-    explication: "Le canal et le lac, c'est de l'eau. Le bateau flotte, les pilotis portent la maison."
+    explication: "Le canal et la rivière, c'est de l'eau. Le bateau flotte, les pilotis portent la maison."
     categories:
       - nom: "Les deux"
         elements: ["vit près de l'eau", "aime lire"]
