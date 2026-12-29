@@ -69,8 +69,8 @@ La proposition n'en prévoit aucun, alors que `QLM-CP-16` et `HDA-CM1-01` en ont
 
 - Portrait : support entre la consigne et le plateau.
 - Paysage : support à gauche sur 300 px, plateau et réserve à droite sur 620 px, catégories et réserve sur 2 colonnes.
-- L'œuvre fait 240 px de haut au moins, les textes sont à 20 px au moins. Le support reste entier à tous les essais,
-  jamais replié. Défiler est admis (M2m) : 616 px mesurés avec une œuvre.
+- L'œuvre fait 240 px de haut au moins, ou 300 px de large en paysage si elle est plus large (`P0560`). Les textes sont à
+  20 px au moins. Le support reste entier à tous les essais, jamais replié. Défiler est admis (M2m) : 616 px mesurés avec une œuvre.
 
 ### B6 - Verdict (E7, E8)
 

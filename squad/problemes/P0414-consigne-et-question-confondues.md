@@ -1,6 +1,6 @@
 # P0414 - La consigne et la question ont la même apparence
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `ines-design`
 
@@ -21,4 +21,5 @@ la même taille, la même graisse et la même carte que la question.
 ## Correction
 
 Appliquée par `marc-dev` avec S2-0, selon B2 de `design-s02.md` : consigne hors de la carte avec une icône, question
-seule dans la carte en 28 px gras, 24 px au-delà de 80 caractères. Reste à voir : les écrans joués par `nadia-prof`.
+seule dans la carte en 28 px gras, 24 px au-delà de 80 caractères. **Acceptée par `nadia-prof`** en jouant, le 2026-12-30 :
+voir « Rejeu du sprint 2 » dans `ecran-choix.md`.

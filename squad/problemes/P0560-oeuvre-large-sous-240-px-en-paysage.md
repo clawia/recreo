@@ -1,6 +1,6 @@
 # P0560 - En paysage, une oeuvre large est dessinee a moins de 240 px de haut
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `nadia-prof`
 
@@ -20,5 +20,8 @@ Les deux mesures de B5 sont incompatibles pour ces rapports.
 
 ## Correction
 
-Aucune. La colonne garde 300 px, la boîte de l'image 240 px, et l'œuvre y tient entière
-(`object-fit: contain`). Le contrôle d'écran ne mesure pas la hauteur de l'œuvre du support.
+**Accepté par `nadia-prof`, le 2026-12-30, après avoir joué les deux plateaux concernés.** La colonne garde 300 px et l'œuvre y
+tient entière, même sous 240 px de haut. Une œuvre plus haute demanderait une colonne plus large, donc des éléments sur deux
+lignes. À 300 x 202 px (vague) et 300 x 221 px (moissonneurs), tout ce que le plateau demande se voit. B5 est corrigé.
+
+`oeuvre-marche-aux-chevaux`, à 153 px, n'est sur aucun plateau. Un plateau qui l'emploierait serait jugé sur ses détails.

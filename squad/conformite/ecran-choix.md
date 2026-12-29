@@ -8,15 +8,31 @@
 
 | Couple | Jeux joués (paquet) | Verdict | Réserves |
 |---|---|---|---|
-| élément court | `cp-comparer-nombres`, `cp-additions-jusqu-a-10`, `cp-le-bon-son`, `cm1-problemes-etapes`, `cp-nature-mot`, `cm1-conjugaison-present`, `cm1-mots-de-liaison`, `cm1-eps-roles`, `cm1-fractions`, `cp-nombres-jusqu-a-100`, `cm1-grands-nombres`, `cm1-division-posee`, `cm1-multiplication-posee`, `cm1-multiplications-divisions-10-100` | **VALIDE SOUS RESERVE** | `P0413`, `P0414` |
-| phrase | `cm1-sciences-mouvement`, `cp-eps-corps-effort`, `cm1-sciences-nutrition` | **VALIDE SOUS RESERVE** | `P0414` |
-| élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE SOUS RESERVE** | `P0414`, `P0415` |
-| phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE SOUS RESERVE** | `P0414` |
-| élément court + tableau | `cm1-sciences-extraire-information` | **VALIDE SOUS RESERVE** | `P0414` |
-| élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif` | **VALIDE SOUS RESERVE** | `P0414` |
-| phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE SOUS RESERVE** | `P0414` |
-| œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0414` |
-| élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE SOUS RESERVE** | `P0413`, `P0414` |
+| élément court | `cp-comparer-nombres`, `cp-additions-jusqu-a-10`, `cp-le-bon-son`, `cm1-problemes-etapes`, `cp-nature-mot`, `cm1-conjugaison-present`, `cm1-mots-de-liaison`, `cm1-eps-roles`, `cm1-fractions`, `cp-nombres-jusqu-a-100`, `cm1-grands-nombres`, `cm1-division-posee`, `cm1-multiplication-posee`, `cm1-multiplications-divisions-10-100` | **VALIDE** | aucune |
+| phrase | `cm1-sciences-mouvement`, `cp-eps-corps-effort`, `cm1-sciences-nutrition` | **VALIDE** | aucune |
+| élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE SOUS RESERVE** | `P0415` |
+| phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE** | aucune |
+| élément court + tableau | `cm1-sciences-extraire-information` | **VALIDE** | aucune |
+| élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif` | **VALIDE** | aucune |
+| phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE** | aucune |
+| œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0502` |
+| élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
+
+## Rejeu du sprint 2
+
+2026-12-30, jar construit depuis `d0840079`, aux trois fenêtres d'`ADR-0007` : 14 jeux, au moins un par couple et par disposition,
+deux parties par jeu et par fenêtre. Chaque couple est joué avec bonne réponse, erreur, révélation et fin.
+`controle-ecran.js` ne trouve aucun défaut.
+
+- **Rouleaux à 92 px (`P0413`) : acceptés.** Tous les rouleaux côte à côte font 92 px, avant et après la réponse. "Essayé" et
+  "Réponse" ne touchent plus la bordure.
+- **Consigne et question (`P0414`) : accepté.** La consigne est hors de la carte, avec son icône, en 24 px maigre. La question
+  est seule dans la carte, en gras. Sur l'énoncé de 283 caractères de `cm1-eps-roles`, l'œil va à la question.
+- **D6** : les propositions finissent au plus bas à 501 px sur 1024, 172 sur 1133 et 172 sur 551.
+- Non rejoué : la saisie et la désignation, dont la consigne a le même style, et les 11 énoncés corrigés de
+  `cm1-division-posee` (`P0430`).
+
+Les sections suivantes sont celles du sprint 1, aux anciennes fenêtres.
 
 ## Lecture par l'adulte
 
