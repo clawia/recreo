@@ -1,6 +1,6 @@
 # P0431 - Plan de la classe à 360 x 640 : le bas du plan sort de la fenêtre après une erreur
 
-- Statut : ouvert
+- Statut : abandonné (`DEC-0005`)
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `marc-dev`
 
