@@ -96,7 +96,8 @@ retourner, tuiles, étoiles et cœurs, titres courts, animations brèves.
   D'après le calcul, la flèche de retour de `main` recouvre le score : refusé.
 - **D6** À 360 x 640, la consigne, la question et toutes les propositions sont visibles sans défiler quand
   l'item n'a ni texte support ni image, que son énoncé fait 80 caractères au plus et qu'il a trois
-  propositions de 12 caractères au plus.
+  propositions de 12 caractères au plus. Le bloc "Adulte" n'est pas un texte support : D6 vise aussi ces items.
+  D6 se mesure à l'arrivée de la question ; après une réponse, E7 s'applique.
 - **D7** Juste et faux se distinguent par un mot et une forme, pas seulement par la couleur.
 - **D8** Tout se joue au doigt et au clavier, avec un indicateur de focus visible.
 - **D9** Une animation dure 1,5 s au plus, ne bloque pas la réponse et disparaît si l'appareil demande moins

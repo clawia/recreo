@@ -26,7 +26,8 @@ police. Les empreintes SHA-256 des deux fichiers sont vérifiées.
 en erreur et à la révélation, le verdict, l'indice et "Continuer" tiennent dans la fenêtre. Le plus bas finit
 à 354 px sur 640 et à 323 px sur 551. En saisie, le verdict sous le bouton est refusé (A1).
 
-D6 est tenu : les 809 items concernés finissent au plus bas à 515 px sur 640, et à 551 px avec A3.
+D6 : sur la page jetable, les 809 items concernés finissent au plus bas à 515 px sur 640, et à 551 px avec A3.
+Sur l'écran livré, D6 n'est pas tenu pour `cp-position-syllabe` (`P0401`).
 
 ## 2. Points refusés et arbitrages
 
@@ -130,8 +131,9 @@ l'explication. Placer le focus ne fait pas défiler la page, qui est remise en h
 
 ## 3. Précisions, sans refus
 
-- **P1** Les rouleaux sont côte à côte quand **toutes les propositions du paquet** font 4 caractères au plus. La
-  disposition ne change pas d'une question à l'autre.
+- **P1** Les rouleaux sont côte à côte quand **toutes les propositions du paquet** font 4 caractères au plus, ou
+  6 au plus si tous les items du paquet ont un texte à voix haute (`P0401`). La disposition ne change pas d'une
+  question à l'autre.
 - **P2** Œuvres au choix : chaque image fait au moins 148 px de large à 360 px. Je juge à l'écran si les traits
   de pinceau se voient ; la question porte sur eux.
 - **P3** D5 en désignation : un bouton de zone, sa croix et sa pastille peuvent recouvrir le dessin de leur
