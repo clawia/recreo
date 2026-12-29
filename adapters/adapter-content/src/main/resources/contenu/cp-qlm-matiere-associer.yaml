@@ -1,0 +1,40 @@
+schema: 1
+id: cp-qlm-matiere-associer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Identifier de quelle matière un objet est fait et trier des matériaux selon une propriété simple."
+lignesDeReferentiel: ["QLM-CP-06"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-matiere-associer.md.
+# Matiere premiere : cp-qlm-matiere.
+plateaux:
+  - indice: "Pense à ce que tu sens quand tu touches l'objet."
+    explication: "Le clou est en métal, la bûche en bois, le drap en tissu."
+    categories:
+      - nom: "Métal"
+        elements: ["un clou", "une clé"]
+      - nom: "Bois"
+        elements: ["une bûche", "une planche"]
+      - nom: "Tissu"
+        elements: ["un drap", "un torchon"]
+  - indice: "Le verre laisse passer la lumière. Le métal est dur et brille."
+    explication: "La vitre et le bocal sont en verre, on voit à travers."
+    categories:
+      - nom: "Verre"
+        elements: ["une vitre", "un bocal"]
+      - nom: "Métal"
+        elements: ["une casserole", "un clou"]
+      - nom: "Tissu"
+        elements: ["un pull", "une écharpe"]
+  - indice: "Le bois vient des arbres. Le plastique est léger et coloré."
+    explication: "La planche vient d'un arbre. Le ballon de plage est en plastique léger."
+    categories:
+      - nom: "Bois"
+        elements: ["une planche", "une bûche"]
+      - nom: "Plastique"
+        elements: ["un seau de plage", "un ballon de plage"]
+      - nom: "Verre"
+        elements: ["une vitre", "un miroir"]

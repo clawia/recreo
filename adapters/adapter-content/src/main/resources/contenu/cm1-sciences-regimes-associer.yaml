@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-sciences-regimes-associer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Le vivant, sa diversité et les fonctions qui le caractérisent"
+  competence: "Identifier les besoins des êtres vivants pour se nourrir et distinguer les régimes alimentaires (herbivore, carnivore, omnivore)."
+lignesDeReferentiel: ["SCI-CM1-07"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-regimes-associer.md.
+# Matiere premiere : cm1-sciences-regimes-alimentaires.
+plateaux:
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+    explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
+    categories:
+      - nom: "Herbivore"
+        elements: ["le lapin", "la vache"]
+      - nom: "Carnivore"
+        elements: ["le lion", "le loup"]
+      - nom: "Omnivore"
+        elements: ["le sanglier", "l'ours brun"]
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+    explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
+    categories:
+      - nom: "Herbivore"
+        elements: ["la chèvre", "la girafe"]
+      - nom: "Carnivore"
+        elements: ["le tigre", "le lynx"]
+      - nom: "Omnivore"
+        elements: ["le cochon", "le rat"]
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+    explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
+    categories:
+      - nom: "Herbivore"
+        elements: ["le cheval", "le mouton"]
+      - nom: "Carnivore"
+        elements: ["le requin blanc", "le lion"]
+      - nom: "Omnivore"
+        elements: ["la poule", "le sanglier"]

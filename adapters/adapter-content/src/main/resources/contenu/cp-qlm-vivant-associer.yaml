@@ -1,0 +1,40 @@
+schema: 1
+id: cp-qlm-vivant-associer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Distinguer les êtres vivants des objets et de la matière inerte sur des exemples du quotidien."
+lignesDeReferentiel: ["QLM-CP-01"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-vivant-associer.md.
+# Matiere premiere : cp-qlm-vivant-non-vivant.
+plateaux:
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
+    explication: "Le chat et l'arbre grandissent. La chaise et le ballon sont fabriqués."
+    categories:
+      - nom: "Être vivant"
+        elements: ["le chat", "l'arbre"]
+      - nom: "Objet"
+        elements: ["la chaise", "le ballon"]
+      - nom: "Matière"
+        elements: ["le sable", "l'eau"]
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
+    explication: "Le poisson et la fleur vivent. La neige et l'air ne naissent pas."
+    categories:
+      - nom: "Être vivant"
+        elements: ["le poisson", "la fleur"]
+      - nom: "Objet"
+        elements: ["la voiture", "le stylo"]
+      - nom: "Matière"
+        elements: ["la neige", "l'air"]
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
+    explication: "L'oiseau et le chien vivent. L'eau et le sable sont des matières."
+    categories:
+      - nom: "Être vivant"
+        elements: ["l'oiseau", "le chien"]
+      - nom: "Objet"
+        elements: ["la table", "le livre"]
+      - nom: "Matière"
+        elements: ["l'eau", "le sable"]

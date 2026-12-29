@@ -1,0 +1,56 @@
+schema: 1
+id: cp-nombres-collections-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100"
+lignesDeReferentiel: ["MAT-CP-01"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-nombres-collections-associer.md.
+# Matiere premiere : cp-nombres-jusqu-a-100.
+# Exercice seulement : MAT-CP-01 reste en cours (section 8 des criteres).
+# Cibles en trop (N3) : 41 = dizaines et unites inversees de 14 ; 44 = un jeton de moins que 45 ;
+# 36 = inversion de 63 ; 57 = un jeton de moins que 58.
+plateaux:
+  - indice: "Compte d'abord les paquets de dix, puis les jetons seuls."
+    explication: "Le premier chiffre dit les paquets de dix, le second les jetons seuls."
+    paires:
+      - element: {image: "jetons-a", texteAlternatif: "Un paquet de dix jetons et quatre jetons seuls."}
+        cible: "14"
+      - element: {image: "jetons-b", texteAlternatif: "Deux paquets de dix jetons et trois jetons seuls."}
+        cible: "23"
+      - element: {image: "jetons-c", texteAlternatif: "Trois paquets de dix jetons et deux jetons seuls."}
+        cible: "32"
+    cibleEnTrop: "41"
+  - indice: "Compte d'abord les paquets de dix, puis les jetons seuls."
+    explication: "Le premier chiffre dit les paquets de dix, le second les jetons seuls."
+    paires:
+      - element: {image: "jetons-d", texteAlternatif: "Quatre paquets de dix jetons."}
+        cible: "40"
+      - element: {image: "jetons-e", texteAlternatif: "Quatre paquets de dix jetons et cinq jetons seuls."}
+        cible: "45"
+      - element: {image: "jetons-f", texteAlternatif: "Cinq paquets de dix jetons et quatre jetons seuls."}
+        cible: "54"
+    cibleEnTrop: "44"
+  - indice: "Compte d'abord les paquets de dix, puis les jetons seuls."
+    explication: "Le premier chiffre dit les paquets de dix, le second les jetons seuls."
+    paires:
+      - element: {image: "jetons-g", texteAlternatif: "Deux paquets de dix jetons et sept jetons seuls."}
+        cible: "27"
+      - element: {image: "jetons-h", texteAlternatif: "Six paquets de dix jetons et trois jetons seuls."}
+        cible: "63"
+      - element: {image: "jetons-i", texteAlternatif: "Sept paquets de dix jetons et deux jetons seuls."}
+        cible: "72"
+    cibleEnTrop: "36"
+  - indice: "Compte d'abord les paquets de dix, puis les jetons seuls."
+    explication: "Le premier chiffre dit les paquets de dix, le second les jetons seuls."
+    paires:
+      - element: {image: "jetons-j", texteAlternatif: "Cinq paquets de dix jetons et huit jetons seuls."}
+        cible: "58"
+      - element: {image: "jetons-k", texteAlternatif: "Six paquets de dix jetons et sept jetons seuls."}
+        cible: "67"
+      - element: {image: "jetons-l", texteAlternatif: "Sept paquets de dix jetons et six jetons seuls."}
+        cible: "76"
+    cibleEnTrop: "57"

@@ -393,6 +393,17 @@ Application :
 
 | Paquet | Réserve | Item | Champ | Texte accepté |
 |---|---|---|---|---|
+| `cm1-division-posee` | `P0430` | 1 | `enonce` | "Divise 224 par 6." |
+| `cm1-division-posee` | `P0430` | 2 | `enonce` | "Divise 299 par 7." |
+| `cm1-division-posee` | `P0430` | 3 | `enonce` | "Divise 213 par 4." |
+| `cm1-division-posee` | `P0430` | 4 | `enonce` | "Divise 234 par 9." |
+| `cm1-division-posee` | `P0430` | 5 | `enonce` | "Divise 323 par 5." |
+| `cm1-division-posee` | `P0430` | 6 | `enonce` | "Divise 152 par 8." |
+| `cm1-division-posee` | `P0430` | 7 | `enonce` | "Divise 215 par 3." |
+| `cm1-division-posee` | `P0430` | 8 | `enonce` | "Divise 177 par 2." |
+| `cm1-division-posee` | `P0430` | 9 | `enonce` | "Divise 312 par 9." |
+| `cm1-division-posee` | `P0430` | 10 | `enonce` | "Divise 879 par 7." |
+| `cm1-division-posee` | `P0430` | 11 | `enonce` | "Divise 351 par 6." |
 | `cp-comparer` | `GRA-15` | 9 | `indice` | "Imagine que tu portes chaque animal dans tes bras." |
 | `cm1-sciences-nutrition` | `P0410` | 1, 4 | `distracteurs` | "les poumons", "le cœur" |
 | `cm1-sciences-nutrition` | `P0410` | 2, 5 | `distracteurs` | "l'estomac", "le cœur" |

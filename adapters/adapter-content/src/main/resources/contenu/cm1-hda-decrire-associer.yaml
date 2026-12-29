@@ -1,0 +1,76 @@
+schema: 1
+id: cm1-hda-decrire-associer
+type: categories
+descripteur:
+  matiere: "Histoire des arts"
+  niveau: "CM1"
+  domaine: "Décrire une œuvre et en dégager les caractéristiques"
+  competence: "Décrire une œuvre d'art en employant un lexique simple et adapté : support, format, matière, couleur, sujet (référentiel CM1, ligne HDA-CM1-01)."
+lignesDeReferentiel: ["HDA-CM1-01"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-hda-decrire-associer.md.
+# Matiere premiere : cm1-hda-decrire-lexique (round-two, sans verdict).
+# Support et matiere : fiches du musee, adresses au registre squad/corpus/oeuvres-domaine-public.yaml.
+# Grande vague : estampe sur papier. Moissonneurs : huile sur chene. Hippopotame : faience.
+# Jeune femme a l'aiguiere : huile sur toile, 45,7 cm de haut pour 40,6 de large.
+plateaux:
+  - support:
+      - "Fiche du musée : estampe, encre et couleurs sur papier."
+    illustration: "oeuvre-grande-vague"
+    illustrationTexteAlternatif: "Une très haute vague bleue se dresse à gauche, avec une écume blanche. Dans le creux, des barques et leurs rameurs. Au loin, une petite montagne au sommet blanc."
+    indice: "Support : sur quoi l'œuvre est faite. Sujet : ce qu'elle montre. Lis aussi la fiche du musée."
+    explication: "C'est une estampe sur papier : la vague menace des barques, devant une montagne."
+    categories:
+      - nom: "Support"
+        elements: ["imprimé sur papier"]
+      - nom: "Couleur"
+        elements: ["du bleu", "du blanc"]
+      - nom: "Sujet"
+        elements: ["une grande vague", "des barques", "une montagne"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["du violet", "un cheval"]
+  - support:
+      - "Fiche du musée : huile sur bois de chêne, 119 cm de haut et 162 cm de large."
+    illustration: "oeuvre-moissonneurs"
+    illustrationTexteAlternatif: "Un grand champ de blé doré, dans un tableau plus large que haut. À gauche, des hommes fauchent. À droite, des gerbes sont debout. Sous un arbre, un groupe assis mange."
+    indice: "Support : sur quoi c'est peint. Format : la forme du tableau. Sujet : ce qu'il montre."
+    explication: "Ce tableau sur bois, plus large que haut, montre la moisson et un repas."
+    categories:
+      - nom: "Support"
+        elements: ["peint sur du bois"]
+      - nom: "Format"
+        elements: ["plus large que haut"]
+      - nom: "Sujet"
+        elements: ["la moisson", "des gens qui mangent", "des gerbes de blé"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["plus haut que large", "de la neige"]
+  - support:
+      - "Fiche du musée : faïence, 20 cm de long."
+    illustration: "oeuvre-hippopotame"
+    illustrationTexteAlternatif: "Une statuette d'hippopotame, debout sur ses quatre pattes. Elle est bleue, avec des plantes dessinées en noir."
+    indice: "Matière : avec quoi l'objet est fait. Sujet : ce qu'il représente. Lis aussi la fiche du musée."
+    explication: "Cet hippopotame en faïence est bleu, avec des dessins noirs."
+    categories:
+      - nom: "Matière"
+        elements: ["de la faïence"]
+      - nom: "Couleur"
+        elements: ["du bleu", "du noir"]
+      - nom: "Sujet"
+        elements: ["un hippopotame", "un animal à 4 pattes"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["du bronze", "du rouge"]
+  - support:
+      - "Fiche du musée : huile sur toile, 45,7 cm de haut et 40,6 cm de large."
+    illustration: "oeuvre-jeune-femme-aiguiere"
+    illustrationTexteAlternatif: "Une jeune femme en robe bleue et coiffe blanche ouvre une fenêtre. Elle tient une aiguière posée dans un plat. Le tableau est un peu plus haut que large."
+    indice: "Support : sur quoi c'est peint. Format : la forme du tableau. Matière : avec quoi c'est peint."
+    explication: "C'est une peinture à l'huile sur toile, un peu plus haute que large."
+    categories:
+      - nom: "Support"
+        elements: ["peint sur une toile"]
+      - nom: "Format"
+        elements: ["plus haut que large"]
+      - nom: "Matière"
+        elements: ["peinture à l'huile"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["peint sur un mur", "plus large que haut", "de la pierre taillée"]

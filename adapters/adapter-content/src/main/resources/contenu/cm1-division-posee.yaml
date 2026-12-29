@@ -89,47 +89,47 @@ lignesDeReferentiel: ["MAT-CM1-05"]
 # onze items distincts sans derogation sur nombreDeManches. L'item 11 sert ce seul motif
 # technique ; les dix premiers items suffisent deja a POS-1 a POS-4.
 items:
-  - enonce: "224 ÷ 6 = ?"
+  - enonce: "Divise 224 par 6."
     bonneReponse: "37 reste 2"
     distracteurs: ["38 reste 4", "39 reste 4"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "299 ÷ 7 = ?"
+  - enonce: "Divise 299 par 7."
     bonneReponse: "42 reste 5"
     distracteurs: ["52 reste 5", "32 reste 5"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "213 ÷ 4 = ?"
+  - enonce: "Divise 213 par 4."
     bonneReponse: "53 reste 1"
     distracteurs: ["52 reste 3", "55 reste 3"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "234 ÷ 9 = ?"
+  - enonce: "Divise 234 par 9."
     bonneReponse: "26 reste 0"
     distracteurs: ["36 reste 0", "46 reste 0"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende. Ici, la division tombe juste : le reste est 0."
-  - enonce: "323 ÷ 5 = ?"
+  - enonce: "Divise 323 par 5."
     bonneReponse: "64 reste 3"
     distracteurs: ["63 reste 1", "62 reste 1"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "152 ÷ 8 = ?"
+  - enonce: "Divise 152 par 8."
     bonneReponse: "19 reste 0"
     distracteurs: ["29 reste 0", "20 reste 5"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende. Ici, la division tombe juste : le reste est 0."
-  - enonce: "215 ÷ 3 = ?"
+  - enonce: "Divise 215 par 3."
     bonneReponse: "71 reste 2"
     distracteurs: ["61 reste 2", "69 reste 0"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "177 ÷ 2 = ?"
+  - enonce: "Divise 177 par 2."
     bonneReponse: "88 reste 1"
     distracteurs: ["98 reste 1", "78 reste 1"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "312 ÷ 9 = ?"
+  - enonce: "Divise 312 par 9."
     bonneReponse: "34 reste 6"
     distracteurs: ["44 reste 6", "35 reste 2"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "879 ÷ 7 = ?"
+  - enonce: "Divise 879 par 7."
     bonneReponse: "125 reste 4"
     distracteurs: ["115 reste 4", "126 reste 1"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."
-  - enonce: "351 ÷ 6 = ?"
+  - enonce: "Divise 351 par 6."
     bonneReponse: "58 reste 3"
     distracteurs: ["57 reste 5", "56 reste 5"]
     indice: "Pose la division en colonnes : cherche combien de fois le diviseur entre dans chaque tranche du dividende, et n'oublie pas le reste, toujours plus petit que le diviseur."

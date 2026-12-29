@@ -47,6 +47,21 @@ class Couples(unittest.TestCase):
         paquet = {"type": "additions-bornees", "parametres": {"sommeMaximale": 10, "indice": "i"}}
         self.assertEqual(65, len(outil.items(paquet)))
 
+    def test_les_plateaux_se_comptent_par_type(self):
+        classer = {"support": ["ab"], "indice": "i", "explication": "e",
+                   "categories": [{"nom": "Un", "elements": ["x"]}, {"nom": "Deux", "elements": ["y"]}]}
+        relier = {"indice": "i", "explication": "e", "cibleEnTrop": "z",
+                  "paires": [{"element": {"image": "d", "texteAlternatif": "Un dessin."}, "cible": "4"}]}
+        memory = {"paires": [{"cartes": ["1", "2"], "lecture": "1 2"}]}
+        jeux = [{"mecanique": "associer", "paquet": "c"}, {"mecanique": "associer", "paquet": "r"},
+                {"mecanique": "memory", "paquet": "m"}]
+        paquets = {"c": {"type": "categories", "plateaux": [classer]},
+                   "r": {"type": "paires", "plateaux": [relier]},
+                   "m": {"type": "memory", "plateaux": [memory]}}
+        self.assertEqual({("associer", "catégories + texte support", "-"): (1, 12, "c", "plateau-0"),
+                          ("associer", "paires + image", "-"): (1, 4, "r", "plateau-0"),
+                          ("memory", "paires", "-"): (1, 5, "m", "plateau-0")}, outil.couples(jeux, paquets))
+
 
 if __name__ == "__main__":
     unittest.main()

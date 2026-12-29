@@ -1,0 +1,42 @@
+schema: 1
+id: cp-nature-mot-associer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer les principaux types de mots (nom, verbe) dans une phrase très simple"
+lignesDeReferentiel: ["FRA-CP-11"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cp-nature-mot-associer.md.
+# Matiere premiere : cp-nature-mot.
+# Chaque mot reste dans sa phrase (R10).
+plateaux:
+  - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
+    explication: "Le verbe dit ce qu'on fait. Le nom désigne quelqu'un, un animal ou une chose."
+    categories:
+      - nom: "Nom"
+        elements: ["Le « chat » dort sur le tapis.", "Léa porte un joli « sac »."]
+      - nom: "Verbe"
+        elements: ["Le chien « court » dans le jardin.", "Le poisson « nage » dans l'eau."]
+  - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
+    explication: "Le verbe dit ce qu'on fait. Le nom désigne quelqu'un, un animal ou une chose."
+    categories:
+      - nom: "Nom"
+        elements: ["Le « soleil » brille dans le ciel.", "Tom mange un bon « gâteau »."]
+      - nom: "Verbe"
+        elements: ["Il « range » sa chambre.", "Léa « arrose » les fleurs."]
+  - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
+    explication: "Le verbe dit ce qu'on fait. Le nom désigne quelqu'un, un animal ou une chose."
+    categories:
+      - nom: "Nom"
+        elements: ["« Médor » aboie très fort.", "Mamie lave la « voiture »."]
+      - nom: "Verbe"
+        elements: ["Les enfants « chantent » une chanson.", "Tom « saute » dans la flaque."]
+  - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
+    explication: "Le verbe dit ce qu'on fait. Le nom désigne quelqu'un, un animal ou une chose."
+    categories:
+      - nom: "Nom"
+        elements: ["La « maîtresse » écrit au tableau.", "Les petits « oiseaux » chantent dans l'arbre."]
+      - nom: "Verbe"
+        elements: ["Il « dort » bien fort.", "Tu « dessines » un beau soleil."]

@@ -1,0 +1,49 @@
+schema: 1
+id: cm1-mesures-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Grandeurs et mesures"
+  competence: "Convertir des unités de longueur, masse, contenance dans le système métrique"
+lignesDeReferentiel: ["MAT-CM1-08"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-mesures-associer.md.
+# Matiere premiere : cm1-mesures.
+plateaux:
+  - indice: "1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m."
+    explication: "5 cm = 50 mm, 5 m = 500 cm, 5 km = 5000 m, 50 cm = 500 mm."
+    paires:
+      - element: "5 cm"
+        cible: "50 mm"
+      - element: "5 m"
+        cible: "500 cm"
+      - element: "5 km"
+        cible: "5000 m"
+      - element: "50 cm"
+        cible: "500 mm"
+    cibleEnTrop: "5000 cm"
+  - indice: "1 kg = 1000 g et 1 tonne = 1000 kg."
+    explication: "3 kg = 3000 g, 3 tonnes = 3000 kg, 30 kg = 30000 g, 30000 kg = 30 tonnes."
+    paires:
+      - element: "3 kg"
+        cible: "3000 g"
+      - element: "3 tonnes"
+        cible: "3000 kg"
+      - element: "30 kg"
+        cible: "30000 g"
+      - element: "30000 kg"
+        cible: "30 tonnes"
+    cibleEnTrop: "300 g"
+  - indice: "1 cl = 10 ml et 1 L = 100 cl."
+    explication: "2 cl = 20 ml, 2 L = 200 cl, 200 ml = 20 cl, 20 L = 2000 cl."
+    paires:
+      - element: "2 cl"
+        cible: "20 ml"
+      - element: "2 L"
+        cible: "200 cl"
+      - element: "200 ml"
+        cible: "20 cl"
+      - element: "20 L"
+        cible: "2000 cl"
+    cibleEnTrop: "2 ml"

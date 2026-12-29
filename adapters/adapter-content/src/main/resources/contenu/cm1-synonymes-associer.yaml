@@ -1,0 +1,53 @@
+schema: 1
+id: cm1-synonymes-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Vocabulaire"
+  competence: "Utiliser des synonymes et antonymes pour préciser ou nuancer un propos"
+lignesDeReferentiel: ["FRA-CM1-11"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-synonymes-associer.md.
+# Matiere premiere : cm1-synonymes.
+# Les mots sont tous au masculin singulier : l'accord ne designe pas la cible (C3).
+# R10 : les mots sont sortis de leur phrase, a relire.
+plateaux:
+  - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
+    explication: "Épuisé veut dire très fatigué, et immense, très grand. Les autres mots ont presque le même sens."
+    paires:
+      - element: "content"
+        cible: "heureux"
+      - element: "calme"
+        cible: "tranquille"
+      - element: "fatigué"
+        cible: "épuisé"
+      - element: "malin"
+        cible: "rusé"
+      - element: "grand"
+        cible: "immense"
+    cibleEnTrop: "peureux"
+  - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
+    explication: "Courageux et brave : on n'a pas peur d'agir. Minuscule veut dire très petit."
+    paires:
+      - element: "triste"
+        cible: "malheureux"
+      - element: "courageux"
+        cible: "brave"
+      - element: "petit"
+        cible: "minuscule"
+      - element: "difficile"
+        cible: "compliqué"
+    cibleEnTrop: "bavard"
+  - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
+    explication: "Gai et joyeux, gentil et aimable, facile et simple : le sens est proche."
+    paires:
+      - element: "gai"
+        cible: "joyeux"
+      - element: "gentil"
+        cible: "aimable"
+      - element: "facile"
+        cible: "simple"
+      - element: "fort"
+        cible: "puissant"
+    cibleEnTrop: "lent"

@@ -1,0 +1,51 @@
+schema: 1
+id: cm1-fractions-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique"
+lignesDeReferentiel: ["MAT-CM1-06"]
+#
+# S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-fractions-associer.md.
+# Matiere premiere : cm1-fractions.
+plateaux:
+  - indice: "En haut : les parts prises. En bas : les parts égales en tout."
+    explication: "Dans 3/8, on prend 3 parts sur 8 : trois huitièmes."
+    paires:
+      - element: "3/8"
+        cible: "trois huitièmes"
+      - element: "1/4"
+        cible: "un quart"
+      - element: "2/5"
+        cible: "deux cinquièmes"
+      - element: "3/4"
+        cible: "trois quarts"
+    cibleEnTrop: "huit tiers"
+  - indice: "En haut : les parts prises. En bas : les parts égales en tout."
+    explication: "Dans 2/9, le 9 dit des neuvièmes, le 2 dit combien on en prend."
+    paires:
+      - element: "1/6"
+        cible: "un sixième"
+      - element: "2/9"
+        cible: "deux neuvièmes"
+      - element: "2/3"
+        cible: "deux tiers"
+      - element: "1/5"
+        cible: "un cinquième"
+    cibleEnTrop: "neuf demis"
+  - indice: "En haut : les parts prises. En bas : les parts égales en tout."
+    explication: "Dans 5/6, on prend 5 parts sur 6 : cinq sixièmes. 1/2 se lit un demi."
+    paires:
+      - element: "5/6"
+        cible: "cinq sixièmes"
+      - element: "1/8"
+        cible: "un huitième"
+      - element: "4/5"
+        cible: "quatre cinquièmes"
+      - element: "4/10"
+        cible: "quatre dixièmes"
+      - element: "1/2"
+        cible: "un demi"
+    cibleEnTrop: "six cinquièmes"
