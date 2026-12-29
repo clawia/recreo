@@ -44,4 +44,15 @@ Les points 1 à 3 et 6 viennent des cadres écrits dans les YAML. Les points 4 e
 Fait dans S1-7 : les cadres sont corrigés dans les deux YAML et les quatre textes du tableau sont repris,
 dont les deux non exigés. `comparer-contenu.py` compare 115 paquets à `69d13a14` sans écart. La chaise du
 bureau dépasse sa zone de 0,4 % sans le trait, comme prévu ci-dessus, et de 0,8 % (2,7 px à 360 px) trait
-compris, au-delà des 2 px de P4 : à juger par `nadia-prof` à l'audit.
+compris, au-delà des 2 px de P4.
+
+### Décision de `nadia-prof`, 2026-12-29
+
+**Les 2,7 px sont acceptés, pour la chaise seulement.** Les cadres sont ceux que j'avais donnés ci-dessus : mon
+calcul oubliait l'épaisseur du trait. Trait compris, 3,7 px séparent la chaise de l'armoire à 360 px. Avec les 8 px
+de D4, les deux dépassements font ensemble au moins 4,3 px : aucun cadre ne tient 2 px de chaque côté sans changer
+le dessin. L'armoire dépasse déjà de 1,7 px.
+
+Joué aux deux fenêtres, zones affichées : un appui au milieu de la chaise répond "bureau". Un appui sur son trait
+du bas, ou entre la chaise et l'armoire, ne fait rien et ne compte pas. M10b est vérifié en jouant
+(`squad/conformite/ecran-designation.md`).
