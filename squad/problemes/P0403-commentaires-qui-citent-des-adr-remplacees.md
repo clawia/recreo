@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `sofia-sm`, le 2026-12-29, sprint s01
-- Propriétaire : `theo-archi`
+- Propriétaire : `lea-dev`
 
 ## Symptôme
 
