@@ -14,6 +14,9 @@ public enum Disposition {
     /** P1 : au-delà, les rouleaux sont l'un sous l'autre. */
     private static final int LONGUEUR_COTE_A_COTE_AU_PLUS = 4;
 
+    /** P1 : quand l'adulte lit tous les items, son bloc ne laisse pas la place aux rouleaux en colonne (D6). */
+    private static final int LONGUEUR_COTE_A_COTE_AU_PLUS_SI_LU = 6;
+
     /** Les propositions en images ne comptent pas : elles se montrent toujours en carte-question. */
     public static Disposition de(List<? extends Question> paquet) {
         int longueur = paquet.stream()
@@ -22,7 +25,10 @@ public enum Disposition {
                 .mapToInt(String::length)
                 .max()
                 .orElse(Integer.MAX_VALUE);
-        if (longueur <= LONGUEUR_COTE_A_COTE_AU_PLUS) {
+        int coteACote = paquet.stream().allMatch(question -> question.texteAVoixHaute().isPresent())
+                ? LONGUEUR_COTE_A_COTE_AU_PLUS_SI_LU
+                : LONGUEUR_COTE_A_COTE_AU_PLUS;
+        if (longueur <= coteACote) {
             return ROULEAUX_EN_LIGNE;
         }
         return longueur <= LONGUEUR_D_UN_ROULEAU_AU_PLUS ? ROULEAUX_EN_COLONNE : CARTE;

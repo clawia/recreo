@@ -1,6 +1,6 @@
 # P0401 - D6 : sous le bloc "Adulte", les propositions sortent de la fenêtre à 360 x 640
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `yanis-qa`, le 2026-12-29, sprint s01
 - Propriétaire : `lea-dev`
 
@@ -24,7 +24,12 @@ l'écran livré.
 
 ## Correction
 
-À faire. Aucun code de production modifié par `yanis-qa`. Le test reste rouge jusque-là.
+`Disposition` met les rouleaux côte à côte jusqu'à 6 caractères quand tous les items du paquet ont un texte à voix
+haute (P1). Sur les 117 jeux servis, seul `bandit-manchot-position-syllabe-cp` change de disposition. À
+360 x 640, ses propositions finissent à 581 px à l'arrivée, avec des rouleaux de 101 x 84 px.
+
+Tests : `lesQuestionsSansSupportTiennentSansDefiler`,
+`lesPaquetsLusAPropositionsCourtesOntLeursRouleauxCoteACote` et `DispositionTest`.
 
 ### Décision de `nadia-prof`, 2026-12-29, avant le code
 
@@ -55,5 +60,3 @@ le jeu (jar local, Chromium), avec la classe `rouleaux--ligne` posée à la main
 
 **Refusé** : réduire un texte sous D3, raccourcir ou cacher la consigne, placer le bloc "Adulte" sous les
 propositions, faire défiler la page à l'arrivée.
-
-Le test rouge est dans le commit 72c00a2e, branche s01-qa, non fusionne.
