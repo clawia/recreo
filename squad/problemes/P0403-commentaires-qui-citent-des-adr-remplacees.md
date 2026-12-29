@@ -7,7 +7,7 @@
 ## Symptôme
 
 Le lecteur du code est renvoyé à des décisions au statut `Remplacée par`. Les décisions en vigueur sont
-`ADR-0004` et `ADR-0005`.
+`ADR-0006` et `ADR-0005`.
 
 ## Preuve
 
