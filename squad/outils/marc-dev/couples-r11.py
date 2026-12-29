@@ -17,11 +17,16 @@ ELEMENT_COURT_AU_PLUS = 12
 ROULEAU_AU_PLUS = 12
 COTE_A_COTE_AU_PLUS = 4
 COTE_A_COTE_AU_PLUS_SI_LU = 6
+# Les types de paquet a plateaux (ADR-0008) et le type d'item de R11.
+PLATEAUX = {"categories": "catégories", "paires": "paires", "memory": "paires"}
 TEXTES = ("enonce", "bonneReponse", "indice", "explication", "texteSupport", "texteAVoixHaute")
 
 
 def items(paquet):
     """(nom, item). Les additions sont ecrites par leurs parametres : la plus longue suffit a les decrire."""
+    if paquet["type"] in PLATEAUX:
+        return [(f"plateau-{rang}", {**plateau, "type": paquet["type"]})
+                for rang, plateau in enumerate(paquet["plateaux"])]
     if paquet["type"] != "additions-bornees":
         return [(f"item-{rang}", item) for rang, item in enumerate(paquet["items"])]
     somme = paquet["parametres"]["sommeMaximale"]
@@ -53,6 +58,8 @@ def disposition(paquet):
 
 def type_d_item(item, adulte):
     """Les types de R11 que l'item combine."""
+    if item.get("type") in PLATEAUX:
+        return type_de_plateau(item, adulte)
     offertes = propositions(item)
     oeuvres = en_images(offertes)
     types = []
@@ -66,7 +73,38 @@ def type_d_item(item, adulte):
     return " + ".join(types) or "element court"
 
 
+def elements(plateau):
+    """Les elements d'un plateau a associer : des textes, ou des images avec leur texte alternatif."""
+    if plateau["type"] == "categories":
+        return [element for categorie in plateau["categories"] for element in categorie["elements"]]
+    return [paire["element"] for paire in plateau["paires"]]
+
+
+def type_de_plateau(plateau, adulte):
+    en_image = "illustration" in plateau or (
+        plateau["type"] != "memory" and any(isinstance(e, dict) for e in elements(plateau)))
+    types = [PLATEAUX[plateau["type"]]]
+    for present, nom in ((en_image, "image"), ("support" in plateau, "texte support"),
+                         (adulte, "lecture par l'adulte")):
+        if present:
+            types.append(nom)
+    return " + ".join(types)
+
+
+def textes_d_un_plateau(plateau):
+    if plateau["type"] == "memory":
+        return [t for paire in plateau["paires"] for t in [*paire["cartes"], paire["lecture"]]]
+    if plateau["type"] == "categories":
+        cibles = [categorie["nom"] for categorie in plateau["categories"]]
+    else:
+        cibles = [*(paire["cible"] for paire in plateau["paires"]), plateau["cibleEnTrop"]]
+    ecrits = [e for e in elements(plateau) if isinstance(e, str)]
+    return [*plateau.get("support", []), *ecrits, *cibles, plateau["indice"], plateau["explication"]]
+
+
 def longueur(item):
+    if item.get("type") in PLATEAUX:
+        return sum(map(len, textes_d_un_plateau(item)))
     textes = [str(item[cle]) for cle in TEXTES if cle in item and cle != "bonneReponse"]
     textes += propositions(item) or [str(item.get("bonneReponse", ""))]
     tableau = item.get("tableauSupport", {})
