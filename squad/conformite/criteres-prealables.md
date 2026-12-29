@@ -2,13 +2,27 @@
 
 Écrits le 2026-12-27, avant tout code. Un refus de ma part cite un numéro de ce fichier. Ce que je
 découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M10 (désignation) sont ajoutés le
-2026-12-28, avant leur code.
+2026-12-28, avant leur code. Les fenêtres de tablette, M2d à M2n, M3f à M3m et la section 8 sont ajoutés le
+2026-12-29, avant le code du sprint 2.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
 `round-two`. Les largeurs citées pour `main` sont calculées depuis `app.css`.
 
-**Fenêtres d'audit** : 360 x 640 et 744 x 551, les deux références de `round-two`.
+**Fenêtres d'audit** : les trois d'`ADR-0006`, **acceptées** le 2026-12-29 : 640 x 1024, 744 x 1133 et 1024 x 640.
+« Les trois fenêtres » désigne celles-là dans tout ce fichier. Une taille « à 360 px » de `design-s01.md` se lit
+désormais à 640 px. Deux conditions :
+
+- **F1, barres du navigateur.** En 1024 x 640, tout ce qui doit être visible « sans défiler » finit à **551 px au
+  plus**, la hauteur déjà tenue au sprint 1. Cette marge de 89 px n'est pas mesurée sur un appareil. Seul indice :
+  les descripteurs `Galaxy Z Fold` de Playwright retirent 76 px à la hauteur de l'écran.
+- **F2, clavier ouvert.** La fenêtre de M9l devient **1024 x 360**. 360 est ici une hauteur, sans source pour une
+  tablette. Mesuré le 2026-12-29 sur l'écran livré, avec deux refus de 20 caractères : de l'énoncé au bas du
+  champ, 277 px en calcul et 294 px en dictée, aux trois largeurs. Si le clavier et les barres laissent moins de
+  294 px, M9l n'est plus tenu dans ce cas.
+
+F1 et F2 restent une **réserve ouverte** jusqu'à une mesure sur une vraie tablette en paysage. Elle ne bloque pas
+S2-0.
 
 ## 1. Vies
 
@@ -52,7 +66,7 @@ Communs à toutes les mécaniques, sauf exception écrite en M3 pour le memory.
   Dans `main`, "Bravo" s'affiche sous la question suivante : refusé.
 - **E6** Le message dit vrai : "Presque" est interdit, sauf si le serveur a vérifié que la réponse est
   partiellement juste. Aucun message ne juge l'enfant.
-- **E7** Après chaque réponse, le verdict et l'indice sont visibles sans que l'enfant défile. Un défilement
+- **E7** Aux trois fenêtres, après chaque réponse, le verdict et l'indice sont visibles sans que l'enfant défile. Un défilement
   automatique convient si la question reste atteignable.
 - **E8** Sur un plateau (M2, M4, M5), les éléments bien placés restent en place après une erreur. "Valider"
   n'est actif que lorsque tout est placé.
@@ -92,9 +106,9 @@ retourner, tuiles, étoiles et cœurs, titres courts, animations brèves.
   28 px pour un mot ou un nombre isolé à lire. Les descriptions à 15 px de `main` sont refusées. Pas de
   phrase en capitales ni de texte justifié.
 - **D4** Toute cible mesure au moins 48 x 48 px, avec 8 px entre deux cibles.
-- **D5** À 360 et 744 px : aucun défilement horizontal, aucun texte ni mot coupé, aucun élément superposé.
+- **D5** Aux trois fenêtres : aucun défilement horizontal, aucun texte ni mot coupé, aucun élément superposé.
   D'après le calcul, la flèche de retour de `main` recouvre le score : refusé.
-- **D6** À 360 x 640, la consigne, la question et toutes les propositions sont visibles sans défiler quand
+- **D6** Aux trois fenêtres, la consigne, la question et toutes les propositions sont visibles sans défiler quand
   l'item n'a ni texte support ni image, que son énoncé fait 80 caractères au plus et qu'il a trois
   propositions de 12 caractères au plus. Le bloc "Adulte" n'est pas un texte support : D6 vise aussi ces items.
   D6 se mesure à l'arrivée de la question ; après une réponse, E7 s'applique.
@@ -147,10 +161,23 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
   elle, la dernière paire se trouve sans réfléchir.
 - **M2c** Un élément n'a qu'une cible juste dans son plateau.
 
+| N° | Critère | Vérification |
+|---|---|---|
+| M2d | Une erreur est un appui sur "Valider" avec au moins un élément mal placé, quel que soit leur nombre. Un plateau coûte au plus un cœur (V2) | Test |
+| M2e | E8 : les éléments justes restent, marqués par une forme, et ne bougent plus. Les autres reviennent dans la réserve. Le message dit combien il en reste à replacer | Test et jeu |
+| M2f | E3 sur un plateau : révélation à la **troisième** validation fausse, même avec deux catégories. Replacer soi-même un élément après l'indice est une correction, l'enfant doit pouvoir la faire | Test |
+| M2g | V7 et E2 sur un plateau : quand un élément est choisi, les cibles déjà refusées pour lui sont marquées par une forme et inactives. Un appui dessus ne compte pas | Test et jeu |
+| M2h | Un indice par plateau. Il rappelle comment décider (le critère de la catégorie ou du lien) et ne place aucun élément | Lecture |
+| M2i | À la révélation, chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau dit pourquoi | Test et jeu |
+| M2j | La cible en trop de M2b est fausse pour tous les éléments et de même nature que les autres. L'écran prévient qu'il en restera une, sans dire laquelle | Lecture et jeu |
+| M2k | Aucune catégorie n'est vide à la fin. L'écran n'annonce pas combien d'éléments elle attend. L'ordre de la réserve est tiré au sort | Test |
+| M2l | Un élément fait 20 caractères au plus, à 28 px. Une phrase est admise jusqu'à 60 caractères, à 20 px au moins, avec 6 éléments au plus. Une image d'œuvre fait au moins 148 px de large, avec 6 éléments au plus | Test et jeu |
+| M2m | Plateau vide : la consigne, les éléments, toutes les cibles et "Valider" sont visibles sans défiler. Exceptions, où défiler est admis : les plateaux de phrases, d'œuvres ou avec un support | Test d'écran |
+| M2n | Le nom de chaque cible reste écrit pendant tout le plateau. Pour un lecteur d'écran, un élément posé annonce sa cible. L'avancement et l'écran de fin comptent des plateaux, et E10 montre chaque plateau révélé, rangé | Test et jeu |
+
 **Memory**
 
-- **M3a** 4 à 6 paires au CP, 6 à 8 au CM1, plateau entier visible sans défiler aux deux fenêtres. La grille
-  de `main` passe à deux colonnes à 360 px et dépasse l'écran avec 6 paires.
+- **M3a** 4 à 6 paires au CP, 6 à 8 au CM1, plateau entier visible sans défiler aux trois fenêtres.
 - **M3b** Deux cartes différentes restent visibles jusqu'à l'appui suivant de l'enfant. Les 0,8 s de `main`
   ne laissent pas à un élève de CP le temps de lire.
 - **M3c** Une paire trouvée reste affichée et se lit ensemble, par exemple "6 x 7 = 42".
@@ -158,13 +185,24 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
   s'appliquent pas : l'écran de fin dit seulement que toutes les paires sont trouvées.
 - **M3e** Deux cartes qui vont ensemble par le sens sont toujours acceptées.
 
+| N° | Critère | Vérification |
+|---|---|---|
+| M3f | Le contenu d'une carte cachée est absent du HTML, de son nom accessible et des noms de fichiers d'image. Elle s'annonce par sa position | Test sur le HTML servi |
+| M3g | Quelles que soient les paires acceptées par M3e, le plateau peut toujours être fini. Un contenu qui ne le permet pas est corrigé | Test et lecture |
+| M3h | Les deux cartes d'une paire sont différentes : retrouver deux cartes identiques ne travaille que la mémoire. La consigne dit ce qui va ensemble, par exemple un calcul et son résultat | Test et lecture |
+| M3i | Les paires viennent d'un contenu déjà validé et servi ailleurs au même niveau, car le memory n'a pas d'indice. R9 et R10 s'appliquent | Lecture |
+| M3j | Une carte ne change jamais de place ni de taille. Une carte déjà retournée ou trouvée ne réagit pas et ne compte pas comme un essai. L'appui qui cache deux cartes différentes retourne aussi la carte cachée touchée | Test et jeu |
+| M3k | M3c : la paire se lit réunie au moment où elle est trouvée, puis dans une liste jusqu'à la fin. La liste peut demander de défiler, pas le plateau | Test et jeu |
+| M3l | L'aide de M3d n'est jamais imposée. La paire montrée reste affichée comme trouvée, et le compte repart à 0. Deux cartes différentes ne sont pas appelées une erreur. Aucun nombre d'essais n'est affiché, ni en jeu ni à la fin | Test et jeu |
+| M3m | Le texte d'une carte est à 28 px au moins, sur deux lignes au plus. Au clavier, le focus reste sur la carte retournée et son contenu est annoncé | Test et jeu |
+
 **Puzzle**
 
 - **M4a** Au CP, une tuile porte un graphème ou une syllabe : "ch" n'est pas séparé en "c" et "h". 2 à 5
   tuiles. Le mot à écrire est donné par une image sans ambiguïté ou par la voix de l'adulte.
 - **M4b** Au CM1, une définition donne le mot et au moins une tuile en trop correspond à une erreur
   d'orthographe plausible.
-- **M4c** Les emplacements d'un mot tiennent sur une seule ligne à 360 px. Sinon, le mot sort du paquet.
+- **M4c** Les emplacements d'un mot tiennent sur une seule ligne à 640 px. Sinon, le mot sort du paquet.
 - **M4d** L'image ou la définition est l'énoncé. L'indice de E1 est un autre texte.
 
 **Glisser-déposer**
@@ -186,7 +224,7 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 **Droite graduée**
 
 - **M7a** Au CP, 11 graduations au plus, de 1 en 1 (0 à 10, 10 à 20) ou de 10 en 10 (0 à 100). La droite de
-  `main` de 0 à 20 donne 21 graduations d'environ 13 px à 360 px : refusée.
+  `main` de 0 à 20 donne 21 graduations, soit 29 px au plus chacune à 640 px : refusée.
 - **M7b** Au CM1, entiers, dixièmes ou fractions, 11 graduations au plus et au moins deux repères écrits.
 - **M7c** L'enfant appuie près de la droite, un curseur se pose sur la graduation la plus proche, il le
   corrige puis valide. D4 s'applique au curseur et à la bande d'appui, pas à chaque graduation.
@@ -204,7 +242,7 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 **Saisie**
 
 Reprise de `round-two` (`DEC-0002`), absente de `main`. Paquets : `cp-mot-dicte`,
-`cp-complements-10-saisie`. « Test » : test automatique. « Jeu » : partie jouée aux deux fenêtres.
+`cp-complements-10-saisie`. « Test » : test automatique. « Jeu » : partie jouée aux trois fenêtres.
 
 | N° | Critère | Vérification |
 |---|---|---|
@@ -218,8 +256,8 @@ Reprise de `round-two` (`DEC-0002`), absente de `main`. Paquets : `cp-mot-dicte`
 | M9h | Avant la fin de la question, le mot dicté n'apparaît que dans le bloc "Adulte", replié à chaque affichage, y compris après une erreur. L'adulte l'ouvre et le referme d'un appui. La consigne à l'adulte reste visible quand il est replié. E12 est alors tenu | Test et jeu |
 | M9i | La page demande à l'appareil de ne pas aider : `autocomplete="off"`, `autocorrect="off"`, `autocapitalize="none"`, `spellcheck="false"`. Aucun texte fantôme dans le champ | Test sur le HTML servi |
 | M9j | Si toutes les réponses de référence du paquet sont en chiffres, le champ demande le clavier numérique (`inputmode="numeric"`) et reste de type texte. Sinon, clavier de lettres | Test sur le HTML servi |
-| M9k | Le champ mesure au moins 48 px de haut, le texte tapé au moins 28 px. Une réponse de 20 lettres se lit en entier dans la liste de M9e à 360 px, au besoin sur deux lignes | Test d'écran |
-| M9l | Dans une fenêtre de 360 x 360, qui imite le clavier ouvert, l'énoncé et le champ actif sont visibles ensemble. La touche Entrée valide comme le bouton | Test d'écran et jeu |
+| M9k | Le champ mesure au moins 48 px de haut, le texte tapé au moins 28 px. Une réponse de 20 lettres se lit en entier dans la liste de M9e aux trois fenêtres, au besoin sur deux lignes | Test d'écran |
+| M9l | Dans une fenêtre de 1024 x 360, qui imite le clavier ouvert (F2), l'énoncé et le champ actif sont visibles ensemble. La touche Entrée valide comme le bouton | Test d'écran et jeu |
 | M9m | À l'arrivée d'une question dictée, le champ n'est pas activé d'office : le clavier cacherait le bloc de l'adulte | Jeu |
 | M9n | L'écran de fin montre, pour une dictée révélée, le mot à écrire, et pour un calcul, l'égalité complète | Test et jeu |
 
@@ -235,10 +273,10 @@ Reprise de `round-two` (`DEC-0002`), absente de `main`. Paquets : `cp-plan-de-la
 |---|---|---|
 | M10a | L'enfant répond d'un seul appui sur une zone. Un appui hors de toute zone, ou un défilement commencé sur le dessin, ne fait rien et ne compte pas | Test et jeu |
 | M10b | Chaque zone couvre entièrement l'élément dessiné qu'elle désigne et aucune partie d'un autre. Aucune zone n'en recouvre une autre | Jeu, zones affichées |
-| M10c | D4 s'applique à chaque zone à 360 px : 48 x 48 px et 8 px d'écart. Les cadres du YAML peuvent être corrigés pour cela sans perdre le verdict du texte : R1 ne porte pas sur eux | Test sur toutes les zones |
+| M10c | D4 s'applique à chaque zone aux trois fenêtres : 48 x 48 px et 8 px d'écart. Les cadres du YAML peuvent être corrigés pour cela sans perdre le verdict du texte : R1 ne porte pas sur eux | Test sur toutes les zones |
 | M10d | Avant la réponse, toutes les zones ont le même contour visible (contraste 3) et rien ne distingue la bonne, ni au survol, ni au focus | Test et jeu |
 | M10e | Ni libellé, ni numéro, ni légende sur le dessin ou à côté avant la réponse. Le libellé du YAML est le nom accessible de la zone | Test et jeu |
-| M10f | L'énoncé et le dessin entier sont visibles ensemble sans défiler aux deux fenêtres, à l'arrivée de la question | Test d'écran |
+| M10f | L'énoncé et le dessin entier sont visibles ensemble sans défiler aux trois fenêtres, à l'arrivée de la question | Test d'écran |
 | M10g | E2 en désignation : une zone essayée porte une marque de forme, reste reconnaissable, n'est plus active et s'annonce "déjà essayée". Les marques disparaissent à la question suivante | Test et jeu |
 | M10h | E3 en désignation : révélation à la troisième erreur, avec quatre zones comme avec six. La bonne zone est marquée sur le dessin par une forme différente de M10g, visible après un appui au doigt, sans dépendre du focus | Test et jeu |
 | M10i | À la confirmation et à la révélation, le libellé de la bonne zone est écrit sous le dessin, par exemple "en haut, au centre" | Test et jeu |
@@ -300,11 +338,13 @@ portent sur l'écran de `round-two` et s'éteignent (R7) : M10e, M10g, M10h et M
 - **R11** L'audit d'écran se fait par **mécanique et type d'item**, pas par paquet. Types : élément court,
   phrase, texte support, tableau, image, œuvres au choix, lecture par l'adulte, paires, catégories, ordre,
   droite. Un item qui en combine plusieurs est audité dans sa combinaison.
-- **R12** Pour chaque couple, je joue une partie complète aux deux fenêtres, avec erreur, indice, révélation
+- **R12** Pour chaque couple, je joue une partie complète aux trois fenêtres, avec erreur, indice, révélation
   et fin, plus l'item le plus long du couple. Je joue la règle des vies au CP et au CM1. Mon verdict est
   écrit dans `squad/conformite/ecran-<mecanique>.md`.
-- **R13** Un contrôle automatique affiche tous les items de tous les paquets servis aux deux largeurs, avant
+- **R13** Un contrôle automatique affiche tous les items de tous les paquets servis aux trois fenêtres, avant
   réponse, avec l'indice et à la révélation, et vérifie D5. Sans ce contrôle, je rejoue paquet par paquet.
+  États d'un plateau à associer : vide, en partie rempli, complet, après une erreur, trouvé, révélé. États du
+  memory : caché, une carte retournée, deux cartes différentes, paire trouvée, aide proposée, fin.
 - **R14** Un paquet ajouté à un couple validé n'est pas rejoué. Un changement du gabarit, du style ou des
   règles d'une mécanique fait rejouer les couples touchés.
 - **R15** Le Done d'un paquet repris est acquis quand son texte est repris (R1) et son couple validé (R12).
@@ -453,5 +493,71 @@ Pour `MAT-CM1-12`, qui peut alors être couverte en entier :
   différentes de l'axe.
 - **L3** Au moins un tiers des questions porte sur la reconnaissance : dire si une droite est un axe de
   symétrie, avec des contre-exemples comme la diagonale d'un rectangle.
-- **L4** Le quadrillage respecte D4 et D5 à 360 px, et les gestes G1 et G2. Un élément posé par glissement au
+- **L4** Le quadrillage respecte D4 et D5 aux trois fenêtres, et les gestes G1 et G2. Un élément posé par glissement au
   lieu de symétrie reçoit un indice sur la distance à l'axe.
+
+## 8. Lignes visées au sprint 2
+
+Avis du 2026-12-29 sur les quatre lignes nouvelles de `backlog.md` (`e87e283a`), avant leur contenu. Base : lecture
+du référentiel, des trois paquets sans verdict et de mes arbitrages de `round-two` (`69d13a14`). Aucun fait d'un
+futur paquet n'est validé ici.
+
+| Ligne | Forme proposée | Avis |
+|---|---|---|
+| `MAT-CP-01` | relier une collection dessinée à son nombre | **REFUSE pour couvrir la ligne**. Admis comme exercice, la ligne reste « en cours » |
+| `QLM-CP-16` | relier un mode de vie d'ici à son équivalent d'ailleurs | **REFUSE**. Forme acceptée à la place : classer, conditions Q1 à Q5 |
+| `HDA-CM1-01` | classer les mots d'une description | **VALIDE SOUS RESERVE** des conditions H1 à H4 |
+| `HDA-CM1-04` | classer des œuvres par époque et civilisation | **VALIDE SOUS RESERVE** des conditions H5 à H9. Œuvres décrites par des mots : **REFUSE** |
+
+**`MAT-CP-01`**. La ligne va jusqu'à 100. Y dénombrer demande de marquer ce qu'on a compté et de faire des paquets
+de dix. Relier un dessin fixe à un nombre ne fait faire ni l'un ni l'autre. Je maintiens `DEN-2`
+(`ARBITRAGE-PREALABLE-s39-den-longueur-monnaie-solides.md` de `round-two`, section 1). Pour couvrir la ligne :
+
+- **N1** L'enfant agit sur la collection : il marque les objets et forme lui-même les paquets de dix.
+- **N2** Les collections vont au-delà de 20, et une partie d'entre elles au-delà de 60.
+- **N3** Il donne ensuite le nombre. Les nombres proposés visent les erreurs de comptage : un objet de plus ou de
+  moins, un paquet de dix oublié, dizaines et unités inversées.
+
+Comme simple exercice à relier : objets dessinés en SVG (D10), paquets de dix visibles et jamais coupés par la
+largeur de l'écran, mêmes distracteurs que N3.
+
+**`QLM-CP-16`**. Prendre « ici » comme point de départ fait de l'ailleurs un écart à une norme, et un trait par pays
+fait un stéréotype. Relier une maison à une maison ne fait pas non plus comparer. Forme acceptée : deux courts
+portraits d'enfants, puis 4 à 6 faits à classer en trois catégories : "Les deux", "Seulement" le premier enfant,
+"Seulement" le second.
+
+- **Q1** Les deux portraits restent accessibles pendant tout le plateau. L'adulte peut les lire (E12). Chaque fait
+  s'y vérifie, l'enfant n'a rien à savoir d'avance.
+- **Q2** Un portrait décrit un enfant et un lieu précis, jamais les habitants d'un pays en général. Il donne au moins
+  deux traits.
+- **Q3** Le paquet sert les quatre domaines de la ligne : habitat, alimentation, école, déplacements. Il montre au
+  moins trois pays autres que la France, et au moins un plateau ne contient pas la France.
+- **Q4** Chaque plateau a au moins un fait commun. Aucun mot ne classe les vies, comme "pauvre", "encore" ou
+  "moderne". Aucune question ne porte sur la vie de l'enfant qui joue.
+- **Q5** Chaque fait sur un pays a sa source, en commentaire du YAML.
+
+**`HDA-CM1-01`**. Le paquet source est refusé comme tel : aucune œuvre n'y est montrée.
+
+- **H1** Une œuvre par plateau, affichée pendant tout le plateau et inscrite au registre
+  `oeuvres-domaine-public.yaml`.
+- **H2** Un plateau a 3 des cinq catégories, plus "Ne va pas avec cette œuvre" avec au moins un élément. Sans
+  elle, l'enfant classe des mots sans regarder. Les 4 catégories de M2a sont tenues.
+- **H3** Chacune des cinq catégories est sur au moins deux plateaux. Le paquet a donc 4 ou 5 plateaux, tous joués
+  dans une partie.
+- **H4** Un élément n'a qu'une catégorie défendable : "toile", "papier" ou "or" seuls en ont deux. Support, format et
+  matière viennent de la fiche du musée. La couleur ne porte jamais seule la réponse d'un plateau.
+
+**`HDA-CM1-04`**. La ligne dit « à partir d'éléments observés ». Le paquet source, sans image, est refusé comme tel.
+
+- **H5** Chaque élément est une image. Ni titre, ni auteur, ni date, ni pays n'est écrit avant la révélation, y
+  compris dans le texte alternatif et le nom du fichier.
+- **H6** Au moins 12 œuvres ou objets différents et 5 époques ou civilisations, avec au moins deux éléments pour
+  chacune. Le registre a 12 œuvres : une d'Égypte antique, deux du Japon et neuf d'Europe, du XVIe au XIXe siècle.
+  Il manque donc des images, avec leur preuve de droits (`ReproductionsLibresTest`).
+- **H7** Un plateau classe soit par époque, soit par civilisation, jamais les deux.
+- **H8** Un détail visible à la taille affichée permet de situer chaque œuvre. L'indice dit quoi regarder,
+  l'explication nomme ce détail.
+- **H9** Attribution et date viennent de la fiche du musée. Pas de copie romaine d'une œuvre grecque, ni d'œuvre dans
+  un style repris à une autre époque.
+
+Si H6 n'est pas tenu à temps, la ligne sort du sprint.
