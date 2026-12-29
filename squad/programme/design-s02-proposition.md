@@ -6,7 +6,7 @@
   `fragments/memory.html`)
 - **Cadre** : `DEC-0005`, `ADR-0006`, `criteres-prealables.md` (D, E, G, M2, M3)
 - **Non vérifié** : aucune maquette rendue. Les hauteurs sont calculées à la main. Les textes et images des
-  nouveaux paquets ne sont pas connus.
+  nouveaux paquets ne sont pas écrits (leur liste est dans `backlog.md`, sprint 2).
 
 ## 1. Tablette (S2-0)
 
@@ -75,6 +75,11 @@ la réserve.
 Limites demandées aux contenus : 20 caractères au plus par élément (28 px sur une ligne), deux lignes au plus par
 titre de catégorie, images de 96 px au moins. Pour des images d'oeuvres, **6 éléments au plus** par plateau et
 148 px de large : à 8 éléments, je ne les fais pas tenir en paysage.
+
+**Éléments qui sont des phrases** (`cm1-emc-fait-opinion-associer`, `cp-nature-mot-associer`, et
+`cm1-hda-epoque-associer` si les oeuvres sont décrites par des mots). La limite de 20 caractères ne tient pas.
+Je propose : 6 éléments au plus, 60 caractères au plus, texte à 20 px sur deux lignes, réserve sur une colonne,
+deux colonnes égales de 460 px en paysage. La page y défile d'environ 30 px. En portrait, tout tient.
 
 ### 2.3 États
 
