@@ -114,9 +114,10 @@ les paires, fin en liste "élément : cible" (M2n, E10), phrases à 20 px, 60 ca
 - **Paire trouvée** : fond vert, coche, bordure double, **sans numéro**. Un "3" à côté d'un "7" se lit comme une partie
   du nombre dans les compléments et les tables. La liste réunit les paires. Avec deux lignes de texte et le numéro,
   la carte demandait 118 px pour 100. La place de la coche est réservée dès l'arrivée.
-- **Mots longs** : sur 4 colonnes en portrait, un mot fait 130 px au plus à 28 px. "chocolate" tient (125),
-  "République" (143), "Marseillaise" (155) et "multiplication" (178) non. Si un mot du paquet dépasse, le plateau a **3
-  colonnes et 6 paires au plus** : 12 cartes finissent à 540 px en paysage, et ces mots y tiennent.
+- **Colonnes et mots longs** : **3 colonnes jusqu'à 6 paires**, même avec des mots courts, et 4 au-delà (`P0504`).
+  12 cartes sur 3 colonnes finissent à 540 px en paysage. Sur 4 colonnes en portrait, un mot fait 130 px au plus à
+  28 px : "chocolate" tient (125), "République" (143), "Marseillaise" (155) et "multiplication" (178) non. Un paquet
+  qui contient un mot plus large a donc **6 paires au plus**, et ces mots tiennent sur 3 colonnes.
 
 ### B10 - Appuis et textes (M3b, M3d, M3l)
 

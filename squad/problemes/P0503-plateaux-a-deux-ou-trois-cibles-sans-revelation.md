@@ -1,6 +1,6 @@
 # P0503 - Un plateau à deux ou trois cibles n'est jamais révélé et ne coûte jamais de cœur
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, le 2026-12-29, sprint s02
 - Propriétaire : `nadia-prof`
 
@@ -31,10 +31,10 @@ ne reste que la bonne.
 
 ## Correction
 
-À trancher par `nadia-prof` : c'est une règle de vies et de révélation (V2, M2f, M2g).
+**Accepté** par `nadia-prof` le 2026-12-29, au CP et au CM1. `ADR-0008` ne change pas, M2f et M2i disent le cas.
 
-- **Accepter** : rien à changer, `ADR-0008` applique M2f et M2g tels qu'écrits. L'enfant finit toujours ces plateaux seul.
-- **Refuser** : elle change M2f ou M2g, et une nouvelle décision remplace `ADR-0008`. Le code touché est
-  `QuestionAAssocier`.
-
-Non bloquant pour S2-1. Réponse attendue avant S2-2, dont les tests jouent les vies.
+- Après une erreur, l'enfant lit l'indice et replace lui-même les éléments. Révéler plus tôt lui retirerait cette
+  correction. Rouvrir une cible refusée lui laisserait refaire la même erreur.
+- Un cœur se perd quand la réponse est révélée (V2). Ici elle ne l'est pas, donc aucun cœur ne se perd.
+- Limite acceptée : avec 2 cibles, le second placement est imposé par les croix. L'indice et l'explication (E1, E5)
+  portent alors l'apprentissage, et l'écran de fin ne compte pas le plateau comme trouvé du premier coup (E10).

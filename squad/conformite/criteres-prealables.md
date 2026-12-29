@@ -9,7 +9,7 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
 `round-two`. Les largeurs citées pour `main` sont calculées depuis `app.css`.
 
-**Fenêtres d'audit** : les trois d'`ADR-0006`, **acceptées** le 2026-12-29 : 640 x 1024, 744 x 1133 et 1024 x 640.
+**Fenêtres d'audit** : les trois d'`ADR-0007`, **acceptées** le 2026-12-29 : 640 x 1024, 744 x 1133 et 1024 x 640.
 « Les trois fenêtres » désigne celles-là dans tout ce fichier. Une taille « à 360 px » de `design-s01.md` se lit
 désormais à 640 px. Deux conditions :
 
@@ -165,10 +165,10 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 |---|---|---|
 | M2d | Une erreur est un appui sur "Valider" avec au moins un élément mal placé, quel que soit leur nombre. Un plateau coûte au plus un cœur (V2) | Test |
 | M2e | E8 : les éléments justes restent, marqués par une forme, et ne bougent plus. Les autres reviennent dans la réserve. Le message dit combien il en reste à replacer | Test et jeu |
-| M2f | E3 sur un plateau : révélation à la **troisième** validation fausse, même avec deux catégories. Replacer soi-même un élément après l'indice est une correction, l'enfant doit pouvoir la faire | Test |
+| M2f | E3 sur un plateau : révélation à la **troisième** validation fausse, jamais avant, même avec deux catégories. Replacer soi-même un élément après l'indice est une correction, l'enfant doit pouvoir la faire. Avec 2 ou 3 cibles, M2g rend la troisième erreur impossible : l'enfant finit le plateau lui-même, sans révélation ni cœur perdu. C'est accepté aux deux niveaux (`P0503`) | Test |
 | M2g | V7 et E2 sur un plateau : quand un élément est choisi, les cibles déjà refusées pour lui sont marquées par une forme et inactives. Un appui dessus ne compte pas | Test et jeu |
 | M2h | Un indice par plateau. Il rappelle comment décider (le critère de la catégorie ou du lien) et ne place aucun élément | Lecture |
-| M2i | À la révélation, chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau dit pourquoi | Test et jeu |
+| M2i | À la révélation, possible dès 4 cibles (M2f), chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau dit pourquoi | Test et jeu |
 | M2j | La cible en trop de M2b est fausse pour tous les éléments et de même nature que les autres. L'écran prévient qu'il en restera une, sans dire laquelle | Lecture et jeu |
 | M2k | Aucune catégorie n'est vide à la fin. L'écran n'annonce pas combien d'éléments elle attend. L'ordre de la réserve est tiré au sort | Test |
 | M2l | Un élément fait 20 caractères au plus, à 28 px. Une phrase est admise jusqu'à 60 caractères, à 20 px au moins, avec 6 éléments au plus. Une image d'œuvre fait au moins 148 px de large, avec 6 éléments au plus | Test et jeu |

@@ -1,6 +1,6 @@
 # P0504 - Des étiquettes à 28 px dépassent les largeurs du design des plateaux
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, le 2026-12-29, sprint s02
 - Propriétaire : `nadia-prof`
 
@@ -35,7 +35,6 @@ Les hauteurs du design sont calculées à la main, et il ne donne aucune largeur
   éléments.
 - **Memory** : B9 fixe 130 px au plus par mot sur 4 colonnes, sinon 3 colonnes et 6 paires au plus. Le serveur ne mesure
   pas un mot. `ADR-0008` met donc 3 colonnes jusqu'à 6 paires dans tous les cas, 4 au-delà, et le contrôle d'écran refuse
-  un mot trop large. Reste à trancher par `nadia-prof`, avant S2-3 : accepte-t-elle 3 colonnes aussi quand les mots sont
-  courts ?
-
-Non bloquant pour S2-1 et S2-2.
+  un mot trop large. **Accepté** par `nadia-prof` le 2026-12-29, aussi quand les mots sont courts : 12 cartes sur 3
+  colonnes finissent à 540 px en paysage, sous les 551 px de F1 (mesure de B9), et les cartes sont plus larges. La
+  dernière rangée est incomplète avec 4 ou 5 paires, ce qui ne gêne pas le jeu. B9 est corrigé.
