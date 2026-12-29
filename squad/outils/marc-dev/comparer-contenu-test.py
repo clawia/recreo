@@ -171,5 +171,53 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(["catalogue : cp-c n'est pas un paquet valide"], self.ecarts(lu))
 
 
+class PaquetsNeufs(unittest.TestCase):
+
+    VERDICTS = """
+| cp-repris | X | validé | p | oui |
+| cp-neuf-associer | X | validé sous réserve | p | oui |
+| cp-refuse-associer | X | non validé | p | non |
+"""
+    REPRIS = {"type": "question", "items": [{"enonce": "a"}]}
+    NEUF = {"type": "paires", "plateaux": [{"illustration": "oeuvre-neuve",
+                                            "paires": [{"element": {"image": "collection-a"}, "cible": "texte"}]}]}
+
+    def ecarts(self, servis):
+        return outil.ecarts_paquets(outil.paquets_valides(self.VERDICTS), {"cp-repris": self.REPRIS}, servis, [])
+
+    def test_un_paquet_neuf_valide_est_admis(self):
+        self.assertEqual([], self.ecarts({"cp-repris": self.REPRIS, "cp-neuf-associer": self.NEUF}))
+
+    def test_un_paquet_sans_verdict_est_refuse(self):
+        for nom in ("cp-inconnu-associer", "cp-refuse-associer"):
+            servis = {"cp-repris": self.REPRIS, "cp-neuf-associer": self.NEUF, nom: self.NEUF}
+            self.assertEqual([f"{nom} : paquet sans validation"], self.ecarts(servis))
+
+    def test_un_paquet_repris_reste_compare(self):
+        ecarts = self.ecarts({"cp-repris": {"type": "question", "items": [{"enonce": "b"}]},
+                              "cp-neuf-associer": self.NEUF})
+        self.assertEqual(["cp-repris.items[1].enonce : 'b' au lieu de 'a'"], ecarts)
+
+    def test_un_paquet_valide_absent_est_un_ecart(self):
+        self.assertEqual(["cp-neuf-associer : paquet valide absent"], self.ecarts({"cp-repris": self.REPRIS}))
+
+    def test_seule_une_image_nommee_par_un_paquet_neuf_est_admise(self):
+        references = {"s/reprise.svg": b"r"}
+        images = {"s/reprise.svg": b"r", "s/collection-a.svg": b"n", "s/oeuvre-neuve.jpg": b"n",
+                  "s/texte.svg": b"n"}
+        ecarts = list(outil.ecarts_images(images, references.get, [self.NEUF]))
+        self.assertEqual(["s/texte.svg : image neuve qu'aucun paquet neuf valide ne nomme"], ecarts)
+        ecarts = list(outil.ecarts_images({"s/reprise.svg": b"autre"}, references.get, [self.NEUF]))
+        self.assertEqual([f"s/reprise.svg : differe de {outil.REFERENCE}"], ecarts)
+
+    def test_le_jeu_d_un_paquet_neuf_est_admis_et_exige(self):
+        valides = {"cp-neuf-associer": True}
+        neufs = frozenset(valides)
+        jeu = {"id": "n", "mecanique": "associer", "paquet": "cp-neuf-associer"}
+        self.assertEqual([], list(outil.ecarts_catalogue([], [jeu], set(), valides, neufs=neufs)))
+        self.assertEqual(["catalogue : aucun jeu pour cp-neuf-associer"],
+                         list(outil.ecarts_catalogue([], [], set(), valides, neufs=neufs)))
+
+
 if __name__ == "__main__":
     unittest.main()

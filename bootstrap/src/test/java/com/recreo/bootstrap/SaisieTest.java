@@ -10,8 +10,6 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.ReducedMotion;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.application.Catalogue;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -66,8 +64,7 @@ class SaisieTest {
 
     @BeforeEach
     void ouvrirLaPage() {
-        page = navigateur.newPage(new Browser.NewPageOptions()
-                .setViewportSize(360, 640)
+        page = navigateur.newPage(Fenetre.PAYSAGE.options()
                 .setReducedMotion(ReducedMotion.REDUCE));
     }
 
@@ -180,7 +177,7 @@ class SaisieTest {
         assertEquals("vélo", page.locator("[data-verdict] .reponse").textContent());
         assertEquals(0, page.locator(".champ, .refus, [data-verdict] b").count());
         assertTrue(!page.locator("[data-verdict]").innerText().contains("La réponse :"));
-        assertTrue(bas("[data-verdict]") <= 640, () -> "bas du verdict a " + bas("[data-verdict]"));
+        assertTrue(bas("[data-verdict]") <= Fenetre.PAYSAGE.basLimite, () -> "bas du verdict a " + bas("[data-verdict]"));
 
         page.getByText("Continuer").click();
         assertTrue(page.locator(".revisions").textContent().contains("Le mot est vélo."));
@@ -210,31 +207,31 @@ class SaisieTest {
 
     /** P0422 : l'énoncé d'un calcul est plus haut que celui d'une dictée. */
     @Test
-    void avecDeuxRefusDeVingtChiffresLEnonceEtLeChampActifTiennentDans360Sur360() throws IOException {
+    void avecDeuxRefusDeVingtChiffresLEnonceEtLeChampActifTiennentDans1024Sur360() {
         jouer("calcul");
         valider("1".repeat(20));
         valider("2".repeat(20));
         verifierLeClavierOuvert();
     }
 
-    /** M9k et M9l : la fenêtre de 360 x 360 imite le clavier ouvert. */
+    /** M9k et M9l : la fenêtre de 1024 x 360 imite le clavier ouvert (F2). */
     @Test
-    void avecDeuxRefusDeVingtLettresLEnonceEtLeChampActifTiennentDans360Sur360() throws IOException {
+    void avecDeuxRefusDeVingtLettresLEnonceEtLeChampActifTiennentDans1024Sur360() {
         jouer("dictee");
         valider(LARGE);
         valider(LARGE.replace('m', 'w'));
         verifierLeClavierOuvert();
     }
 
-    private void verifierLeClavierOuvert() throws IOException {
-        assertEquals(List.of(), defauts());
+    private void verifierLeClavierOuvert() {
+        assertEquals(List.of(), Fenetre.PAYSAGE.defauts(page));
 
-        page.setViewportSize(360, 360);
+        Fenetre.CLAVIER.appliquer(page);
         page.locator(".champ").click();
 
         double haut = page.locator("[data-enonce]").boundingBox().y;
         assertTrue(haut >= -1, () -> "enonce a " + haut);
-        assertTrue(bas(".champ") <= 360, () -> "bas du champ a " + bas(".champ"));
+        assertTrue(bas(".champ") <= Fenetre.CLAVIER.basLimite, () -> "bas du champ a " + bas(".champ"));
     }
 
     @Test
@@ -277,11 +274,5 @@ class SaisieTest {
     private double taille(String selecteur) {
         return Double.parseDouble(((String) page.locator(selecteur)
                 .evaluate("e => getComputedStyle(e).fontSize")).replace("px", ""));
-    }
-
-    private List<?> defauts() throws IOException {
-        try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {
-            return (List<?>) page.evaluate(new String(flux.readAllBytes(), StandardCharsets.UTF_8));
-        }
     }
 }

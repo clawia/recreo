@@ -11,6 +11,12 @@
   </p>
 </header>
 
+<!-- P0414 : hors de la carte de la question, avec son icône décorative. -->
+<p th:fragment="consigne(texte)" class="consigne">
+  <svg th:replace="~{commun/icones :: icone('consigne')}"></svg>
+  <span th:text="${texte}"></span>
+</p>
+
 <!-- type : juste, faux, revele ou info. -->
 <div th:fragment="verdict(type, phrase, details)" class="verdict" th:classappend="|verdict--${type}|"
      role="status" tabindex="-1" data-verdict>

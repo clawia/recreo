@@ -20,6 +20,5 @@ la même taille, la même graisse et la même carte que la question.
 
 ## Correction
 
-À proposer : distinguer la question de la consigne sans descendre sous 24 px (D3) ni sortir de D6.
-
-Réserve non bloquante : pas de correction au sprint 1.
+Appliquée par `marc-dev` avec S2-0, selon B2 de `design-s02.md` : consigne hors de la carte avec une icône, question
+seule dans la carte en 28 px gras, 24 px au-delà de 80 caractères. Reste à voir : les écrans joués par `nadia-prof`.

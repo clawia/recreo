@@ -28,8 +28,6 @@ import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionADesignation.Cadre;
 import com.recreo.domain.mechanic.QuestionADesignation.Zone;
 import com.recreo.domain.mechanic.QuestionASaisir;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -111,7 +109,8 @@ class PartieParMecaniqueTest {
     BrowserContext contexte;
     Page page;
     Mecanique mecanique;
-    boolean controler;
+    /** La fenêtre dont les défauts sont lus après chaque envoi, sinon null. */
+    Fenetre controlee;
 
     @BeforeAll
     static void ouvrirLeNavigateur() {
@@ -134,18 +133,16 @@ class PartieParMecaniqueTest {
                 .map(niveau -> Arguments.of(mecanique, niveau)));
     }
 
-    static Stream<Arguments> jeuxAuxDeuxFenetres() {
-        return jeux().flatMap(jeu -> Stream.of(
-                Arguments.of(jeu.get()[0], jeu.get()[1], 360, 640),
-                Arguments.of(jeu.get()[0], jeu.get()[1], 744, 551)));
+    static Stream<Arguments> jeuxAuxTroisFenetres() {
+        return jeux().flatMap(jeu -> Stream.of(Fenetre.PORTRAIT_ETROIT, Fenetre.PORTRAIT, Fenetre.PAYSAGE)
+                .map(f -> Arguments.of(jeu.get()[0], jeu.get()[1], f)));
     }
 
     @ParameterizedTest
-    @MethodSource("jeuxAuxDeuxFenetres")
-    void unePartieAvecErreursSuitLaRegleDesViesDuNiveau(Mecanique mecanique, Niveau niveau, int largeur,
-            int hauteur) {
-        ouvrir(largeur, hauteur, false);
-        controler = true;
+    @MethodSource("jeuxAuxTroisFenetres")
+    void unePartieAvecErreursSuitLaRegleDesViesDuNiveau(Mecanique mecanique, Niveau niveau, Fenetre fenetre) {
+        ouvrir(fenetre.largeur, fenetre.hauteur, false);
+        controlee = fenetre;
         demarrer(mecanique, niveau);
         boolean cp = niveau == Niveau.CP;
         var enonces = new ArrayList<String>();
@@ -234,7 +231,7 @@ class PartieParMecaniqueTest {
     @ParameterizedTest
     @MethodSource("jeux")
     void quitterUnePartieEnCoursDemandeUneConfirmation(Mecanique mecanique, Niveau niveau) {
-        ouvrir(360, 640, false);
+        ouvrir(640, 1024, false);
         demarrer(mecanique, niveau);
         repondre("faux-a");
         var enonce = enonce();
@@ -255,7 +252,7 @@ class PartieParMecaniqueTest {
     @ParameterizedTest
     @MethodSource("jeux")
     void uneSessionPerduePendantUnEnvoiMeneAuxJeux(Mecanique mecanique, Niveau niveau) {
-        ouvrir(360, 640, false);
+        ouvrir(640, 1024, false);
         demarrer(mecanique, niveau);
         contexte.clearCookies();
         repondre("juste");
@@ -273,7 +270,7 @@ class PartieParMecaniqueTest {
     /** M10a : un défilement au doigt commencé sur une zone ne répond pas. */
     @Test
     void unDefilementCommenceSurUneZoneNeRepondPas() {
-        ouvrir(360, 360, true);
+        ouvrir(640, 360, true);
         demarrer(Mecanique.DESIGNATION, Niveau.CP);
         pret();
         var envois = new ArrayList<String>();
@@ -314,7 +311,7 @@ class PartieParMecaniqueTest {
     }
 
     private void ouvrir(int largeur, int hauteur, boolean tactile) {
-        controler = false;
+        controlee = null;
         contexte = navigateur.newContext(new Browser.NewContextOptions()
                 .setViewportSize(largeur, hauteur)
                 .setHasTouch(tactile)
@@ -399,13 +396,8 @@ class PartieParMecaniqueTest {
     }
 
     private void verifier() {
-        if (!controler) {
-            return;
-        }
-        try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {
-            assertEquals(List.of(), page.evaluate(new String(flux.readAllBytes(), StandardCharsets.UTF_8)));
-        } catch (IOException e) {
-            throw new AssertionError(e);
+        if (controlee != null) {
+            assertEquals(List.of(), controlee.defauts(page));
         }
     }
 

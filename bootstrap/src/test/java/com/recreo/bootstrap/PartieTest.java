@@ -97,7 +97,7 @@ class PartieTest {
 
     @BeforeEach
     void ouvrirLaPage() {
-        contexte = navigateur.newContext(new Browser.NewContextOptions().setViewportSize(360, 640));
+        contexte = navigateur.newContext(new Browser.NewContextOptions().setViewportSize(640, 1024));
         page = contexte.newPage();
     }
 
@@ -275,7 +275,7 @@ class PartieTest {
 
     @Test
     void leFocusSuitLeVerdictPuisLEnonce() {
-        page.setViewportSize(360, 200);
+        page.setViewportSize(640, 200);
         demarrer("trois-cp");
         pret();
         proposition("faux-a").focus();

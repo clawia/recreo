@@ -68,10 +68,17 @@
         <img class="illustration" alt="Un rectangle" th:src="${image}">
       </th:block>
 
-      <div class="enonce-carte" tabindex="-1" data-enonce>
-        <p class="consigne" th:if="${saisie}">Écris le mot que tu entends.</p>
-        <p class="consigne" th:unless="${saisie}">Choisis la bonne réponse.</p>
-        <p class="enonce" th:unless="${saisie}">Léo range <span class="designe">douze</span> billes rouges dans sa boîte, puis il en ajoute encore dix-huit. ___</p>
+      <div class="question" tabindex="-1" data-enonce>
+        <th:block th:if="${saisie}">
+          <p th:replace="~{commun/blocs :: consigne('Écris le mot que tu entends.')}"></p>
+        </th:block>
+        <th:block th:unless="${saisie}">
+          <p th:replace="~{commun/blocs :: consigne('Choisis la bonne réponse.')}"></p>
+          <div class="enonce-carte">
+            <!--/* 80 caractères : le plus long énoncé que D6 vise, à 28 px. */-->
+            <p class="enonce">Léo range <span class="designe">douze</span> billes rouges dans sa boîte, puis il en ajoute encore douze. ___</p>
+          </div>
+        </th:block>
       </div>
 
       <form th:if="${saisie}" class="jeu-reponses" hx-post="/essai/repondre">

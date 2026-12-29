@@ -7,6 +7,7 @@
 
 <svg th:fragment="icone(nom)" class="icone" th:classappend="|icone--${nom}|" viewBox="0 0 24 24" aria-hidden="true" th:switch="${nom}">
   <path th:case="'juste'" class="trait" d="M4 13l5 5L20 6"/>
+  <path th:case="'consigne'" class="trait" d="M4 12h15M13 5l7 7-7 7"/>
   <path th:case="'faux'" class="trait" d="M6 6l12 12M18 6L6 18"/>
   <path th:case="'revele'" class="trait" d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.700V18h8v-3.300A7 7 0 0 0 12 2z"/>
   <path th:case="'info'" class="trait" d="M12 11v7M12 6v1M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22z"/>

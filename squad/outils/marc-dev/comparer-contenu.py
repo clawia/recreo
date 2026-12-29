@@ -5,6 +5,8 @@ Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" 
 squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003), la valeur
 "choix" de la mecanique au catalogue et, pour la designation (P0201), le tableau "Textes de la
 designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411.
+Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
+(ligne a 5 colonnes comme les autres). Il n'est compare a rien. Un paquet sans verdict est refuse.
 Il faut PyYAML et un clone qui porte le commit de reference.
 """
 import copy
@@ -143,9 +145,49 @@ def differences(chemin, voulu, lu):
         yield f"{chemin} : {lu!r} au lieu de {voulu!r}"
 
 
-def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset()):
+def ecarts_paquets(valides, references, servis, admises):
+    """servis : nom -> contenu lu. references : les paquets valides presents dans round-two. Les autres paquets
+    valides sont neufs : admis sans comparaison."""
+    erreurs = [f"{nom} : paquet valide absent"
+               for nom in sorted({n for n, valide in valides.items() if valide} - servis.keys())]
+    for nom, lu in sorted(servis.items()):
+        if not valides.get(nom):
+            erreurs.append(f"{nom} : paquet sans validation")
+        elif nom in references:
+            voulu = attendu(nom, references[nom], admises)
+            if references[nom]["type"] == "designation":
+                voulu, lu = sans_cadres(voulu), sans_cadres(lu)
+            erreurs += differences(nom, voulu, lu)
+    return erreurs
+
+
+def images_nommees(contenu, cle=None):
+    """Les images d'un paquet : cles illustration et image, et identifiants "oeuvre-" (propositions)."""
+    if isinstance(contenu, dict):
+        return {i for c, valeur in contenu.items() for i in images_nommees(valeur, c)}
+    if isinstance(contenu, list):
+        return {i for valeur in contenu for i in images_nommees(valeur, cle)}
+    if isinstance(contenu, str) and (cle in ("illustration", "image") or contenu.startswith("oeuvre-")):
+        return {contenu}
+    return set()
+
+
+def ecarts_images(images, lire_reference, neufs):
+    """images : chemin -> octets. lire_reference rend None pour une image absente de round-two.
+    neufs : les contenus des paquets neufs valides."""
+    admises = {i for contenu in neufs for i in images_nommees(contenu)}
+    for chemin, octets in sorted(images.items()):
+        reference = lire_reference(chemin)
+        if reference is None:
+            if Path(chemin).stem not in admises:
+                yield f"{chemin} : image neuve qu'aucun paquet neuf valide ne nomme"
+        elif octets != reference:
+            yield f"{chemin} : differe de {REFERENCE}"
+
+
+def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset(), neufs=frozenset()):
     """reference et lu : listes d'entrees, appariees par id (R1 ne porte pas sur leur ordre).
-    a_choix et autres : les paquets a servir."""
+    a_choix et autres : les paquets de round-two a servir. neufs : les paquets neufs, hors comparaison."""
     servables = a_choix | autres
     voulues = {jeu["id"]: {**jeu, "mecanique": "choix"} if jeu["paquet"] in a_choix else jeu
                for jeu in reference if jeu["paquet"] in servables}
@@ -156,7 +198,7 @@ def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset()):
     ids = [jeu["id"] for jeu in lu]
     for double in sorted({i for i in ids if ids.count(i) > 1}):
         yield f"catalogue : id en double {double}"
-    for nom in sorted(servables - {jeu["paquet"] for jeu in lu}):
+    for nom in sorted((servables | neufs) - {jeu["paquet"] for jeu in lu}):
         yield f"catalogue : aucun jeu pour {nom}"
     for jeu in lu:
         if not valides.get(jeu["paquet"]):
@@ -176,37 +218,29 @@ def principal():
     criteres = Path(CRITERES).read_text(encoding="utf-8")
     admises = corrections(criteres)
 
-    references = {nom: yaml.safe_load(git_show(f"{RESSOURCES}contenu/{nom}.yaml"))
-                  for nom, valide in valides.items() if valide}
+    octets = {nom: git_show(f"{RESSOURCES}contenu/{nom}.yaml") for nom, valide in valides.items() if valide}
+    references = {nom: yaml.safe_load(texte) for nom, texte in octets.items() if texte is not None}
+    neufs = frozenset(octets.keys() - references.keys())
     a_choix, autres = classer(references)
     designation = corrections_de_designation(criteres, references)
     erreurs = [f"correction d'un paquet a choix inconnu : {nom}"
                for nom in sorted({c[0] for c in admises} - a_choix)]
 
-    servis = {f.stem: f for f in Path(RESSOURCES, "contenu").glob("*.yaml")}
-    erreurs += [f"{nom} : paquet valide absent" for nom in sorted((a_choix | autres) - servis.keys())]
-    for nom, fichier in sorted(servis.items()):
-        if nom not in references:
-            erreurs.append(f"{nom} : paquet sans validation")
-            continue
-        lu = yaml.safe_load(fichier.read_bytes())
-        voulu = attendu(nom, references[nom], admises + designation)
-        if references[nom]["type"] == "designation":
-            voulu, lu = sans_cadres(voulu), sans_cadres(lu)
-        erreurs += differences(nom, voulu, lu)
+    servis = {f.stem: yaml.safe_load(f.read_bytes()) for f in Path(RESSOURCES, "contenu").glob("*.yaml")}
+    erreurs += ecarts_paquets(valides, references, servis, admises + designation)
 
     catalogue = f"{RESSOURCES}catalogue.yaml"
     erreurs += ecarts_catalogue(yaml.safe_load(git_show(catalogue))["jeux"],
-                                yaml.safe_load(Path(catalogue).read_bytes())["jeux"], a_choix, valides, autres)
+                                yaml.safe_load(Path(catalogue).read_bytes())["jeux"], a_choix, valides, autres, neufs)
 
-    images = [f for dossier in DOSSIERS_D_IMAGES for f in sorted(Path(STATIQUE, dossier).glob("*"))]
-    erreurs += [f"{f.as_posix()} : differe de {REFERENCE}" for f in images
-                if f.read_bytes() != git_show(f.as_posix())]
+    images = {f.as_posix(): f.read_bytes()
+              for dossier in DOSSIERS_D_IMAGES for f in Path(STATIQUE, dossier).glob("*")}
+    erreurs += ecarts_images(images, git_show, [servis[nom] for nom in neufs & servis.keys()])
 
     for erreur in erreurs:
         print(f"::error::{erreur}")
-    print(f"{len(servis)} paquets, {len(images)} images et {len(admises) + len(designation)} corrections admises compares "
-          f"a {REFERENCE}, {len(erreurs)} ecart(s).")
+    print(f"{len(references)} paquets compares a {REFERENCE} avec {len(admises) + len(designation)} corrections admises, "
+          f"{len(neufs)} paquet(s) neuf(s), {len(images)} images, {len(erreurs)} ecart(s).")
     return 1 if erreurs else 0
 
 

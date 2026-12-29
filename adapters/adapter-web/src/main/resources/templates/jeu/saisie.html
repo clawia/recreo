@@ -35,9 +35,11 @@
         <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, true)}"></div>
       </th:block>
 
-      <div class="enonce-carte" tabindex="-1" data-enonce>
-        <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
-        <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 ? 'enonce--court' : ''}"><th:block th:replace="~{jeu/supports :: enonce(${encours.segments()})}"/></p>
+      <div class="question" tabindex="-1" data-enonce>
+        <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+        <div class="enonce-carte">
+          <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 ? 'enonce--court' : (#strings.length(q.enonce()) > 80 ? 'enonce--longue' : '')}"><th:block th:replace="~{jeu/supports :: enonce(${encours.segments()})}"/></p>
+        </div>
       </div>
     </div>
 
