@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `lea-dev`, le 2026-12-29, sprint s02
-- Propriétaire : `sofia-sm`, arbitrage de `nadia-prof`
+- Propriétaire : `nadia-prof`
 
 ## Symptôme
 
