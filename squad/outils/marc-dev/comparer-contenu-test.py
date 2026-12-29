@@ -131,6 +131,24 @@ class Catalogue(unittest.TestCase):
         reference = [{"id": "d", "mecanique": "designation", "paquet": "cp-a"}]
         self.assertEqual([], list(outil.ecarts_catalogue(reference, reference, set(), self.VALIDES, {"cp-a"})))
 
+    def test_l_ordre_n_est_pas_compare_mais_un_id_en_double_est_un_ecart(self):
+        reference = [{"id": i, "mecanique": "saisie", "paquet": "cp-a"} for i in ("x", "y")]
+
+        def ecarts(lu):
+            return list(outil.ecarts_catalogue(reference, lu, set(), self.VALIDES, {"cp-a"}))
+
+        self.assertEqual([], ecarts(reference[::-1]))
+        self.assertEqual(["catalogue : id en double x"], ecarts(reference + reference[:1]))
+
+    def test_la_consigne_a_l_adulte_d_un_jeu_de_saisie_est_comparee(self):
+        a_choix, autres = outil.classer({"cp-a": {"type": "question"}, "cp-s": {"type": "saisie"}})
+        self.assertEqual(({"cp-a"}, {"cp-s"}), (a_choix, autres))
+        reference = [{"id": "s", "mecanique": "saisie", "paquet": "cp-s", "consigneAdulte": "Dites."}]
+        lu = [{**reference[0], "consigneAdulte": "Lisez."}]
+        ecarts = list(outil.ecarts_catalogue(reference, lu, set(), {"cp-s": True}, autres))
+        self.assertEqual(1, len(ecarts))
+        self.assertIn("consigneAdulte", ecarts[0])
+
     def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
         self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))
         lu = [{"id": "j", "mecanique": "choix", "paquet": "cp-a"},
