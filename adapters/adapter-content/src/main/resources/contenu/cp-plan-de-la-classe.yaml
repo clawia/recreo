@@ -11,7 +11,7 @@ emplacementDuLibelleDeZone: hors-de-la-boite
 items:
   - enonce: "Montre le tableau."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: tableau
     indice: "On y écrit pour que toute la classe puisse lire."
     zones:
@@ -35,7 +35,7 @@ items:
         cadre: { x: 4, y: 79.8, largeur: 32, hauteur: 17.4 }
   - enonce: "Montre le bureau."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: bureau
     indice: "C'est là que le maître ou la maîtresse pose ses affaires."
     zones:
@@ -59,7 +59,7 @@ items:
         cadre: { x: 4, y: 79.8, largeur: 32, hauteur: 17.4 }
   - enonce: "Montre la fenêtre."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: fenetre
     indice: "C'est par là qu'on voit dehors."
     zones:
@@ -83,7 +83,7 @@ items:
         cadre: { x: 4, y: 79.8, largeur: 32, hauteur: 17.4 }
   - enonce: "Montre l'armoire."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: armoire
     indice: "C'est là qu'on range le matériel."
     zones:
@@ -107,7 +107,7 @@ items:
         cadre: { x: 4, y: 79.8, largeur: 32, hauteur: 17.4 }
   - enonce: "Montre le coin lecture."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: coin-lecture
     indice: "C'est là qu'on peut lire tranquillement."
     zones:
@@ -131,7 +131,7 @@ items:
         cadre: { x: 4, y: 79.8, largeur: 32, hauteur: 17.4 }
   - enonce: "Montre la porte."
     illustration: plan-classe
-    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments disposés le long des murs."
+    illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: porte
     indice: "C'est par là qu'on entre et qu'on sort."
     zones:

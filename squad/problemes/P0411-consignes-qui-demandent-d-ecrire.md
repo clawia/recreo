@@ -1,6 +1,6 @@
 # P0411 - Deux consignes demandent d'écrire dans un jeu à choix
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `marc-dev`
 
@@ -27,3 +27,6 @@ choisis la bonne réponse."
 
 Les énoncés ne changent pas : après cette consigne, "Écris en chiffres : quarante-sept." se comprend comme un choix.
 L'écart est à admettre dans `comparer-contenu.py`, dans le même commit.
+
+Fait par `marc-dev` : les deux jeux portent la consigne acceptée. `comparer-contenu.py` l'admet pour ces deux jeux
+seulement (`CONSIGNES_ADMISES`, avec son test) : 0 écart.

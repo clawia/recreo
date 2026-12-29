@@ -76,8 +76,8 @@
 
       <form th:if="${saisie}" class="jeu-reponses" hx-post="/essai/repondre">
         <ul class="refus">
-          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise>mmmmmmmmmmmmmmmmmmmm</s></li>
-          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise>wwwwwwwwwwwwwwwwwwww</s></li>
+          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><span data-coupure-permise>mmmmmmmmmmmmmmmmmmmm</span></li>
+          <li><svg th:replace="~{commun/icones :: icone('faux')}"></svg><span data-coupure-permise>wwwwwwwwwwwwwwwwwwww</span></li>
         </ul>
         <input class="champ" type="text" name="reponse" aria-label="Ta réponse" data-saisie>
         <button class="bouton bouton--vert bouton--large" data-garde>Valider</button>

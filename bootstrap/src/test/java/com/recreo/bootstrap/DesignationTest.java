@@ -198,6 +198,32 @@ class DesignationTest {
         }
     }
 
+    /** P0421 : après la réponse, page en haut, le libellé et "Continuer" se voient en entier aux deux fenêtres. */
+    @ParameterizedTest
+    @CsvSource({"360, 640", "744, 551"})
+    void apresLaReponseLeLibelleEtContinuerTiennentDansLaFenetre(int largeur, int hauteur) {
+        page.setViewportSize(largeur, hauteur);
+        var mesures = new ArrayList<String>();
+        var coupes = new ArrayList<String>();
+        for (var jeu : servis()) {
+            for (int rang = 0; rang < ControleEcrans.questions(jeu).size(); rang++) {
+                aller("/controle/" + jeu.id() + "/" + rang + "/REVELATION");
+                var libelle = page.locator(".libelle").boundingBox();
+                var suite = page.getByText("Continuer").boundingBox();
+                double basLibelle = libelle.y + libelle.height;
+                double bas = suite.y + suite.height;
+                var mesure = jeu.id() + " " + rang + " libelle " + Math.round(libelle.y) + "-" + Math.round(basLibelle)
+                        + " Continuer " + Math.round(suite.y) + "-" + Math.round(bas);
+                mesures.add(mesure);
+                if (basLibelle > hauteur || bas > hauteur) {
+                    coupes.add(mesure);
+                }
+            }
+        }
+        System.out.println("P0421" + System.lineSeparator() + String.join(System.lineSeparator(), mesures));
+        assertEquals(List.of(), coupes);
+    }
+
     private List<?> defauts() throws IOException {
         page.evaluate("document.fonts.ready.then(() => true)");
         try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {

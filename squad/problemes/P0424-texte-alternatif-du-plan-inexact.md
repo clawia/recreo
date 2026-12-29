@@ -1,8 +1,8 @@
 # P0424 - Plan de la classe : le texte alternatif place tous les éléments le long des murs
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
-- Propriétaire : à désigner par `sofia-sm`
+- Propriétaire : `marc-dev`
 
 ## Symptôme
 
@@ -18,5 +18,8 @@ Texte repris de `69d13a14`. Je ne l'avais pas relevé en écrivant les textes de
 
 ## Correction
 
-Texte accepté d'avance, pour les 6 items : "Plan de la classe vu de dessus, avec six éléments." C'est un écart à
-admettre dans la comparaison de R1.
+Les 6 items portent le texte accepté : "Plan de la classe vu de dessus, avec six éléments."
+
+La comparaison de R1 signalait les 6 écarts. Elle n'admet que le tableau "Textes de la désignation" de
+`criteres-prealables.md` : la ligne "plan, texte alternatif du plan (6 items)" y est ajoutée par `marc-dev`, à
+confirmer par `nadia-prof`. `comparer-contenu.py` lit cette ligne et ne trouve plus d'écart.

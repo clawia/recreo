@@ -86,7 +86,7 @@ jeux:
     nombreDeManches: 10
   - id: bandit-manchot-grands-nombres-cm1
     titre: "Les grands nombres"
-    consigne: "Lis, écris, décompose ou compare !"
+    consigne: "Lis bien, puis choisis la bonne réponse."
     mecanique: choix
     paquet: cm1-grands-nombres
     nombreDeManches: 10
@@ -451,7 +451,7 @@ jeux:
     nombreDeManches: 10
   - id: bandit-manchot-nombres-jusqu-a-100-cp
     titre: "Les nombres jusqu'à 100"
-    consigne: "Lis le nombre, écris-le, ou trouve ses dizaines et ses unités."
+    consigne: "Lis bien, puis choisis la bonne réponse."
     mecanique: choix
     paquet: cp-nombres-jusqu-a-100
     nombreDeManches: 10

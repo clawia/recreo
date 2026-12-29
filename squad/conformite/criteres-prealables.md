@@ -253,6 +253,7 @@ les seuls écarts admis dans la comparaison automatique de R1 pour ces deux paqu
 | Paquet, champ | Texte accepté | Réserve | Exigé avant de servir |
 |---|---|---|---|
 | plan, indice du tableau | "On y écrit pour que toute la classe puisse lire." | `PCL-R2` | **oui** |
+| plan, texte alternatif du plan (6 items) | "Plan de la classe vu de dessus, avec six éléments." | `P0424` | non |
 | plan, indice du bureau | "C'est là que le maître ou la maîtresse pose ses affaires." | `PCL-R2` | non |
 | frise, texte alternatif du soir (4 items) | "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre." | `FRI-R6` | **oui** |
 | frise, indice du coucher | "C'est le moment où l'on s'endort, après tout le reste." | `FRI-R7` | non |
@@ -353,6 +354,9 @@ Application :
 | Paquet | Réserve | Item | Champ | Texte accepté |
 |---|---|---|---|---|
 | `cp-comparer` | `GRA-15` | 9 | `indice` | "Imagine que tu portes chaque animal dans tes bras." |
+| `cm1-sciences-nutrition` | `P0410` | 1, 4 | `distracteurs` | "les poumons", "le cœur" |
+| `cm1-sciences-nutrition` | `P0410` | 2, 5 | `distracteurs` | "l'estomac", "le cœur" |
+| `cm1-sciences-nutrition` | `P0410` | 3, 6 | `bonneReponse` | "le cœur" |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 1, 2, 3 | `indice` | "Ici, avancer, c'est ajouter une case. Compte bien." |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 4, 5, 6 | `indice` | "Ici, reculer, c'est retirer une case. Compte bien." |
 | `cp-deplacements-quadrillage` | `DEP-CP-R1` | 7, 8, 9 | `indice` | "Ici, aller à gauche, c'est retirer une case. Compte bien." |

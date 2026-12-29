@@ -22,7 +22,8 @@
       </th:block>
 
       <div class="enonce-nu" tabindex="-1" data-enonce>
-        <p class="consigne" th:text="${ecran.jeu().consigne()}">consigne</p>
+        <!--/* P0421 : la réponse donnée, la consigne laisse sa place au libellé et à "Continuer". */-->
+        <p class="consigne" th:if="${etat == 'A_REPONDRE'}" th:text="${ecran.jeu().consigne()}">consigne</p>
         <p class="enonce" th:text="${q.enonce()}">énoncé</p>
       </div>
     </div>
@@ -46,7 +47,7 @@
         </div>
       </form>
 
-      <!--/* M10i : le libellé de la bonne zone, avec "Continuer" à sa droite (P5). */-->
+      <!--/* M10i : le libellé de la bonne zone, avec "Continuer" à sa droite. */-->
       <form class="dessin-suite" th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
         <input type="hidden" name="question" th:value="${ecran.numero()}">
         <p class="libelle" th:text="${q.bonneZone().libelle()}">libellé</p>

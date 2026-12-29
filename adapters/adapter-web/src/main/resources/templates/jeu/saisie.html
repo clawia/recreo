@@ -45,7 +45,7 @@
       <input type="hidden" name="question" th:value="${ecran.numero()}">
       <input type="hidden" name="essais" th:value="${erreurs.size()}">
       <ul class="refus" th:unless="${erreurs.isEmpty()}">
-        <li th:each="refusee : ${erreurs}"><svg th:replace="~{commun/icones :: icone('faux')}"></svg><s data-coupure-permise th:text="${refusee}">refusée</s></li>
+        <li th:each="refusee : ${erreurs}"><svg th:replace="~{commun/icones :: icone('faux')}"></svg><span data-coupure-permise th:text="${refusee}">refusée</span></li>
       </ul>
       <input class="champ" type="text" name="reponse" aria-label="Ta réponse" data-saisie
              autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"

@@ -100,6 +100,13 @@ class Designation(unittest.TestCase):
                           ("cp-frise-de-la-journee", 1, "illustrationTexteAlternatif", "Alt.")],
                          outil.corrections_de_designation(self.SECTION, self.REFERENCES))
 
+    def test_le_texte_alternatif_du_plan_vise_les_items_du_plan(self):
+        section = self.SECTION.replace("| plan, indice du tableau |", "| plan, texte alternatif du plan (2 items) |")
+        references = {**self.REFERENCES, "cp-plan-de-la-classe": {"items": [{"illustration": "plan-classe"}] * 2}}
+        self.assertEqual([("cp-plan-de-la-classe", 1, "illustrationTexteAlternatif", "Neuf."),
+                          ("cp-plan-de-la-classe", 2, "illustrationTexteAlternatif", "Neuf.")],
+                         outil.corrections_de_designation(section, references)[:2])
+
     def test_un_nombre_d_items_qui_ne_correspond_pas_est_refuse(self):
         with self.assertRaises(ValueError):
             outil.corrections_de_designation(self.SECTION.replace("(1 items)", "(4 items)"), self.REFERENCES)
@@ -148,6 +155,14 @@ class Catalogue(unittest.TestCase):
         ecarts = list(outil.ecarts_catalogue(reference, lu, set(), {"cp-s": True}, autres))
         self.assertEqual(1, len(ecarts))
         self.assertIn("consigneAdulte", ecarts[0])
+
+    def test_seuls_les_jeux_de_p0411_changent_de_consigne(self):
+        jeu_id, consigne = next(iter(outil.CONSIGNES_ADMISES.items()))
+        for ident, attendus in [(jeu_id, 0), ("autre", 1)]:
+            reference = [{"id": ident, "mecanique": "bandit-manchot", "paquet": "cp-a", "consigne": "Ecris."}]
+            lu = [{**reference[0], "mecanique": "choix", "consigne": consigne}]
+            ecarts = list(outil.ecarts_catalogue(reference, lu, {"cp-a"}, self.VALIDES))
+            self.assertEqual(attendus, len(ecarts), ident)
 
     def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
         self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))

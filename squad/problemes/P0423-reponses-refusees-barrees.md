@@ -1,8 +1,8 @@
 # P0423 - Saisie : le trait qui barre une réponse refusée gêne sa lecture
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
-- Propriétaire : `ines-design`
+- Propriétaire : `marc-dev`
 
 ## Symptôme
 
@@ -19,4 +19,8 @@ Dictée jouée à 360 px avec "lene" et "vélau" : je lis les deux mots. Je n'ai
 
 ## Correction
 
-À faire : retirer le trait. La croix suffit comme marque de forme (M9e, D7).
+La réponse refusée est écrite dans un `<span>` : plus de trait, la croix reste. Test : `SaisieTest`, aucune
+décoration de texte sur la réponse refusée. Les deux couples de saisie sont à rejouer (R14).
+
+La page d'essai `essai/ecran.html` recopie la liste des refus : restée en `<s>`, sans style, elle a fait échouer
+`EcranTest.rienNEstCoupeNiSuperpose` au premier `mvn verify`. Elle porte aussi le `<span>`.

@@ -214,7 +214,7 @@ summary { list-style: none; cursor: pointer; }
 .jeu--saisie .enonce-carte { padding-block: 4px; }
 .refus { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .refus li { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 28px; }
-.refus s { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.refus span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tapee { overflow-wrap: anywhere; white-space: pre-wrap; }
 .champ {
     width: 100%;
@@ -236,9 +236,11 @@ summary { list-style: none; cursor: pointer; }
 .zone--essayee .trait { vector-effect: non-scaling-stroke; }
 .zone--juste { border: 6px double var(--vert-fonce); }
 .zone--juste > svg { position: absolute; top: 0; right: 0; background: var(--juste-fond); border-radius: 50%; }
-/* Le libellé de la bonne zone et "Continuer" sur une ligne, ou l'un sous l'autre (P5). */
-.dessin-suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 352px; margin: 0 auto; }
+/* "Continuer" reste à droite du libellé, qui passe sur deux lignes : dessous, il sortait de la fenêtre. */
+.dessin-suite { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 352px; margin: 0 auto; }
 .libelle { font-size: 24px; font-weight: 700; }
+.dessin-suite .libelle { min-width: 0; line-height: 1.2; }
+.dessin-suite .bouton { flex: none; }
 .enonce-nu { text-align: center; }
 
 /* ---- Fin, quitter, session perdue ---- */

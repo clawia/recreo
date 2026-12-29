@@ -1,8 +1,8 @@
 # P0421 - Plan de la classe à 360 x 640 : "Continuer" sort de la fenêtre après la réponse
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
-- Propriétaire : `ines-design` pour la disposition
+- Propriétaire : `marc-dev` (disposition à confirmer par `ines-design`)
 
 ## Symptôme
 
@@ -27,5 +27,12 @@ En-tête, verdict, consigne, énoncé et dessin occupent 604 px. Un libellé lon
 
 ## Correction
 
-À faire : à 360 x 640, page en haut, le libellé et "Continuer" visibles en entier après la réponse, sur les six
-objets. Les zones gardent 48 px et 8 px d'écart (M10c), les textes leurs tailles (D3).
+En désignation, après la réponse, la consigne n'est plus affichée (l'énoncé reste) et "Continuer" reste à droite du
+libellé, qui passe sur deux lignes au besoin. P5 de `design-s01.md` le faisait passer dessous. Le dessin, les zones
+et les tailles de texte ne changent pas.
+
+Mesuré sous Chromium sur les 6 items du plan et les 11 de la frise, à la révélation, page en haut : le bas du libellé
+et de "Continuer" est au plus à 605 px sur 640 (avant : 709) et à 486 px sur 551.
+Test : `DesignationTest.apresLaReponseLeLibelleEtContinuerTiennentDansLaFenetre`.
+
+Le couple désignation, image est à rejouer (R14).
