@@ -16,6 +16,7 @@ import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.content.Paquet;
 import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -109,6 +110,99 @@ class ControleDesItemsTest {
         for (var ou : List.of("fautif item-0 360 AVANT", "fautif item-0 744 REVELATION")) {
             assertTrue(defauts.stream().anyMatch(d -> d.startsWith(ou)), () -> ou + " absent de " + defauts);
         }
+    }
+
+    /** D6 sur le contenu servi et fictif : sans support ni image, tout tient à 360 x 640. */
+    @Test
+    void lesQuestionsSansSupportTiennentSansDefiler() {
+        var trop = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setViewportSize(360, 640)
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (jeu.id().equals(FAUTIF) || !(questions.get(rang) instanceof QuestionAChoix choix)
+                            || !sansSupport(choix)) {
+                        continue;
+                    }
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    var reponses = page.locator(".jeu-reponses").boundingBox();
+                    lus++;
+                    if (reponses.y + reponses.height > 640) {
+                        trop.add(jeu.paquet().id() + " " + choix.id() + " : " + (reponses.y + reponses.height));
+                    }
+                }
+            }
+        }
+        assertTrue(lus > 500, "items lus : " + lus);
+        assertEquals(List.of(), trop);
+    }
+
+    /**
+     * P1 et P0401 : un paquet lu en entier par l'adulte, à propositions de 6 caractères au plus, a ses rouleaux
+     * côte à côte, de 84 px (A3), à 8 px d'écart (D4), chaque proposition sur une ligne à 28 px (D3).
+     */
+    @Test
+    void lesPaquetsLusAPropositionsCourtesOntLeursRouleauxCoteACote() {
+        var ecarts = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.id().equals(FAUTIF)
+                        || !ControleEcrans.questions(jeu).stream().allMatch(ControleDesItemsTest::lueEtCourte)) {
+                    continue;
+                }
+                for (var affichage : affichages(List.of(jeu))) {
+                    page.setViewportSize(affichage.largeur(), affichage.hauteur());
+                    page.navigate("http://localhost:" + port + affichage.chemin());
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    var mesure = (String) page.evaluate("""
+                            () => {
+                                const boites = [...document.querySelectorAll('.rouleaux .proposition')]
+                                    .map((p) => p.getBoundingClientRect());
+                                const textes = [...document.querySelectorAll('.rouleaux .proposition-texte')];
+                                const lignes = textes.map((t) => {
+                                    const plage = document.createRange();
+                                    plage.selectNodeContents(t);
+                                    return plage.getClientRects().length;
+                                });
+                                return [
+                                    'hauts ' + new Set(boites.map((b) => Math.round(b.top))).size,
+                                    'hauteurs ' + [...new Set(boites.map((b) => Math.round(b.height)))],
+                                    'ecarts ' + [...new Set(boites.slice(1)
+                                        .map((b, i) => Math.round(b.left - boites[i].right)))],
+                                    'lignes ' + [...new Set(lignes)],
+                                    'taille ' + [...new Set(textes.map((t) => getComputedStyle(t).fontSize))],
+                                ].join(', ');
+                            }""");
+                    lus++;
+                    if (!mesure.equals("hauts 1, hauteurs 84, ecarts 8, lignes 1, taille 28px")) {
+                        ecarts.add(affichage.ou() + " : " + mesure);
+                    }
+                }
+            }
+        }
+        assertTrue(lus > 0, "aucun paquet lu à propositions courtes");
+        assertEquals(List.of(), ecarts.stream().limit(40).toList(), ecarts.size() + " écarts");
+    }
+
+    private static boolean lueEtCourte(Question question) {
+        return question instanceof QuestionAChoix choix && choix.texteAVoixHaute().isPresent()
+                && !choix.propositionsEnImages()
+                && choix.propositions().stream().allMatch(p -> p.length() <= 6);
+    }
+
+    private static boolean sansSupport(QuestionAChoix question) {
+        return question.texteSupport().isEmpty() && question.tableau().isEmpty() && question.illustration().isEmpty()
+                && !question.propositionsEnImages() && question.enonce().length() <= 80
+                && question.propositions().size() == 3
+                && question.propositions().stream().allMatch(p -> p.length() <= 12);
     }
 
     private static List<Affichage> affichages(List<Jeu> jeux) {

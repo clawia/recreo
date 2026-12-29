@@ -20,7 +20,11 @@ class DispositionTest {
                 Arguments.of(Disposition.CARTE, List.of(question(false, "1", "2"), question(false, "1", "une phrase longue"))),
                 Arguments.of(Disposition.CARTE, List.of(question(true, "oeuvre-a", "oeuvre-b"))),
                 Arguments.of(Disposition.ROULEAUX_EN_LIGNE,
-                        List.of(question(false, "1", "2"), question(true, "oeuvre-a", "oeuvre-b"))));
+                        List.of(question(false, "1", "2"), question(true, "oeuvre-a", "oeuvre-b"))),
+                Arguments.of(Disposition.ROULEAUX_EN_LIGNE, List.of(lue("fin", "milieu"))),
+                Arguments.of(Disposition.ROULEAUX_EN_COLONNE, List.of(lue("fin", "milieux"))),
+                Arguments.of(Disposition.ROULEAUX_EN_COLONNE,
+                        List.of(lue("fin", "milieu"), question(false, "fin", "début"))));
     }
 
     @ParameterizedTest
@@ -30,8 +34,16 @@ class DispositionTest {
     }
 
     private static Question question(boolean images, String juste, String faux) {
+        return question(images, juste, faux, Optional.empty());
+    }
+
+    private static Question lue(String juste, String faux) {
+        return question(false, juste, faux, Optional.of("Texte lu."));
+    }
+
+    private static Question question(boolean images, String juste, String faux, Optional<String> aVoixHaute) {
         return new QuestionAChoix("q", "Énoncé", List.of(juste, faux), images, juste, Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty(), aVoixHaute, Optional.empty(), Optional.empty(), Optional.empty(),
                 Optional.empty());
     }
 }
