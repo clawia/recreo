@@ -4,7 +4,7 @@ Usage : python squad/outils/marc-dev/comparer-contenu.py
 Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" de la section 6 de
 squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003), la valeur
 "choix" de la mecanique au catalogue et, pour la designation (P0201), le tableau "Textes de la
-designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c).
+designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411.
 Il faut PyYAML et un clone qui porte le commit de reference.
 """
 import copy
@@ -27,6 +27,10 @@ TYPES_A_CHOIX = {"question", "additions-bornees"}
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 # "texte alternatif du ..." : le dessin dont les items changent.
 DESSINS = {"soir": "frise-soir-routine", "plan": "plan-classe"}
+# P0411 : consignes du catalogue remplacees, par id de jeu.
+CONSIGNES_ADMISES = dict.fromkeys(
+    ("bandit-manchot-nombres-jusqu-a-100-cp", "bandit-manchot-grands-nombres-cm1"),
+    "Lis bien, puis choisis la bonne réponse.")
 
 
 def paquets_valides(texte):
@@ -145,6 +149,8 @@ def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset()):
     servables = a_choix | autres
     voulues = {jeu["id"]: {**jeu, "mecanique": "choix"} if jeu["paquet"] in a_choix else jeu
                for jeu in reference if jeu["paquet"] in servables}
+    for jeu_id in voulues.keys() & CONSIGNES_ADMISES.keys():
+        voulues[jeu_id]["consigne"] = CONSIGNES_ADMISES[jeu_id]
     lues = {jeu["id"]: jeu for jeu in lu if jeu["paquet"] in servables}
     yield from differences("catalogue.jeux", voulues, lues)
     ids = [jeu["id"] for jeu in lu]
