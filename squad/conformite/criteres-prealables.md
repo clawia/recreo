@@ -253,6 +253,7 @@ les seuls écarts admis dans la comparaison automatique de R1 pour ces deux paqu
 | Paquet, champ | Texte accepté | Réserve | Exigé avant de servir |
 |---|---|---|---|
 | plan, indice du tableau | "On y écrit pour que toute la classe puisse lire." | `PCL-R2` | **oui** |
+| plan, texte alternatif du plan (6 items) | "Plan de la classe vu de dessus, avec six éléments." | `P0424` | non |
 | plan, indice du bureau | "C'est là que le maître ou la maîtresse pose ses affaires." | `PCL-R2` | non |
 | frise, texte alternatif du soir (4 items) | "Frise de la routine du soir, de gauche à droite : trois places. À la place du milieu, deux moments sont l'un au-dessus de l'autre." | `FRI-R6` | **oui** |
 | frise, indice du coucher | "C'est le moment où l'on s'endort, après tout le reste." | `FRI-R7` | non |

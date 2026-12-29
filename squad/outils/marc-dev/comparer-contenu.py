@@ -25,6 +25,8 @@ CONJUGAISON = "cm1-conjugaison-present"
 CLE_RETIREE = "indicesNommentLaReponse"
 TYPES_A_CHOIX = {"question", "additions-bornees"}
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
+# "texte alternatif du ..." : le dessin dont les items changent.
+DESSINS = {"soir": "frise-soir-routine", "plan": "plan-classe"}
 
 
 def paquets_valides(texte):
@@ -77,10 +79,10 @@ def corrections_de_designation(texte, references):
             zone = indice[1].replace(" ", "-")
             champ, rangs = "indice", [rang for rang, item in items if item["bonneZone"] == zone]
             annonces = 1
-        elif alt := re.fullmatch(r"texte alternatif du soir \((\d+) items\)", quoi):
+        elif alt := re.fullmatch(r"texte alternatif du (soir|plan) \((\d+) items\)", quoi):
             champ = "illustrationTexteAlternatif"
-            rangs = [rang for rang, item in items if item["illustration"] == "frise-soir-routine"]
-            annonces = int(alt[1])
+            rangs = [rang for rang, item in items if item["illustration"] == DESSINS[alt[1]]]
+            annonces = int(alt[2])
         else:
             raise ValueError(f"correction illisible : {ligne}")
         if len(rangs) != annonces:
