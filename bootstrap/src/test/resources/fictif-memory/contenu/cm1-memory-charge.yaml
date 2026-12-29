@@ -1,0 +1,15 @@
+schema: 1
+id: cm1-memory-charge
+type: memory
+descripteur: {matiere: "Mathématiques", niveau: CM1, domaine: "d", competence: "c"}
+lignesDeReferentiel: ["X-1"]
+plateaux:
+  - paires:
+      - {cartes: ["six fois sept", "quarante"], lecture: "MMMMMM MMMMMM MMMMMM MMMMMM MMMMMM MMMMMM MMMMMM MMMMMM MMMM"}
+      - {cartes: ["huit fois neuf", "72"], lecture: "huit fois neuf, c'est soixante-douze, soit 72 en chiffres"}
+      - {cartes: ["sept fois huit", "56"], lecture: "7 x 8 = 56"}
+      - {cartes: ["neuf fois neuf", "81"], lecture: "9 x 9 = 81"}
+      - {cartes: ["six fois six", "36"], lecture: "6 x 6 = 36"}
+      - {cartes: ["huit fois huit", "64"], lecture: "8 x 8 = 64"}
+      - {cartes: ["sept fois sept", "49"], lecture: "7 x 7 = 49"}
+      - {cartes: ["quatre fois cinq", "vingt"], lecture: "4 x 5 = 20"}

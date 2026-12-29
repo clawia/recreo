@@ -1,0 +1,14 @@
+schema: 1
+jeux:
+  - id: cp-memory-mots-larges
+    titre: "Memory des mots larges"
+    consigne: "Retrouve le mot et ce qui va avec."
+    mecanique: memory
+    paquet: cp-memory-mots-larges
+    nombreDeManches: 1
+  - id: cm1-memory-charge
+    titre: "Memory chargé"
+    consigne: "Retrouve chaque calcul et son résultat."
+    mecanique: memory
+    paquet: cm1-memory-charge
+    nombreDeManches: 1

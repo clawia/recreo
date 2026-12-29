@@ -305,6 +305,31 @@ summary { list-style: none; cursor: pointer; }
     .plateau--support.plateau--relier .cibles, .plateau--support.plateau--classer .cibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---- Memory : empilé en portrait. Une carte ne change ni de place ni de taille (M3j). ---- */
+.memory-consigne { min-width: 0; }
+.bandeau { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 136px; text-align: center; }
+.lecture { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.memory-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 8px; }
+.memory--4 .memory-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.memory-carte { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 0; border: 3px solid var(--bleu-fonce); border-radius: 14px; background: var(--bleu); font-size: 28px; line-height: 1.1; cursor: pointer; }
+.memory-carte .etoile { width: 56px; height: 56px; }
+/* La place de la coche est réservée dès l'arrivée (B9). */
+.memory-carte .icone { width: 20px; height: 20px; visibility: hidden; }
+.memory-carte--RETOURNEE { border: 5px solid var(--jaune); background: var(--vitre); cursor: default; }
+.memory-carte--TROUVEE { border: 5px double var(--vert-fonce); background: var(--juste-fond); cursor: default; }
+.memory-carte--TROUVEE .icone { visibility: visible; }
+.lectures { text-align: center; }
+
+/* B9 : en paysage, consigne, bandeau et liste à gauche de la grille. */
+@media (orientation: landscape) and (min-width: 700px) {
+    .jeu--memory { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 8px 16px; align-items: start;
+        grid-template-areas: "consigne grille" "bandeau grille" "liste grille"; }
+    .memory-consigne { grid-area: consigne; }
+    .bandeau { grid-area: bandeau; height: 200px; }
+    .memory-grille { grid-area: grille; }
+    .lectures { grid-area: liste; }
+}
+
 /* ---- Désignation : contour identique pour toutes les zones ---- */
 .dessin { position: relative; width: 100%; max-width: 352px; margin: 0 auto; background: var(--carte); }
 .dessin > img { display: block; width: 100%; }
@@ -337,7 +362,7 @@ summary { list-style: none; cursor: pointer; }
 
 @media (min-width: 700px) {
     .entete { grid-template-areas: "quitter avancement coeurs"; }
-    .jeu:not(.jeu--saisie):not(.jeu--plateau) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .jeu:not(.jeu--saisie):not(.jeu--plateau):not(.jeu--memory) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .illustration { max-height: 240px; }
     .jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

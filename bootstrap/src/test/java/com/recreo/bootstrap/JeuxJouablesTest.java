@@ -3,12 +3,16 @@ package com.recreo.bootstrap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Manche;
+import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.MemoryEnCours;
+import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionADesignation;
@@ -35,8 +39,35 @@ class JeuxJouablesTest {
     static final List<Jeu> FICTIFS = new CatalogueYaml("/fictif").jeux();
 
     static Stream<Jeu> jeux() {
-        return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(), new CatalogueYaml("").jeux())
+        return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(),
+                        new CatalogueYaml("/fictif-memory").jeux(), new CatalogueYaml("").jeux())
                 .flatMap(List::stream);
+    }
+
+    static Stream<Jeu> jeuxAQuestions() {
+        return jeux().filter(jeu -> jeu.mecanique() != Mecanique.MEMORY);
+    }
+
+    static Stream<Jeu> jeuxDeMemory() {
+        return jeux().filter(jeu -> jeu.mecanique() == Mecanique.MEMORY);
+    }
+
+    /** M3g sur le contenu : chaque plateau se finit, en ne trouvant les paires qu'avec l'aide. */
+    @ParameterizedTest
+    @MethodSource("jeuxDeMemory")
+    void chaqueMemorySeFinit(Jeu jeu) {
+        for (var manche : jeu.paquet().source().toutes(new Random(1))) {
+            var plateau = (PlateauMemory) manche;
+            var memory = MemoryEnCours.nouveau(plateau);
+            for (int i = 0; i < plateau.cartes().size(); i++) {
+                for (int j = 0; j < plateau.cartes().size(); j++) {
+                    if (plateau.vontEnsemble(i, j)) {
+                        memory = memory.retourner(i).retourner(j);
+                    }
+                }
+            }
+            assertTrue(memory.toutTrouve(), jeu.paquet().id());
+        }
     }
 
     @Test
@@ -46,7 +77,7 @@ class JeuxJouablesTest {
     }
 
     @ParameterizedTest
-    @MethodSource("jeux")
+    @MethodSource("jeuxAQuestions")
     void chaqueQuestionSeJoueJusquALaReponseEtJusquALaRevelation(Jeu jeu) {
         var toutes = jeu.paquet().source().questions(new Random(1));
         assertFalse(toutes.isEmpty(), jeu.id());
@@ -72,7 +103,7 @@ class JeuxJouablesTest {
 
     /** M9b sur tous les items de saisie : toute forme acceptée est juste, rien d'autre ne l'est. */
     @ParameterizedTest
-    @MethodSource("jeux")
+    @MethodSource("jeuxAQuestions")
     void chaqueFormeAccepteeEstJusteEtElleSeule(Jeu jeu) {
         for (var question : jeu.paquet().source().questions(new Random(1))) {
             if (question instanceof QuestionASaisir saisie) {
@@ -91,7 +122,7 @@ class JeuxJouablesTest {
 
     /** D10 : un dessin ou une reproduction que le contenu nomme est servi. */
     @ParameterizedTest
-    @MethodSource("jeux")
+    @MethodSource("jeuxAQuestions")
     void chaqueImageNommeeExiste(Jeu jeu) {
         for (var question : jeu.paquet().source().questions(new Random(1))) {
             if (question instanceof QuestionAChoix choix) {
@@ -131,6 +162,7 @@ class JeuxJouablesTest {
     @Test
     void chaqueImageDUnJeuServiEstLivree() {
         var absentes = new CatalogueYaml("").jeux().stream()
+                .filter(jeu -> jeu.mecanique() != Mecanique.MEMORY)
                 .flatMap(jeu -> jeu.paquet().source().questions(new Random(1)).stream())
                 .flatMap(JeuxJouablesTest::images)
                 .distinct()
