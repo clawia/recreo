@@ -76,6 +76,28 @@ class CatalogueYamlTest {
     static final String CATALOGUE_MEMORY = CATALOGUE.replace("mecanique: choix", "mecanique: memory")
             .replace("nombreDeManches: 10", "nombreDeManches: 1");
 
+    static final String SAISIE = """
+            schema: 1
+            id: fictif
+            type: saisie
+            descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+            lignesDeReferentiel: ["XXX-CP-01"]
+            exigenceDeForme: libre
+            items:
+              - enonce: "Un énoncé"
+                formeDeReference: "a"
+                formesAcceptees: []
+            """;
+
+    /** P0402 : la même saisie se charge avec « libre » et avec elle seule. */
+    @Test
+    void uneExigenceDeFormeInconnueEstRefusee() {
+        var catalogue = CATALOGUE.replace("mecanique: choix", "mecanique: saisie");
+        lire(catalogue, SAISIE);
+        refuse(catalogue, remplacer(SAISIE, "exigenceDeForme: libre", "exigenceDeForme: stricte"),
+                "exigence de forme inconnue : stricte");
+    }
+
     @Test
     void leContenuDeDepartEstJuste() {
         assertEquals(1, lire(CATALOGUE, PAQUET).jeux().size());
