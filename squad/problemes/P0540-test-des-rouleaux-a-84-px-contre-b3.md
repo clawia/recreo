@@ -1,5 +1,5 @@
 # P0540 - Le test des rouleaux cote à cote exige 84 px, B3 en accepte 92
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `lea-dev`
 
@@ -19,4 +19,5 @@ cette classe aux commentaires de `P0403`, à cause de `S2-0` menée en parallèl
 
 ## Correction
 
-À faire, après accord : attendre `hauteurs 92` dans ce test et dans son commentaire, puis livrer `P0413`.
+Le test et son commentaire attendent 92 px (B3), dans le commit de `P0413`. La restriction venait de l'agent
+principal, qui l'a levée.

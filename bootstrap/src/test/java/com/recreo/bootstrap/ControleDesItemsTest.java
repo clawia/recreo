@@ -144,7 +144,7 @@ class ControleDesItemsTest {
 
     /**
      * P1 et P0401 : un paquet lu en entier par l'adulte, à propositions de 6 caractères au plus, a ses rouleaux
-     * côte à côte, de 84 px (A3), à 8 px d'écart (D4), chaque proposition sur une ligne à 28 px (D3).
+     * côte à côte, de 92 px (B3), à 8 px d'écart (D4), chaque proposition sur une ligne à 28 px (D3).
      */
     @Test
     void lesPaquetsLusAPropositionsCourtesOntLeursRouleauxCoteACote() {
@@ -182,7 +182,7 @@ class ControleDesItemsTest {
                                 ].join(', ');
                             }""");
                     lus++;
-                    if (!mesure.equals("hauts 1, hauteurs 84, ecarts 8, lignes 1, taille 28px")) {
+                    if (!mesure.equals("hauts 1, hauteurs 92, ecarts 8, lignes 1, taille 28px")) {
                         ecarts.add(affichage.ou() + " : " + mesure);
                     }
                 }

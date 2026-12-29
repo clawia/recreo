@@ -177,6 +177,8 @@ summary { list-style: none; cursor: pointer; }
 .rouleaux--ligne > .proposition { padding: 0 2px; line-height: 1.1; }
 .rouleaux--ligne .marque { flex-direction: column; gap: 0; line-height: 1.1; }
 .rouleaux .proposition { min-height: 84px; border-width: 4px; background: var(--vitre); }
+/* P0413 : sous le "p" et le "y" d'une marque, un écart avec la bordure. */
+.rouleaux--ligne > .proposition { min-height: 92px; padding-bottom: 8px; }
 
 .proposition:disabled { cursor: default; }
 .choix .proposition--essayee, .rouleaux .proposition--essayee { background: var(--essaye-fond); border: 3px dashed var(--gris); }
