@@ -24,8 +24,6 @@ PAQUETS = "squad/programme/paquets.md"
 CONJUGAISON = "cm1-conjugaison-present"
 CLE_RETIREE = "indicesNommentLaReponse"
 TYPES_A_CHOIX = {"question", "additions-bornees"}
-# Servis avec la mecanique de la reference.
-AUTRES_TYPES = {"designation"}
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 
 
@@ -102,6 +100,12 @@ def sans_cadres(paquet):
     return paquet
 
 
+def classer(references):
+    """Les paquets a choix, puis tous les autres, servis avec la mecanique de la reference."""
+    a_choix = {nom for nom, paquet in references.items() if paquet["type"] in TYPES_A_CHOIX}
+    return a_choix, references.keys() - a_choix
+
+
 def attendu(nom, reference, admises):
     """Le paquet de reference avec les seuls ecarts admis."""
     paquet = copy.deepcopy(reference)
@@ -134,12 +138,16 @@ def differences(chemin, voulu, lu):
 
 
 def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset()):
-    """reference et lu : listes d'entrees. a_choix et autres : les paquets a servir."""
+    """reference et lu : listes d'entrees, appariees par id (R1 ne porte pas sur leur ordre).
+    a_choix et autres : les paquets a servir."""
     servables = a_choix | autres
-    voulues = [{**jeu, "mecanique": "choix"} if jeu["paquet"] in a_choix else jeu
-               for jeu in reference if jeu["paquet"] in servables]
-    lues = [jeu for jeu in lu if jeu["paquet"] in servables]
+    voulues = {jeu["id"]: {**jeu, "mecanique": "choix"} if jeu["paquet"] in a_choix else jeu
+               for jeu in reference if jeu["paquet"] in servables}
+    lues = {jeu["id"]: jeu for jeu in lu if jeu["paquet"] in servables}
     yield from differences("catalogue.jeux", voulues, lues)
+    ids = [jeu["id"] for jeu in lu]
+    for double in sorted({i for i in ids if ids.count(i) > 1}):
+        yield f"catalogue : id en double {double}"
     for nom in sorted(servables - {jeu["paquet"] for jeu in lu}):
         yield f"catalogue : aucun jeu pour {nom}"
     for jeu in lu:
@@ -160,14 +168,9 @@ def principal():
     criteres = Path(CRITERES).read_text(encoding="utf-8")
     admises = corrections(criteres)
 
-    a_choix, autres, references = set(), set(), {}
-    for nom, valide in valides.items():
-        if valide:
-            references[nom] = yaml.safe_load(git_show(f"{RESSOURCES}contenu/{nom}.yaml"))
-            if references[nom]["type"] in TYPES_A_CHOIX:
-                a_choix.add(nom)
-            elif references[nom]["type"] in AUTRES_TYPES:
-                autres.add(nom)
+    references = {nom: yaml.safe_load(git_show(f"{RESSOURCES}contenu/{nom}.yaml"))
+                  for nom, valide in valides.items() if valide}
+    a_choix, autres = classer(references)
     designation = corrections_de_designation(criteres, references)
     erreurs = [f"correction d'un paquet a choix inconnu : {nom}"
                for nom in sorted({c[0] for c in admises} - a_choix)]
