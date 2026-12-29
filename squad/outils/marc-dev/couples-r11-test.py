@@ -25,7 +25,23 @@ class Couples(unittest.TestCase):
     def test_chaque_couple_garde_son_item_le_plus_long(self):
         jeux = [{"mecanique": "choix", "paquet": "p"}]
         paquets = {"p": {"type": "question", "items": [item(), item(enonce="plus long"), item()]}}
-        self.assertEqual({("choix", "element court"): (3, 11, "p", "item-1")}, outil.couples(jeux, paquets))
+        self.assertEqual({("choix", "element court", "cote a cote"): (3, 11, "p", "item-1")}, outil.couples(jeux, paquets))
+
+    def test_un_couple_par_disposition_avec_son_item_le_plus_long(self):
+        jeux = [{"mecanique": "choix", "paquet": nom} for nom in ("ligne", "colonne", "carte")]
+        paquets = {nom: {"type": "question", "items": [item(distracteurs=["x" * taille]), item()]}
+                   for nom, taille in [("ligne", 4), ("colonne", 5), ("carte", 13)]}
+        trouves = outil.couples(jeux, paquets)
+        self.assertEqual({("choix", "element court", "cote a cote"): "ligne",
+                          ("choix", "element court", "en colonne"): "colonne",
+                          ("choix", "element court", "carte"): "carte",
+                          ("choix", "phrase", "carte"): "carte"},
+                         {cle: valeur[2] for cle, valeur in trouves.items()})
+
+    def test_cote_a_cote_jusqu_a_six_quand_l_adulte_lit_tous_les_items(self):
+        lu = item(distracteurs=["x" * 6], texteAVoixHaute="m")
+        self.assertEqual("cote a cote", outil.disposition({"type": "question", "items": [lu]}))
+        self.assertEqual("en colonne", outil.disposition({"type": "question", "items": [lu, item()]}))
 
     def test_les_additions_sont_toutes_comptees(self):
         paquet = {"type": "additions-bornees", "parametres": {"sommeMaximale": 10, "indice": "i"}}
