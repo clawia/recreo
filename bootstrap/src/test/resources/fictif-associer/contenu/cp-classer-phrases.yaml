@@ -1,0 +1,30 @@
+schema: 1
+id: cp-classer-phrases
+type: categories
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-02"]
+plateaux:
+  - indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Un fait"
+        elements: ["Le chat de mon voisin a quatre pattes noires.", "L'eau gèle quand il fait très froid dehors.", "La classe compte vingt-quatre élèves."]
+      - nom: "Un avis"
+        elements: ["Le chat est le plus bel animal du monde.", "L'hiver est une saison bien trop longue.", "Le dessin est plus amusant que le chant."]
+  - indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Une époque"
+        elements: [{image: "oeuvre-fictive-1", texteAlternatif: "Un champ."}, {image: "oeuvre-fictive-2", texteAlternatif: "Un portrait."}]
+      - nom: "Une autre"
+        elements: [{image: "oeuvre-fictive-3", texteAlternatif: "Une barque."}, {image: "oeuvre-fictive-4", texteAlternatif: "Une rue."}]
+  - support: ["Premier enfant : il court, il lit et il nage.", "Second enfant : il court, il lit et il dort."]
+    indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Les deux"
+        elements: ["il court", "il lit"]
+      - nom: "Le premier"
+        elements: ["il nage"]
+      - nom: "Le second"
+        elements: ["il dort"]

@@ -17,6 +17,7 @@ import com.recreo.domain.content.Niveau;
 import com.recreo.domain.content.Paquet;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.ArrayList;
 import java.util.List;
@@ -65,6 +66,8 @@ class ControleDesItemsTest {
             var jeux = Stream.of(
                     new CatalogueYaml("").jeux().stream(),
                     new CatalogueYaml("/fictif").jeux().stream(),
+                    new CatalogueYaml("/fictif-plateaux").jeux().stream(),
+                    new CatalogueYaml("/fictif-associer").jeux().stream(),
                     Stream.of(new Jeu(FAUTIF, "Fautif", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 1)))
                     .flatMap(flux -> flux)
                     .toList();
@@ -265,6 +268,91 @@ class ControleDesItemsTest {
         }
         // La police embarquée (D2) est chargée avant la mesure.
         page.evaluate("document.fonts.ready.then(() => true)");
+        if (affichage.chemin().endsWith("/PARTIEL")) {
+            placer(page, 1);
+        } else if (affichage.chemin().endsWith("/COMPLET")) {
+            placer(page, Integer.MAX_VALUE);
+        }
         affichage.fenetre().defauts(page).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+    }
+
+    /**
+     * Pose jusqu'à {@code combien} éléments en appuyant comme l'enfant : en classer tous dans la première
+     * catégorie, le pire cas, en relier chacun dans sa case.
+     */
+    private static void placer(Page page, int combien) {
+        page.locator("#ecran[data-pret]").waitFor();
+        boolean relier = page.locator("[data-plateau=relier]").count() > 0;
+        int aPoser = Math.min(combien, page.locator("[data-place] > [data-element]").count());
+        for (int i = 0; i < aPoser; i++) {
+            // Sans position, deux appuis successifs au même endroit seraient pris pour un seul (B8).
+            page.locator("[data-place] > [data-element]").first().dispatchEvent("click");
+            page.locator("[data-placer]").nth(relier ? i : 0).dispatchEvent("click");
+        }
+        assertEquals(aPoser, page.locator("[data-depot] > [data-element]:not(:disabled)").count(), "éléments posés");
+    }
+
+    /** M2m : plateau vide, tout se voit sans défiler, sauf phrases, images d'œuvres et support. */
+    @Test
+    void lesPlateauxVidesTiennentSansDefiler() {
+        var trop = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau) || exempte(plateau)) {
+                        continue;
+                    }
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    lus++;
+                    for (var fenetre : FENETRES) {
+                        fenetre.appliquer(page);
+                        var bas = (Number) page.evaluate("""
+                                () => Math.max(...[...document.querySelectorAll(
+                                        '.consigne, [data-element], [data-cible], [data-valider], .restants')]
+                                    .map((e) => e.getBoundingClientRect().bottom + window.scrollY))""");
+                        if (bas.doubleValue() > fenetre.basLimite) {
+                            trop.add(jeu.paquet().id() + " " + plateau.id() + " " + fenetre.largeur + " : " + bas);
+                        }
+                    }
+                }
+            }
+        }
+        assertTrue(lus >= 5, "plateaux lus : " + lus);
+        assertEquals(List.of(), trop);
+    }
+
+    private static boolean exempte(QuestionAAssocier plateau) {
+        return !plateau.support().isEmpty() || plateau.illustration().isPresent()
+                || plateau.elements().stream().anyMatch(e -> e.image()
+                        .map(image -> image.id().startsWith("oeuvre-"))
+                        .orElse(e.texte().length() > 20));
+    }
+
+    /** E10 et M2n : l'écran de fin, avec tous les plateaux à revoir. */
+    @Test
+    void lEcranDeFinDesPlateauxNEstNiCoupeNiSuperpose() {
+        var defauts = new ArrayList<String>();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.mecanique() != Mecanique.ASSOCIER) {
+                    continue;
+                }
+                for (var fenetre : FENETRES) {
+                    fenetre.appliquer(page);
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    page.locator("summary").all().forEach(repli -> repli.click());
+                    fenetre.defauts(page).forEach(d -> defauts.add(jeu.id() + " " + fenetre.largeur + " : " + d));
+                }
+            }
+        }
+        assertEquals(List.of(), defauts);
     }
 }

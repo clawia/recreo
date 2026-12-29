@@ -1,0 +1,316 @@
+package com.recreo.bootstrap;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.ReducedMotion;
+import com.recreo.application.Catalogue;
+import com.recreo.domain.content.Descripteur;
+import com.recreo.domain.content.ItemsEcrits;
+import com.recreo.domain.content.Jeu;
+import com.recreo.domain.content.Niveau;
+import com.recreo.domain.content.Paquet;
+import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.QuestionAAssocier;
+import com.recreo.domain.mechanic.QuestionAAssocier.Element;
+import com.recreo.domain.mechanic.QuestionAAssocier.Forme;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.IntStream;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Primary;
+
+/** G1, G2, D8 et M2 sur de vraies parties. Les trois plateaux sont identiques : le tirage n'y change rien. */
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@Import(AssocierTest.Jeux.class)
+class AssocierTest {
+
+    private static final List<String> ANIMAUX = List.of("chat", "loup", "merle", "pie", "carpe", "truite");
+    private static final List<String> CLASSES = List.of("Poils", "Plumes", "Écailles", "Coquille");
+
+    /** La catégorie juste de chaque élément. */
+    private static final Map<String, String> RANGEMENT = Map.of("chat", "Poils", "loup", "Poils",
+            "merle", "Plumes", "pie", "Plumes", "carpe", "Écailles", "truite", "Coquille");
+
+    private static final Map<String, String> PAIRES = Map.of("1", "un", "2", "deux", "3", "trois");
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class Jeux {
+
+        @Bean
+        @Primary
+        Catalogue catalogueAAssocier() {
+            var classer = plateaux(Forme.CLASSER, ANIMAUX, CLASSES, List.of(0, 0, 1, 1, 2, 3));
+            var relier = plateaux(Forme.RELIER, List.of("1", "2", "3"), List.of("un", "deux", "trois", "sept"),
+                    List.of(0, 1, 2));
+            var jeux = List.of(jeu("classer", classer), jeu("relier", relier));
+            return () -> jeux;
+        }
+
+        private static List<QuestionAAssocier> plateaux(Forme forme, List<String> elements, List<String> cibles,
+                List<Integer> solution) {
+            return IntStream.range(0, 3)
+                    .mapToObj(i -> new QuestionAAssocier("plateau-" + i, forme, List.of(), Optional.empty(),
+                            elements.stream().map(Element::ecrit).toList(), cibles, solution,
+                            Optional.of("Un indice."), Optional.of("Une explication.")))
+                    .toList();
+        }
+
+        private static Jeu jeu(String id, List<QuestionAAssocier> plateaux) {
+            var paquet = new Paquet(id, new Descripteur("m", Niveau.CM1, "d", "c"), List.of(),
+                    new ItemsEcrits(plateaux));
+            return new Jeu(id, id, "Range.", Optional.empty(), Mecanique.ASSOCIER, paquet, 3);
+        }
+    }
+
+    static Playwright playwright;
+    static Browser navigateur;
+
+    @LocalServerPort
+    int port;
+
+    Page page;
+
+    @BeforeAll
+    static void ouvrirLeNavigateur() {
+        playwright = Playwright.create();
+        navigateur = playwright.chromium().launch();
+    }
+
+    @AfterAll
+    static void fermerLeNavigateur() {
+        playwright.close();
+    }
+
+    @BeforeEach
+    void ouvrirLaPage() {
+        page = navigateur.newPage(Fenetre.PAYSAGE.options().setReducedMotion(ReducedMotion.REDUCE));
+    }
+
+    @AfterEach
+    void fermerLaPage() {
+        page.close();
+    }
+
+    @Test
+    void deuxAppuisPlacentUnElementEtUnTroisiemeLeReprend() {
+        jouer("classer");
+        assertEquals("Il reste 6 éléments à placer.", page.locator(".restants").textContent());
+        assertTrue(valider().isDisabled());
+
+        element("chat").click();
+        assertEquals("true", element("chat").getAttribute("aria-pressed"));
+        assertTrue(element("chat").innerText().contains("Choisi"));
+        cible("Plumes").click();
+
+        assertEquals("chat, dans Plumes", element("chat").getAttribute("aria-label"));
+        assertEquals(1, cible("Plumes").locator("[data-element]").count());
+        assertEquals("Il reste 5 éléments à placer.", page.locator(".restants").textContent());
+
+        attendre();
+        element("chat").click();
+        assertEquals(0, cible("Plumes").locator("[data-element]").count());
+        assertEquals("chat", element("chat").getAttribute("aria-label"));
+        assertEquals("Il reste 6 éléments à placer.", page.locator(".restants").textContent());
+    }
+
+    /** B8 : un appui sur l'élément choisi annule, un appui sur un élément posé place l'élément choisi. */
+    @Test
+    void lAppuiSurLElementChoisiAnnuleEtLAppuiSurUnElementPoseYPlace() {
+        jouer("classer");
+        element("chat").click();
+        attendre();
+        element("chat").click();
+        assertEquals(0, page.locator("[aria-pressed]").count());
+
+        placer("chat", "Poils");
+        element("loup").click();
+        element("chat").click();
+
+        assertEquals(2, cible("Poils").locator("[data-element]").count());
+    }
+
+    /** B8 : sans ce délai, le second appui tombe sur l'élément posé et le renvoie. */
+    @Test
+    void unDoubleAppuiNeRenvoiePasLElement() {
+        jouer("classer");
+        element("chat").click();
+        var depot = cible("Poils").locator("[data-depot]").boundingBox();
+        page.mouse().dblclick(depot.x + depot.width / 2, depot.y + depot.height / 2);
+
+        assertEquals(1, cible("Poils").locator("[data-element]").count());
+    }
+
+    /** G2 : un appui à côté ne déplace rien et ne coûte rien. */
+    @Test
+    void unGesteManqueNeChangeRien() {
+        jouer("classer");
+        element("chat").click();
+        page.locator(".consigne").click();
+
+        assertEquals(1, reserve("chat").count());
+        assertEquals("true", element("chat").getAttribute("aria-pressed"));
+        assertEquals("Il reste 6 éléments à placer.", page.locator(".restants").textContent());
+    }
+
+    /** M2e, M2g, E1, E8 : les justes restent, les autres reviennent, leur cible refusée est inactive. */
+    @Test
+    void apresUneErreurLesJustesRestentEtLaCibleRefuseeEstInactive() {
+        jouer("classer");
+        ANIMAUX.forEach(animal -> placer(animal, "Poils"));
+        valider().click();
+        page.locator(".verdict--faux").waitFor();
+
+        assertEquals("Ce n'est pas ça. Il reste 4 éléments à replacer.",
+                page.locator(".verdict-phrase").innerText().strip());
+        assertEquals("Un indice.", page.locator(".indice").textContent());
+        assertTrue(element("chat").isDisabled());
+        assertEquals("chat, dans Poils, juste", element("chat").getAttribute("aria-label"));
+        assertEquals("merle, à replacer", element("merle").getAttribute("aria-label"));
+        assertEquals(1, reserve("merle").count());
+        assertEquals(3, page.locator(".coeur--plein").count());
+
+        attendre();
+        element("merle").click();
+        var refusee = cible("Poils");
+        assertTrue(refusee.getAttribute("class").contains("cible--refusee"));
+        assertTrue(refusee.locator("[data-placer]").isDisabled());
+        refusee.click();
+        assertEquals(1, reserve("merle").count());
+        attendre();
+        element("chat").click(new Locator.ClickOptions().setForce(true));
+        assertEquals("true", element("merle").getAttribute("aria-pressed"), "un verrou ne réagit pas");
+    }
+
+    /** E3, E4, M2i, E9, E10 : révélation à la troisième erreur, puis l'écran de fin compte des plateaux. */
+    @Test
+    void laTroisiemeErreurReveleEtLaFinRelitLesPlateauxRanges() {
+        jouer("classer");
+        for (int plateau = 1; plateau <= 3; plateau++) {
+            assertEquals("Plateau " + plateau + " sur 3", page.locator(".avancement").textContent());
+            for (int essai = 0; essai < 3; essai++) {
+                ranger();
+                valider().click();
+                attendre();
+            }
+            page.locator(".verdict--revele").waitFor();
+            assertEquals("Une explication.", page.locator(".explication").textContent());
+            assertTrue(element("truite").innerText().contains("Réponse"));
+            assertEquals(0, page.locator(".reserve, .envoi").count());
+            assertEquals(3 - plateau, page.locator(".coeur--plein").count());
+            page.locator(".verdict button").click();
+            attendre();
+        }
+        assertEquals("Tu n’as trouvé aucun plateau du premier coup.", page.locator(".trouvees").textContent());
+        assertEquals("Tu as joué 3 plateaux.", page.locator(".jouees").textContent());
+        assertEquals(3, page.locator(".rangement").count());
+        assertTrue(page.locator(".rangement").first().innerText().contains("carpe\u00a0: Écailles"),
+                () -> page.locator(".rangement").first().innerText());
+    }
+
+    /** M2b, M2j : une cible reçoit un élément, l'ancien revient, et la case qui reste est annoncée. */
+    @Test
+    void relierRendLAncienElementEtAnnonceLaCaseVide() {
+        jouer("relier");
+        assertEquals("Il restera une case vide.", page.locator(".case-vide").textContent());
+        placer("1", "un");
+        placer("2", "un");
+
+        assertEquals(1, reserve("1").count());
+        assertEquals("2, dans un", element("2").getAttribute("aria-label"));
+
+        attendre();
+        element("2").click();
+        PAIRES.forEach(this::placer);
+        valider().click();
+
+        page.locator(".verdict--juste").waitFor();
+        assertEquals("C'est juste !", page.locator(".verdict-phrase").innerText().strip().replace('\u00a0', ' '));
+        assertEquals("En trop", page.locator(".en-trop").textContent());
+    }
+
+    /** D8 : tout se joue au clavier, et le focus suit la pose. */
+    @Test
+    void unPlateauSeJoueAuClavier() {
+        jouer("relier");
+        for (int i = 0; i < 3; i++) {
+            var element = page.locator("[data-place] > [data-element]").first();
+            var nom = element.getAttribute("data-nom");
+            element.focus();
+            page.keyboard().press("Enter");
+            cible(PAIRES.get(nom)).locator("[data-placer]").focus();
+            page.keyboard().press("Space");
+        }
+        assertEquals("Valider", page.evaluate("document.activeElement.textContent"));
+        page.keyboard().press("Enter");
+
+        page.locator(".verdict--juste").waitFor();
+    }
+
+    private void jouer(String jeu) {
+        page.navigate("http://localhost:" + port + "/jeux");
+        page.locator("form[action$='/" + jeu + "'] button").click();
+        page.locator("[data-plateau]").waitFor();
+        attendre();
+    }
+
+    /** A2 et B8 : la page accepte les appuis, et le précédent n'est plus « au même endroit ». */
+    private void attendre() {
+        page.waitForTimeout(550);
+    }
+
+    private Locator element(String nom) {
+        return page.locator("[data-element][data-nom='" + nom + "']");
+    }
+
+    private Locator reserve(String nom) {
+        return page.locator("[data-place] > [data-element][data-nom='" + nom + "']");
+    }
+
+    private Locator cible(String nom) {
+        return page.locator("[data-cible]").filter(new Locator.FilterOptions()
+                .setHas(page.locator("[data-placer] span:text-is('" + nom + "')")));
+    }
+
+    private Locator valider() {
+        return page.locator("[data-valider]");
+    }
+
+    private void placer(String nom, String cible) {
+        attendre();
+        element(nom).click();
+        attendre();
+        cible(cible).locator("[data-placer]").click();
+    }
+
+    /** Pose tout ce qui reste dans une catégorie fausse et pas encore refusée. */
+    private void ranger() {
+        page.locator("[data-plateau]").waitFor();
+        attendre();
+        for (var element : page.locator("[data-place] > [data-element]").all().stream()
+                .map(e -> e.getAttribute("data-nom")).toList()) {
+            element(element).click();
+            var refusees = String.valueOf(element(element).getAttribute("data-refusees"));
+            var fausse = CLASSES.stream()
+                    .filter(c -> !c.equals(RANGEMENT.get(element)))
+                    .filter(c -> !refusees.contains(String.valueOf(CLASSES.indexOf(c))))
+                    .findFirst().orElseThrow();
+            cible(fausse).locator("[data-placer]").dispatchEvent("click");
+        }
+    }
+}

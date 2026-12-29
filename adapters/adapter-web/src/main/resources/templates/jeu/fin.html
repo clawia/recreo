@@ -2,13 +2,14 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
   <!--/* E10 : ni points, ni note, ni fraction. A6 : chaque question révélée se relit avec ses supports. */-->
-  <div th:fragment="fin(bilan)" class="fin" th:with="trouvees=${bilan.trouveesDuPremierCoup()}, jouees=${bilan.jouees()}">
+  <div th:fragment="fin(bilan)" class="fin" th:with="trouvees=${bilan.trouveesDuPremierCoup()}, jouees=${bilan.jouees()}, unite=${bilan.unite()},
+                                             plateaux=${bilan.jeu().mecanique().id() == 'associer'}">
     <svg th:replace="~{commun/icones :: etoile}"></svg>
     <h1 tabindex="-1">La partie est finie</h1>
     <p class="trouvees"
-       th:text="${trouvees == 0} ? 'Tu n’as trouvé aucune question du premier coup.'
-                : |Tu as trouvé ${trouvees} ${trouvees > 1 ? 'questions' : 'question'} du premier coup.|">trouvées</p>
-    <p class="jouees" th:text="|Tu as joué ${jouees} ${jouees > 1 ? 'questions' : 'question'}.|">jouées</p>
+       th:text="${trouvees == 0} ? |Tu n’as trouvé ${plateaux ? 'aucun' : 'aucune'} ${unite} du premier coup.|
+                : |Tu as trouvé ${trouvees} ${unite}${trouvees > 1 ? (plateaux ? 'x' : 's') : ''} du premier coup.|">trouvées</p>
+    <p class="jouees" th:text="|Tu as joué ${jouees} ${unite}${jouees > 1 ? (plateaux ? 'x' : 's') : ''}.|">jouées</p>
     <th:block th:unless="${bilan.aRevoir().isEmpty()}">
       <h2>Les réponses à revoir</h2>
       <ul class="revisions">
@@ -18,7 +19,13 @@
             <li th:replace="~{jeu/designation :: revision(${q})}"></li>
           </th:block>
         </th:block>
-        <li class="carte" th:each="q : ${bilan.jeu().mecanique().id() == 'designation' ? {} : bilan.aRevoir()}"
+        <!--/* Un plateau révélé se relit rangé (M2n, E10). */-->
+        <th:block th:if="${plateaux}">
+          <th:block th:each="q : ${bilan.aRevoir()}">
+            <li th:replace="~{jeu/associer :: revision(${q})}"></li>
+          </th:block>
+        </th:block>
+        <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' ? {} : bilan.aRevoir()}"
             th:with="images=${q.propositionsEnImages()}">
           <th:block th:if="${!images and q.illustration().isPresent()}">
             <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">

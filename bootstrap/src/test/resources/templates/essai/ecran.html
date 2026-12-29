@@ -3,7 +3,7 @@
 <body>
 <main id="ecran" class="ecran" th:with="saisie=${cas == 'saisie'}, hors=${cas == 'fin' or cas == 'quitter' or cas == 'jeux'}">
   <th:block th:unless="${hors}">
-    <header th:replace="~{commun/blocs :: entete('/', 10, 10, 2)}"></header>
+    <header th:replace="~{commun/blocs :: entete('/', 'Question', 10, 10, 2)}"></header>
   </th:block>
 
   <div th:if="${cas == 'fin'}" class="fin">
