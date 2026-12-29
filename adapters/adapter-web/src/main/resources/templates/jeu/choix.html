@@ -26,7 +26,7 @@
       </th:block>
 
       <th:block th:if="${ecran.jeu().consigneAdulte().isPresent() or q.texteAVoixHaute().isPresent()}">
-        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, false)}"></div>
+        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, true)}"></div>
       </th:block>
       <p class="support" th:if="${q.texteSupport().isPresent()}" th:text="${q.texteSupport().orElse(null)}"></p>
       <th:block th:if="${q.tableau().isPresent()}">

@@ -37,7 +37,7 @@
   <p class="adulte-mention">Adulte</p>
   <p th:if="${consigne != null}" th:text="${consigne}"></p>
   <p th:unless="${replie}" th:text="${texte}"></p>
-  <details th:if="${replie}">
+  <details th:if="${replie and texte != null}">
     <summary class="bouton bouton--bleu">Voir le mot</summary>
     <p class="mot" th:text="${texte}"></p>
   </details>

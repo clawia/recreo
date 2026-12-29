@@ -1,8 +1,8 @@
 # P0405 - Le bloc "Adulte" affiche en clair le texte que l'adulte ne doit pas montrer
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
-- Propriétaire : `sofia-sm`, pour router la réalisation de la décision de `nadia-prof`
+- Propriétaire : `lea-dev`
 
 ## Symptôme
 
@@ -37,3 +37,22 @@ recopiant, sans écouter. Même chose pour "sapin" et "pin". La compétence (FRA
 4. Un test vérifie qu'avant la fin de la question, le texte à voix haute n'est que dans l'élément replié.
 
 Aucun texte ne change.
+
+**Réalisé par `lea-dev`, le 2026-12-29** (branche `s01-voir`). `jeu/choix.html` replie le bloc "Adulte". Un item
+sans texte à voix haute n'a pas de bouton "Voir le mot" (`commun/blocs.html`). L'écran de fin ne change pas. Tests :
+`ChoixTest`, `leTexteAVoixHauteEstRepliePendantLaQuestion` et `leTexteAVoixHauteResteRepliALaConfirmation`.
+`mvn -B verify` : 903 tests, aucun échec.
+
+Mesuré sur le jar, Chromium sans fenêtre à 360 x 640, tous les items des cinq jeux, bas des propositions à l'arrivée :
+
+| Jeu | Items | Bloc replié, au plus | Bloc ouvert, au plus |
+|---|---|---|---|
+| `cp-position-syllabe` | 18 | 583 px | 659 px |
+| `cp-son-dans-mot` | 12 | 578 px | 653 px |
+| `cp-lettre-du-son` | 18 | 583 px | 621 px |
+| `cp-digraphe-du-son` | 15 | 583 px | 621 px |
+| `cp-voyelle-du-son` | 16 | 583 px | 621 px |
+
+Bloc replié et consigne visible à chaque arrivée, erreur, confirmation et révélation jouées.
+
+Reste : `nadia-prof` rejoue le couple "élément court + lecture par l'adulte".
