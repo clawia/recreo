@@ -1,6 +1,7 @@
 package com.recreo.bootstrap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.microsoft.playwright.Browser;
@@ -108,7 +109,7 @@ class ChoixTest {
     @Test
     void lesSupportsDUnItemSontAffiches() {
         aller("/controle/fictif-cp/0/AVANT");
-        assertEquals("Adulte Lisez le mot à voix haute. Le mot est loup.", texte(".adulte"));
+        assertEquals("Adulte Lisez le mot à voix haute. Voir le mot Le mot est loup.", texte(".adulte"));
 
         aller("/controle/fictif-cm1/0/AVANT");
         assertEquals(List.of("Animal", "Régime"), page.locator(".tableau th").allTextContents());
@@ -132,6 +133,45 @@ class ChoixTest {
             aller("/controle/" + jeu + "/" + rang + "/" + etat);
             assertTrue(page.locator(support).isVisible(), etat);
         }
+    }
+
+    /** P0405 : avant la fin de la question, le texte à voix haute n'est que dans l'élément replié. */
+    @Test
+    void leTexteAVoixHauteEstRepliePendantLaQuestion() {
+        for (var etat : List.of("AVANT", "INDICE", "REVELATION")) {
+            aller("/controle/fictif-cp/0/" + etat);
+            verifierLeRepli(etat);
+        }
+        page.locator("summary").click();
+        assertTrue(page.locator(".adulte details p").isVisible());
+        page.locator("summary").click();
+        assertTrue(!page.locator(".adulte details p").isVisible());
+
+        // Un item sans texte à lire n'a rien à déplier.
+        aller("/controle/fictif-cp/1/AVANT");
+        assertEquals(0, page.locator("summary").count());
+    }
+
+    @Test
+    void leTexteAVoixHauteResteRepliALaConfirmation() {
+        // Le tirage prend 2 des 4 items : la partie est relancée jusqu'à commencer par l'item lu.
+        for (int essai = 0; essai < 60 && page.locator("summary").count() == 0; essai++) {
+            aller("/jeux");
+            page.getByText("Jeu fictif de CP").click();
+            page.locator("#ecran[data-pret]").waitFor();
+        }
+
+        page.locator("button.proposition[value=loup]").click();
+        page.locator(".verdict--juste").waitFor();
+
+        verifierLeRepli("confirmation");
+    }
+
+    private void verifierLeRepli(String ou) {
+        assertNull(page.locator(".adulte details").getAttribute("open"), ou);
+        assertEquals("Le mot est loup.", page.locator(".adulte details p").textContent(), ou);
+        assertTrue(!page.locator("body").innerText().contains("Le mot est loup."), ou);
+        assertEquals(2, page.locator("body").textContent().split("Le mot est loup\\.", -1).length, ou);
     }
 
     @Test
