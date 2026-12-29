@@ -189,10 +189,28 @@ class SaisieTest {
         valider("1");
         valider("10-3");
         valider("il y en a sept");
-        assertEquals("3 + 7 = 10", page.locator(".enonce").textContent().strip());
+        assertEquals("3 +\u00a07 = 10", page.locator(".enonce").textContent().strip());
+        assertEquals("7", page.locator(".enonce .reponse-placee").textContent());
 
         page.getByText("Continuer").click();
-        assertEquals("3 + 7 = 10", page.locator(".revisions .enonce").textContent().strip());
+        assertEquals("3 +\u00a07 = 10", page.locator(".revisions .enonce").textContent().strip());
+    }
+
+    @Test
+    void unCalculTrouvePrendLaPlaceDuPointDInterrogation() {
+        jouer("calcul");
+        valider("7");
+        assertEquals("3 +\u00a07 = 10", page.locator(".enonce").textContent().strip());
+        assertEquals("7", page.locator(".enonce .reponse-placee").textContent());
+    }
+
+    /** P0422 : l'énoncé d'un calcul est plus haut que celui d'une dictée. */
+    @Test
+    void avecDeuxRefusDeVingtChiffresLEnonceEtLeChampActifTiennentDans360Sur360() throws IOException {
+        jouer("calcul");
+        valider("1".repeat(20));
+        valider("2".repeat(20));
+        verifierLeClavierOuvert();
     }
 
     /** M9k et M9l : la fenêtre de 360 x 360 imite le clavier ouvert. */
@@ -201,6 +219,10 @@ class SaisieTest {
         jouer("dictee");
         valider(LARGE);
         valider(LARGE.replace('m', 'w'));
+        verifierLeClavierOuvert();
+    }
+
+    private void verifierLeClavierOuvert() throws IOException {
         assertEquals(List.of(), defauts());
 
         page.setViewportSize(360, 360);

@@ -14,8 +14,12 @@ public record Segment(String texte, Marque marque) {
 
     private static final Pattern TROU = Pattern.compile("___");
 
-    /** Un "?" isolé par des espaces ou par les bords du texte. Après une espace insécable, c'est de la ponctuation. */
-    private static final Pattern INCONNUE = Pattern.compile("(?<![^ ])[?](?![^ ])");
+    /**
+     * Un "?" isolé par des espaces ou par les bords du texte, ou précédé d'un signe d'opération et d'une espace,
+     * même insécable. Ailleurs, après une espace insécable, c'est de la ponctuation.
+     */
+    private static final Pattern INCONNUE =
+            Pattern.compile("(?:(?<![^ ])|(?<=[=+\\-×÷][ \u00a0]))[?](?![^ ])");
 
     private record Passage(int debut, int fin, String texte, Marque marque) {
     }

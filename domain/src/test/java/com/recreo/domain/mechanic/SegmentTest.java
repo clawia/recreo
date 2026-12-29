@@ -16,6 +16,13 @@ class SegmentTest {
             Il pleut. ___ je reste.       | alors   |  | Il pleut. [Alors] je reste.
             Elle vient ___ elle peut.     | quand   |  | Elle vient [quand] elle peut.
             3 + 4 = ?                     | 7       |  | 3 + 4 = [7]
+            9 +\u00a0? = 10              | 1       |  | 9 +\u00a0[1] = 10
+            224 ÷ 6 =\u00a0?           | 37      |  | 224 ÷ 6 =\u00a0[37]
+            305 × 10 =\u00a0?          | 3 050   |  | 305 × 10 =\u00a0[3 050]
+            58 = 50 +\u00a0?             | 8       |  | 58 = 50 +\u00a0[8]
+            12 - ? = 4                    | 8       |  | 12 - [8] = 4
+            12 -\u00a0? = 4              | 8       |  | 12 -\u00a0[8] = 4
+            9 + 1 = 10, pourquoi\u00a0?   | car     |  | 9 + 1 = 10, pourquoi\u00a0?
             ? = 3 + 4                     | 7       |  | [7] = 3 + 4
             Combien font 3 + 4 ?          | 7       |  | Combien font 3 + 4 ?
             3 + 4 = 7, vrai ou faux\u00a0? | vrai    |  | 3 + 4 = 7, vrai ou faux\u00a0?
