@@ -1,0 +1,50 @@
+schema: 1
+id: cm1-mesures-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Grandeurs et mesures"
+  competence: "Convertir des unités de longueur, masse, contenance dans le système métrique"
+lignesDeReferentiel: ["MAT-CM1-08"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-mesures.
+# Entree proposee au catalogue : titre "Les mesures", consigne "Relie les deux écritures d'une même mesure.", nombreDeManches 3.
+plateaux:
+  - indice: "1 cm = 10 mm, 1 m = 100 cm, 1 km = 1000 m."
+    explication: "7 cm = 70 mm, 4 m = 400 cm, 3 km = 3000 m, 2 m = 2000 mm."
+    paires:
+      - element: "7 cm"
+        cible: "70 mm"
+      - element: "4 m"
+        cible: "400 cm"
+      - element: "3 km"
+        cible: "3000 m"
+      - element: "2 m"
+        cible: "2000 mm"
+    cibleEnTrop: "700 mm"
+  - indice: "1 kg = 1000 g et 1 tonne = 1000 kg."
+    explication: "4 kg = 4000 g, 3 tonnes = 3000 kg, 6000 g = 6 kg, 5000 kg = 5 tonnes."
+    paires:
+      - element: "4 kg"
+        cible: "4000 g"
+      - element: "3 tonnes"
+        cible: "3000 kg"
+      - element: "6000 g"
+        cible: "6 kg"
+      - element: "5000 kg"
+        cible: "5 tonnes"
+    cibleEnTrop: "400 g"
+  - indice: "1 cl = 10 ml et 1 L = 100 cl."
+    explication: "6 cl = 60 ml, 4 L = 400 cl, 700 ml = 70 cl, 5000 ml = 5 L."
+    paires:
+      - element: "6 cl"
+        cible: "60 ml"
+      - element: "4 L"
+        cible: "400 cl"
+      - element: "700 ml"
+        cible: "70 cl"
+      - element: "5000 ml"
+        cible: "5 L"
+    cibleEnTrop: "600 ml"

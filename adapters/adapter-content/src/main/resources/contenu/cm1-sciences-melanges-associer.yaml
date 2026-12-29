@@ -1,0 +1,36 @@
+schema: 1
+id: cm1-sciences-melanges-associer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Matière, mouvement, énergie, information"
+  competence: "Distinguer un mélange homogène d'un mélange hétérogène et identifier un moyen de séparer les constituants d'un mélange."
+lignesDeReferentiel: ["SCI-CM1-02"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-sciences-melanges.
+# Entree proposee au catalogue : titre "Les mélanges", consigne "Chaque mélange a été bien remué. Range-le.", nombreDeManches 3.
+# Peu de sel et de sucre sont supposes : tout se dissout.
+plateaux:
+  - indice: "Après avoir remué, voit-on encore deux choses différentes ?"
+    explication: "Homogène : on ne distingue plus les parties. Hétérogène : on en distingue au moins deux."
+    categories:
+      - nom: "Homogène"
+        elements: ["eau et sucre", "eau et sel", "eau et sirop"]
+      - nom: "Hétérogène"
+        elements: ["eau et huile", "eau et sable", "eau et gravier"]
+  - indice: "Après avoir remué, voit-on encore deux choses différentes ?"
+    explication: "Homogène : on ne distingue plus les parties. Hétérogène : on en distingue au moins deux."
+    categories:
+      - nom: "Homogène"
+        elements: ["eau et vinaigre", "eau et sel", "eau et sirop"]
+      - nom: "Hétérogène"
+        elements: ["eau et terre", "eau et huile", "eau et poivre"]
+  - indice: "Après avoir remué, voit-on encore deux choses différentes ?"
+    explication: "Homogène : on ne distingue plus les parties. Hétérogène : on en distingue au moins deux."
+    categories:
+      - nom: "Homogène"
+        elements: ["eau et sucre", "eau et vinaigre", "eau et sirop"]
+      - nom: "Hétérogène"
+        elements: ["eau et sable", "eau et fraises", "eau et poivre"]

@@ -1,0 +1,41 @@
+schema: 1
+id: cm1-sciences-etats-associer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Matière, mouvement, énergie, information"
+  competence: "Décrire les états de la matière et les changements d'état (solide, liquide, gaz ; fusion, solidification, vaporisation, condensation)."
+lignesDeReferentiel: ["SCI-CM1-01"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-sciences-etats-matiere.
+# Entree proposee au catalogue : titre "Les états de la matière", consigne "Range chaque corps : solide, liquide ou gaz.", nombreDeManches 3.
+plateaux:
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+    explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
+    categories:
+      - nom: "Solide"
+        elements: ["un glaçon", "un clou en fer"]
+      - nom: "Liquide"
+        elements: ["l'huile", "le lait"]
+      - nom: "Gaz"
+        elements: ["l'air", "la vapeur d'eau"]
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+    explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
+    categories:
+      - nom: "Solide"
+        elements: ["un caillou", "une règle"]
+      - nom: "Liquide"
+        elements: ["le jus de fruit", "l'eau du robinet"]
+      - nom: "Gaz"
+        elements: ["l'oxygène", "l'hélium d'un ballon"]
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+    explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
+    categories:
+      - nom: "Solide"
+        elements: ["une barre de métal", "un glaçon"]
+      - nom: "Liquide"
+        elements: ["le vinaigre", "le lait"]
+      - nom: "Gaz"
+        elements: ["l'air d'un pneu", "la vapeur d'eau"]
