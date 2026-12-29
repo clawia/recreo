@@ -53,6 +53,19 @@ public record PlateauMemory(String id, List<Paire> paires, List<String> cartes) 
     }
 
     /**
+     * La paire réunie de deux cartes qui vont ensemble. Quand plusieurs paires écrites les réunissent (M3e), la
+     * première dont la lecture n'est pas déjà dite.
+     */
+    String lecture(int une, int autre, List<String> dejaDites) {
+        var lectures = paires.stream()
+                .filter(paire -> paire.reunit(cartes.get(une), cartes.get(autre)))
+                .map(Paire::lecture)
+                .toList();
+        return lectures.stream().filter(lecture -> !dejaDites.contains(lecture)).findFirst()
+                .orElseGet(lectures::getFirst);
+    }
+
+    /**
      * M3g : vrai si une suite de paires acceptées laisse des cartes sans paire. {@code restantes} a un bit par carte,
      * {@code vus} retient les ensembles d'où l'on finit toujours.
      */

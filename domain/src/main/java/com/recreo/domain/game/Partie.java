@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.random.RandomGenerator;
 
 /** Les questions d'une partie, les cœurs et ce qu'il faut pour l'écran de fin. Immuable. */
-public final class Partie {
+public final class Partie implements Jouee {
 
     /** V1. */
     public static final int COEURS_AU_PLUS = 3;
