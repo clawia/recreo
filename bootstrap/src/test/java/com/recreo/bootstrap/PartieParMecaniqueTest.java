@@ -385,6 +385,7 @@ class PartieParMecaniqueTest {
             case CHOIX -> ".proposition--essayee";
             case SAISIE -> ".refus li";
             case DESIGNATION -> ".zone--essayee";
+            case ASSOCIER, MEMORY -> throw new AssertionError("sans écran : " + mecanique);
         }).count();
     }
 

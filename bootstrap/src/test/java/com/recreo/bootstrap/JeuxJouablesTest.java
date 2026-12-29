@@ -191,7 +191,8 @@ class JeuxJouablesTest {
                     .rangeClosed(1, Math.min(Question.ERREURS_AU_PLUS, plateau.cibles().size() - 1))
                     .mapToObj(pas -> plateau.solution().stream()
                             .map(rang -> String.valueOf((rang + pas) % plateau.cibles().size()))
-                            .collect(Collectors.joining(" ")));
+                            .collect(Collectors.joining(" ")))
+                    .toList();
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
     }
