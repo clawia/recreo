@@ -52,6 +52,18 @@ Commit `56367e68`. Condition de levée (R8) : section 6 des critères, vérifié
 
 Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouverte.
 
+## Levées par S1-7
+
+Commit `78717ad7`. Condition de levée (R8) : textes de la désignation (section 5 des critères), vérifiée par
+`python squad/outils/marc-dev/comparer-contenu.py` (0 écart).
+
+| Paquet | Réserves levées |
+|---|---|
+| cp-frise-de-la-journee | FRI-R6 (R6 : oui), FRI-R7 |
+| cp-plan-de-la-classe | PCL-R2 (R6 : oui) |
+
+Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouverte.
+
 ## CP
 
 | Paquet | Réserve | Objet | R6 |
@@ -94,8 +106,6 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cp-eps-regles-de-securite | SEC-R6 | Item 3 : l'indice n'écarte aucun des deux distracteurs | |
 | cp-eps-regles-jeu-collectif | JEU-R12 | Seul un garçon enfreint les règles | |
 | cp-frise-de-la-journee | FRI-R3 | Image : le pictogramme du dîner ne représente pas le repas du soir | |
-| cp-frise-de-la-journee | FRI-R6 | Texte alternatif de la frise du soir. Texte accepté d'avance : `P0201` | oui |
-| cp-frise-de-la-journee | FRI-R7 | Item 9 : l'indice nomme un rang absent des libellés. Texte accepté d'avance : `P0201` | |
 | cp-mot-manquant | PRE-10 | Trois items aux distracteurs faibles | |
 | cp-mot-manquant | PRE-12 | Items 13 et 15 : même triplet | |
 | cp-mot-manquant | PRE-13 | « salé » toujours distracteur | |
@@ -105,7 +115,6 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cp-musique-instruments | MUS-CP-R2 | Items 1 et 2 : l'indice contient le mot de la réponse | |
 | cp-musique-vocabulaire | MUS-CP-R1 | Items 1 et 4 : l'énoncé nomme et exclut un distracteur | |
 | cp-plan-de-la-classe | PCL-R1 | Les six indices disent à quoi sert l'objet, pas où le trouver | |
-| cp-plan-de-la-classe | PCL-R2 | Indices du tableau (inexact) et du bureau. Texte accepté d'avance : `P0201` | oui |
 | cp-qlm-cycle-de-vie | CONS-2 | Consigne de 16 mots | |
 | cp-qlm-etats-eau | CONS-2 | Consigne de 15 mots, terme absent des items | |
 | cp-qlm-matiere | MOB-R1 | « propriétés » dans la consigne | |

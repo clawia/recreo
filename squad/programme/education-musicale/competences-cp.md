@@ -73,16 +73,16 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Chanter par cœur en respectant hauteur et rythme | **`non couvrable en l'etat`**, nature **irréversible** | Deux motifs autonomes, et **leur nature diffère** : aucun son fourni (contrainte fondatrice, **réversible** par une décision de l'utilisatrice sur le son), et jugement humain sur une production vocale libre (`ADR-0008`, **irréversible**). **Le second survit au premier** : même avec du son, personne d'autre qu'un adulte présent ne dirait si l'enfant chante juste. La ligne est donc irréversible |
-| 2 | Interpréter un chant avec d'autres | **`non couvrable en l'etat`**, nature **irréversible** | Production collective en situation. Le produit est joué par un enfant seul, accompagné d'un adulte ; il n'y a pas de groupe et il n'y en aura pas |
-| 3 | Mobiliser son corps, frapper une pulsation | **`non couvrable en l'etat`**, nature **irréversible** | Geste corporel dans le temps. Aucun capteur, aucune mécanique de ce produit ne mesure une pulsation frappée |
-| 4 | Repérer et nommer les caractéristiques d'un son entendu | **`non couvrable en l'etat`**, nature **réversible** | Contrainte fondatrice : aucun son. **Seule une décision de l'utilisatrice sur le son rouvrirait cette ligne**, et elle est la plus rentable de la matière si elle est prise un jour. **Une version textuelle serait une contrefaçon** (`CON-1`) : *"le tonnerre fait-il un son grave ou aigu ?"* teste une connaissance du monde, pas l'écoute d'un son |
+| 1 | Chanter par cœur en respectant hauteur et rythme | **`non couvrable en l'état`**, nature **irréversible** | Deux motifs autonomes, et **leur nature diffère** : aucun son fourni (contrainte fondatrice, **réversible** par une décision de l'utilisatrice sur le son), et jugement humain sur une production vocale libre (`ADR-0008`, **irréversible**). **Le second survit au premier** : même avec du son, personne d'autre qu'un adulte présent ne dirait si l'enfant chante juste. La ligne est donc irréversible |
+| 2 | Interpréter un chant avec d'autres | **`non couvrable en l'état`**, nature **irréversible** | Production collective en situation. Le produit est joué par un enfant seul, accompagné d'un adulte ; il n'y a pas de groupe et il n'y en aura pas |
+| 3 | Mobiliser son corps, frapper une pulsation | **`non couvrable en l'état`**, nature **irréversible** | Geste corporel dans le temps. Aucun capteur, aucune mécanique de ce produit ne mesure une pulsation frappée |
+| 4 | Repérer et nommer les caractéristiques d'un son entendu | **`non couvrable en l'état`**, nature **réversible** | Contrainte fondatrice : aucun son. **Seule une décision de l'utilisatrice sur le son rouvrirait cette ligne**, et elle est la plus rentable de la matière si elle est prise un jour. **Une version textuelle serait une contrefaçon** (`CON-1`) : *"le tonnerre fait-il un son grave ou aigu ?"* teste une connaissance du monde, pas l'écoute d'un son |
 | 5 | Identifier des instruments et leurs familles | **`non couvert`** - jouable sur la seule moitié **connaissance** | *"La guitare est-elle un instrument à cordes ou à vent ?"* se pose en texte, se vérifie, est exacte. **La reconnaissance à l'oreille, qui est le cœur de la ligne, reste hors de portée.** Mention exigée d'avance si la ligne bouge : *"familles d'instruments sur le nom écrit seul ; la reconnaissance auditive reste non couverte"*. Même découpage que la ligne 14 de *questionner le monde* (antériorité / frise) |
-| 6 | Comparer deux extraits musicaux | **`non couvrable en l'etat`**, nature **réversible** | Contrainte fondatrice : aucun son. Deux extraits ne se comparent pas par écrit |
-| 7 | Dire ce que l'on ressent en écoutant | **`non couvrable en l'etat`**, nature **irréversible** | Aucun son, **et** aucune bonne réponse : une mécanique dont le contrat est *une bonne réponse parmi trois* sanctionnerait le ressenti d'un enfant. Deux motifs, chacun suffisant |
-| 8 | Explorer des sons et produire | **`non couvrable en l'etat`**, nature **irréversible** | Production sonore libre, jugement humain (`ADR-0008`) |
-| 9 | Imaginer et coder une organisation de sons | **`non couvrable en l'etat`**, nature **irréversible** | Production libre. Un codage donné à lire serait une autre compétence, et sans son il ne se lit pas |
-| 10 | Respecter les règles de l'écoute collective | **`non couvrable en l'etat`**, nature **irréversible** | Comportement en situation, observé par un adulte. **Recouvrement à ne pas double-compter** : la connaissance de la règle est déjà portée par les lignes de règles de vie de l'EMC ; ce qui est propre à cette ligne-ci, c'est la **tenue** de la règle en situation collective, et elle ne s'observe pas dans ce produit |
+| 6 | Comparer deux extraits musicaux | **`non couvrable en l'état`**, nature **réversible** | Contrainte fondatrice : aucun son. Deux extraits ne se comparent pas par écrit |
+| 7 | Dire ce que l'on ressent en écoutant | **`non couvrable en l'état`**, nature **irréversible** | Aucun son, **et** aucune bonne réponse : une mécanique dont le contrat est *une bonne réponse parmi trois* sanctionnerait le ressenti d'un enfant. Deux motifs, chacun suffisant |
+| 8 | Explorer des sons et produire | **`non couvrable en l'état`**, nature **irréversible** | Production sonore libre, jugement humain (`ADR-0008`) |
+| 9 | Imaginer et coder une organisation de sons | **`non couvrable en l'état`**, nature **irréversible** | Production libre. Un codage donné à lire serait une autre compétence, et sans son il ne se lit pas |
+| 10 | Respecter les règles de l'écoute collective | **`non couvrable en l'état`**, nature **irréversible** | Comportement en situation, observé par un adulte. **Recouvrement à ne pas double-compter** : la connaissance de la règle est déjà portée par les lignes de règles de vie de l'EMC ; ce qui est propre à cette ligne-ci, c'est la **tenue** de la règle en situation collective, et elle ne s'observe pas dans ce produit |
 | 11 | Nommer des repères du vocabulaire musical | **jouable** au choix textuel, **sous `MUS-1`** | *"Quelle partie d'une chanson revient après chaque couplet ?"* : connaissance lexicale exacte, courte, du niveau du CP |
 
 ### Conditions opposables, posées d'avance (nouvelles, datées du 2026-09-03)
@@ -105,16 +105,16 @@ auditive ni vocale n'est servie"*. Sans elle, deux lignes vertes laisseraient cr
 enseigne la musique.
 
 *Amendement du 2026-09-30 (`nadia-prof`, s44).* La ligne 11 ferme seule, la ligne 5 restant
-`non couvert`. Sa mention propre est fixee dans
+`non couvert`. Sa mention propre est fixée dans
 `squad/conformite/FICHE-bandit-manchot-vocabulaire-musical-cp.md`, section 6. La mention ci-dessus
-reste celle des deux lignes le jour ou la ligne 5 fermera aussi.
+reste celle des deux lignes le jour où la ligne 5 fermera aussi.
 
 *Correction du 2026-10-01 (`nadia-prof`, s45), ligne 5.* L'exemple *"La guitare est-elle un
-instrument à cordes ou à vent ?"* nomme deux des trois propositions et laisse ecarter la troisieme
-a la lecture : c'est la famille de `MUS-CP-R1`, et cette forme n'est pas admise. Exemple de
+instrument à cordes ou à vent ?"* nomme deux des trois propositions et laisse écarter la troisième
+à la lecture : c'est la famille de `MUS-CP-R1`, et cette forme n'est pas admise. Exemple de
 remplacement : *"De quelle famille d'instruments est la guitare ?"*, les trois familles en
 propositions. Motif : `squad/conformite/ARBITRAGE-PREALABLE-s45-cinq-lots.md`, section 3. L'exemple
-d'origine reste dans le tableau, il n'est pas efface.
+d'origine reste dans le tableau, il n'est pas effacé.
 
 ### Bilan chiffré - éducation musicale CP
 
@@ -122,7 +122,7 @@ d'origine reste dans le tableau, il n'est pas efface.
 |---|---|
 | Lignes du référentiel | **11** |
 | dont `non couvert` | **2** (lignes 5 et 11) |
-| dont `non couvrable en l'etat` | **9** (lignes 1, 2, 3, 4, 6, 7, 8, 9, 10) |
+| dont `non couvrable en l'état` | **9** (lignes 1, 2, 3, 4, 6, 7, 8, 9, 10) |
 | dont `non couvrable` de nature **réversible** (une décision sur le son les rouvrirait) | **2** (lignes 4 et 6) |
 | dont `non couvrable` de nature **irréversible** | **7** |
 | **Entrent au dénominateur atteignable** | **2** |
