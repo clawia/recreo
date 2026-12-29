@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-classer-charge
+type: categories
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-02"]
+plateaux:
+  - indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Mammifères"
+        elements: ["la baleine", "le hérisson"]
+      - nom: "Oiseaux"
+        elements: ["le manchot", "l'hirondelle"]
+      - nom: "Poissons"
+        elements: ["le saumon", "la truite"]
+      - nom: "Insectes"
+        elements: ["la coccinelle", "le moustique"]
+  - indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Les os"
+        elements: ["le fémur", "le crâne", "les côtes"]
+      - nom: "Les muscles"
+        elements: ["le biceps", "le mollet", "le triceps"]
+      - nom: "Les organes"
+        elements: ["le poumon", "l'estomac"]
+  - support: ["Une barque avance sur une rivière calme au lever du jour."]
+    illustration: "oeuvre-fictive-1"
+    illustrationTexteAlternatif: "Une peinture."
+    indice: "Relis le nom de chaque catégorie."
+    explication: "Chaque élément a sa catégorie."
+    categories:
+      - nom: "Couleurs"
+        elements: ["le bleu", "le rouge"]
+      - nom: "Formes"
+        elements: ["la courbe", "le carré"]
+      - nom: "Plans"
+        elements: ["au premier plan", "au fond"]
+      - nom: "Sans rapport"
+        elements: ["une odeur", "un son"]

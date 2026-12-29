@@ -235,6 +235,72 @@ summary { list-style: none; cursor: pointer; }
     line-height: normal; /* la zone des glyphes d'Andika dépasse 1,35 (P0301) */
 }
 
+/* ---- Associer : empilé en portrait ---- */
+.plateau { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case-vide { text-align: center; }
+.plateau-support { display: flex; flex-direction: column; gap: 8px; }
+/* B5 : l'œuvre sur 240 px de haut. */
+.oeuvre-du-plateau { display: block; width: 100%; height: 240px; object-fit: contain; }
+
+.cibles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.plateau--classer.plateau--cibles-3 .cibles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cible { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 2px; border-radius: 18px; background: var(--carte); box-shadow: 0 6px 0 var(--ombre); cursor: pointer; }
+.cible-titre { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 2px; border: 3px solid var(--bleu-fonce); border-radius: 12px; background: var(--carte); font-weight: 700; line-height: 1.1; cursor: pointer; }
+.cible-titre > span { min-width: 0; }
+.cible-titre .categorie-nom { font-size: 24px; }
+.cible-titre .cible-nom { font-size: 28px; }
+.cible-titre .cible-nom.longue { font-size: 20px; }
+/* M2g : la croix d'une cible refusée à l'élément choisi. */
+.cible-titre > .icone { position: absolute; top: 0; right: 0; background: var(--carte); border-radius: 50%; visibility: hidden; }
+.cible--refusee .cible-titre { border: 3px dashed var(--gris); }
+.cible--refusee .cible-titre > .icone { visibility: visible; }
+.depot { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 58px; border: 3px dashed var(--gris); border-radius: 14px; }
+.depot:has(.element) { border: 0; }
+/* Un appui sur un bouton inactif atteint sa cible (B8). */
+.cible button:disabled { pointer-events: none; cursor: default; }
+.en-trop { margin: auto; font-weight: 700; }
+
+.reserve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.plateau--phrases .reserve { grid-template-columns: minmax(0, 1fr); }
+.place { display: flex; min-width: 0; min-height: 58px; }
+.element { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 58px; padding: 0 4px; border: 3px solid var(--rouge-fonce); border-radius: 14px; background: var(--vitre); font-size: 28px; line-height: 1.1; cursor: pointer; }
+.element.longue { font-size: 20px; }
+.element img { max-width: 100%; height: 96px; margin-top: 4px; }
+.element img[src*="/oeuvres/"] { min-width: 148px; height: 148px; object-fit: contain; }
+.element:disabled { color: var(--encre); cursor: default; }
+.element--A_REPLACER { border: 3px dashed var(--gris); background: var(--faux-fond); }
+.element--JUSTE { border: 5px solid var(--vert-fonce); background: var(--juste-fond); }
+.element--REPONSE { border: 5px double var(--bleu-fonce); background: var(--revele-fond); }
+.element--choisi { border: 5px solid var(--encre); box-shadow: 0 4px 0 var(--ombre); }
+.marques { display: grid; justify-items: center; }
+.element .marque { line-height: 1; }
+.marques > * { grid-area: 1 / 1; visibility: hidden; }
+.element--choisi .marque--choisi, .element:disabled .marque--etat,
+.place .element:not(.element--choisi) .marque--etat { visibility: visible; }
+
+.envoi { display: flex; flex-direction: column; text-align: center; }
+.restants { line-height: 1.1; }
+.envoi .bouton:disabled { border-style: dashed; background: var(--essaye-fond); cursor: default; }
+.vignette { vertical-align: middle; height: 96px; max-width: 160px; object-fit: contain; }
+
+/* B4 et B5 : en paysage, seules les positions changent. */
+@media (orientation: landscape) and (min-width: 700px) {
+    .plateau { display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr; gap: 8px 16px; align-items: start;
+        grid-template-areas: "consigne consigne envoi" "plateau plateau plateau" "reserve reserve reserve"; }
+    .plateau--support { grid-template-areas: "consigne consigne envoi" "support plateau plateau" "support reserve reserve"; }
+    .plateau-consigne { grid-area: consigne; align-self: center; }
+    .plateau-support { grid-area: support; }
+    .cibles { grid-area: plateau; }
+    .reserve { grid-area: reserve; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .envoi { grid-area: envoi; }
+    .plateau--nombreux .reserve { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .plateau--phrases .reserve, .plateau--support .reserve { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plateau--relier .cibles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .plateau--relier.plateau--cibles-5 .cibles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .plateau--classer.plateau--cibles-4 .cibles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .plateau--support.plateau--relier .cibles, .plateau--support.plateau--classer .cibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---- Désignation : contour identique pour toutes les zones ---- */
 .dessin { position: relative; width: 100%; max-width: 352px; margin: 0 auto; background: var(--carte); }
 .dessin > img { display: block; width: 100%; }
@@ -267,7 +333,7 @@ summary { list-style: none; cursor: pointer; }
 
 @media (min-width: 700px) {
     .entete { grid-template-areas: "quitter avancement coeurs"; }
-    .jeu:not(.jeu--saisie) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .jeu:not(.jeu--saisie):not(.jeu--plateau) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .illustration { max-height: 240px; }
     .jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

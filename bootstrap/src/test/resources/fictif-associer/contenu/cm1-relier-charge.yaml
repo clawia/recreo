@@ -1,0 +1,46 @@
+schema: 1
+id: cm1-relier-charge
+type: paires
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-02"]
+plateaux:
+  - indice: "Lis chaque nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: "1/2"
+        cible: "un demi"
+      - element: "1/3"
+        cible: "un tiers"
+      - element: "1/4"
+        cible: "un quart"
+      - element: "2/3"
+        cible: "deux tiers"
+      - element: "3/4"
+        cible: "trois quarts"
+      - element: "4/5"
+        cible: "quatre cinquièmes"
+    cibleEnTrop: "cinq sixièmes"
+  - indice: "Lis chaque nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: "1"
+        cible: "un"
+      - element: "2"
+        cible: "deux"
+      - element: "3"
+        cible: "trois"
+      - element: "4"
+        cible: "quatre"
+    cibleEnTrop: "cinq"
+  - indice: "Lis chaque nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: {image: "dessin-a", texteAlternatif: "Des jetons."}
+        cible: "47"
+      - element: {image: "dessin-b", texteAlternatif: "Des billes."}
+        cible: "46"
+      - element: {image: "dessin-c", texteAlternatif: "Des cubes."}
+        cible: "64"
+      - element: {image: "dessin-d", texteAlternatif: "Des croix."}
+        cible: "54"
+    cibleEnTrop: "74"

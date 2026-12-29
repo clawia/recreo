@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
-<header th:fragment="entete(quitter, numero, total, coeurs)" class="entete">
+<header th:fragment="entete(quitter, unite, numero, total, coeurs)" class="entete">
   <a class="quitter" th:href="${quitter}"><svg th:replace="~{commun/icones :: retour}"></svg>Quitter</a>
-  <p class="avancement" th:text="|Question ${numero} sur ${total}|"></p>
+  <p class="avancement" th:text="|${unite} ${numero} sur ${total}|"></p>
   <p class="coeurs" role="img" th:aria-label="|${coeurs} ${coeurs > 1 ? 'cœurs' : 'cœur'} sur 3|">
     <th:block th:each="rang : ${#numbers.sequence(1, 3)}">
       <svg th:replace="~{commun/icones :: coeur(${rang <= coeurs})}"></svg>

@@ -1,0 +1,20 @@
+schema: 1
+jeux:
+  - id: cm1-classer-charge
+    titre: "Classement chargé"
+    consigne: "Range chaque élément."
+    mecanique: associer
+    paquet: cm1-classer-charge
+    nombreDeManches: 3
+  - id: cm1-relier-charge
+    titre: "Paires chargées"
+    consigne: "Range chaque élément."
+    mecanique: associer
+    paquet: cm1-relier-charge
+    nombreDeManches: 3
+  - id: cp-classer-phrases
+    titre: "Phrases à classer"
+    consigne: "Range chaque élément."
+    mecanique: associer
+    paquet: cp-classer-phrases
+    nombreDeManches: 3

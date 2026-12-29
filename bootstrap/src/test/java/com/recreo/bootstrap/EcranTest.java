@@ -121,6 +121,16 @@ class EcranTest {
                         "<div class='jeu'><p class='consigne' style='font-size:22px'><span>a</span></p></div>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='proposition-texte' style='font-size:24px'>loup</span>"),
+                Arguments.of("texte de 24 px, 28 attendus",
+                        "<span class='element-texte' style='font-size:24px'>loup</span>"),
+                Arguments.of("texte de 24 px, 28 attendus",
+                        "<span class='cible-nom' style='font-size:24px'>loup</span>"),
+                Arguments.of("texte de 22 px, 24 attendus",
+                        "<span class='categorie-nom' style='font-size:22px'>loup</span>"),
+                Arguments.of("texte de 19",
+                        "<span class='element-texte' style='font-size:19px'>plus de vingt lettres ici</span>"),
+                Arguments.of("oeuvre de 100 px de large",
+                        "<span data-element='0'><img src='/oeuvres/a.jpg' style='width:100px;height:60px'></span>"),
                 // Entre le bas limite du paysage (551) et la hauteur de sa fenêtre (640).
                 Arguments.of("verdict a ", "<div data-verdict style='margin-top:560px'>bas</div>"));
     }
