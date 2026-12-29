@@ -24,24 +24,26 @@ lignesDeReferentiel: ["QLM-CP-16"]
 #   Mongolie, yourte : https://en.wikipedia.org/wiki/Yurt
 #   Mongolie, internat des enfants de la campagne : https://en.wikipedia.org/wiki/Education_in_Mongolia
 #   Mongolie, lait et laitages : https://en.wikipedia.org/wiki/Mongolian_cuisine
+#   Mongolie, Kharkhorin : https://en.wikipedia.org/wiki/Kharkhorin
+#   Portugal, Monsanto : https://en.wikipedia.org/wiki/Monsanto_(Idanha-a-Nova)
 # Les enfants des portraits sont inventes : ce qui n est pas liste ci-dessus est un trait de cet enfant, pas un fait sur le pays.
 # Aucune fiche de nadia-prof ne couvre la source (P0103).
 plateaux:
   - support:
-      - "Léa vit à Lyon, en France, dans un immeuble. Elle porte un cartable sur le dos. Elle prend le métro. À midi, elle mange à la cantine de l'école."
-      - "Haruto vit à Osaka, au Japon, dans une maison. Il porte un cartable sur le dos. Il va à l'école à pied. Il y met des chaussons et il y mange à midi."
+      - "Léa vit à Lyon, en France, dans un immeuble. Elle porte un cartable sur le dos. Elle va à l'école en métro. En classe, elle garde ses chaussures. À midi, elle mange à la cantine de l'école."
+      - "Haruto vit à Osaka, au Japon, dans une maison. Il porte un cartable sur le dos. Il va à l'école à pied. En classe, il met des chaussons. À midi, il mange à l'école."
     indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
     explication: "Léa et Haruto mangent à l'école. Seul Haruto y met des chaussons."
     categories:
       - nom: "Les deux"
         elements: ["mange à midi à l'école", "porte un cartable"]
       - nom: "Seulement Léa"
-        elements: ["prend le métro", "vit dans un immeuble"]
+        elements: ["va à l'école en métro", "vit dans un immeuble"]
       - nom: "Seulement Haruto"
         elements: ["met des chaussons à l'école", "va à l'école à pied"]
   - support:
-      - "Sanne vit à Amsterdam, aux Pays-Bas. Sa maison est un bateau sur un canal. Elle va à l'école à vélo. Elle aime lire."
-      - "Dara vit à Kampong Phluk, au Cambodge, au bord d'une rivière. Sa maison est haute, sur des pilotis. Il mange du riz. Il aime lire."
+      - "Sanne vit à Amsterdam, aux Pays-Bas. Sa maison est un bateau sur un canal. Elle va à l'école à vélo. À midi, elle mange du pain. Elle aime lire."
+      - "Dara vit à Kampong Phluk, au Cambodge, au bord d'une rivière. Sa maison est haute, sur des pilotis. Il va à l'école en barque. À midi, il mange du riz. Il aime lire."
     indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
     explication: "Le canal et la rivière, c'est de l'eau. Le bateau flotte, les pilotis portent la maison."
     categories:
@@ -50,10 +52,10 @@ plateaux:
       - nom: "Seulement Sanne"
         elements: ["vit sur un bateau", "va à l'école à vélo"]
       - nom: "Seulement Dara"
-        elements: ["vit sur des pilotis", "mange du riz"]
+        elements: ["vit sur des pilotis", "mange du riz à midi"]
   - support:
-      - "Temuulen vit à la campagne, en Mongolie. Sa famille a une yourte, une maison ronde. La semaine, il dort à l'internat de l'école. Il boit du lait."
-      - "Sofia vit dans un village, au Portugal. Sa maison est en pierre. Elle dort chez elle tous les soirs. Elle boit du lait."
+      - "Temuulen vit près de Kharkhorin, en Mongolie. Sa famille a une yourte, une maison ronde. La semaine, il dort à l'internat de l'école. Il boit du lait."
+      - "Sofia vit à Monsanto, un village du Portugal. Sa maison est en pierre. La semaine, elle dort à la maison. Elle boit du lait."
     indice: "Relis les deux portraits. Cherche le fait dans le premier, puis dans le second."
     explication: "Les deux boivent du lait. Seul Temuulen dort à l'internat la semaine."
     categories:
@@ -62,4 +64,4 @@ plateaux:
       - nom: "Seulement Temuulen"
         elements: ["a une maison ronde", "dort à l'internat"]
       - nom: "Seulement Sofia"
-        elements: ["a une maison en pierre", "dort chez elle chaque soir"]
+        elements: ["a une maison en pierre", "dort à la maison la semaine"]
