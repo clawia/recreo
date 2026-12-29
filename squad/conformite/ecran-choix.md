@@ -1,13 +1,14 @@
 # Audit d'écran : choix
 
 - **Juge** : `nadia-prof`, 2026-12-29, sprint s01
-- **Objet** : `bootstrap/target/recreo.jar`, construit le 2026-12-29 à 16 h 08, `round-three` à `c36673c9`
+- **Objet** : `bootstrap/target/recreo.jar`, construit le 2026-12-29 à 17 h 46, `round-three` à `9b73c921`. Ce qui
+  n'est pas rejoué l'a été sur le jar du même jour à 16 h 08 (`c36673c9`)
 - **Critères** : `criteres-prealables.md` (R11, R12, sections 1 à 5), `design-s01.md`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py`
 
 | Couple | Jeux joués (paquet) | Verdict | Réserves |
 |---|---|---|---|
-| élément court | `cp-comparer-nombres`, `cp-additions-jusqu-a-10`, `cp-le-bon-son`, `cm1-problemes-etapes`, `cp-nature-mot`, `cm1-conjugaison-present`, `cm1-mots-de-liaison`, `cm1-eps-roles`, `cm1-fractions`, `cp-nombres-jusqu-a-100`, `cm1-grands-nombres` | **VALIDE SOUS RESERVE** | `P0413`, `P0414` |
+| élément court | `cp-comparer-nombres`, `cp-additions-jusqu-a-10`, `cp-le-bon-son`, `cm1-problemes-etapes`, `cp-nature-mot`, `cm1-conjugaison-present`, `cm1-mots-de-liaison`, `cm1-eps-roles`, `cm1-fractions`, `cp-nombres-jusqu-a-100`, `cm1-grands-nombres`, `cm1-division-posee`, `cm1-multiplication-posee`, `cm1-multiplications-divisions-10-100` | **VALIDE SOUS RESERVE** | `P0413`, `P0414` |
 | phrase | `cm1-sciences-mouvement`, `cp-eps-corps-effort`, `cm1-sciences-nutrition` | **VALIDE SOUS RESERVE** | `P0414` |
 | élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE SOUS RESERVE** | `P0414`, `P0415` |
 | phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE SOUS RESERVE** | `P0414` |
@@ -15,38 +16,50 @@
 | élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif` | **VALIDE SOUS RESERVE** | `P0414` |
 | phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE SOUS RESERVE** | `P0414` |
 | œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0414` |
-| élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **REFUSE** | voir ci-dessous |
+| élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE SOUS RESERVE** | `P0413`, `P0414` |
 
-## Motif du refus : lecture par l'adulte
+## Lecture par l'adulte
 
-Un seul motif, `P0405`, au titre de C2 : le mot que l'enfant doit écouter est écrit sur son écran. Avec "Le mot est
-moto." et les propositions t, r, m, il recopie la première lettre. À corriger : les quatre points de la section
-Correction de `P0405`. Je rejouerai ensuite ce couple seul, aux deux fenêtres.
+C2 est tenu (`P0405`) : à l'arrivée, après une erreur, à la confirmation et à la révélation, le texte à voix haute est
+replié et absent de ce que l'enfant voit, sur les 79 items aux deux fenêtres. L'adulte l'ouvre et le referme au doigt, à
+la souris et au clavier. Laissé ouvert, il se replie à l'écran suivant. La consigne à l'adulte reste visible.
 
-Le reste de cet écran convient. `cp-position-syllabe` après `P0401` : rouleaux côte à côte, 581 px à l'arrivée sur
-640, chaque mot sur une ligne.
+À 360 x 640, les propositions finissent à 571 px au plus, bloc replié (D6). Bloc ouvert, à 647 px au plus : accepté.
+
+## Égalités complétées (`P0420`)
+
+Les 50 énoncés sont joués, chacun trouvé, corrigé après une erreur et révélé, aux deux fenêtres. Les 50 calculs sont
+justes. Le remplacement est accepté pour 39 : "24 = 20 + 4", "213 × 18 = 3 834", "8 100 × 100 = 810 000".
+
+Pour les 11 de `cm1-division-posee`, "224 ÷ 6 = 37 reste 2" est une réserve (`P0430`) : le quotient et le reste sont
+justes, le signe "=" ne l'est pas. Ce n'est pas un refus, car l'énoncé "224 ÷ 6 = ?" et sa réponse sont un texte déjà
+validé (R1) que l'écran ne fait que réunir.
 
 ## Paquets jugés à part
 
 | Paquet | Verdict | Motif |
 |---|---|---|
-| `cm1-sciences-nutrition` | **REFUSE** jusqu'à la correction | "le coeur" sur six items. C6 l'emporte sur R1 : `P0410`, texte accepté d'avance |
-| `cp-nombres-jusqu-a-100` | **VALIDE SOUS RESERVE** | La consigne demande d'écrire : `P0411`, consigne acceptée d'avance |
-| `cm1-grands-nombres` | **VALIDE SOUS RESERVE** | Idem, en plus de ses réserves ouvertes |
+| `cm1-sciences-nutrition` | **VALIDE** | "le cœur" aux six places, relu (`P0410`). Les 11 items sont joués aux deux fenêtres |
+| `cp-nombres-jusqu-a-100` | **VALIDE** | Consigne corrigée (`P0411`) |
+| `cm1-grands-nombres` | **VALIDE SOUS RESERVE** | Consigne corrigée (`P0411`), lue et non rejouée. Restent ses réserves de `reserves.md` |
+| `cm1-division-posee` | **VALIDE SOUS RESERVE** | `P0430`, et `POS-R3` déjà ouverte |
 
 ## Lecture de "élément court" par le script
 
-Le seuil de 12 caractères est accepté, c'est celui de M1a. Mais un même couple a trois dispositions, que le script ne
-montre pas (`P0412`). J'ai joué les trois : côte à côte (les quatre premiers paquets de la ligne "élément court"), en
-colonne (les trois suivants), en carte (les quatre derniers). Pour les images, `cp-figures-planes` est en colonne et
-les deux autres en carte.
+Le seuil de 12 caractères est accepté, c'est celui de M1a. Un même couple a trois dispositions, que le script montre
+depuis `P0412`. J'ai joué les trois : côte à côte (les quatre premiers paquets de la ligne "élément court"), en colonne
+(les trois suivants et les trois derniers), en carte (les quatre autres). Pour les images, `cp-figures-planes` est en
+colonne et les deux autres en carte.
 
 ## Joué
 
 Chromium sans fenêtre, piloté par script : chaque réponse est un clic sur l'écran servi. 360 x 640 et 744 x 551.
 
-- **26 paquets, 52 parties complètes**, 1 172 écrans capturés. J'en ai relu une partie, au moins un paquet par couple.
-  Le contrôle d'écran de R13, lancé sur tous, ne trouve aucun défaut.
+- **Rejeu** : les cinq jeux lus par l'adulte (84 parties), `cm1-sciences-nutrition` (12) et les quatre paquets aux
+  égalités complétées (79). Chaque item visé est trouvé, corrigé après une erreur et révélé, aux deux fenêtres. Avec
+  deux propositions, `cp-son-dans-mot` n'a pas de second essai (E3).
+- **Premier passage : 26 paquets, 52 parties complètes**, 1 172 écrans capturés. J'en ai relu une partie, au moins
+  un paquet par couple. Le contrôle d'écran de R13, lancé sur tous, ne trouve aucun défaut.
 - Dans chaque couple, au moins une partie avec bonne réponse, erreur puis bonne réponse, indice, révélations et fin.
   Pour `cp-lettre-du-son`, `cp-digraphe-du-son` et `cp-voyelle-du-son` : une erreur et une révélation.
 - L'item le plus long de chacun des neuf couples, jusqu'à la révélation et la fin, aux deux fenêtres.
@@ -63,7 +76,8 @@ Chromium sans fenêtre, piloté par script : chaque réponse est un clic sur l'�
 
 ## Non joué
 
-- Les 87 autres paquets à choix. Leur écran est couvert par leur couple (R14, R15), leur texte par R1.
-- Les items des paquets joués qui n'ont pas été tirés.
+- Les 84 autres paquets à choix. Leur écran est couvert par leur couple (R14, R15), leur texte par R1.
+- Au premier passage, les items non tirés. Au rejeu, 18 items de `cp-nombres-jusqu-a-100` sans égalité ne sont pas
+  suivis un par un.
 - Vrai téléphone ou tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
-- Le bloc "Adulte" replié : mesuré en modifiant la page, pas sur un écran livré.
+- Au rejeu : `cm1-grands-nombres`, et les couples que les corrections ne touchent pas.

@@ -35,4 +35,4 @@ la révélation (`cm1-division-posee` 11, `cm1-multiplication-posee` 11, `cm1-mu
 `cp-nombres-jusqu-a-100` 3), ainsi que les 11 de `cp-complements-10-saisie`. Aucun énoncé ne perd son
 remplacement. Leur écran de fin à choix ne change pas.
 
-`cm1-division-posee` affiche maintenant "224 ÷ 6 = 37 reste 2" : à juger par `nadia-prof`.
+Rejoué et accepté par `nadia-prof`, sauf `cm1-division-posee`, qui affiche "224 ÷ 6 = 37 reste 2" : réserve `P0430`.

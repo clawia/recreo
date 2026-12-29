@@ -142,7 +142,9 @@ l'explication. Placer le focus ne fait pas défiler la page, qui est remise en h
 - **P4** M10b : un trait peut dépasser de son cadre de 2 px au plus à 360 px. Sur le plan, la chaise du bureau et
   l'armoire sont à 6,7 px l'une de l'autre et D4 en demande 8. D4 l'emporte. Les cadres à corriger
   sont dans `P0201`, complété de quatre écarts.
-- **P5** En désignation, "Continuer" est à droite du libellé sous le dessin, et passe dessous si la place manque.
+- **P5** En désignation, "Continuer" est à droite du libellé sous le dessin. Si la place manque, le libellé passe sur
+  deux lignes et "Continuer" reste à droite. Après la réponse, la consigne n'est plus affichée, l'énoncé reste
+  (`P0421`).
 
 ## 4. Accepté sans changement
 

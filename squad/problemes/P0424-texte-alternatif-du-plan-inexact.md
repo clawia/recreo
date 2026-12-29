@@ -21,5 +21,5 @@ Texte repris de `69d13a14`. Je ne l'avais pas relevé en écrivant les textes de
 Les 6 items portent le texte accepté : "Plan de la classe vu de dessus, avec six éléments."
 
 La comparaison de R1 signalait les 6 écarts. Elle n'admet que le tableau "Textes de la désignation" de
-`criteres-prealables.md` : la ligne "plan, texte alternatif du plan (6 items)" y est ajoutée par `marc-dev`, à
-confirmer par `nadia-prof`. `comparer-contenu.py` lit cette ligne et ne trouve plus d'écart.
+`criteres-prealables.md` : la ligne "plan, texte alternatif du plan (6 items)" y est ajoutée par `marc-dev` et
+confirmée par `nadia-prof`. `comparer-contenu.py` lit cette ligne et ne trouve plus d'écart.

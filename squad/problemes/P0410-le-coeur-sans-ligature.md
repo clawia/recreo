@@ -27,5 +27,5 @@ six lignes au tableau "Textes corrigés avant de servir (R6)" de `criteres-preal
 `comparer-contenu.py` y lit les écarts admis, donc le tableau et le YAML changent ensemble.
 
 Fait par `marc-dev` : les six places portent "le cœur" et le tableau R6 les admet, en trois lignes (items groupés
-par texte). `comparer-contenu.py` : 0 écart. Restent la relecture par `relecteur-pedagogique` (R2) et le verdict de
-`nadia-prof` sur le paquet.
+par texte). `comparer-contenu.py` : 0 écart. Relecture de `relecteur-pedagogique` (R2) : favorable. Verdict de
+`nadia-prof` sur le paquet : VALIDE (`ecran-choix.md`).

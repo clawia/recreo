@@ -55,4 +55,4 @@ Mesuré sur le jar, Chromium sans fenêtre à 360 x 640, tous les items des cinq
 
 Bloc replié et consigne visible à chaque arrivée, erreur, confirmation et révélation jouées.
 
-Reste : `nadia-prof` rejoue le couple "élément court + lecture par l'adulte".
+Rejoué et accepté par `nadia-prof` : `ecran-choix.md`.
