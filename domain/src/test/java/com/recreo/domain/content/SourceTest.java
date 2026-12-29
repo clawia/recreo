@@ -20,7 +20,7 @@ class SourceTest {
 
     @Test
     void toutesLesAdditionsBorneesSontDonnees() {
-        var toutes = ADDITIONS.toutes(new Random(1));
+        var toutes = ADDITIONS.questions(new Random(1));
         assertEquals(65, toutes.size());
         assertEquals(65, toutes.stream().map(Question::enonce).distinct().count());
         for (var question : toutes) {
@@ -35,7 +35,7 @@ class SourceTest {
     void lesAdditionsAvecZeroSontRares() {
         var hasard = new Random(1);
         long avecZero = IntStream.range(0, 20_000)
-                .mapToObj(i -> ADDITIONS.tirer(1, hasard).getFirst().enonce())
+                .mapToObj(i -> ((Question) ADDITIONS.tirer(1, hasard).getFirst()).enonce())
                 .filter(enonce -> enonce.startsWith("0 ") || enonce.endsWith(" 0"))
                 .count();
         assertEquals(0.129, avecZero / 20_000.0, 0.01);

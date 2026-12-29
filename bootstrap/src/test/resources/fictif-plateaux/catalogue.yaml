@@ -1,0 +1,14 @@
+schema: 1
+jeux:
+  - id: classer
+    titre: "Classement fictif"
+    consigne: "Range chaque mot."
+    mecanique: associer
+    paquet: cp-classer-fictif
+    nombreDeManches: 3
+  - id: relier
+    titre: "Paires fictives"
+    consigne: "Relie chaque nombre à son écriture."
+    mecanique: associer
+    paquet: cm1-relier-fictif
+    nombreDeManches: 3

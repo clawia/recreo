@@ -35,7 +35,7 @@ class ControleEcrans {
     }
 
     static List<Question> questions(Jeu jeu) {
-        return jeu.paquet().source().toutes(new Random(1));
+        return jeu.paquet().source().questions(new Random(1));
     }
 
     static List<Etat> etats(Question question) {

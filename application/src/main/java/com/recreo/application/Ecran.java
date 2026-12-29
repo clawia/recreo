@@ -27,11 +27,11 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
 
     /** M9j, lu sur tout le paquet. */
     public boolean clavierNumerique() {
-        return QuestionASaisir.clavierNumerique(jeu.paquet().source().toutes(new Random(0)));
+        return QuestionASaisir.clavierNumerique(jeu.paquet().source().questions(new Random(0)));
     }
 
     /** Lue sur tout le paquet. L'ordre du tirage n'y change rien, d'où la graine fixe. */
     public Disposition disposition() {
-        return Disposition.de(jeu.paquet().source().toutes(new Random(0)));
+        return Disposition.de(jeu.paquet().source().questions(new Random(0)));
     }
 }

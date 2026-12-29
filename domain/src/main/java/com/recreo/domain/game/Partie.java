@@ -52,7 +52,8 @@ public final class Partie {
 
     public static Partie nouvelle(Jeu jeu, RandomGenerator hasard) {
         int nombre = Math.min(jeu.nombreDeManches(), QUESTIONS_AU_PLUS);
-        var questions = List.copyOf(jeu.paquet().source().tirer(nombre, hasard));
+        // Une partie ne joue que des questions : le memory a la sienne (ADR-0008).
+        var questions = jeu.paquet().source().tirer(nombre, hasard).stream().map(Question.class::cast).toList();
         return new Partie(jeu, questions, 0, QuestionEnCours.nouvelle(questions.getFirst()), COEURS_AU_PLUS, 0,
                 List.of(), false);
     }

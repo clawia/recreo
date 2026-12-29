@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 
 /** Une correspondance YAML lue sans tolérance : clé inconnue, valeur absente ou mauvais type arrêtent tout. */
 final class Champs {
@@ -71,6 +72,31 @@ final class Champs {
             lignes.add(enTextes(ligne, ou + "." + cle));
         }
         return lignes;
+    }
+
+    /** Une liste non vide dont chaque élément est un texte ou une correspondance. */
+    <T> List<T> textesOuChamps(String cle, Function<String, T> texte, Function<Champs, T> correspondance) {
+        List<?> liste = lire(cle, List.class);
+        if (liste.isEmpty()) {
+            throw new IllegalArgumentException(ou + "." + cle + " : une liste non vide est attendue");
+        }
+        var lus = new ArrayList<T>();
+        for (Object element : liste) {
+            lus.add(texteOuChamps(element, ou + "." + cle + "[" + lus.size() + "]", texte, correspondance));
+        }
+        return lus;
+    }
+
+    /** Un texte ou une correspondance. */
+    <T> T texteOuChamps(String cle, Function<String, T> texte, Function<Champs, T> correspondance) {
+        return texteOuChamps(lire(cle, Object.class), ou + "." + cle, texte, correspondance);
+    }
+
+    private static <T> T texteOuChamps(Object brut, String ou, Function<String, T> texte,
+            Function<Champs, T> correspondance) {
+        return brut instanceof Map<?, ?>
+                ? correspondance.apply(new Champs(brut, ou))
+                : texte.apply(enTexte(brut, ou));
     }
 
     /** Une liste de correspondances, vide acceptée. */

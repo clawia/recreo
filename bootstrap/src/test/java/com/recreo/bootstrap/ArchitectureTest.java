@@ -5,8 +5,8 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.recreo.domain.mechanic.Manche;
 import com.recreo.domain.mechanic.Mecanique;
-import com.recreo.domain.mechanic.Question;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
@@ -23,13 +23,13 @@ import org.junit.jupiter.params.provider.EnumSource;
 /** Règles d'ADR-0001, appliquées à {@code com.recreo} et prouvées sur les classes fautives de {@code fautif}. */
 class ArchitectureTest {
 
-    /** Une mécanique porte sa famille (DEC-0002) : une question sans mécanique n'en a pas. */
+    /** Une mécanique porte sa famille (DEC-0002) : une manche sans mécanique n'en a pas. */
     static final ArchCondition<JavaClass> ETRE_JOUEE_PAR_UNE_MECANIQUE =
             new ArchCondition<>("être jouée par une mécanique") {
                 @Override
                 public void check(JavaClass classe, ConditionEvents evenements) {
                     boolean jouee = Arrays.stream(Mecanique.values())
-                            .anyMatch(mecanique -> classe.isEquivalentTo(mecanique.question()));
+                            .anyMatch(mecanique -> classe.isEquivalentTo(mecanique.manche()));
                     evenements.add(new SimpleConditionEvent(classe, jouee,
                             classe.getName() + (jouee ? " est" : " n'est pas") + " dans Mecanique"));
                 }
@@ -64,8 +64,8 @@ class ArchitectureTest {
                 .that().resideInAPackage(r + ".domain.mechanic..")
                 .should().dependOnClassesThat().resideInAPackage(r + ".domain.content..")),
 
-        TOUTE_QUESTION_A_UNE_FAMILLE("QuestionSansFamille", r -> classes()
-                .that().resideInAPackage(r + "..").and().implement(Question.class)
+        TOUTE_MANCHE_A_UNE_FAMILLE("QuestionSansFamille", r -> classes()
+                .that().resideInAPackage(r + "..").and().implement(Manche.class)
                 .should(ETRE_JOUEE_PAR_UNE_MECANIQUE));
 
         final String classeFautive;

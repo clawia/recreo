@@ -8,7 +8,9 @@ import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.mechanic.Illustration;
+import com.recreo.domain.mechanic.Manche;
 import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionASaisir;
@@ -33,7 +35,8 @@ class JeuxJouablesTest {
     static final List<Jeu> FICTIFS = new CatalogueYaml("/fictif").jeux();
 
     static Stream<Jeu> jeux() {
-        return Stream.concat(FICTIFS.stream(), new CatalogueYaml("").jeux().stream());
+        return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(), new CatalogueYaml("").jeux())
+                .flatMap(List::stream);
     }
 
     @Test
@@ -45,7 +48,7 @@ class JeuxJouablesTest {
     @ParameterizedTest
     @MethodSource("jeux")
     void chaqueQuestionSeJoueJusquALaReponseEtJusquALaRevelation(Jeu jeu) {
-        var toutes = jeu.paquet().source().toutes(new Random(1));
+        var toutes = jeu.paquet().source().questions(new Random(1));
         assertFalse(toutes.isEmpty(), jeu.id());
         for (var question : toutes) {
             String ou = jeu.paquet().id() + " " + question.id();
@@ -58,7 +61,12 @@ class JeuxJouablesTest {
                 enCours = enCours.repondre(reponse);
                 assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
-            assertEquals(Etat.REVELEE, enCours.etat(), ou);
+            // Sous 4 cibles, un plateau ne se révèle pas : il reste à le finir (P0503).
+            boolean sansRevelation = question instanceof QuestionAAssocier plateau && plateau.cibles().size() < 4;
+            assertEquals(sansRevelation ? Etat.A_REPONDRE : Etat.REVELEE, enCours.etat(), ou);
+            if (sansRevelation) {
+                assertEquals(Etat.TROUVEE, enCours.repondre(question.bonneReponse()).etat(), ou);
+            }
         }
     }
 
@@ -66,7 +74,7 @@ class JeuxJouablesTest {
     @ParameterizedTest
     @MethodSource("jeux")
     void chaqueFormeAccepteeEstJusteEtElleSeule(Jeu jeu) {
-        for (var question : jeu.paquet().source().toutes(new Random(1))) {
+        for (var question : jeu.paquet().source().questions(new Random(1))) {
             if (question instanceof QuestionASaisir saisie) {
                 String ou = jeu.paquet().id() + " " + question.id();
                 var formes = new ArrayList<>(saisie.formesAcceptees());
@@ -85,7 +93,7 @@ class JeuxJouablesTest {
     @ParameterizedTest
     @MethodSource("jeux")
     void chaqueImageNommeeExiste(Jeu jeu) {
-        for (var question : jeu.paquet().source().toutes(new Random(1))) {
+        for (var question : jeu.paquet().source().questions(new Random(1))) {
             if (question instanceof QuestionAChoix choix) {
                 var images = new ArrayList<String>();
                 choix.illustration().ifPresent(illustration -> images.add(illustration.id()));
@@ -116,14 +124,14 @@ class JeuxJouablesTest {
         var tirage = source.tirer(jeu.nombreDeManches(), new Random(1));
         int attendu = Math.min(jeu.nombreDeManches(), source.toutes(new Random(1)).size());
         assertEquals(attendu, tirage.size(), jeu.id());
-        assertEquals(attendu, tirage.stream().map(Question::id).distinct().count(), jeu.id());
+        assertEquals(attendu, tirage.stream().map(Manche::id).distinct().count(), jeu.id());
     }
 
     /** Les images des jeux fictifs n'existent pas : seuls les jeux servis sont lus. */
     @Test
     void chaqueImageDUnJeuServiEstLivree() {
         var absentes = new CatalogueYaml("").jeux().stream()
-                .flatMap(jeu -> jeu.paquet().source().toutes(new Random(1)).stream())
+                .flatMap(jeu -> jeu.paquet().source().questions(new Random(1)).stream())
                 .flatMap(JeuxJouablesTest::images)
                 .distinct()
                 .map(id -> id.startsWith("oeuvre-") ? "/static/oeuvres/" + id + ".jpg"
@@ -139,6 +147,8 @@ class JeuxJouablesTest {
                     choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
             case QuestionADesignation designation -> Stream.of(designation.dessin().id());
             case QuestionASaisir saisie -> Stream.empty();
+            case QuestionAAssocier plateau -> Stream.concat(plateau.illustration().stream(),
+                    plateau.elements().stream().flatMap(element -> element.image().stream())).map(Illustration::id);
             default -> throw new AssertionError("dire ici les images de " + question.getClass());
         };
     }
@@ -161,7 +171,7 @@ class JeuxJouablesTest {
 
     private static List<QuestionAChoix> questions(String paquet) {
         return FICTIFS.stream().map(Jeu::paquet).filter(p -> p.id().equals(paquet)).findFirst().orElseThrow()
-                .source().toutes(new Random(1)).stream().map(QuestionAChoix.class::cast).toList();
+                .source().questions(new Random(1)).stream().map(QuestionAChoix.class::cast).toList();
     }
 
     /** Juste assez de réponses fausses pour atteindre la révélation. */
@@ -176,6 +186,12 @@ class JeuxJouablesTest {
                     .limit(designation.erreursAvantRevelation()).toList();
             // M9k : 20 lettres larges, le pire cas du contrôle d'écran.
             case QuestionASaisir saisie -> Stream.of("m", "w", "o").map(lettre -> lettre.repeat(20)).toList();
+            // Chaque cible juste décalée de 1, 2 puis 3 rangs : la réponse est fausse et jamais ignorée.
+            case QuestionAAssocier plateau -> IntStream
+                    .rangeClosed(1, Math.min(Question.ERREURS_AU_PLUS, plateau.cibles().size() - 1))
+                    .mapToObj(pas -> plateau.solution().stream()
+                            .map(rang -> String.valueOf((rang + pas) % plateau.cibles().size()))
+                            .collect(Collectors.joining(" ")));
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
     }
