@@ -241,6 +241,60 @@ En tant qu'élève, je veux revoir en memory ce que j'ai déjà appris.
 | Relecture des textes | `relecteur-pedagogique` | avant le Done pédagogique |
 | Audit d'écran par couple (R12) | `nadia-prof` | après S2-2 et S2-3 |
 
+### Paquets à associer et au memory
+
+Identifiants de paquets neufs (R9). La source donne la matière première, pas un verdict. « Classer » suit
+M2a, « relier » suit M2b. Un jeu à associer a de quoi remplir au moins 3 plateaux (E9), quitte à ajouter des
+éléments à ceux de la source.
+
+**S2-4, associer au CP** (8 entrées, 3 matières)
+
+| Paquet | Forme | Ce que l'enfant associe | Ligne | Source |
+|---|---|---|---|---|
+| `cp-nombres-collections-associer` | relier | collection dessinée et nombre | `MAT-CP-01` | `cp-nombres-jusqu-a-100` |
+| `cp-complements-10-associer` | relier | nombre et son complément à 10 | `MAT-CP-05` | `cp-complements-10` |
+| `cp-syllabes-associer` | classer | mots par nombre de syllabes | `FRA-CP-01` | `cp-syllabes` |
+| `cp-pluriel-associer` | classer | groupes au singulier ou au pluriel | `FRA-CP-10` | `cp-pluriel` |
+| `cp-nature-mot-associer` | classer | nom ou verbe, le mot restant dans sa phrase (R10) | `FRA-CP-11` | `cp-nature-mot` |
+| `cp-qlm-vivant-associer` | classer | être vivant, objet, matière inerte | `QLM-CP-01` | `cp-qlm-vivant-non-vivant` |
+| `cp-qlm-matiere-associer` | classer | objets par matière | `QLM-CP-06` | `cp-qlm-matiere` |
+| `cp-qlm-modes-de-vie-associer` | relier | mode de vie d'ici et son équivalent d'ailleurs | `QLM-CP-16` | `cp-qlm-modes-de-vie`, sans verdict |
+
+**S2-4, associer au CM1** (9 entrées, 5 matières)
+
+| Paquet | Forme | Ce que l'enfant associe | Ligne | Source |
+|---|---|---|---|---|
+| `cm1-hda-decrire-associer` | classer | mots d'une description : support, format, matière, couleur, sujet | `HDA-CM1-01` | `cm1-hda-decrire-lexique`, sans verdict |
+| `cm1-hda-epoque-associer` | classer | œuvres ou objets par époque et civilisation | `HDA-CM1-04` | `cm1-hda-epoque-civilisation`, sans verdict |
+| `cm1-fractions-associer` | relier | fraction écrite et fraction en lettres | `MAT-CM1-06` | `cm1-fractions` |
+| `cm1-mesures-associer` | relier | deux écritures d'une même mesure | `MAT-CM1-08` | `cm1-mesures` |
+| `cm1-sciences-etats-associer` | classer | corps solides, liquides, gaz | `SCI-CM1-01` | `cm1-sciences-etats-matiere` |
+| `cm1-sciences-melanges-associer` | classer | mélanges homogènes ou hétérogènes | `SCI-CM1-02` | `cm1-sciences-melanges` |
+| `cm1-sciences-regimes-associer` | classer | animaux par régime alimentaire | `SCI-CM1-07` | `cm1-sciences-regimes-alimentaires` |
+| `cm1-histoire-traces-associer` | classer | traces des Gaulois, des Grecs, des Romains | `HG-CM1-03` | `cm1-histoire-geographie-nommer-en-histoire` |
+| `cm1-emc-fait-opinion-associer` | classer | phrases : fait ou opinion | `EMC-CM1-11` | `cm1-emc-fait-opinion` |
+
+**S2-5, memory** (2 au CP, 3 au CM1)
+
+| Paquet | Paire | Ligne | Source |
+|---|---|---|---|
+| `cp-complements-10-memory` | deux nombres qui font 10 | `MAT-CP-05` | `cp-complements-10` |
+| `cp-pluriel-memory` | un groupe au singulier et son pluriel | `FRA-CP-10` | `cp-pluriel` |
+| `cm1-tables-memory` | multiplication et résultat | `MAT-CM1-02` | `cm1-tables-multiplication` |
+| `cm1-anglais-memory` | mot français et mot anglais | `LVE-CM1-04` | `cm1-anglais` |
+| `cm1-emc-symboles-memory` | symbole de la République et ce qui le désigne | `EMC-CM1-05` | `cm1-emc-symboles` |
+
+Total : 22 entrées, 10 au CP et 12 au CM1. C'est le minimum de l'objectif, sans marge : un paquet refusé est
+corrigé ou remplacé par `camille-po`.
+
+À trancher par `nadia-prof` avant le code du paquet :
+
+- `HDA-CM1-01` a cinq catégories, M2a en admet 4 au plus au CM1. Proposition : 4 des 5 par plateau, chacune
+  présente sur au moins un plateau.
+- `HDA-CM1-04` : sans image, l'œuvre est décrite par des mots.
+- `QLM-CP-16` : l'en-tête de la source refuse de comparer un ailleurs à un ici pris comme norme. La forme
+  « relier ici et ailleurs » doit tenir cette condition ou être remplacée.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
