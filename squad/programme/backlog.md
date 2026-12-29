@@ -107,8 +107,7 @@ Si le sprint atteint 2 millions de tokens générés, S1-6 et S1-7 passent au sp
 
 **Objectif** :
 
-- 122 lignes sur 138 couvertes (CP 54/59, CM1 68/79), soit 4 de plus : `MAT-CP-01`, `QLM-CP-16`,
-  `HDA-CM1-01`, `HDA-CM1-04` ;
+- 120 lignes sur 138 couvertes (CP 53/59, CM1 67/79), soit 2 de plus : `QLM-CP-16`, `HDA-CM1-01` ;
 - au moins 22 nouvelles entrées de catalogue des familles « classer » et « mémoriser » validées, 10 au CP et
   12 au CM1.
 
@@ -127,7 +126,7 @@ apporte 10 et 12. Tout nouveau jeu de la famille « choisir » augmente ce nombr
 `lea-dev` tient le domaine, l'application, les gabarits et les gestes des deux mécaniques. `marc-dev` tient
 le gabarit commun, le style, le contenu et les contrôles.
 
-Si le sprint approche 2 millions de tokens générés, S2-3 et S2-5 passent au sprint 3. L'objectif garde les 4
+Si le sprint approche 2 millions de tokens générés, S2-3 et S2-5 passent au sprint 3. L'objectif garde les 2
 lignes, et le nombre d'entrées devient celui des seuls jeux à associer.
 
 ### S2-0 - Cible tablette
@@ -149,6 +148,8 @@ Transverse.
 
 - Un ADR remplace `ADR-0005` : forme de la réponse à un plateau, types de paquet des paires et des
   catégories. Il dit si un même paquet de paires peut servir à associer et au memory.
+- Un plateau peut porter un support affiché pendant tout le plateau : deux textes courts (Q1) ou une œuvre
+  du registre (H1).
 - `Mecanique` déclare associer (famille « classer ») et memory (famille « mémoriser »). `MecaniqueTest`
   passe.
 - Un paquet hors schéma empêche le démarrage (`CatalogueYamlTest`), dont les paquets qui enfreignent M2a,
@@ -192,15 +193,16 @@ En tant qu'élève, je veux de nouveaux exercices où je range et je relie.
 
 | Ligne | Ce que l'enfant fait |
 |---|---|
-| `MAT-CP-01` | relie une collection dessinée à son nombre |
-| `QLM-CP-16` | relie un mode de vie d'ici à son équivalent d'ailleurs |
-| `HDA-CM1-01` | classe des mots d'une description : support, format, matière, couleur, sujet |
-| `HDA-CM1-04` | classe des œuvres ou des objets par époque et civilisation |
+| `QLM-CP-16` | lit deux portraits d'enfants et classe des faits : les deux, l'un seulement, l'autre seulement (Q1 à Q5) |
+| `HDA-CM1-01` | regarde une œuvre et classe des mots de description (H1 à H4) |
+
+`MAT-CP-01` reçoit un exercice à relier et reste « en cours » : la couvrir demande N1 à N3, au sprint 3.
+`HDA-CM1-04` sort du sprint, voir « Images attendues pour `HDA-CM1-04` ».
 
 - **Lignes déjà couvertes** : au moins 8 entrées en tout au CP et 9 au CM1, lignes nouvelles comprises, sur au
   moins 3 matières par niveau.
-- Les paquets sans verdict de `QLM-CP-16`, `HDA-CM1-01` et `HDA-CM1-04` peuvent servir de source (`P0103`).
-  Si `nadia-prof` refuse la forme à associer pour une ligne, `camille-po` la remplace avant le code du paquet.
+- Les paquets sans verdict de `QLM-CP-16` et `HDA-CM1-01` peuvent servir de source de faits (`P0103`), pas
+  de forme. Conditions de `nadia-prof` : section 8 des critères.
 - Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié.
 - Chaque ligne nouvelle passe à « couverte » dans la matrice avec son run et son verdict.
 
@@ -251,21 +253,21 @@ M2a, « relier » suit M2b. Un jeu à associer a de quoi remplir au moins 3 plat
 
 | Paquet | Forme | Ce que l'enfant associe | Ligne | Source |
 |---|---|---|---|---|
-| `cp-nombres-collections-associer` | relier | collection dessinée et nombre | `MAT-CP-01` | `cp-nombres-jusqu-a-100` |
+| `cp-nombres-collections-associer` | relier | collection dessinée en SVG, paquets de dix visibles et jamais coupés, et nombre ; distracteurs de N3 | `MAT-CP-01`, reste « en cours » | `cp-nombres-jusqu-a-100` |
 | `cp-complements-10-associer` | relier | nombre et son complément à 10 | `MAT-CP-05` | `cp-complements-10` |
 | `cp-syllabes-associer` | classer | mots par nombre de syllabes | `FRA-CP-01` | `cp-syllabes` |
 | `cp-pluriel-associer` | classer | groupes au singulier ou au pluriel | `FRA-CP-10` | `cp-pluriel` |
 | `cp-nature-mot-associer` | classer | nom ou verbe, le mot restant dans sa phrase (R10) | `FRA-CP-11` | `cp-nature-mot` |
 | `cp-qlm-vivant-associer` | classer | être vivant, objet, matière inerte | `QLM-CP-01` | `cp-qlm-vivant-non-vivant` |
 | `cp-qlm-matiere-associer` | classer | objets par matière | `QLM-CP-06` | `cp-qlm-matiere` |
-| `cp-qlm-modes-de-vie-associer` | relier | mode de vie d'ici et son équivalent d'ailleurs | `QLM-CP-16` | `cp-qlm-modes-de-vie`, sans verdict |
+| `cp-qlm-modes-de-vie-associer` | classer | faits sur deux enfants : les deux, l'un seulement, l'autre seulement (Q1 à Q5) | `QLM-CP-16` | `cp-qlm-modes-de-vie`, sans verdict |
 
-**S2-4, associer au CM1** (9 entrées, 5 matières)
+**S2-4, associer au CM1** (9 entrées, 6 matières)
 
 | Paquet | Forme | Ce que l'enfant associe | Ligne | Source |
 |---|---|---|---|---|
-| `cm1-hda-decrire-associer` | classer | mots d'une description : support, format, matière, couleur, sujet | `HDA-CM1-01` | `cm1-hda-decrire-lexique`, sans verdict |
-| `cm1-hda-epoque-associer` | classer | œuvres ou objets par époque et civilisation | `HDA-CM1-04` | `cm1-hda-epoque-civilisation`, sans verdict |
+| `cm1-hda-decrire-associer` | classer | 4 ou 5 plateaux, une œuvre chacun : 3 des 5 catégories et « Ne va pas avec cette œuvre » (H1 à H4) | `HDA-CM1-01` | `cm1-hda-decrire-lexique`, sans verdict |
+| `cm1-synonymes-associer` | relier | mot et son synonyme | `FRA-CM1-11` | `cm1-synonymes` |
 | `cm1-fractions-associer` | relier | fraction écrite et fraction en lettres | `MAT-CM1-06` | `cm1-fractions` |
 | `cm1-mesures-associer` | relier | deux écritures d'une même mesure | `MAT-CM1-08` | `cm1-mesures` |
 | `cm1-sciences-etats-associer` | classer | corps solides, liquides, gaz | `SCI-CM1-01` | `cm1-sciences-etats-matiere` |
@@ -287,19 +289,28 @@ M2a, « relier » suit M2b. Un jeu à associer a de quoi remplir au moins 3 plat
 Total : 22 entrées, 10 au CP et 12 au CM1. C'est le minimum de l'objectif, sans marge : un paquet refusé est
 corrigé ou remplacé par `camille-po`.
 
-À trancher par `nadia-prof` avant le code du paquet :
+### Images attendues pour `HDA-CM1-04`
 
-- `HDA-CM1-01` a cinq catégories, M2a en admet 4 au plus au CM1. Proposition : 4 des 5 par plateau, chacune
-  présente sur au moins un plateau.
-- `HDA-CM1-04` : sans image, l'œuvre est décrite par des mots.
-- `QLM-CP-16` : l'en-tête de la source refuse de comparer un ailleurs à un ici pris comme norme. La forme
-  « relier ici et ailleurs » doit tenir cette condition ou être remplacée.
+La ligne sort du sprint 2 : H6 demande 5 époques ou civilisations avec au moins deux images chacune, et le
+registre `oeuvres-domaine-public.yaml` en remplit 3 (Japon, Temps modernes, XIXe siècle), plus une seule image
+d'Égypte antique. Il manque au moins 3 images. Demande visée, 5 images, pour qu'un refus au titre de H8 ne
+fasse pas retomber sous le minimum :
+
+| Époque ou civilisation | Images | Ce qu'il faut |
+|---|---|---|
+| Égypte antique | 1 | un objet ou une peinture |
+| Grèce antique | 2 | originaux grecs, par exemple des vases peints ; pas de copie romaine (H9) |
+| Moyen Âge | 2 | par exemple une enluminure et une sculpture ou un vitrail |
+
+Chaque image : reproduction CC0-1.0, œuvre anonyme antérieure à 1900 ou auteur mort avant 1900, fiche du
+musée avec identifiant d'objet, attribution et date (`ReproductionsLibresTest`, H9), et un détail qui situe
+l'œuvre, visible à 148 px de large (H8, M2l). Les œuvres précises ne sont pas choisies.
 
 ## Sprints suivants
 
 | Sprint | Contenu |
 |---|---|
-| 3 | Glisser-déposer, puzzle, texte à trou (M4, M5, M6) |
+| 3 | Glisser-déposer, puzzle, texte à trou (M4, M5, M6) ; `MAT-CP-01` (N1 à N3) ; `HDA-CM1-04` une fois les images au registre (H5 à H9) |
 | 4 | Droite graduée et quiz avec support (M7, M8), mesure du plafond de familles (`DEC-0003`) |
 | 5 et suivants | Les lignes restantes, puis `MAT-CM1-12` si elle est faisable |
 
