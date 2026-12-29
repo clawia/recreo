@@ -1,6 +1,6 @@
 # P0430 - "224 ÷ 6 = 37 reste 2" : le signe "=" est faux quand il y a un reste
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `marc-dev`
 
@@ -27,4 +27,4 @@ s'ajoutent au tableau "Textes corrigés avant de servir (R6)" de `criteres-preal
 
 Réserve non bloquante : le quotient et le reste affichés sont justes, et l'énoncé est un texte déjà validé (R1).
 
-Pas de correction au sprint 1.
+Fait au sprint 2 (S2-4) : les 11 énoncés et leurs 11 lignes au tableau R6.
