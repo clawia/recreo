@@ -1,6 +1,6 @@
 # P0303 - Un signe "<" placé dans l'énoncé et souligné se lit "≤"
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-28, sprint s01
 - Propriétaire : `lea-dev`, pour appliquer la décision de `nadia-prof`
 
@@ -32,5 +32,5 @@ lisent sans trait ajouté et le fond se voit. Contraste de l'encre : 10,35 (desi
 servis, seuls les 24 items de `cp-comparer-nombres` placent un de ces signes dans l'énoncé. Il n'a pas de mot
 désigné, donc le fond n'y a pas deux sens.
 
-Résolu quand `cp-comparer-nombres`, à 360 et 744 px, montre "<", ">" et "=" sans trait dessous, après une bonne
-réponse et à la révélation. Je le vérifie en jouant, à l'audit (R12).
+**Vérifié par `nadia-prof` en jouant, le 2026-12-29** : `cp-comparer-nombres`, à 360 et 744 px, montre "<", ">" et "="
+sans trait dessous. Les trois signes ont été vus à la révélation aux deux fenêtres.
