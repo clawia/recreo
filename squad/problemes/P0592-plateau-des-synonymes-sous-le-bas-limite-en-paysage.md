@@ -1,6 +1,6 @@
 # P0592 - Le premier plateau des synonymes dépasse 551 px de 0,8 px en paysage
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `lea-dev` (gabarit à associer), routage par `sofia-sm`
 
@@ -17,8 +17,12 @@ M2m échoue sur `cm1-synonymes-associer`, plateau 1 (`plateau-0`), fenêtre 1024
 
 ## Cause
 
-Inconnue. Plateau à relier de 5 paires et 6 cibles.
+La consigne du jeu tient sur deux lignes et fixe la hauteur de la première ligne de la grille du paysage. Avec
+les interlignes et le bouton de `P0562`, le plateau n'avait plus de marge. `associer-fractions-cm1` plateau-2
+finissait à 549,59 px.
 
 ## Correction
 
-Aucune. Ni le texte validé ni le contrôle n'ont été changés.
+En paysage, sur le plateau : consigne à interligne 1,2 sans écart avec « Il restera une case vide », et « Valider »
+à 48 px de haut. Mesuré : 536,59 px pour les synonymes, 541,59 px pour les fractions, les deux plateaux les plus
+bas au-delà de 520 px. `mvn -B verify` : 1 114 tests, 0 échec. Textes et contrôle inchangés.

@@ -293,6 +293,10 @@ summary { list-style: none; cursor: pointer; }
     .cibles { grid-area: plateau; }
     .reserve { grid-area: reserve; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .envoi { grid-area: envoi; }
+    /* P0592 : la ligne du haut est resserrée, pour garder une marge sous le bas limite (M2m). */
+    .plateau-consigne { gap: 0; }
+    .plateau-consigne .consigne { line-height: 1.2; }
+    .envoi .bouton { min-height: 48px; }
     .plateau--nombreux .reserve { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .plateau--phrases .reserve, .plateau--support .reserve { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plateau--relier .cibles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
