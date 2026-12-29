@@ -1,0 +1,46 @@
+schema: 1
+id: cp-complements-10-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Compléments à 10"
+lignesDeReferentiel: ["MAT-CP-05"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cp-complements-10.
+# Entree proposee au catalogue : titre "Pour faire 10", consigne "Relie les deux nombres qui font 10.", nombreDeManches 3.
+plateaux:
+  - indice: "Ensemble, les deux nombres font 10. Compte sur tes doigts."
+    explication: "9 et 1, 7 et 3, 5 et 5 font 10."
+    paires:
+      - element: "9"
+        cible: "1"
+      - element: "7"
+        cible: "3"
+      - element: "5"
+        cible: "5"
+    cibleEnTrop: "4"
+  - indice: "Lève le nombre avec tes doigts. Compte les doigts baissés."
+    explication: "8 et 2, 6 et 4, 1 et 9 font 10."
+    paires:
+      - element: "8"
+        cible: "2"
+      - element: "6"
+        cible: "4"
+      - element: "1"
+        cible: "9"
+    cibleEnTrop: "7"
+  - indice: "Pars du nombre et avance jusqu'à 10. Compte tes pas."
+    explication: "2 et 8, 4 et 6, 3 et 7, 10 et 0 font 10."
+    paires:
+      - element: "2"
+        cible: "8"
+      - element: "4"
+        cible: "6"
+      - element: "3"
+        cible: "7"
+      - element: "10"
+        cible: "0"
+    cibleEnTrop: "5"

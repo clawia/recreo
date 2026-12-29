@@ -1,0 +1,41 @@
+schema: 1
+id: cp-syllabes-associer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Langage oral et conscience phonologique"
+  competence: "Dénombrer les syllabes orales d'un mot (segmentation syllabique)"
+lignesDeReferentiel: ["FRA-CP-01"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cp-syllabes.
+# Entree proposee au catalogue : titre "Les syllabes", consigne "Range chaque mot selon son nombre de syllabes.", nombreDeManches 3.
+plateaux:
+  - indice: "Dis le mot et tape dans tes mains à chaque morceau."
+    explication: "PA-PA a 2 syllabes, ES-CAR-GOT en a 3."
+    categories:
+      - nom: "1 syllabe"
+        elements: ["CHAT", "ROI"]
+      - nom: "2 syllabes"
+        elements: ["PAPA", "BATEAU"]
+      - nom: "3 syllabes"
+        elements: ["DOMINO", "ESCARGOT"]
+  - indice: "Dis le mot et tape dans tes mains à chaque morceau."
+    explication: "LA-PIN a 2 syllabes, CHO-CO-LAT en a 3."
+    categories:
+      - nom: "1 syllabe"
+        elements: ["LOUP", "RIZ"]
+      - nom: "2 syllabes"
+        elements: ["LAPIN", "CADEAU"]
+      - nom: "3 syllabes"
+        elements: ["CHOCOLAT", "KANGOUROU"]
+  - indice: "Dis le mot et tape dans tes mains à chaque morceau."
+    explication: "MAI-SON a 2 syllabes, CHE-MI-NÉE en a 3."
+    categories:
+      - nom: "1 syllabe"
+        elements: ["DOS"]
+      - nom: "2 syllabes"
+        elements: ["MAISON", "COUSSIN"]
+      - nom: "3 syllabes"
+        elements: ["CHEMINÉE"]
