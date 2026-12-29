@@ -44,6 +44,7 @@
             : (parent.matches('.categorie-nom')
                 ? 24
                 : (parent.matches('.jeu .enonce, .jeu .enonce *')
+                    || parent.matches('.carte-texte')
                     || (parent.matches('.proposition-texte, .element-texte, .cible-nom')
                         && texte.textContent.trim().length <= 20) ? 28 : 20));
         if (taille >= 20 && taille < minimum) {
@@ -75,6 +76,22 @@
                     defauts.push(`mot coupe : ${mot[0]}`);
                 }
             }
+        }
+    }
+    // M3m : le texte d'une carte tient sur deux lignes.
+    for (const texte of document.querySelectorAll('.carte-texte')) {
+        const plage = document.createRange();
+        plage.selectNodeContents(texte);
+        const lignes = new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (visible(texte) && lignes > 2) {
+            defauts.push(`carte sur ${lignes} lignes : ${nom(texte)}`);
+        }
+    }
+    // M3a : le plateau entier du memory se voit sans défiler.
+    for (const carte of document.querySelectorAll('[data-carte]')) {
+        const bas = carte.getBoundingClientRect().bottom + window.scrollY;
+        if (bas > basLimite + 1) {
+            defauts.push(`carte a ${Math.round(bas)} px pour ${basLimite}`);
         }
     }
     // E7 : après une réponse, le verdict entier, indice compris, se voit sans défiler.

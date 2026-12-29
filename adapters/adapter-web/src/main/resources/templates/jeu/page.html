@@ -7,6 +7,12 @@
         <header th:replace="~{commun/blocs :: entete(@{/partie/quitter}, ${ecran.unite()}, ${ecran.numero()}, ${ecran.total()}, ${ecran.coeurs()})}"></header>
         <th:block th:replace="~{|jeu/${ecran.jeu().mecanique().id()}| :: question(${ecran})}"/>
       </th:block>
+      <th:block th:case="'memory'">
+        <th:block th:replace="~{jeu/memory :: plateau(${memory})}"/>
+      </th:block>
+      <th:block th:case="'paires'">
+        <th:block th:replace="~{jeu/memory :: fin(${jeu})}"/>
+      </th:block>
       <th:block th:case="'fin'">
         <th:block th:replace="~{jeu/fin :: fin(${bilan})}"/>
       </th:block>

@@ -1,0 +1,13 @@
+schema: 1
+id: cp-memory-mots-larges
+type: memory
+descripteur: {matiere: "Français", niveau: CP, domaine: "d", competence: "c"}
+lignesDeReferentiel: ["X-1"]
+plateaux:
+  - paires:
+      - {cartes: ["multiplication", "MMMMMMMM"], lecture: "multiplication et MMMMMMMM"}
+      - {cartes: ["Marseillaise", "un hymne"], lecture: "La Marseillaise est un hymne"}
+      - {cartes: ["quarante-deux", "42"], lecture: "quarante-deux, c'est 42"}
+      - {cartes: ["les grands loups", "des animaux"], lecture: "les grands loups sont des animaux"}
+      - {cartes: ["Thanksgiving", "une fête"], lecture: "Thanksgiving est une fête"}
+      - {cartes: ["trois quarts", "3 sur 4"], lecture: "trois quarts, c'est 3 sur 4"}

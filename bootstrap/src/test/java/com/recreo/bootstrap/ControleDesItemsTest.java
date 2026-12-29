@@ -10,12 +10,15 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.ReducedMotion;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.application.Catalogue;
+import com.recreo.bootstrap.ControleEcrans.EtatMemory;
 import com.recreo.domain.content.Descripteur;
 import com.recreo.domain.content.ItemsEcrits;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.content.Paquet;
 import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.PlateauMemory;
+import com.recreo.domain.mechanic.PlateauMemory.Paire;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAChoix;
@@ -27,6 +30,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +55,7 @@ class ControleDesItemsTest {
 
     /** Un jeu fait pour être refusé : un mot plus large que l'écran. */
     private static final String FAUTIF = "fautif";
+    private static final String MEMORY_FAUTIF = "memory-fautif";
 
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
@@ -68,11 +73,22 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif").jeux().stream(),
                     new CatalogueYaml("/fictif-plateaux").jeux().stream(),
                     new CatalogueYaml("/fictif-associer").jeux().stream(),
-                    Stream.of(new Jeu(FAUTIF, "Fautif", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 1)))
+                    new CatalogueYaml("/fictif-memory").jeux().stream(),
+                    Stream.of(new Jeu(FAUTIF, "Fautif", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 1),
+                            memoryFautif()))
                     .flatMap(flux -> flux)
                     .toList();
             return () -> jeux;
         }
+    }
+
+    /** P0504 : sur 4 colonnes, un mot trop large pour sa carte est refusé. */
+    private static Jeu memoryFautif() {
+        var paires = IntStream.range(0, 8)
+                .mapToObj(i -> new Paire("anticonstitutionnel" + i, "b" + i, "lecture " + i)).toList();
+        var paquet = new Paquet(MEMORY_FAUTIF, new Descripteur("m", Niveau.CM1, "d", "c"), List.of(),
+                new ItemsEcrits(List.of(PlateauMemory.de("plateau-0", paires))));
+        return new Jeu(MEMORY_FAUTIF, "Fautif", "Retrouve.", Optional.empty(), Mecanique.MEMORY, paquet, 1);
     }
 
     private record Affichage(String ou, String chemin, Fenetre fenetre) {
@@ -86,10 +102,14 @@ class ControleDesItemsTest {
 
     @Test
     void aucunItemNEstCoupeNiSuperpose() throws Exception {
-        var jeux = catalogue.jeux().stream().filter(jeu -> !jeu.id().equals(FAUTIF)).toList();
+        var jeux = catalogue.jeux().stream().filter(jeu -> !jeu.id().endsWith(FAUTIF)).toList();
         var affichages = affichages(jeux);
         int attendu = 0;
         for (var jeu : jeux) {
+            if (jeu.mecanique() == Mecanique.MEMORY) {
+                attendu += EtatMemory.values().length * FENETRES.length;
+                continue;
+            }
             var questions = ControleEcrans.questions(jeu);
             assertFalse(questions.isEmpty(), jeu.paquet().id() + " ne donne aucun item");
             attendu += questions.stream().mapToInt(q -> ControleEcrans.etats(q).size()).sum() * FENETRES.length;
@@ -110,6 +130,18 @@ class ControleDesItemsTest {
 
         for (var ou : List.of("fautif item-0 640 AVANT", "fautif item-0 744 REVELATION",
                 "fautif item-0 1024 AVANT")) {
+            assertTrue(defauts.stream().anyMatch(d -> d.startsWith(ou)), () -> ou + " absent de " + defauts);
+        }
+    }
+
+    /** M3a : un memory fautif est nommé par son état, en cartes retournées. */
+    @Test
+    void unMotPlusLargeQueSaCarteEstRefuse() throws Exception {
+        var fautifs = catalogue.jeux().stream().filter(jeu -> jeu.id().equals(MEMORY_FAUTIF)).toList();
+
+        var defauts = controler(affichages(fautifs), new AtomicInteger());
+
+        for (var ou : List.of("memory-fautif 640 UNE_CARTE", "memory-fautif 1024 FIN")) {
             assertTrue(defauts.stream().anyMatch(d -> d.startsWith(ou)), () -> ou + " absent de " + defauts);
         }
     }
@@ -160,7 +192,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
-                if (jeu.id().equals(FAUTIF)
+                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY
                         || !ControleEcrans.questions(jeu).stream().allMatch(ControleDesItemsTest::lueEtCourte)) {
                     continue;
                 }
@@ -214,6 +246,14 @@ class ControleDesItemsTest {
     private static List<Affichage> affichages(List<Jeu> jeux) {
         var affichages = new ArrayList<Affichage>();
         for (var jeu : jeux) {
+            if (jeu.mecanique() == Mecanique.MEMORY) {
+                for (var etat : EtatMemory.values()) {
+                    for (var fenetre : FENETRES) {
+                        affichages.add(new Affichage(jeu.paquet().id() + " " + fenetre.largeur + " " + etat,
+                                "/controle/" + jeu.id() + "/memory/" + etat, fenetre));
+                    }
+                }
+            }
             var questions = ControleEcrans.questions(jeu);
             for (int rang = 0; rang < questions.size(); rang++) {
                 for (var etat : ControleEcrans.etats(questions.get(rang))) {

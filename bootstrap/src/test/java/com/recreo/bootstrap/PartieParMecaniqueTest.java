@@ -58,7 +58,7 @@ import org.springframework.context.annotation.Primary;
 @Import(PartieParMecaniqueTest.Jeux.class)
 class PartieParMecaniqueTest {
 
-    /** Associer arrive à l'écran avec S2-2, le memory avec S2-3. */
+    /** Les mécaniques à vies (V8 exclut le memory, voir MemoryTest). */
     static final List<Mecanique> AVEC_ECRAN = List.of(Mecanique.CHOIX, Mecanique.SAISIE, Mecanique.DESIGNATION);
 
     @TestConfiguration(proxyBeanMethods = false)

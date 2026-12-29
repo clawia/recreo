@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Ni cœurs ni avancement (V8, E9). Ordre du document : consigne, bandeau, grille, liste (B9). */-->
+  <th:block th:fragment="plateau(m)">
+    <header class="entete">
+      <a class="quitter" th:href="@{/partie/quitter}"><svg th:replace="~{commun/icones :: retour}"></svg>Quitter</a>
+    </header>
+    <div class="jeu jeu--memory" th:classappend="|memory--${m.colonnes()}|">
+      <div class="question memory-consigne" tabindex="-1" data-enonce>
+        <p th:replace="~{commun/blocs :: consigne(${m.jeu().consigne()})}"></p>
+        <th:block th:if="${m.jeu().consigneAdulte().isPresent()}">
+          <div th:replace="~{commun/blocs :: adulte(${m.jeu().consigneAdulte().orElse(null)}, null, true)}"></div>
+        </th:block>
+      </div>
+
+      <!--/* Hauteur fixe : la grille ne bouge pas (B9). */-->
+      <div class="bandeau">
+        <p class="lecture" role="status" th:if="${m.annonce().isPresent()}" th:text="${m.annonce().orElse(null)}">6 x 7 = 42</p>
+        <p role="status" th:if="${m.deuxDifferentes()}">Appuie sur une carte pour continuer.</p>
+        <form th:if="${m.aide()}" th:attr="hx-post=@{/partie/paire}">
+          <button type="submit" class="bouton bouton--bleu" data-garde>Montrer une paire</button>
+        </form>
+        <form th:if="${m.toutTrouve()}" th:attr="hx-post=@{/partie/fin}">
+          <button type="submit" class="bouton bouton--vert" data-garde>Continuer</button>
+        </form>
+      </div>
+
+      <div class="memory-grille">
+        <!--/* aria-disabled et jamais disabled : le focus reste (M3m). Pas de data-garde (B10). */-->
+        <button type="button" name="carte" class="memory-carte" th:each="carte : ${m.cartes()}"
+                th:value="${carte.rang()}"
+                th:classappend="|memory-carte--${carte.etat().name()}|"
+                th:attr="data-carte=${carte.rang()}, hx-post=@{/partie/carte}, data-focus=${carte.focus()} ? 'true' : null,
+                         aria-disabled=${carte.etat().name() == 'CACHEE'} ? null : 'true',
+                         aria-label=${carte.etat().name() == 'CACHEE'} ? |Carte ${carte.rang() + 1}, cachée|
+                             : (${carte.etat().name() == 'TROUVEE'} ? |${carte.texte()}, trouvée| : ${carte.texte()})">
+          <th:block th:if="${carte.etat().name() == 'CACHEE'}"><svg th:replace="~{commun/icones :: etoile}"></svg></th:block>
+          <span class="carte-texte" th:unless="${carte.etat().name() == 'CACHEE'}" th:text="${carte.texte()}"></span>
+          <svg th:replace="~{commun/icones :: icone('juste')}"></svg>
+        </button>
+      </div>
+
+      <ul class="lectures" th:unless="${m.lectures().isEmpty()}" aria-label="Les paires trouvées">
+        <li th:each="lecture : ${m.lectures()}" th:text="${lecture}"></li>
+      </ul>
+    </div>
+  </th:block>
+
+  <!--/* M3d : l'écran de fin ne compte rien. */-->
+  <div th:fragment="fin(jeu)" class="fin">
+    <svg th:replace="~{commun/icones :: etoile}"></svg>
+    <h1 tabindex="-1">La partie est finie</h1>
+    <p>Tu as trouvé toutes les paires.</p>
+    <div class="boutons">
+      <form method="post" th:action="@{/jeux/{id}(id=${jeu.id()})}">
+        <button type="submit" class="bouton bouton--bleu bouton--large">Rejouer</button>
+      </form>
+      <a class="bouton bouton--bleu" th:href="@{/jeux}">Les jeux</a>
+    </div>
+  </div>
+</body>
+</html>

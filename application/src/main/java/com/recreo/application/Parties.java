@@ -1,6 +1,10 @@
 package com.recreo.application;
 
+import com.recreo.domain.content.Jeu;
+import com.recreo.domain.game.Jouee;
 import com.recreo.domain.game.Partie;
+import com.recreo.domain.game.PartieMemory;
+import com.recreo.domain.mechanic.Mecanique;
 import java.util.Optional;
 import java.util.random.RandomGenerator;
 
@@ -16,11 +20,21 @@ public final class Parties {
     }
 
     /** Vide quand le catalogue ne sert pas ce jeu. */
-    public Optional<Partie> demarrer(String jeuId) {
+    public Optional<Jouee> demarrer(String jeuId) {
         return catalogue.jeux().stream()
                 .filter(jeu -> jeu.id().equals(jeuId))
                 .findFirst()
-                .map(jeu -> Partie.nouvelle(jeu, hasard));
+                .map(this::nouvelle);
+    }
+
+    private Jouee nouvelle(Jeu jeu) {
+        return jeu.mecanique() == Mecanique.MEMORY
+                ? PartieMemory.nouvelle(jeu, hasard)
+                : Partie.nouvelle(jeu, hasard);
+    }
+
+    public static EcranMemory ecran(PartieMemory partie) {
+        return EcranMemory.de(partie.jeu(), partie.memory());
     }
 
     public static Ecran ecran(Partie partie) {

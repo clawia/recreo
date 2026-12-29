@@ -131,6 +131,12 @@ class EcranTest {
                         "<span class='element-texte' style='font-size:19px'>plus de vingt lettres ici</span>"),
                 Arguments.of("oeuvre de 100 px de large",
                         "<span data-element='0'><img src='/oeuvres/a.jpg' style='width:100px;height:60px'></span>"),
+                Arguments.of("texte de 24 px, 28 attendus",
+                        "<span class='carte-texte' style='font-size:24px'>loup</span>"),
+                Arguments.of("carte sur 3 lignes",
+                        "<span class='carte-texte' style='font-size:28px'>un<br>deux<br>trois</span>"),
+                Arguments.of("carte a ", "<button data-carte='0' style='margin-top:520px;width:60px;height:60px'>"
+                        + "</button>"),
                 // Entre le bas limite du paysage (551) et la hauteur de sa fenêtre (640).
                 Arguments.of("verdict a ", "<div data-verdict style='margin-top:560px'>bas</div>"));
     }

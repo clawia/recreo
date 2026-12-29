@@ -132,20 +132,60 @@
         }
     });
 
-    document.addEventListener('htmx:beforeRequest', () => ecran()?.removeAttribute('data-pret'));
+    // Memory (ADR-0008, B10) : un appui sur une carte pendant un envoi attend, puis est rejoué dans l'ordre. Sans
+    // file, htmx n'envoie rien depuis un élément que la réponse précédente a retiré de la page.
+    let envoi = false;
+    let attente = [];
+
+    const rejouer = () => {
+        if (attente.length === 0) {
+            return;
+        }
+        const carte = ecran()?.querySelector(`[data-carte="${attente.shift()}"]`);
+        if (carte) {
+            carte.click();
+        } else {
+            attente = [];
+        }
+    };
+
+    document.addEventListener('click', (evenement) => {
+        const carte = evenement.target.closest('[data-carte]');
+        if (carte && envoi) {
+            evenement.preventDefault();
+            evenement.stopImmediatePropagation();
+            attente.push(carte.dataset.carte);
+        }
+    }, true);
+
+    document.addEventListener('htmx:beforeRequest', () => {
+        envoi = true;
+        ecran()?.removeAttribute('data-pret');
+    });
     document.addEventListener('htmx:afterRequest', (evenement) => {
         if (!evenement.detail.successful) {
+            envoi = false;
+            attente = [];
             armer();
         }
     });
 
     document.addEventListener('htmx:afterSettle', () => {
         choisi = null;
+        envoi = false;
         armer();
-        // Jamais sur "Continuer" : une touche Entrée maintenue passerait l'explication.
-        const bloc = ecran()?.querySelector('[data-verdict]') ?? ecran()?.querySelector('[data-enonce], h1[tabindex]');
-        bloc?.focus({preventScroll: true});
-        window.scrollTo(0, 0);
+        // M3m : le focus reste sur la carte touchée, et la page ne bouge pas.
+        const carte = ecran()?.querySelector('[data-focus]');
+        if (carte) {
+            carte.focus({preventScroll: true});
+        } else {
+            // Jamais sur "Continuer" : une touche Entrée maintenue passerait l'explication.
+            const bloc = ecran()?.querySelector('[data-verdict]')
+                ?? ecran()?.querySelector('[data-enonce], h1[tabindex]');
+            bloc?.focus({preventScroll: true});
+            window.scrollTo(0, 0);
+        }
+        rejouer();
     });
 
     // Le clavier de l'appareil couvre le bas : l'énoncé monte en haut de la fenêtre.

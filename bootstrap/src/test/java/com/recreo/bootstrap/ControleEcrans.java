@@ -3,14 +3,21 @@ package com.recreo.bootstrap;
 import com.recreo.application.Bilan;
 import com.recreo.application.Catalogue;
 import com.recreo.application.Ecran;
+import com.recreo.application.EcranMemory;
 import com.recreo.domain.content.Jeu;
+import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.MemoryEnCours;
+import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionEnCours;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.springframework.boot.test.context.TestComponent;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,6 +36,9 @@ class ControleEcrans {
      */
     enum Etat { AVANT, PARTIEL, COMPLET, INDICE, TROUVE, REVELATION }
 
+    /** Les états d'un memory (R13). */
+    enum EtatMemory { CACHE, UNE_CARTE, DEUX_DIFFERENTES, PAIRE_TROUVEE, AIDE, FIN }
+
     private record Servi(Jeu jeu, List<Question> questions) {
     }
 
@@ -39,8 +49,9 @@ class ControleEcrans {
                 .collect(Collectors.toMap(Jeu::id, jeu -> new Servi(jeu, questions(jeu))));
     }
 
+    /** Aucune pour un memory, dont le plateau n'est pas une question. */
     static List<Question> questions(Jeu jeu) {
-        return jeu.paquet().source().questions(new Random(1));
+        return jeu.mecanique() == Mecanique.MEMORY ? List.of() : jeu.paquet().source().questions(new Random(1));
     }
 
     static List<Etat> etats(Question question) {
@@ -76,6 +87,71 @@ class ControleEcrans {
                 new Ecran(servi.jeu(), 10, 10, etat == Etat.REVELATION ? 2 : 3, enCours));
         modele.addAttribute("vue", "question");
         return "jeu/page";
+    }
+
+    @GetMapping("/controle/{jeu}/memory/{etat}")
+    String memory(@PathVariable String jeu, @PathVariable EtatMemory etat, Model modele) {
+        var servi = jeux.get(jeu).jeu();
+        var plateau = (PlateauMemory) servi.paquet().source().toutes(new Random(1)).getFirst();
+        modele.addAttribute("memory", EcranMemory.de(servi, jouer(plateau, etat)));
+        modele.addAttribute("vue", "memory");
+        return "jeu/page";
+    }
+
+    private static MemoryEnCours jouer(PlateauMemory plateau, EtatMemory etat) {
+        final var memory = MemoryEnCours.nouveau(plateau);
+        return switch (etat) {
+            case CACHE -> memory;
+            // La carte au texte le plus long.
+            case UNE_CARTE -> memory.retourner(plusLongue(plateau));
+            case DEUX_DIFFERENTES -> manquer(memory, plateau, 1);
+            case PAIRE_TROUVEE -> trouver(memory, plateau, 1);
+            // Une paire déjà dans la liste, puis l'aide avec deux cartes différentes.
+            case AIDE -> manquer(trouver(memory, plateau, 1), plateau, MemoryEnCours.ESSAIS_AVANT_AIDE);
+            case FIN -> trouver(memory, plateau, plateau.paires().size());
+        };
+    }
+
+    private static int plusLongue(PlateauMemory plateau) {
+        return IntStream.range(0, plateau.cartes().size()).boxed()
+                .max(Comparator.comparingInt(carte -> plateau.cartes().get(carte).length())).orElseThrow();
+    }
+
+    private static MemoryEnCours trouver(MemoryEnCours memory, PlateauMemory plateau, int paires) {
+        int trouvees = 0;
+        for (int i = 0; i < plateau.cartes().size() && trouvees < paires; i++) {
+            for (int j = i + 1; j < plateau.cartes().size() && !memory.trouvee(i); j++) {
+                if (!memory.trouvee(j) && plateau.vontEnsemble(i, j)) {
+                    memory = memory.retourner(i).retourner(j);
+                    trouvees++;
+                }
+            }
+        }
+        return memory;
+    }
+
+    /** Des essais sans paire, en alternant deux couples de cartes cachées. */
+    private static MemoryEnCours manquer(MemoryEnCours depart, PlateauMemory plateau, int essais) {
+        var cachees = IntStream.range(0, plateau.cartes().size())
+                .filter(carte -> depart.texte(carte).isEmpty()).boxed().toList();
+        var couples = new ArrayList<int[]>();
+        var prises = new ArrayList<Integer>();
+        for (int i : cachees) {
+            for (int j : cachees) {
+                if (couples.size() < 2 && i < j && !prises.contains(i) && !prises.contains(j)
+                        && !plateau.vontEnsemble(i, j)) {
+                    couples.add(new int[] {i, j});
+                    prises.add(i);
+                    prises.add(j);
+                }
+            }
+        }
+        var memory = depart;
+        for (int essai = 0; essai < essais; essai++) {
+            var couple = couples.get(essai % couples.size());
+            memory = memory.retourner(couple[0]).retourner(couple[1]);
+        }
+        return memory;
     }
 
     /** L'écran de fin avec toutes les questions du jeu à revoir. */
