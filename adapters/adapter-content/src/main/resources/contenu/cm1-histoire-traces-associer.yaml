@@ -1,0 +1,41 @@
+schema: 1
+id: cm1-histoire-traces-associer
+type: categories
+descripteur:
+  matiere: "Histoire-géographie"
+  niveau: "CM1"
+  domaine: "Repères historiques et géographiques"
+  competence: "Nommer ce que l'énoncé décrit, en histoire : un peuple ou un mouvement de population, un roi et sa réalisation ou sa situation dans le temps, un événement de la Révolution ou de l'Empire (référentiel CM1, lignes HG-CM1-03, HG-CM1-04, HG-CM1-05, HG-CM1-06, HG-CM1-07, HG-CM1-08)"
+lignesDeReferentiel: ["HG-CM1-03", "HG-CM1-04", "HG-CM1-05", "HG-CM1-06", "HG-CM1-07", "HG-CM1-08"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-histoire-geographie-nommer-en-histoire.
+# Entree proposee au catalogue : titre "Les traces du passé", consigne "Range chaque trace selon le peuple qui l'a laissée.", nombreDeManches 3.
+plateaux:
+  - indice: "Qui vivait là avant la conquête ? Qui est venu par la mer ? Qui a conquis la Gaule ?"
+    explication: "Bibracte était gauloise, Massalia et Nice grecques, le pont du Gard romain."
+    categories:
+      - nom: "Les Gaulois"
+        elements: ["le mot « chêne »", "la ville haute de Bibracte"]
+      - nom: "Les Grecs"
+        elements: ["la fondation de Massalia", "la fondation de Nice"]
+      - nom: "Les Romains"
+        elements: ["le pont du Gard", "les arènes de Nîmes"]
+  - indice: "Qui vivait là avant la conquête ? Qui est venu par la mer ? Qui a conquis la Gaule ?"
+    explication: "Gergovie était gauloise. Antibes et Agde ont été fondées par des Grecs."
+    categories:
+      - nom: "Les Gaulois"
+        elements: ["le mot « charrue »", "la ville haute de Gergovie"]
+      - nom: "Les Grecs"
+        elements: ["la fondation d'Antibes", "la fondation d'Agde"]
+      - nom: "Les Romains"
+        elements: ["la Maison Carrée de Nîmes", "le théâtre d'Orange"]
+  - indice: "Qui vivait là avant la conquête ? Qui est venu par la mer ? Qui a conquis la Gaule ?"
+    explication: "Des mots viennent du gaulois. Les Romains ont bâti routes et arènes."
+    categories:
+      - nom: "Les Gaulois"
+        elements: ["le mot « mouton »", "le mot « chêne »"]
+      - nom: "Les Grecs"
+        elements: ["la fondation de Massalia", "la fondation d'Antibes"]
+      - nom: "Les Romains"
+        elements: ["la voie Domitienne", "les arènes d'Arles"]

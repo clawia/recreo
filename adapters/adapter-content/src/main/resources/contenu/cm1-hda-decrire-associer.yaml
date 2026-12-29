@@ -1,0 +1,69 @@
+schema: 1
+id: cm1-hda-decrire-associer
+type: categories
+descripteur:
+  matiere: "Histoire des arts"
+  niveau: "CM1"
+  domaine: "Décrire une œuvre et en dégager les caractéristiques"
+  competence: "Décrire une œuvre d'art en employant un lexique simple et adapté : support, format, matière, couleur, sujet (référentiel CM1, ligne HDA-CM1-01)."
+lignesDeReferentiel: ["HDA-CM1-01"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-hda-decrire-lexique (round-two, sans verdict).
+# Entree proposee au catalogue : titre "Décrire une œuvre", consigne "Regarde l'œuvre, puis range les mots qui la décrivent.", nombreDeManches 4.
+# Support et matiere : fiches du musee, adresses au registre squad/corpus/oeuvres-domaine-public.yaml.
+# Grande vague : estampe sur papier. Moissonneurs : huile sur chene. Hippopotame : faience.
+# Jeune femme a l'aiguiere : huile sur toile, 45,7 cm de haut pour 40,6 de large.
+plateaux:
+  - illustration: "oeuvre-grande-vague"
+    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    indice: "Regarde l'œuvre. Chaque mot doit se voir ou se rapporter à elle."
+    explication: "C'est une estampe sur papier : la vague menace des barques, devant une montagne."
+    categories:
+      - nom: "Support"
+        elements: ["imprimé sur papier"]
+      - nom: "Couleur"
+        elements: ["du bleu", "du blanc"]
+      - nom: "Sujet"
+        elements: ["une grande vague", "des barques", "une montagne"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["du violet", "un cheval"]
+  - illustration: "oeuvre-moissonneurs"
+    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    indice: "Regarde l'œuvre. Chaque mot doit se voir ou se rapporter à elle."
+    explication: "Ce tableau sur bois, plus large que haut, montre la moisson et un repas."
+    categories:
+      - nom: "Support"
+        elements: ["peint sur du bois"]
+      - nom: "Format"
+        elements: ["plus large que haut"]
+      - nom: "Sujet"
+        elements: ["la moisson", "des gens qui mangent", "des gerbes de blé"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["plus haut que large", "de la neige"]
+  - illustration: "oeuvre-hippopotame"
+    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    indice: "Regarde l'œuvre. Chaque mot doit se voir ou se rapporter à elle."
+    explication: "Cet hippopotame en faïence est bleu, avec des dessins noirs."
+    categories:
+      - nom: "Matière"
+        elements: ["de la faïence"]
+      - nom: "Couleur"
+        elements: ["du bleu", "du noir"]
+      - nom: "Sujet"
+        elements: ["un hippopotame", "un animal à 4 pattes"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["du bronze", "du rouge"]
+  - illustration: "oeuvre-jeune-femme-aiguiere"
+    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    indice: "Regarde l'œuvre. Chaque mot doit se voir ou se rapporter à elle."
+    explication: "C'est une peinture à l'huile sur toile, un peu plus haute que large."
+    categories:
+      - nom: "Support"
+        elements: ["peint sur une toile"]
+      - nom: "Format"
+        elements: ["plus haut que large"]
+      - nom: "Matière"
+        elements: ["peinture à l'huile"]
+      - nom: "Ne va pas avec cette œuvre"
+        elements: ["peint sur un mur", "plus large que haut", "de la pierre taillée"]

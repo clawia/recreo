@@ -1,0 +1,35 @@
+schema: 1
+id: cm1-emc-fait-opinion-associer
+type: categories
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CM1"
+  domaine: "Construire une culture civique"
+  competence: "Distinguer un fait d'une opinion, et vérifier l'origine d'une information avant de la partager."
+lignesDeReferentiel: ["EMC-CM1-11"]
+#
+# S2-4, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-emc-fait-opinion.
+# Entree proposee au catalogue : titre "Fait ou opinion", consigne "Range chaque phrase : est-ce un fait ou une opinion ?", nombreDeManches 3.
+plateaux:
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+    explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
+    categories:
+      - nom: "Fait"
+        elements: ["Il a plu ce matin sur la cour.", "Hugo a marqué trois buts à la récréation.", "Il a fait trois degrés au thermomètre de la classe."]
+      - nom: "Opinion"
+        elements: ["Le foot est le sport le plus intéressant du monde.", "Cette histoire est plus drôle que celle d'hier.", "Les récréations du matin sont les plus agréables."]
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+    explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
+    categories:
+      - nom: "Fait"
+        elements: ["La classe compte vingt-quatre élèves.", "La cantine a servi des carottes mardi."]
+      - nom: "Opinion"
+        elements: ["Les carottes sont meilleures que les courgettes.", "Le bleu est la plus belle couleur.", "Lire est plus amusant que dessiner.", "La cour est trop petite."]
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+    explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
+    categories:
+      - nom: "Fait"
+        elements: ["La bibliothèque ferme à cinq heures.", "Léa est arrivée avant Malo ce matin.", "Une semaine compte sept jours.", "Ce livre a quatre-vingts pages."]
+      - nom: "Opinion"
+        elements: ["Ce livre est ennuyeux.", "L'été est la meilleure saison."]
