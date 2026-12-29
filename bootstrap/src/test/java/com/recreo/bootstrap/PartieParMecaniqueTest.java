@@ -58,13 +58,16 @@ import org.springframework.context.annotation.Primary;
 @Import(PartieParMecaniqueTest.Jeux.class)
 class PartieParMecaniqueTest {
 
+    /** Associer arrive à l'écran avec S2-2, le memory avec S2-3. */
+    static final List<Mecanique> AVEC_ECRAN = List.of(Mecanique.CHOIX, Mecanique.SAISIE, Mecanique.DESIGNATION);
+
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
 
         @Bean
         @Primary
         Catalogue catalogueParMecanique() {
-            var jeux = Stream.of(Mecanique.values())
+            var jeux = AVEC_ECRAN.stream()
                     .flatMap(mecanique -> Stream.of(Niveau.values()).map(niveau -> jeu(mecanique, niveau)))
                     .toList();
             return () -> jeux;
@@ -94,6 +97,7 @@ class PartieParMecaniqueTest {
                                 new Zone("faux-b", "place trois", new Cadre(0, 60, 40, 40)),
                                 new Zone("faux-c", "place quatre", new Cadre(60, 60, 40, 40))),
                         "juste", indice);
+                case ASSOCIER, MEMORY -> throw new AssertionError("sans écran : " + mecanique);
             };
         }
     }
@@ -129,7 +133,7 @@ class PartieParMecaniqueTest {
     }
 
     static Stream<Arguments> jeux() {
-        return Stream.of(Mecanique.values()).flatMap(mecanique -> Stream.of(Niveau.values())
+        return AVEC_ECRAN.stream().flatMap(mecanique -> Stream.of(Niveau.values())
                 .map(niveau -> Arguments.of(mecanique, niveau)));
     }
 
@@ -378,6 +382,7 @@ class PartieParMecaniqueTest {
             case CHOIX -> ".proposition--essayee";
             case SAISIE -> ".refus li";
             case DESIGNATION -> ".zone--essayee";
+            case ASSOCIER, MEMORY -> throw new AssertionError("sans écran : " + mecanique);
         }).count();
     }
 

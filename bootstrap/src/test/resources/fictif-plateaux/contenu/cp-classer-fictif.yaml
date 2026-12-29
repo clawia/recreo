@@ -1,0 +1,32 @@
+schema: 1
+id: cp-classer-fictif
+type: categories
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+plateaux:
+  - indice: "Regarde ce qui respire."
+    explication: "Un animal respire, une chose non."
+    categories:
+      - nom: "Animaux"
+        elements: ["chat", "loup"]
+      - nom: "Choses"
+        elements: ["table", "vélo"]
+  - support: ["Premier portrait.", "Second portrait."]
+    illustration: "oeuvre-fictive"
+    illustrationTexteAlternatif: "Une peinture."
+    indice: "Relis les deux textes."
+    explication: "Chaque fait vient d'un texte."
+    categories:
+      - nom: "Les deux"
+        elements: ["fait un", "fait deux"]
+      - nom: "Le premier"
+        elements: ["fait trois"]
+      - nom: "Le second"
+        elements: ["fait quatre"]
+  - indice: "Compte les syllabes."
+    explication: "Chaque syllabe s'entend."
+    categories:
+      - nom: "Une"
+        elements: ["pain", "lit"]
+      - nom: "Deux"
+        elements: ["maison", {image: "dessin-a", texteAlternatif: "Un meuble."}]

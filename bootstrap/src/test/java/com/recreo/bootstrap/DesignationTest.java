@@ -167,7 +167,7 @@ class DesignationTest {
         assertEquals(List.of(), defauts(), "fin");
     }
 
-    /** ADR-0002 : les cas fautifs de la mécanique. L'exception du dessin ne couvre pas deux zones entre elles. */
+    /** ADR-0007 : les cas fautifs de la mécanique. L'exception du dessin ne couvre pas deux zones entre elles. */
     @Test
     void leControleRefuseDesZonesPetitesProchesOuSuperposees() {
         aller("/controle/zones-fautives/0/AVANT");

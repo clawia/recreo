@@ -267,6 +267,42 @@ class ChoixTest {
         assertTrue(boite.y + boite.height <= fenetre.basLimite, () -> "bas a " + (boite.y + boite.height));
     }
 
+    /**
+     * P0413 et B3 : cote a cote, les lettres d'une marque restent a 6 px au moins de la bordure, et le rouleau garde
+     * sa hauteur apres la reponse. D6 aux fenetres d'ADR-0007, contre leur bas limite.
+     */
+    @ParameterizedTest
+    @CsvSource({"640, 1024, 1024", "744, 1133, 1133", "1024, 640, 551"})
+    void lesMarquesNeTouchentPasLeBordDUnRouleau(int largeur, int hauteur, int basLimite) {
+        page.setViewportSize(largeur, hauteur);
+        aller("/controle/fictif-additions/0/AVANT");
+        double avant = page.locator(".proposition").first().boundingBox().height;
+
+        aller("/controle/fictif-additions/0/REVELATION");
+
+        assertEquals(avant, page.locator(".proposition").first().boundingBox().height);
+        var ecarts = (List<?>) page.evaluate("""
+                () => [...document.querySelectorAll('.rouleaux--ligne .marque')].map(marque => {
+                    const bouton = marque.closest('.proposition');
+                    const texte = marque.lastChild.textContent;
+                    const mot = document.createElement('span');
+                    const ligneDeBase = document.createElement('span');
+                    ligneDeBase.style.display = 'inline-block';
+                    mot.append(texte, ligneDeBase);
+                    marque.lastChild.replaceWith(mot);
+                    const pinceau = document.createElement('canvas').getContext('2d');
+                    pinceau.font = getComputedStyle(mot).font;
+                    const basDeLEncre = ligneDeBase.getBoundingClientRect().top
+                            + pinceau.measureText(texte).actualBoundingBoxDescent;
+                    return bouton.getBoundingClientRect().bottom - parseFloat(getComputedStyle(bouton).borderBottomWidth)
+                            - basDeLEncre;
+                })""");
+        assertEquals(3, ecarts.size());
+        ecarts.forEach(ecart -> assertTrue(((Number) ecart).doubleValue() >= 6, ecarts::toString));
+        var boite = page.locator(".jeu-reponses").boundingBox();
+        assertTrue(boite.y + boite.height <= basLimite, () -> "bas a " + (boite.y + boite.height));
+    }
+
     private int rangDeLaBonne() {
         var bonne = page.locator(".proposition--juste").getAttribute("aria-label");
         return Integer.parseInt(bonne.replaceAll("\\D", ""));

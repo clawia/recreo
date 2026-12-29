@@ -6,16 +6,18 @@ import java.util.Arrays;
 public enum Mecanique {
     CHOIX("choix", Famille.CHOISIR, QuestionAChoix.class),
     DESIGNATION("designation", Famille.DESIGNER, QuestionADesignation.class),
-    SAISIE("saisie", Famille.ECRIRE, QuestionASaisir.class);
+    SAISIE("saisie", Famille.ECRIRE, QuestionASaisir.class),
+    ASSOCIER("associer", Famille.CLASSER, QuestionAAssocier.class),
+    MEMORY("memory", Famille.MEMORISER, PlateauMemory.class);
 
     private final String id;
     private final Famille famille;
-    private final Class<? extends Question> question;
+    private final Class<? extends Manche> manche;
 
-    Mecanique(String id, Famille famille, Class<? extends Question> question) {
+    Mecanique(String id, Famille famille, Class<? extends Manche> manche) {
         this.id = id;
         this.famille = famille;
-        this.question = question;
+        this.manche = manche;
     }
 
     public static Mecanique de(String id) {
@@ -33,8 +35,8 @@ public enum Mecanique {
         return famille;
     }
 
-    /** Le type de question que cette mécanique sait jouer. */
-    public Class<? extends Question> question() {
-        return question;
+    /** Le type de manche que cette mécanique sait jouer. */
+    public Class<? extends Manche> manche() {
+        return manche;
     }
 }

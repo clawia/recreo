@@ -16,7 +16,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-/** Affiche un item dans un état de R13, avec le gabarit du jeu. La porte reste dans les tests (ADR-0002). */
+/** Affiche un item dans un état de R13, avec le gabarit du jeu. La porte reste dans les tests (ADR-0007). */
 @TestComponent
 @Controller
 class ControleEcrans {
@@ -35,7 +35,7 @@ class ControleEcrans {
     }
 
     static List<Question> questions(Jeu jeu) {
-        return jeu.paquet().source().toutes(new Random(1));
+        return jeu.paquet().source().questions(new Random(1));
     }
 
     static List<Etat> etats(Question question) {

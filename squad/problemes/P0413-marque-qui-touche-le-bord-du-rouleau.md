@@ -1,6 +1,6 @@
 # P0413 - Le "p" de "Réponse" et le "y" de "Essayé" touchent le bord du rouleau
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `lea-dev`
 
@@ -18,7 +18,5 @@ Proposition, icône et mot remplissent les 84 px (A3, `P0304`).
 
 ## Correction
 
-À faire : un écart visible entre les lettres et la bordure. A3 peut monter jusqu'à 92 px pour ces rouleaux si D6 reste
-tenu. La hauteur reste la même avant et après la réponse.
-
-Réserve non bloquante : pas de correction au sprint 1.
+Rouleaux côte à côte : 92 px et 8 px de marge intérieure en bas (B3). `ChoixTest.lesMarquesNeTouchentPasLeBordDUnRouleau`
+mesure 6 px au moins entre l'encre et la bordure, la même hauteur avant et après la réponse, et D6.

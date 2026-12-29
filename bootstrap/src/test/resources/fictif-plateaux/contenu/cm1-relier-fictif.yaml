@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-relier-fictif
+type: paires
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  - indice: "Lis le nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: "1"
+        cible: "un"
+      - element: "2"
+        cible: "deux"
+    cibleEnTrop: "sept"
+  - indice: "Lis le nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: "1"
+        cible: "un"
+      - element: "2"
+        cible: "deux"
+      - element: "3"
+        cible: "trois"
+    cibleEnTrop: "sept"
+  - indice: "Lis le nombre à voix basse."
+    explication: "Chaque nombre a son écriture."
+    paires:
+      - element: "1"
+        cible: "un"
+      - element: "2"
+        cible: "deux"
+      - element: "3"
+        cible: "trois"
+      - element: "4"
+        cible: "quatre"
+      - element: "5"
+        cible: "cinq"
+      - element: "6"
+        cible: "six"
+    cibleEnTrop: "sept"

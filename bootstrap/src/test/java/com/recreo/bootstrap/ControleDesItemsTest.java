@@ -38,7 +38,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
 /**
- * R13 et ADR-0002 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
+ * R13 et ADR-0007 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
  * révélation, aux trois fenêtres d'ADR-0007. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -147,7 +147,7 @@ class ControleDesItemsTest {
 
     /**
      * P1 et P0401 : un paquet lu en entier par l'adulte, à propositions de 6 caractères au plus, a ses rouleaux
-     * côte à côte, de 84 px (A3), à 8 px d'écart (D4), chaque proposition sur une ligne à 28 px (D3).
+     * côte à côte, de 92 px (B3), à 8 px d'écart (D4), chaque proposition sur une ligne à 28 px (D3).
      */
     @Test
     void lesPaquetsLusAPropositionsCourtesOntLeursRouleauxCoteACote() {
@@ -185,7 +185,7 @@ class ControleDesItemsTest {
                                 ].join(', ');
                             }""");
                     lus++;
-                    if (!mesure.equals("hauts 1, hauteurs 84, ecarts 8, lignes 1, taille 28px")) {
+                    if (!mesure.equals("hauts 1, hauteurs 92, ecarts 8, lignes 1, taille 28px")) {
                         ecarts.add(affichage.ou() + " : " + mesure);
                     }
                 }

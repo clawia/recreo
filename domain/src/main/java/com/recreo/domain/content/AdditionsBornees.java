@@ -1,5 +1,6 @@
 package com.recreo.domain.content;
 
+import com.recreo.domain.mechanic.Manche;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.ArrayList;
@@ -25,19 +26,20 @@ public record AdditionsBornees(int sommeMaximale, int nombreDePropositions, Stri
     }
 
     @Override
-    public List<Question> toutes(RandomGenerator hasard) {
-        return additions().stream().map(addition -> question(addition, hasard)).toList();
+    public List<Manche> toutes(RandomGenerator hasard) {
+        return additions().stream().<Manche>map(addition -> question(addition, hasard)).toList();
     }
 
     @Override
-    public List<Question> tirer(int nombre, RandomGenerator hasard) {
+    public List<Manche> tirer(int nombre, RandomGenerator hasard) {
         var urne = new ArrayList<Addition>();
         for (var addition : additions()) {
             boolean avecZero = addition.a == 0 || addition.b == 0;
             urne.addAll(Collections.nCopies(avecZero ? 1 : POIDS_SANS_ZERO, addition));
         }
         Collections.shuffle(urne, hasard);
-        return urne.stream().distinct().limit(nombre).map(addition -> question(addition, hasard)).toList();
+        return urne.stream().distinct().limit(nombre)
+                .<Manche>map(addition -> question(addition, hasard)).toList();
     }
 
     private List<Addition> additions() {

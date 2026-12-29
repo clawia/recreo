@@ -19,6 +19,9 @@ import java.util.function.Function;
 record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
 
     static final Map<String, TypeDePaquet> TYPES = Map.of(
+            "categories", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::categories),
+            "paires", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::paires),
+            "memory", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::memory),
             "question", new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions),
             "designation", new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions),
             "additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions),
