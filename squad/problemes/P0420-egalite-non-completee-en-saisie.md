@@ -1,8 +1,8 @@
 # P0420 - Saisie d'un calcul : la réponse ne prend pas la place du "?"
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
-- Propriétaire : à désigner par `sofia-sm`
+- Propriétaire : `lea-dev`
 
 ## Symptôme
 
@@ -27,9 +27,12 @@ Lu dans les YAML, pas joué : 50 énoncés de jeux à choix ont la même forme, 
 
 ## Correction
 
-À faire, sans changer les YAML :
+`Segment.INCONNUE` remplace aussi le "?" qui suit "=", "+", "-", "×" ou "÷" et une espace, ordinaire ou insécable.
+Les YAML ne changent pas. `SegmentTest` et le jeu fictif de saisie ont l'espace insécable.
 
-1. Dans un énoncé qui contient "=", le "?" est aussi remplacé quand il suit "=", "+", "-", "×" ou "÷" et une
-   espace, ordinaire ou insécable. "3 + 4 = 7, vrai ou faux ?" et "Combien font 3 + 4 ?" ne changent pas.
-2. Confirmation et révélation : "9 + 1 = 10", avec la réponse marquée. Écran de fin : "9 + 1 = 10".
-3. Un test avec l'espace insécable, dans `SegmentTest` et dans le jeu fictif de saisie.
+Effet mesuré sur le contenu servi avec `Segment` : 50 énoncés à choix gagnent l'égalité complétée à la confirmation et à
+la révélation (`cm1-division-posee` 11, `cm1-multiplication-posee` 11, `cm1-multiplications-divisions-10-100` 25,
+`cp-nombres-jusqu-a-100` 3), ainsi que les 11 de `cp-complements-10-saisie`. Aucun énoncé ne perd son
+remplacement. Leur écran de fin à choix ne change pas.
+
+`cm1-division-posee` affiche maintenant "224 ÷ 6 = 37 reste 2" : à juger par `nadia-prof`.

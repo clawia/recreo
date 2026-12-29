@@ -5,7 +5,7 @@ descripteur: { matiere: "Mathématiques", niveau: "CP", domaine: "Nombres", comp
 lignesDeReferentiel: ["XXX-CP-02"]
 exigenceDeForme: libre
 items:
-  - enonce: "3 + ? = 10"
+  - enonce: "3 +\u00a0? = 10"
     formeDeReference: "7"
     formesAcceptees: ["sept", "07"]
     indice: "Lève 3 doigts, puis compte ceux qui manquent pour arriver à 10."

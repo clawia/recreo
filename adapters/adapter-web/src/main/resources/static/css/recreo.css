@@ -210,7 +210,9 @@ summary { list-style: none; cursor: pointer; }
 /* ---- Saisie : une seule colonne ---- */
 /* La marge basse laisse monter l'énoncé en haut de la fenêtre (M9l). */
 .jeu--saisie { max-width: 480px; width: 100%; margin: 0 auto; padding-bottom: 50vh; }
-.refus { display: flex; flex-wrap: wrap; gap: 8px; }
+/* P0422 : avec un énoncé de calcul et deux refus longs, le champ doit tenir dans 360 px (M9l). */
+.jeu--saisie .enonce-carte { padding-block: 4px; }
+.refus { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .refus li { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 28px; }
 .refus s { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .tapee { overflow-wrap: anywhere; white-space: pre-wrap; }
