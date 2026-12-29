@@ -21,10 +21,13 @@
         <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, null, false)}"></div>
       </th:block>
 
-      <div class="enonce-nu" tabindex="-1" data-enonce>
+      <div class="question enonce-nu" tabindex="-1" data-enonce>
         <!--/* P0421 : la réponse donnée, la consigne laisse sa place au libellé et à "Continuer". */-->
-        <p class="consigne" th:if="${etat == 'A_REPONDRE'}" th:text="${ecran.jeu().consigne()}">consigne</p>
-        <p class="enonce" th:text="${q.enonce()}">énoncé</p>
+        <th:block th:if="${etat == 'A_REPONDRE'}">
+          <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+        </th:block>
+        <p class="enonce" th:classappend="${#strings.length(q.enonce()) > 80 ? 'enonce--longue' : ''}"
+           th:text="${q.enonce()}">énoncé</p>
       </div>
     </div>
 

@@ -20,8 +20,6 @@ import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionADesignation.Cadre;
 import com.recreo.domain.mechanic.QuestionADesignation.Zone;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +30,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -86,6 +84,7 @@ class DesignationTest {
     int port;
 
     Page page;
+    Fenetre fenetre;
     final List<String> envois = new ArrayList<>();
 
     @BeforeAll
@@ -102,8 +101,8 @@ class DesignationTest {
     @BeforeEach
     void ouvrirLaPage() {
         envois.clear();
-        page = navigateur.newPage(new Browser.NewPageOptions()
-                .setViewportSize(360, 640)
+        fenetre = Fenetre.PORTRAIT_ETROIT;
+        page = navigateur.newPage(fenetre.options()
                 .setReducedMotion(ReducedMotion.REDUCE));
         page.onRequest(requete -> {
             if (requete.url().endsWith("/partie/reponse")) {
@@ -118,9 +117,10 @@ class DesignationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"360, 640", "744, 551"})
-    void unePartieSeJoueAuClavierJusquALEcranDeFin(int largeur, int hauteur) throws IOException {
-        page.setViewportSize(largeur, hauteur);
+    @EnumSource(mode = EnumSource.Mode.EXCLUDE, names = "CLAVIER")
+    void unePartieSeJoueAuClavierJusquALEcranDeFin(Fenetre taille) {
+        fenetre = taille;
+        fenetre.appliquer(page);
         aller("/jeux");
         page.getByText("fictif-zones").click();
         pret();
@@ -169,10 +169,10 @@ class DesignationTest {
 
     /** ADR-0002 : les cas fautifs de la mécanique. L'exception du dessin ne couvre pas deux zones entre elles. */
     @Test
-    void leControleRefuseDesZonesPetitesProchesOuSuperposees() throws IOException {
+    void leControleRefuseDesZonesPetitesProchesOuSuperposees() {
         aller("/controle/zones-fautives/0/AVANT");
         var defauts = defauts().toString();
-        assertTrue(defauts.contains("cible de 27 x "), defauts);
+        assertTrue(defauts.contains("cible de 28 x "), defauts);
         assertTrue(defauts.contains("cibles trop proches"), defauts);
 
         aller("/controle/fictif-zones/0/AVANT");
@@ -183,9 +183,9 @@ class DesignationTest {
 
     /** M10f : l'énoncé et le dessin entier sont visibles ensemble à l'arrivée. */
     @ParameterizedTest
-    @CsvSource({"360, 640", "744, 551"})
-    void lEnonceEtLeDessinEntierTiennentDansLaFenetre(int largeur, int hauteur) {
-        page.setViewportSize(largeur, hauteur);
+    @EnumSource(mode = EnumSource.Mode.EXCLUDE, names = "CLAVIER")
+    void lEnonceEtLeDessinEntierTiennentDansLaFenetre(Fenetre taille) {
+        taille.appliquer(page);
         assertFalse(servis().isEmpty());
         for (var jeu : servis()) {
             for (int rang = 0; rang < ControleEcrans.questions(jeu).size(); rang++) {
@@ -193,16 +193,16 @@ class DesignationTest {
                 var enonce = page.locator(".enonce").boundingBox();
                 var dessin = page.locator(".dessin").boundingBox();
                 String ou = jeu.id() + " " + rang + " bas du dessin " + (dessin.y + dessin.height);
-                assertTrue(enonce.y >= 0 && dessin.y + dessin.height <= hauteur, ou);
+                assertTrue(enonce.y >= 0 && dessin.y + dessin.height <= taille.basLimite, ou);
             }
         }
     }
 
-    /** P0421 : après la réponse, page en haut, le libellé et "Continuer" se voient en entier aux deux fenêtres. */
+    /** P0421 : après la réponse, page en haut, le libellé et "Continuer" se voient en entier aux trois fenêtres. */
     @ParameterizedTest
-    @CsvSource({"360, 640", "744, 551"})
-    void apresLaReponseLeLibelleEtContinuerTiennentDansLaFenetre(int largeur, int hauteur) {
-        page.setViewportSize(largeur, hauteur);
+    @EnumSource(mode = EnumSource.Mode.EXCLUDE, names = "CLAVIER")
+    void apresLaReponseLeLibelleEtContinuerTiennentDansLaFenetre(Fenetre taille) {
+        taille.appliquer(page);
         var mesures = new ArrayList<String>();
         var coupes = new ArrayList<String>();
         for (var jeu : servis()) {
@@ -215,7 +215,7 @@ class DesignationTest {
                 var mesure = jeu.id() + " " + rang + " libelle " + Math.round(libelle.y) + "-" + Math.round(basLibelle)
                         + " Continuer " + Math.round(suite.y) + "-" + Math.round(bas);
                 mesures.add(mesure);
-                if (basLibelle > hauteur || bas > hauteur) {
+                if (basLibelle > taille.basLimite || bas > taille.basLimite) {
                     coupes.add(mesure);
                 }
             }
@@ -224,11 +224,9 @@ class DesignationTest {
         assertEquals(List.of(), coupes);
     }
 
-    private List<?> defauts() throws IOException {
+    private List<?> defauts() {
         page.evaluate("document.fonts.ready.then(() => true)");
-        try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {
-            return (List<?>) page.evaluate(new String(flux.readAllBytes(), StandardCharsets.UTF_8));
-        }
+        return fenetre.defauts(page);
     }
 
     private void aller(String chemin) {

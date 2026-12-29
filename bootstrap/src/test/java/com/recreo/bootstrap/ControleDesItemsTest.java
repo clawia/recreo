@@ -18,8 +18,6 @@ import com.recreo.domain.content.Paquet;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -41,14 +39,14 @@ import org.springframework.context.annotation.Primary;
 
 /**
  * R13 et ADR-0002 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
- * révélation, aux deux fenêtres. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
+ * révélation, aux trois fenêtres d'ADR-0007. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import({ControleDesItemsTest.Jeux.class, ControleEcrans.class})
 class ControleDesItemsTest {
 
     private static final int NAVIGATEURS = 4;
-    private static final int[][] FENETRES = {{360, 640}, {744, 551}};
+    private static final Fenetre[] FENETRES = {Fenetre.PORTRAIT_ETROIT, Fenetre.PORTRAIT, Fenetre.PAYSAGE};
 
     /** Un jeu fait pour être refusé : un mot plus large que l'écran. */
     private static final String FAUTIF = "fautif";
@@ -59,7 +57,7 @@ class ControleDesItemsTest {
         @Bean
         @Primary
         Catalogue catalogueControle() {
-            var item = new QuestionAChoix("item-0", "Énoncé", List.of("m".repeat(60), "non"), false, "non",
+            var item = new QuestionAChoix("item-0", "Énoncé", List.of("m".repeat(90), "non"), false, "non",
                     Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty());
             var paquet = new Paquet(FAUTIF, new Descripteur("m", Niveau.CP, "d", "c"), List.of(),
@@ -74,7 +72,7 @@ class ControleDesItemsTest {
         }
     }
 
-    private record Affichage(String ou, String chemin, int largeur, int hauteur) {
+    private record Affichage(String ou, String chemin, Fenetre fenetre) {
     }
 
     @LocalServerPort
@@ -107,19 +105,19 @@ class ControleDesItemsTest {
 
         var defauts = controler(affichages(fautifs), new AtomicInteger());
 
-        for (var ou : List.of("fautif item-0 360 AVANT", "fautif item-0 744 REVELATION")) {
+        for (var ou : List.of("fautif item-0 640 AVANT", "fautif item-0 744 REVELATION",
+                "fautif item-0 1024 AVANT")) {
             assertTrue(defauts.stream().anyMatch(d -> d.startsWith(ou)), () -> ou + " absent de " + defauts);
         }
     }
 
-    /** D6 sur le contenu servi et fictif : sans support ni image, tout tient à 360 x 640. */
+    /** D6 sur le contenu servi et fictif : sans support ni image, tout tient au-dessus du bas limite. */
     @Test
     void lesQuestionsSansSupportTiennentSansDefiler() {
         var trop = new ArrayList<String>();
         int lus = 0;
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
-                    .setViewportSize(360, 640)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 var questions = ControleEcrans.questions(jeu);
@@ -130,10 +128,15 @@ class ControleDesItemsTest {
                     }
                     page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
                     page.evaluate("document.fonts.ready.then(() => true)");
-                    var reponses = page.locator(".jeu-reponses").boundingBox();
                     lus++;
-                    if (reponses.y + reponses.height > 640) {
-                        trop.add(jeu.paquet().id() + " " + choix.id() + " : " + (reponses.y + reponses.height));
+                    for (var fenetre : FENETRES) {
+                        fenetre.appliquer(page);
+                        var question = page.locator(".enonce-carte").boundingBox();
+                        var reponses = page.locator(".jeu-reponses").boundingBox();
+                        double bas = Math.max(question.y + question.height, reponses.y + reponses.height);
+                        if (bas > fenetre.basLimite) {
+                            trop.add(jeu.paquet().id() + " " + choix.id() + " " + fenetre.largeur + " : " + bas);
+                        }
                     }
                 }
             }
@@ -159,7 +162,7 @@ class ControleDesItemsTest {
                     continue;
                 }
                 for (var affichage : affichages(List.of(jeu))) {
-                    page.setViewportSize(affichage.largeur(), affichage.hauteur());
+                    affichage.fenetre().appliquer(page);
                     page.navigate("http://localhost:" + port + affichage.chemin());
                     page.evaluate("document.fonts.ready.then(() => true)");
                     var mesure = (String) page.evaluate("""
@@ -213,8 +216,9 @@ class ControleDesItemsTest {
                 for (var etat : ControleEcrans.etats(questions.get(rang))) {
                     for (var fenetre : FENETRES) {
                         affichages.add(new Affichage(
-                                jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre[0] + " " + etat,
-                                "/controle/" + jeu.id() + "/" + rang + "/" + etat, fenetre[0], fenetre[1]));
+                                jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " "
+                                        + etat,
+                                "/controle/" + jeu.id() + "/" + rang + "/" + etat, fenetre));
                     }
                 }
             }
@@ -224,17 +228,13 @@ class ControleDesItemsTest {
 
     /** Playwright n'est pas partageable entre fils : chacun a le sien. */
     private List<String> controler(List<Affichage> affichages, AtomicInteger controles) throws Exception {
-        String script;
-        try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {
-            script = new String(flux.readAllBytes(), StandardCharsets.UTF_8);
-        }
         var file = new ConcurrentLinkedQueue<>(affichages);
         var defauts = new ConcurrentLinkedQueue<String>();
         try (var fils = Executors.newFixedThreadPool(NAVIGATEURS)) {
             var travaux = new ArrayList<Future<?>>();
             for (int i = 0; i < NAVIGATEURS; i++) {
                 travaux.add(fils.submit(() -> {
-                    visiter(file, script, defauts, controles);
+                    visiter(file, defauts, controles);
                     return null;
                 }));
             }
@@ -245,20 +245,19 @@ class ControleDesItemsTest {
         return defauts.stream().sorted().toList();
     }
 
-    private void visiter(Queue<Affichage> file, String script, Queue<String> defauts, AtomicInteger controles)
-            throws IOException {
+    private void visiter(Queue<Affichage> file, Queue<String> defauts, AtomicInteger controles) {
         try (var playwright = Playwright.create()) {
             var navigateur = playwright.chromium().launch();
             var page = navigateur.newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE));
             for (var affichage = file.poll(); affichage != null; affichage = file.poll()) {
-                controler(page, affichage, script, defauts);
+                controler(page, affichage, defauts);
                 controles.incrementAndGet();
             }
         }
     }
 
-    private void controler(Page page, Affichage affichage, String script, Queue<String> defauts) {
-        page.setViewportSize(affichage.largeur(), affichage.hauteur());
+    private void controler(Page page, Affichage affichage, Queue<String> defauts) {
+        affichage.fenetre().appliquer(page);
         var reponse = page.navigate("http://localhost:" + port + affichage.chemin());
         if (reponse.status() != 200) {
             defauts.add(affichage.ou() + " : réponse " + reponse.status());
@@ -266,6 +265,6 @@ class ControleDesItemsTest {
         }
         // La police embarquée (D2) est chargée avant la mesure.
         page.evaluate("document.fonts.ready.then(() => true)");
-        ((List<?>) page.evaluate(script)).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+        affichage.fenetre().defauts(page).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
     }
 }

@@ -7,8 +7,6 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.ReducedMotion;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -23,25 +21,22 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 
-/** D3 à D6 et E7 sur le gabarit commun, aux deux fenêtres d'audit. */
+/** D3 à D6 et E7 sur le gabarit commun, aux trois fenêtres d'ADR-0007. */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import(EssaiEcrans.class)
 class EcranTest {
 
     static Playwright playwright;
     static Browser navigateur;
-    static String controle;
 
     @LocalServerPort
     int port;
 
     Page page;
+    Fenetre fenetre;
 
     @BeforeAll
-    static void ouvrirLeNavigateur() throws IOException {
-        try (var script = EcranTest.class.getResourceAsStream("/controle-ecran.js")) {
-            controle = new String(script.readAllBytes(), StandardCharsets.UTF_8);
-        }
+    static void ouvrirLeNavigateur() {
         playwright = Playwright.create();
         navigateur = playwright.chromium().launch();
     }
@@ -70,13 +65,14 @@ class EcranTest {
     }
 
     private static Stream<Arguments> aux(String... cas) {
-        return Stream.of(cas).flatMap(c -> Stream.of(Arguments.of(c, 360, 640), Arguments.of(c, 744, 551)));
+        return Stream.of(cas).flatMap(c -> Stream.of(Fenetre.PORTRAIT_ETROIT, Fenetre.PORTRAIT, Fenetre.PAYSAGE)
+                .map(f -> Arguments.of(c, f)));
     }
 
     @ParameterizedTest
     @MethodSource("ecrans")
-    void rienNEstCoupeNiSuperpose(String cas, int largeur, int hauteur) {
-        ouvrir(cas, largeur, hauteur);
+    void rienNEstCoupeNiSuperpose(String cas, Fenetre taille) {
+        ouvrir(cas, taille);
         assertEquals(List.of(), defauts());
         var replis = page.locator("summary").all();
         replis.forEach(repli -> repli.click());
@@ -85,19 +81,19 @@ class EcranTest {
 
     @ParameterizedTest
     @MethodSource("questionsSansSupport")
-    void laQuestionEtSesPropositionsSontVisiblesSansDefiler(String cas, int largeur, int hauteur) {
-        ouvrir(cas, largeur, hauteur);
-        assertTrue(page.locator(".enonce").textContent().length() >= 80);
+    void laQuestionEtSesPropositionsSontVisiblesSansDefiler(String cas, Fenetre taille) {
+        ouvrir(cas, taille);
+        assertEquals(80, page.locator(".enonce").textContent().length());
         assertEquals(3, page.locator(".proposition").count());
-        assertTrue(bas(".enonce-carte") <= hauteur && bas(".jeu-reponses") <= hauteur,
+        assertTrue(bas(".enonce-carte") <= taille.basLimite && bas(".jeu-reponses") <= taille.basLimite,
                 () -> bas(".enonce-carte") + " et " + bas(".jeu-reponses"));
     }
 
     @ParameterizedTest
     @MethodSource("verdicts")
-    void leVerdictEtSonBoutonSontVisiblesSansDefiler(String cas, int largeur, int hauteur) {
-        ouvrir(cas, largeur, hauteur);
-        assertTrue(bas(".verdict") <= hauteur, () -> "bas du verdict a " + bas(".verdict"));
+    void leVerdictEtSonBoutonSontVisiblesSansDefiler(String cas, Fenetre taille) {
+        ouvrir(cas, taille);
+        assertTrue(bas(".verdict") <= taille.basLimite, () -> "bas du verdict a " + bas(".verdict"));
     }
 
     static Stream<Arguments> fautes() {
@@ -105,7 +101,7 @@ class EcranTest {
                 Arguments.of("cible de", "<button style='width:40px;height:48px'></button>"),
                 Arguments.of("cibles trop proches", "<button style='width:60px;height:60px'>a</button>"
                         + "<button style='width:60px;height:60px;margin-left:4px'>b</button>"),
-                Arguments.of("defilement horizontal", "<div style='width:400px;height:9px'>a</div>"),
+                Arguments.of("defilement horizontal", "<div style='width:1100px;height:9px'>a</div>"),
                 Arguments.of("mot coupe", "<p style='width:40px;overflow-wrap:anywhere'>anticonstitution</p>"),
                 Arguments.of("contenu masque", "<p style='height:10px;overflow:hidden'>un<br>deux</p>"),
                 Arguments.of("texte sorti de son bloc", "<p style='width:40px;white-space:nowrap'>une longue phrase</p>"),
@@ -117,25 +113,31 @@ class EcranTest {
                 Arguments.of("image absente", "<img src='data:,' alt='x' style='width:60px;height:60px'>"),
                 Arguments.of("superposition", "<p>dessus</p><p style='margin-top:-40px'>dessous</p>"),
                 Arguments.of("texte de 15", "<p style='font-size:15px'>petit</p>"),
+                Arguments.of("texte de 24 px, 28 attendus",
+                        "<div class='jeu'><p class='enonce' style='font-size:24px'>a</p></div>"),
                 Arguments.of("texte de 22 px, 24 attendus",
-                        "<div class='jeu'><p class='enonce' style='font-size:22px'>a</p></div>"),
+                        "<div class='jeu'><p class='enonce enonce--longue' style='font-size:22px'>a</p></div>"),
+                Arguments.of("texte de 22 px, 24 attendus",
+                        "<div class='jeu'><p class='consigne' style='font-size:22px'><span>a</span></p></div>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='proposition-texte' style='font-size:24px'>loup</span>"),
-                Arguments.of("verdict a ", "<div data-verdict style='margin-top:620px'>bas</div>"));
+                // Entre le bas limite du paysage (551) et la hauteur de sa fenêtre (640).
+                Arguments.of("verdict a ", "<div data-verdict style='margin-top:560px'>bas</div>"));
     }
 
     @ParameterizedTest
     @MethodSource("fautes")
     void leControleDetecteUneFaute(String attendu, String html) {
-        page = navigateur.newPage(new Browser.NewPageOptions().setViewportSize(360, 640));
+        fenetre = Fenetre.PAYSAGE;
+        page = navigateur.newPage(fenetre.options());
         page.setContent("<body style='margin:0;font:20px sans-serif'>" + html);
         var lus = defauts();
         assertTrue(lus.stream().anyMatch(d -> d.startsWith(attendu)), lus::toString);
     }
 
-    private void ouvrir(String cas, int largeur, int hauteur) {
-        page = navigateur.newPage(new Browser.NewPageOptions()
-                .setViewportSize(largeur, hauteur)
+    private void ouvrir(String cas, Fenetre taille) {
+        fenetre = taille;
+        page = navigateur.newPage(taille.options()
                 .setReducedMotion(ReducedMotion.REDUCE));
         assertEquals(200, page.navigate("http://localhost:" + port + "/essai/" + cas).status());
         page.evaluate("document.fonts.ready.then(() => true)");
@@ -143,7 +145,7 @@ class EcranTest {
 
     private List<String> defauts() {
         var lus = new ArrayList<String>();
-        ((List<?>) page.evaluate(controle)).forEach(d -> lus.add((String) d));
+        fenetre.defauts(page).forEach(d -> lus.add((String) d));
         return lus;
     }
 

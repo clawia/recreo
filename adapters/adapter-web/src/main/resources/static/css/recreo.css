@@ -96,8 +96,14 @@ a { color: var(--encre); }
 }
 .carte, .support { background: var(--carte); box-shadow: 0 6px 0 var(--ombre); }
 .enonce-carte { background: var(--paille); text-align: center; }
-.consigne, .enonce { font-size: 24px; }
-.enonce--court { font-size: 40px; font-weight: 700; }
+/* P0414 : la consigne sur le fond, la question en gras, seule dans sa carte. */
+.question { display: flex; flex-direction: column; gap: 8px; }
+.consigne { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 24px; }
+.consigne > span { min-width: 0; }
+.enonce { font-size: 24px; }
+.jeu .enonce { font-size: 28px; font-weight: 700; }
+.jeu .enonce--longue { font-size: 24px; }
+.enonce--court, .jeu .enonce--court { font-size: 40px; font-weight: 700; }
 .designe { font-weight: 700; text-decoration: underline 3px; background: var(--designe); }
 .reponse-placee { font-weight: 700; text-decoration: underline; }
 /* P0303 : souligné, "<" se lit "≤". */

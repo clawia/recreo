@@ -1,5 +1,6 @@
 // Lit la position réelle des textes et des éléments (ADR-0002) et rend la liste des défauts.
-() => {
+// basLimite : le bas "sans défiler" de la fenêtre (ADR-0007).
+(basLimite) => {
     const defauts = [];
     const vue = document.documentElement.clientWidth;
     const visible = (e) => e.checkVisibility({visibilityProperty: true});
@@ -29,9 +30,11 @@
         if (taille < 20) {
             defauts.push(`texte de ${taille} px : ${nom(parent)}`);
         }
-        // D3 : 24 px pour la consigne et la question, 28 px pour une proposition courte (A4).
-        const minimum = parent.matches('.jeu .consigne, .jeu .enonce, .jeu .enonce *') ? 24
-            : (parent.matches('.proposition-texte') && texte.textContent.trim().length <= 20 ? 28 : 20);
+        // ADR-0007 : question 28 px (24 si enonce--longue, B2), consigne 24, proposition courte 28.
+        const minimum = parent.matches('.jeu .enonce--longue, .jeu .enonce--longue *, .jeu .consigne, .jeu .consigne *')
+            ? 24
+            : (parent.matches('.jeu .enonce, .jeu .enonce *')
+                    || (parent.matches('.proposition-texte') && texte.textContent.trim().length <= 20) ? 28 : 20);
         if (taille >= 20 && taille < minimum) {
             defauts.push(`texte de ${taille} px, ${minimum} attendus : ${nom(parent)}`);
         }
@@ -66,8 +69,8 @@
     // E7 : après une réponse, le verdict entier, indice compris, se voit sans défiler.
     for (const verdict of document.querySelectorAll('[data-verdict]')) {
         const bas = verdict.getBoundingClientRect().bottom + window.scrollY;
-        if (bas > window.innerHeight + 1) {
-            defauts.push(`verdict a ${Math.round(bas)} px pour ${window.innerHeight}`);
+        if (bas > basLimite + 1) {
+            defauts.push(`verdict a ${Math.round(bas)} px pour ${basLimite}`);
         }
     }
     for (const e of document.body.querySelectorAll('*')) {

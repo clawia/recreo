@@ -46,7 +46,7 @@ class AccueilTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {360, 744})
+    @ValueSource(ints = {640, 744, 1024})
     void lAccueilTientDansLaLargeur(int largeur) {
         ouvrirUnePage(largeur);
         assertEquals(200, page.navigate(accueil()).status());
@@ -55,7 +55,7 @@ class AccueilTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {360, 744})
+    @ValueSource(ints = {640, 744, 1024})
     void unePageTropLargeEstDetectee(int largeur) {
         ouvrirUnePage(largeur);
         page.setContent("<body style='margin:0'><div style='width:" + (largeur + 1) + "px'>trop large</div>");
@@ -64,7 +64,7 @@ class AccueilTest {
 
     @Test
     void htmxEstServiParRecreo() {
-        ouvrirUnePage(360);
+        ouvrirUnePage(640);
         var adresses = new ArrayList<String>();
         page.onRequest(requete -> adresses.add(requete.url()));
         page.navigate(accueil());
@@ -74,7 +74,7 @@ class AccueilTest {
 
     @Test
     void unHtmxModifieEstRefuse() {
-        ouvrirUnePage(360);
+        ouvrirUnePage(640);
         page.route("**/htmx.min.js", route -> {
             var original = route.fetch();
             route.fulfill(new Route.FulfillOptions().setResponse(original).setBody(original.text() + "\n"));

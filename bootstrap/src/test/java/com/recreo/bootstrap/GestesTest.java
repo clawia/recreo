@@ -52,7 +52,7 @@ class GestesTest {
 
     @Test
     void unAppuiPendantLes500PremieresMillisecondesEstIgnore() {
-        nouvellePage(360, 640);
+        nouvellePage(Fenetre.PORTRAIT_ETROIT);
         page.clock().install();
         page.clock().pauseAt(System.currentTimeMillis() + 60_000);
         aller("carte");
@@ -69,10 +69,11 @@ class GestesTest {
 
     @Test
     void apresUneReponseLeFocusVaAuVerdictPuisALEnonce() {
-        nouvellePage(360, 500);
+        nouvellePage(640, 360);
         aller("carte");
         pret();
         page.evaluate("window.scrollTo(0, 200)");
+        assertTrue(((Number) page.evaluate("window.scrollY")).intValue() > 0, "l'écran ne défile pas");
         page.locator(".proposition").first().press("Enter");
         page.locator("[data-verdict]:focus").waitFor();
         assertEquals(0, ((Number) page.evaluate("window.scrollY")).intValue());
@@ -83,19 +84,19 @@ class GestesTest {
 
     @Test
     void leChampNEstActiveQueParLEnfantEtMonteLEnonce() {
-        nouvellePage(360, 360);
+        nouvellePage(Fenetre.CLAVIER);
         aller("saisie");
         assertEquals("BODY", page.evaluate("document.activeElement.tagName"));
         page.locator(".champ").click();
         var haut = page.locator("[data-enonce]").boundingBox().y;
         var champ = page.locator(".champ").boundingBox();
         assertTrue(Math.abs(haut) <= 1, () -> "enonce a " + haut);
-        assertTrue(champ.y + champ.height <= 360, () -> "bas du champ a " + (champ.y + champ.height));
+        assertTrue(champ.y + champ.height <= Fenetre.CLAVIER.basLimite, () -> "bas du champ a " + (champ.y + champ.height));
     }
 
     @Test
     void lesRouleauxTournentAuPlusUneDemiSecondePuisMontrentLaProposition() {
-        nouvellePage(360, 640);
+        nouvellePage(Fenetre.PORTRAIT_ETROIT);
         page.clock().install();
         aller("rouleaux-colonne");
         var durees = (List<?>) page.evaluate(
@@ -116,7 +117,7 @@ class GestesTest {
 
     @Test
     void lesEtatsSeLisentSansLaCouleur() {
-        nouvellePage(360, 640);
+        nouvellePage(Fenetre.PORTRAIT_ETROIT);
         aller("revelation");
         assertEquals("Essayé", page.locator(".proposition--essayee .marque").textContent().trim());
         assertEquals("Réponse", page.locator(".proposition--juste .marque").textContent().trim());
@@ -128,7 +129,7 @@ class GestesTest {
 
     @Test
     void leFocusClavierEstVisibleEtLesZonesOntLeMemeContour() {
-        nouvellePage(360, 640);
+        nouvellePage(Fenetre.PORTRAIT_ETROIT);
         aller("zones");
         page.keyboard().press("Tab");
         page.keyboard().press("Tab");
@@ -143,7 +144,7 @@ class GestesTest {
 
     @Test
     void laPoliceEstServieParRecreo() {
-        nouvellePage(360, 640);
+        nouvellePage(Fenetre.PORTRAIT_ETROIT);
         var adresses = new ArrayList<String>();
         page.onRequest(requete -> adresses.add(requete.url()));
         aller("carte");
@@ -153,6 +154,10 @@ class GestesTest {
         var polices = adresses.stream().filter(a -> a.contains(".woff2")).toList();
         assertEquals(2, polices.size(), polices::toString);
         assertTrue(polices.stream().allMatch(a -> a.startsWith(racine() + "/fonts/andika/")), polices::toString);
+    }
+
+    private void nouvellePage(Fenetre fenetre) {
+        nouvellePage(fenetre.largeur, fenetre.hauteur);
     }
 
     private void nouvellePage(int largeur, int hauteur) {

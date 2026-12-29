@@ -10,9 +10,19 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.ReducedMotion;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.application.Catalogue;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import com.recreo.domain.content.Descripteur;
+import com.recreo.domain.content.ItemsEcrits;
+import com.recreo.domain.content.Jeu;
+import com.recreo.domain.content.Niveau;
+import com.recreo.domain.content.Paquet;
+import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -22,6 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -42,7 +53,20 @@ class ChoixTest {
         @Bean
         @Primary
         Catalogue catalogueDuChoix() {
-            return new CatalogueYaml("/fictif");
+            var jeux = Stream.concat(new CatalogueYaml("/fictif").jeux().stream(), Stream.of(longueurs()))
+                    .toList();
+            return () -> jeux;
+        }
+
+        /** Deux énoncés de part et d'autre du seuil d'enonce--longue (B2). */
+        private static Jeu longueurs() {
+            var items = IntStream.of(80, 81).<Question>mapToObj(longueur -> new QuestionAChoix("item-" + longueur,
+                    "mot ".repeat(21).substring(0, longueur - 1) + "?", List.of("oui", "non"), false, "oui",
+                    Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                    Optional.empty(), Optional.empty())).toList();
+            var paquet = new Paquet("fictif-longueurs", new Descripteur("m", Niveau.CP, "d", "c"), List.of(),
+                    new ItemsEcrits(items));
+            return new Jeu("fictif-longueurs", "Longueurs", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 2);
         }
     }
 
@@ -67,8 +91,7 @@ class ChoixTest {
 
     @BeforeEach
     void ouvrirLaPage() {
-        page = navigateur.newPage(new Browser.NewPageOptions()
-                .setViewportSize(360, 640)
+        page = navigateur.newPage(Fenetre.PORTRAIT_ETROIT.options()
                 .setReducedMotion(ReducedMotion.REDUCE));
     }
 
@@ -82,7 +105,7 @@ class ChoixTest {
         aller("/");
         page.getByText("Les jeux").click();
         assertEquals("Les jeux", page.locator("h1").textContent());
-        assertEquals(3, page.locator(".jeux button").count());
+        assertEquals(4, page.locator(".jeux button").count());
     }
 
     @Test
@@ -104,6 +127,17 @@ class ChoixTest {
         assertEquals(1, page.locator(".choix").count());
         assertEquals(0, page.locator(".rouleaux").count());
         assertTrue(!page.locator("body").innerText().toLowerCase().contains("aventure"));
+    }
+
+    /** ADR-0007 : enonce--longue au-delà de 80 caractères. */
+    @Test
+    void uneQuestionDePlusDe80CaracteresEstMarqueeLongue() {
+        var longues = new TreeMap<Integer, Integer>();
+        for (int rang = 0; rang < 2; rang++) {
+            aller("/controle/fictif-longueurs/" + rang + "/AVANT");
+            longues.put(page.locator(".enonce").textContent().length(), page.locator(".enonce--longue").count());
+        }
+        assertEquals(Map.of(80, 0, 81, 1), longues);
     }
 
     @Test
@@ -194,17 +228,18 @@ class ChoixTest {
 
     static Stream<Arguments> fins() {
         return Stream.of("fictif-cp", "fictif-cm1", "fictif-additions")
-                .flatMap(jeu -> Stream.of(Arguments.of(jeu, 360, 640), Arguments.of(jeu, 744, 551)));
+                .flatMap(jeu -> Stream.of(Fenetre.PORTRAIT_ETROIT, Fenetre.PORTRAIT, Fenetre.PAYSAGE)
+                        .map(f -> Arguments.of(jeu, f)));
     }
 
     @ParameterizedTest
     @MethodSource("fins")
-    void lEcranDeFinNEstNiCoupeNiSuperpose(String jeu, int largeur, int hauteur) throws IOException {
-        page.setViewportSize(largeur, hauteur);
+    void lEcranDeFinNEstNiCoupeNiSuperpose(String jeu, Fenetre fenetre) {
+        fenetre.appliquer(page);
         aller("/controle/" + jeu + "/fin");
-        assertEquals(List.of(), defauts());
+        assertEquals(List.of(), fenetre.defauts(page));
         page.locator("summary").all().forEach(repli -> repli.click());
-        assertEquals(List.of(), defauts(), "details ouverts");
+        assertEquals(List.of(), fenetre.defauts(page), "details ouverts");
     }
 
     @Test
@@ -222,23 +257,19 @@ class ChoixTest {
                 page.locator("summary").allTextContents());
     }
 
-    /** D6 sur le gabarit du jeu : sans support ni image, tout tient à 360 x 640, après comme avant. */
-    @Test
-    void uneQuestionSansSupportTientDansLaFenetre() {
+    /** D6 sur le gabarit du jeu : sans support ni image, tout tient au-dessus du bas limite. */
+    @ParameterizedTest
+    @EnumSource(mode = EnumSource.Mode.EXCLUDE, names = "CLAVIER")
+    void uneQuestionSansSupportTientDansLaFenetre(Fenetre fenetre) {
+        fenetre.appliquer(page);
         aller("/controle/fictif-additions/0/AVANT");
         var boite = page.locator(".jeu-reponses").boundingBox();
-        assertTrue(boite.y + boite.height <= 640, () -> "bas a " + (boite.y + boite.height));
+        assertTrue(boite.y + boite.height <= fenetre.basLimite, () -> "bas a " + (boite.y + boite.height));
     }
 
     private int rangDeLaBonne() {
         var bonne = page.locator(".proposition--juste").getAttribute("aria-label");
         return Integer.parseInt(bonne.replaceAll("\\D", ""));
-    }
-
-    private List<?> defauts() throws IOException {
-        try (var flux = getClass().getResourceAsStream("/controle-ecran.js")) {
-            return (List<?>) page.evaluate(new String(flux.readAllBytes(), StandardCharsets.UTF_8));
-        }
     }
 
     private String texte(String selecteur) {
