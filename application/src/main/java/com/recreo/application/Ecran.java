@@ -2,6 +2,7 @@ package com.recreo.application;
 
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.mechanic.Disposition;
+import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.Optional;
@@ -18,6 +19,20 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
 
     public Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours question) {
         this(jeu, numero, total, coeurs, question, Optional.empty());
+    }
+
+    /** Le mot de l'avancement (M2n). */
+    public String unite() {
+        return Ecran.unite(jeu);
+    }
+
+    static String unite(Jeu jeu) {
+        return jeu.mecanique() == Mecanique.ASSOCIER ? "Plateau" : "Question";
+    }
+
+    /** Pour la mécanique associer seulement. */
+    public Plateau plateau() {
+        return Plateau.de(question);
     }
 
     /** Le même écran après un envoi qui n'a rien coûté (V7). */

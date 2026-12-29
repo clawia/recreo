@@ -18,6 +18,14 @@
         }
     }
 
+    // M2l : une œuvre à associer fait au moins 148 px de large.
+    for (const image of document.querySelectorAll('[data-element] img[src*="/oeuvres/"]')) {
+        const large = image.getBoundingClientRect().width;
+        if (visible(image) && large < 147.5) {
+            defauts.push(`oeuvre de ${Math.round(large)} px de large`);
+        }
+    }
+
     // Textes : hors de l'écran, sortis de leur bloc, mot sur deux lignes, trop petits (D3, D5).
     const boites = [];
     const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -33,8 +41,11 @@
         // ADR-0007 : question 28 px (24 si enonce--longue, B2), consigne 24, proposition courte 28.
         const minimum = parent.matches('.jeu .enonce--longue, .jeu .enonce--longue *, .jeu .consigne, .jeu .consigne *')
             ? 24
-            : (parent.matches('.jeu .enonce, .jeu .enonce *')
-                    || (parent.matches('.proposition-texte') && texte.textContent.trim().length <= 20) ? 28 : 20);
+            : (parent.matches('.categorie-nom')
+                ? 24
+                : (parent.matches('.jeu .enonce, .jeu .enonce *')
+                    || (parent.matches('.proposition-texte, .element-texte, .cible-nom')
+                        && texte.textContent.trim().length <= 20) ? 28 : 20));
         if (taille >= 20 && taille < minimum) {
             defauts.push(`texte de ${taille} px, ${minimum} attendus : ${nom(parent)}`);
         }

@@ -12,7 +12,7 @@ plateaux:
       - nom: "Choses"
         elements: ["table", "vélo"]
   - support: ["Premier portrait.", "Second portrait."]
-    illustration: "oeuvre-fictive"
+    illustration: "oeuvre-fictive-1"
     illustrationTexteAlternatif: "Une peinture."
     indice: "Relis les deux textes."
     explication: "Chaque fait vient d'un texte."

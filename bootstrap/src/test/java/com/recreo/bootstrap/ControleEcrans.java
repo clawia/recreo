@@ -5,6 +5,7 @@ import com.recreo.application.Catalogue;
 import com.recreo.application.Ecran;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.mechanic.Question;
+import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.List;
 import java.util.Map;
@@ -21,8 +22,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 class ControleEcrans {
 
-    /** Les trois états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. */
-    enum Etat { AVANT, INDICE, REVELATION }
+    /**
+     * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET et
+     * TROUVE sont ceux d'un plateau ; les deux premiers n'existent que dans le navigateur, qui part de la page
+     * vide (ADR-0007).
+     */
+    enum Etat { AVANT, PARTIEL, COMPLET, INDICE, TROUVE, REVELATION }
 
     private record Servi(Jeu jeu, List<Question> questions) {
     }
@@ -39,7 +44,15 @@ class ControleEcrans {
     }
 
     static List<Etat> etats(Question question) {
-        return question.erreursAvantRevelation() > 1 ? List.of(Etat.values()) : List.of(Etat.AVANT, Etat.REVELATION);
+        if (question instanceof QuestionAAssocier plateau) {
+            // Sous 4 cibles, un plateau ne se révèle pas (P0503).
+            return plateau.cibles().size() < 4
+                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.TROUVE)
+                    : List.of(Etat.values());
+        }
+        return question.erreursAvantRevelation() > 1
+                ? List.of(Etat.AVANT, Etat.INDICE, Etat.REVELATION)
+                : List.of(Etat.AVANT, Etat.REVELATION);
     }
 
     @GetMapping("/controle/{jeu}/{rang}/{etat}")
@@ -49,11 +62,14 @@ class ControleEcrans {
         var enCours = QuestionEnCours.nouvelle(question);
         var fausses = JeuxJouablesTest.mauvaisesReponses(question);
         for (var reponse : fausses.subList(0, switch (etat) {
-            case AVANT -> 0;
+            case AVANT, PARTIEL, COMPLET, TROUVE -> 0;
             case INDICE -> 1;
             case REVELATION -> fausses.size();
         })) {
             enCours = enCours.repondre(reponse);
+        }
+        if (etat == Etat.TROUVE) {
+            enCours = enCours.repondre(question.bonneReponse());
         }
         // Le pire en-tête : deux chiffres à l'avancement.
         modele.addAttribute("ecran",
