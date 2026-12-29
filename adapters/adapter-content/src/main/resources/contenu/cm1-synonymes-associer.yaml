@@ -15,7 +15,7 @@ lignesDeReferentiel: ["FRA-CM1-11"]
 # R10 : les mots sont sortis de leur phrase, a relire.
 plateaux:
   - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
-    explication: "Content et heureux, calme et tranquille, fatigué et épuisé : le sens est proche."
+    explication: "Épuisé veut dire très fatigué, et immense, très grand. Les autres mots ont presque le même sens."
     paires:
       - element: "content"
         cible: "heureux"

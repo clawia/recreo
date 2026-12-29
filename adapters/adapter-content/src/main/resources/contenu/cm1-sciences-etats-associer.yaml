@@ -16,7 +16,7 @@ plateaux:
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"
-        elements: ["un glaçon", "un clou en fer"]
+        elements: ["le glaçon", "le clou en fer"]
       - nom: "Liquide"
         elements: ["l'huile", "le lait"]
       - nom: "Gaz"
@@ -25,7 +25,7 @@ plateaux:
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"
-        elements: ["un caillou", "une règle"]
+        elements: ["le caillou", "la règle"]
       - nom: "Liquide"
         elements: ["le jus de fruit", "l'eau du robinet"]
       - nom: "Gaz"
@@ -34,7 +34,7 @@ plateaux:
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"
-        elements: ["une barre de métal", "un glaçon"]
+        elements: ["la barre de métal", "le glaçon"]
       - nom: "Liquide"
         elements: ["le vinaigre", "le lait"]
       - nom: "Gaz"

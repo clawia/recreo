@@ -12,30 +12,30 @@ lignesDeReferentiel: ["QLM-CP-01"]
 # Matiere premiere : cp-qlm-vivant-non-vivant.
 # Entree proposee au catalogue : titre "Vivant ou pas", consigne "Range : être vivant, objet ou matière ?", nombreDeManches 3.
 plateaux:
-  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. L'eau est une matière."
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
     explication: "Le chat et l'arbre grandissent. La chaise et le ballon sont fabriqués."
     categories:
       - nom: "Être vivant"
-        elements: ["un chat", "un arbre"]
+        elements: ["le chat", "l'arbre"]
       - nom: "Objet"
-        elements: ["une chaise", "un ballon"]
+        elements: ["la chaise", "le ballon"]
       - nom: "Matière"
         elements: ["le sable", "l'eau"]
-  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. L'eau est une matière."
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
     explication: "Le poisson et la fleur vivent. La neige et l'air ne naissent pas."
     categories:
       - nom: "Être vivant"
-        elements: ["un poisson", "une fleur"]
+        elements: ["le poisson", "la fleur"]
       - nom: "Objet"
-        elements: ["une voiture", "un stylo"]
+        elements: ["la voiture", "le stylo"]
       - nom: "Matière"
         elements: ["la neige", "l'air"]
-  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. L'eau est une matière."
+  - indice: "Un être vivant naît et grandit. Un objet est fabriqué. Une matière n'est ni l'un ni l'autre."
     explication: "L'oiseau et le chien vivent. L'eau et le sable sont des matières."
     categories:
       - nom: "Être vivant"
-        elements: ["un oiseau", "un chien"]
+        elements: ["l'oiseau", "le chien"]
       - nom: "Objet"
-        elements: ["une table", "un livre"]
+        elements: ["la table", "le livre"]
       - nom: "Matière"
         elements: ["l'eau", "le sable"]

@@ -25,7 +25,7 @@ plateaux:
     explication: "LA-PIN a 2 syllabes, CHO-CO-LAT en a 3."
     categories:
       - nom: "1 syllabe"
-        elements: ["LOUP", "RIZ"]
+        elements: ["LOUP", "FLEUR"]
       - nom: "2 syllabes"
         elements: ["LAPIN", "CADEAU"]
       - nom: "3 syllabes"

@@ -16,7 +16,7 @@ plateaux:
     explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
     categories:
       - nom: "Fait"
-        elements: ["Il a plu ce matin sur la cour.", "Hugo a marqué trois buts à la récréation.", "Il a fait trois degrés au thermomètre de la classe."]
+        elements: ["Il a plu ce matin sur la cour.", "Hugo a marqué trois buts à la récréation.", "Le thermomètre de la cour indique trois degrés."]
       - nom: "Opinion"
         elements: ["Le foot est le sport le plus intéressant du monde.", "Cette histoire est plus drôle que celle d'hier.", "Les récréations du matin sont les plus agréables."]
   - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"

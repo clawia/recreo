@@ -26,12 +26,12 @@ plateaux:
       - nom: "Nom"
         elements: ["Le « soleil » brille dans le ciel.", "Tom mange un bon « gâteau »."]
       - nom: "Verbe"
-        elements: ["Elle « range » sa chambre.", "Léa « arrose » les fleurs."]
+        elements: ["Il « range » sa chambre.", "Léa « arrose » les fleurs."]
   - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
     explication: "Le verbe dit ce qu'on fait. Le nom désigne quelqu'un, un animal ou une chose."
     categories:
       - nom: "Nom"
-        elements: ["« Médor » aboie très fort.", "Papa lave la « voiture »."]
+        elements: ["« Médor » aboie très fort.", "Mamie lave la « voiture »."]
       - nom: "Verbe"
         elements: ["Les enfants « chantent » une chanson.", "Tom « saute » dans la flaque."]
   - indice: "Regarde le mot entre guillemets. Dit-il ce qu'on fait ?"
