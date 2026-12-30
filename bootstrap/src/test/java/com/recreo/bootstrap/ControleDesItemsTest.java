@@ -705,6 +705,63 @@ class ControleDesItemsTest {
         }
     }
 
+    /**
+     * P0770 : poser le dernier élément, qui vide le message des restants, ne fait remonter ni les cibles ni
+     * « Valider ».
+     */
+    private static boolean lesCiblesBougentALaPose(Page page) {
+        var hauts = """
+                () => JSON.stringify([...document.querySelectorAll('.cibles, [data-valider]')]
+                    .map((e) => Math.round(e.getBoundingClientRect().top)))""";
+        var vide = page.evaluate(hauts);
+        placer(page, Integer.MAX_VALUE);
+        return !vide.equals(page.evaluate(hauts));
+    }
+
+    @Test
+    void lesCiblesNeRemontentPasALaDernierePose() {
+        var bougent = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau)) {
+                        continue;
+                    }
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    lus++;
+                    if (lesCiblesBougentALaPose(page)) {
+                        bougent.add(jeu.paquet().id() + " " + plateau.id());
+                    }
+                }
+            }
+        }
+        assertTrue(lus >= 5, "plateaux lus : " + lus);
+        assertEquals(List.of(), bougent);
+    }
+
+    /** Cas fautif : sans hauteur gardée au message, la ligne du haut rétrécit. */
+    @Test
+    void leControleVoitDesCiblesQuiRemontent() {
+        var jeu = catalogue.jeux().stream()
+                .filter(j -> ControleEcrans.questions(j).getFirst() instanceof QuestionAAssocier)
+                .findFirst().orElseThrow();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+            // Un message assez haut pour fixer la hauteur de la première ligne, quelle que soit la consigne.
+            page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .restants { min-height: 0 !important; line-height: 8; }"""));
+
+            assertTrue(lesCiblesBougentALaPose(page));
+        }
+    }
+
     private static int factorielle(int n) {
         return n < 2 ? 1 : n * factorielle(n - 1);
     }

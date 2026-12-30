@@ -1,8 +1,8 @@
 # P0770 - Le plateau à associer remonte à la dernière pose, en paysage
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-30, au sprint 3 (S3-1)
-- Propriétaire : à désigner par `sofia-sm`
+- Propriétaire : `lea-dev`, avec S3-2
 
 ## Symptôme
 
@@ -22,5 +22,6 @@ consigne et « Valider ».
 
 ## Correction
 
-Aucune : hors de S3-1. Le glisser-déposer a `.suite .restants { min-height: 1.1em; }` dans `recreo.css`, et le
-contrôle `lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient` refuse ce déplacement pour une suite.
+`.restants` a une hauteur minimale d'une ligne sur tous les plateaux de `recreo.css`.
+`ControleDesItemsTest.lesCiblesNeRemontentPasALaDernierePose` pose tous les éléments de chaque plateau à associer en
+paysage, et `leControleVoitDesCiblesQuiRemontent` est son cas fautif. Les fiches d'écran d'associer sont à rejouer (R14).
