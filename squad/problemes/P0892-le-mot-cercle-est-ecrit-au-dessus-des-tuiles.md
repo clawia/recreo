@@ -28,3 +28,6 @@ Joué à `9a60ee68`, aux trois fenêtres : "cercle" est dans le texte visible de
 1. Texte accepté d'avance : `consigneAdulte: "Si le bouton « Voir le mot » est là, dites ce mot sans l'épeler."`, avec des
    espaces insécables dans les guillemets. Seul le plateau du cercle a ce bouton.
 2. Une vérification sur tous les jeux de puzzle servis : aucun mot à former dans la consigne ni dans la consigne pour l'adulte.
+
+Appliqué par `marc-dev` : le texte 1, et la vérification 2 dans `Jeu`, au chargement (`JeuTest`). Reste le rejeu de
+`nadia-prof`.

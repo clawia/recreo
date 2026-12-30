@@ -962,7 +962,7 @@ jeux:
   - id: puzzle-figures-cp
     titre: "Le nom des figures"
     consigne: "Écris le nom de la figure."
-    consigneAdulte: "Pour le cercle, dites le mot sans l'épeler."
+    consigneAdulte: "Si le bouton « Voir le mot » est là, dites ce mot sans l'épeler."
     mecanique: puzzle
     paquet: cp-figures-puzzle
     nombreDeManches: 4
