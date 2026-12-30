@@ -1,0 +1,59 @@
+schema: 1
+id: cm1-tables-memory
+type: memory
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Calcul mental - tables de multiplication (jusqu'à ×10), rappel automatisé"
+lignesDeReferentiel: ["MAT-CM1-02"]
+#
+# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-tables-multiplication.
+# Entree proposee au catalogue : titre "Le memory des tables", consigne "Retrouve chaque multiplication et son résultat.", nombreDeManches 1.
+plateaux:
+  - paires:
+      - cartes: ["3 × 4", "12"]
+        lecture: "3 × 4 = 12"
+      - cartes: ["6 × 7", "42"]
+        lecture: "6 × 7 = 42"
+      - cartes: ["8 × 9", "72"]
+        lecture: "8 × 9 = 72"
+      - cartes: ["5 × 5", "25"]
+        lecture: "5 × 5 = 25"
+      - cartes: ["4 × 8", "32"]
+        lecture: "4 × 8 = 32"
+      - cartes: ["9 × 9", "81"]
+        lecture: "9 × 9 = 81"
+  - paires:
+      - cartes: ["7 × 8", "56"]
+        lecture: "7 × 8 = 56"
+      - cartes: ["6 × 6", "36"]
+        lecture: "6 × 6 = 36"
+      - cartes: ["4 × 7", "28"]
+        lecture: "4 × 7 = 28"
+      - cartes: ["3 × 9", "27"]
+        lecture: "3 × 9 = 27"
+      - cartes: ["8 × 8", "64"]
+        lecture: "8 × 8 = 64"
+      - cartes: ["5 × 9", "45"]
+        lecture: "5 × 9 = 45"
+      - cartes: ["2 × 7", "14"]
+        lecture: "2 × 7 = 14"
+  - paires:
+      - cartes: ["9 × 6", "54"]
+        lecture: "9 × 6 = 54"
+      - cartes: ["7 × 7", "49"]
+        lecture: "7 × 7 = 49"
+      - cartes: ["8 × 3", "24"]
+        lecture: "8 × 3 = 24"
+      - cartes: ["4 × 4", "16"]
+        lecture: "4 × 4 = 16"
+      - cartes: ["9 × 7", "63"]
+        lecture: "9 × 7 = 63"
+      - cartes: ["6 × 8", "48"]
+        lecture: "6 × 8 = 48"
+      - cartes: ["5 × 7", "35"]
+        lecture: "5 × 7 = 35"
+      - cartes: ["3 × 6", "18"]
+        lecture: "3 × 6 = 18"

@@ -1,0 +1,59 @@
+schema: 1
+id: cm1-anglais-memory
+type: memory
+descripteur:
+  matiere: "Langues vivantes (anglais)"
+  niveau: "CM1"
+  domaine: "Lire et comprendre"
+  competence: "Lire et comprendre des mots et des expressions familiers"
+lignesDeReferentiel: ["LVE-CM1-04"]
+#
+# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# Matiere premiere : cm1-anglais.
+# Entree proposee au catalogue : titre "Français et anglais", consigne "Retrouve chaque mot français et le mot anglais.", nombreDeManches 1.
+plateaux:
+  - paires:
+      - cartes: ["maison", "house"]
+        lecture: "house veut dire maison"
+      - cartes: ["chien", "dog"]
+        lecture: "dog veut dire chien"
+      - cartes: ["ami", "friend"]
+        lecture: "friend veut dire ami"
+      - cartes: ["matin", "morning"]
+        lecture: "morning veut dire matin"
+      - cartes: ["chambre", "bedroom"]
+        lecture: "bedroom veut dire chambre"
+      - cartes: ["rue", "street"]
+        lecture: "street veut dire rue"
+  - paires:
+      - cartes: ["pont", "bridge"]
+        lecture: "bridge veut dire pont"
+      - cartes: ["colline", "hill"]
+        lecture: "hill veut dire colline"
+      - cartes: ["ville", "town"]
+        lecture: "town veut dire ville"
+      - cartes: ["champ", "field"]
+        lecture: "field veut dire champ"
+      - cartes: ["sorcière", "witch"]
+        lecture: "witch veut dire sorcière"
+      - cartes: ["château", "castle"]
+        lecture: "castle veut dire château"
+      - cartes: ["fée", "fairy"]
+        lecture: "fairy veut dire fée"
+  - paires:
+      - cartes: ["roi", "king"]
+        lecture: "king veut dire roi"
+      - cartes: ["fantôme", "ghost"]
+        lecture: "ghost veut dire fantôme"
+      - cartes: ["maison", "house"]
+        lecture: "house veut dire maison"
+      - cartes: ["rue", "street"]
+        lecture: "street veut dire rue"
+      - cartes: ["château", "castle"]
+        lecture: "castle veut dire château"
+      - cartes: ["chien", "dog"]
+        lecture: "dog veut dire chien"
+      - cartes: ["pont", "bridge"]
+        lecture: "bridge veut dire pont"
+      - cartes: ["ami", "friend"]
+        lecture: "friend veut dire ami"
