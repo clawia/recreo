@@ -24,3 +24,7 @@ la relecture (R2). Réserve sur cet item seul. Dans `cp-rapprocher-deux-oeuvres`
 porte sur la lumière.
 
 Réserve non bloquante : pas de correction au sprint 1.
+
+Sprint 3 : aucun texte changé, `nadia-prof` n'en a pas donné. Proposition de `marc-dev`, à juger : énoncé "Que tient la
+personne ?", réponse "un instrument", distracteurs "un balai" et "un parapluie", indice "Regarde le long manche, devant le
+mur clair." Le manche se détache sur le mur dans le fichier servi (307 x 352 px).
