@@ -34,4 +34,6 @@ mesurait le cadre, pas l'image dessinée.
 L'image garde ses proportions, sur 148 px de large au moins, 216 px de haut et 222 px de large au plus. Les œuvres carrées
 passent de 148 à 216 px de côté et le plateau s'allonge : défiler est admis (M2m).
 
-Contrôle : la largeur mesurée est celle du dessin. Cas fautif dans `EcranTest`. À rejouer par `nadia-prof` (R14).
+Contrôle : la largeur mesurée est celle du dessin. Cas fautif dans `EcranTest`.
+
+Rejoué par `nadia-prof` à `9a60ee68` : 148 à 222 px de large aux trois fenêtres. Mesures dans `ecran-associer.md`.

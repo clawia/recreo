@@ -1,7 +1,8 @@
 # Audit d'écran : associer
 
-- **Juge** : `nadia-prof`, 2026-12-30. Sprint s02 à `8bab0018`, rejoué au sprint s03 à `f50f3ff9`
-- **Objet** : jar construit depuis `round-three` à `f50f3ff9`
+- **Juge** : `nadia-prof`, 2026-12-30. Sprint s02 à `8bab0018`, rejoué au sprint s03 à `f50f3ff9`, puis, pour
+  les trois couples à images, à `9a60ee68`
+- **Objet** : jars construits depuis `round-three` à `f50f3ff9` et `9a60ee68`
 - **Critères** : `criteres-prealables.md` (R11 à R14, M2, sections 1, 2 et 4), `design-s02.md` (B4 à B8), fenêtres
   d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py`
@@ -13,24 +14,30 @@
 | catégories + texte support + lecture par l'adulte | `cp-qlm-modes-de-vie` | **VALIDE** | |
 | catégories | `cm1-emc-fait-opinion`, `cm1-histoire-traces`, `cm1-sciences-etats`, `cm1-sciences-melanges`, `cm1-sciences-regimes`, `cp-nature-mot`, `cp-pluriel`, `cp-qlm-matiere`, `cp-qlm-vivant`, `cp-syllabes` | **VALIDE** | |
 | paires + image | `cp-nombres-collections` | **VALIDE** | |
-| catégories + image | `cm1-hda-epoques-civilisations` | **REFUSE** | `P0882` (M2l). Réserve : `P0883` point 2 |
+| catégories + image | `cm1-hda-epoques-civilisations` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
 ## Sprint 3
 
-**Refus de catégories + image.** M2l demande une œuvre de 148 px de large au moins. Six des douze images sont dessinées sur
-102 à 132 px : `P0882`. Le reste du couple est tenu :
+**Catégories + image, refusé à `f50f3ff9`, validé à `9a60ee68`** :
 
+- **`P0882`, levé** : les douze œuvres sont dessinées sur 148 à 222 px de large, dans la réserve comme dans une catégorie, avant
+  et après une erreur, aux trois fenêtres ;
+- **`P0883` point 2, levé** : 8 px au moins entre deux images à l'écran de fin, aussi pour les collections de jetons ;
 - six images par plateau, triées en 3 ou 4 catégories, avec erreur, indice, révélation et fin. Le verdict finit au plus bas à
   323 px sur 1024, 269 sur 1133 et 269 sur 551 ;
-- à 640 x 1024, le plateau vide se voit en entier : il finit à 1015 px. En paysage, il faut défiler : admis (M2m) ;
+- les images plus grandes allongent le plateau vide : il finit à 1241 px sur 1024, 1214 sur 1133 et 790 sur 551. Il faut
+  défiler : admis (M2m) ;
 - ni titre, ni auteur, ni date, ni pays avant la révélation (H5) ;
 - les 3 plateaux se jouent dans chaque partie.
 
-`HDA-CM1-04` ne passe pas à couverte tant que ce couple est refusé (R15).
+Le couple est validé : `HDA-CM1-04` peut passer à couverte (R15), son texte étant validé.
 
-**Rejeu des autres couples (R14)**, les 17 jeux aux trois fenêtres, trois parties chacun :
+**Catégories + image + texte support, et paires + image, rejoués à `9a60ee68`** : tenus. Les trois couples à images ont été joués
+aux trois fenêtres, trois parties au moins par jeu : que des réponses fausses, une erreur par plateau, sans faute.
+
+**Rejeu des autres couples (R14) à `f50f3ff9`**, les 17 jeux aux trois fenêtres, trois parties chacun :
 
 - **`P0642`, levé** : 2 cas d'encre commune sur 494 au lieu de 32, "grand" et "gentil", à 640 et 1024 px de large. L'accent
   effleure la jambe du "g", le mot se lit : accepté.
