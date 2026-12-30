@@ -4,8 +4,8 @@
 # une vue simultanee de deux oeuvres, mecanique non engagee dans T6, et sort de ce paquet.
 #
 # Vivier retenu, huit oeuvres (docs/backlog/backlog.md, story S50-ART ; DEC-0109 section 10.3) :
-# oeuvre-hippopotame, oeuvre-moissonneurs, oeuvre-chambre, oeuvre-quatre-saisons,
-# oeuvre-grande-vague, oeuvre-marche-aux-chevaux, oeuvre-rue-sous-la-pluie, oeuvre-femme-au-luth.
+# oeuvre-07, oeuvre-moissonneurs, oeuvre-chambre, oeuvre-quatre-saisons,
+# oeuvre-08, oeuvre-marche-aux-chevaux, oeuvre-12, oeuvre-femme-au-luth.
 # Chacune est utilisee exactement une fois.
 #
 # Q4 de l'arbitrage prealable (ART-1) : la ligne ferme sans les couleurs - aucun enonce, aucune
@@ -25,7 +25,7 @@
 # Deux types d'items, jamais une couleur :
 #   - sujet (six items) : ce que l'oeuvre montre (un champ de ble, une chambre, une vague, des
 #     chevaux, une rue, une femme) ;
-#   - materiau (deux items) : oeuvre-hippopotame porte la distinction recevable au CP - celle qui se
+#   - materiau (deux items) : oeuvre-07 porte la distinction recevable au CP - celle qui se
 #     voit, un objet qu'on peut tenir ou poser contre une image peinte (arbitrage prealable, Q4,
 #     regle 3 pour le developpeur) - jamais "faience", "toile" ni "estampe", hors vocabulaire de CP ;
 #     oeuvre-quatre-saisons porte, le visage deja nomme dans l'enonce, avec quoi il est fait (du
@@ -35,8 +35,8 @@
 #     passage etait fausse pour ce tableau - le visage est fait d'un tronc d'arbre (ecorce, noeuds,
 #     branches coupees), seul le haut de la tete est fait de fruits, et aucun legume n'y est peint.
 #
-# Q2 de l'arbitrage prealable (texte visible dans une reproduction) : oeuvre-grande-vague et
-# oeuvre-rue-sous-la-pluie portent un texte visible (cartouche japonais, trace de signature) jugé
+# Q2 de l'arbitrage prealable (texte visible dans une reproduction) : oeuvre-08 et
+# oeuvre-12 portent un texte visible (cartouche japonais, trace de signature) jugé
 # recevable par nadia-prof sous deux conditions - aucun enonce, proposition, indice ou texte
 # alternatif n'en parle, et le fichier n'est pas recadre pour l'effacer. Ce paquet ne nomme ce texte
 # nulle part ; le fichier servi est celui du registre, non modifie.
@@ -61,7 +61,7 @@ descripteur:
 lignesDeReferentiel: ["ART-CP-09"]
 items:
   - enonce: "Cet hippopotame, est-ce une statue, une peinture ou un dessin ?"
-    illustration: oeuvre-hippopotame
+    illustration: oeuvre-07
     illustrationTexteAlternatif: "Un hippopotame debout sur ses quatre pattes. On voit son ombre sous lui."
     bonneReponse: "une statue"
     distracteurs: ["une peinture", "un dessin"]
@@ -85,7 +85,7 @@ items:
     distracteurs: ["des pierres", "du papier"]
     indice: "Regarde bien l'écorce, les nœuds et les branches coupées de ce visage."
   - enonce: "Que vois-tu sur cette œuvre ?"
-    illustration: oeuvre-grande-vague
+    illustration: oeuvre-08
     illustrationTexteAlternatif: "De l'eau se dresse très haut au-dessus de barques. Au loin, une montagne."
     bonneReponse: "une vague"
     distracteurs: ["un désert", "une forêt"]
@@ -97,7 +97,7 @@ items:
     distracteurs: ["des vaches", "des moutons"]
     indice: "Regarde bien les animaux et leurs longues crinières."
   - enonce: "Que vois-tu sur cette œuvre ?"
-    illustration: oeuvre-rue-sous-la-pluie
+    illustration: oeuvre-12
     illustrationTexteAlternatif: "Des gens marchent sur des pavés, sous des parapluies, entre de hauts immeubles."
     bonneReponse: "une rue"
     distracteurs: ["une plage", "une montagne"]

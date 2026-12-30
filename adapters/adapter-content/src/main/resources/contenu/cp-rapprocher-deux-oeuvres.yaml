@@ -28,7 +28,7 @@ items:
     illustration: oeuvre-chambre
     illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
     bonneReponse: "oeuvre-champ-de-ble"
-    distracteurs: ["oeuvre-moissonneurs", "oeuvre-jeune-femme-aiguiere"]
+    distracteurs: ["oeuvre-moissonneurs", "oeuvre-11"]
     indice: "Regarde bien les traits de peinture."
     explication: "Dans ces deux œuvres, on voit chaque trait du pinceau."
   - enonce: "Quelle œuvre est faite de la même façon que celle-ci ?"
@@ -39,30 +39,30 @@ items:
     indice: "Regarde bien les traits de peinture."
     explication: "Dans ces deux œuvres, on voit chaque trait du pinceau."
   - enonce: "Quelle œuvre est faite de la même façon que celle-ci ?"
-    illustration: oeuvre-grande-vague
+    illustration: oeuvre-08
     illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
-    bonneReponse: "oeuvre-averse-sur-le-pont"
-    distracteurs: ["oeuvre-rue-sous-la-pluie", "oeuvre-quatre-saisons"]
+    bonneReponse: "oeuvre-10"
+    distracteurs: ["oeuvre-12", "oeuvre-quatre-saisons"]
     indice: "Regarde comment l'eau est dessinée."
     explication: "Dans ces deux œuvres, l'eau est dessinée avec des traits fins."
   - enonce: "Quelle œuvre est faite de la même façon que celle-ci ?"
-    illustration: oeuvre-averse-sur-le-pont
+    illustration: oeuvre-10
     illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
-    bonneReponse: "oeuvre-grande-vague"
-    distracteurs: ["oeuvre-rue-sous-la-pluie", "oeuvre-marche-aux-chevaux"]
+    bonneReponse: "oeuvre-08"
+    distracteurs: ["oeuvre-12", "oeuvre-marche-aux-chevaux"]
     indice: "Regarde comment l'eau est dessinée."
     explication: "Dans ces deux œuvres, l'eau est dessinée avec des traits fins."
   - enonce: "Quelle œuvre est faite de la même façon que celle-ci ?"
     illustration: oeuvre-femme-au-luth
     illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
-    bonneReponse: "oeuvre-jeune-femme-aiguiere"
-    distracteurs: ["oeuvre-autoportrait-leyster", "oeuvre-chambre"]
+    bonneReponse: "oeuvre-11"
+    distracteurs: ["oeuvre-09", "oeuvre-chambre"]
     indice: "Regarde d'où vient la lumière."
     explication: "Dans ces deux œuvres, la lumière entre par une fenêtre, à gauche."
   - enonce: "Quelle œuvre est faite de la même façon que celle-ci ?"
-    illustration: oeuvre-jeune-femme-aiguiere
+    illustration: oeuvre-11
     illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
     bonneReponse: "oeuvre-femme-au-luth"
-    distracteurs: ["oeuvre-autoportrait-leyster", "oeuvre-moissonneurs"]
+    distracteurs: ["oeuvre-09", "oeuvre-moissonneurs"]
     indice: "Regarde d'où vient la lumière."
     explication: "Dans ces deux œuvres, la lumière entre par une fenêtre, à gauche."
