@@ -132,6 +132,10 @@ class EcranTest {
                         "<span class='element-texte' style='font-size:19px'>plus de vingt lettres ici</span>"),
                 Arguments.of("oeuvre de 100 px de large",
                         "<span data-element='0'><img src='/oeuvres/a.jpg' style='width:100px;height:60px'></span>"),
+                // Le cadre fait 148 px, l'image dessinée dedans 99.
+                Arguments.of("oeuvre de 99 px de large", "<span data-element='0'><img src=\"data:image/svg+xml,"
+                        + "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='300'><!--/oeuvres/--></svg>\""
+                        + " style='width:148px;height:148px;object-fit:contain'></span>"),
                 Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
                         + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
                         + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),

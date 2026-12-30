@@ -18,9 +18,12 @@
         }
     }
 
-    // M2l : une œuvre à associer fait au moins 148 px de large.
+    // M2l : une œuvre à associer est dessinée sur 148 px de large au moins. Son cadre peut être plus large qu'elle.
     for (const image of document.querySelectorAll('[data-element] img[src*="/oeuvres/"]')) {
-        const large = image.getBoundingClientRect().width;
+        const boite = image.getBoundingClientRect();
+        const large = getComputedStyle(image).objectFit === 'contain' && image.naturalWidth > 0
+            ? image.naturalWidth * Math.min(boite.width / image.naturalWidth, boite.height / image.naturalHeight)
+            : boite.width;
         if (visible(image) && large < 147.5) {
             defauts.push(`oeuvre de ${Math.round(large)} px de large`);
         }
