@@ -1,6 +1,6 @@
 # P0840 - Puzzle des instruments : pas d'image, le mot vient de la voix de l'adulte
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03 (S3-5)
 - Propriétaire : `nadia-prof`
 
@@ -23,5 +23,5 @@ La clause de l'en-tête est plus stricte que MUS-2 du référentiel. Le puzzle d
 
 ## Correction
 
-Le paquet suit le référentiel : l'adulte dit le nom de l'instrument. À accepter ou refuser par `nadia-prof` au verdict
-du paquet. En cas de refus, il faut des images d'instruments au registre.
+Tranché par `nadia-prof` le 2026-12-30 : l'adulte peut dire le nom de l'instrument, aucune image n'est nécessaire. Motif
+dans `squad/conformite/cp-musique-instruments-puzzle.md`. Le paquet est refusé pour d'autres motifs, suivis dans `P0842`.
