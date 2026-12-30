@@ -30,4 +30,6 @@ posait rien après une erreur : il ne regardait que le choix (`P0610`).
 disposition qu'il avait après l'erreur.
 
 Contrôle : `ControleDesItemsTest`, état « élément choisi après une erreur », pose chaque élément et compare places, réserve
-et « Valider ». Cas fautif : `leControleVoitUnePlaceQuiSElargitALaPose`. À rejouer par `nadia-prof` (R14).
+et « Valider ». Cas fautif : `leControleVoitUnePlaceQuiSElargitALaPose`.
+
+Rejoué par `nadia-prof` à `9a60ee68` : 0 px d'écart à chaque choix et à chaque pose, aux trois fenêtres.

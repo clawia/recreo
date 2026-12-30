@@ -27,5 +27,5 @@ Joué à `f50f3ff9`, écran de fin après une révélation. Captures relues à 6
 2. 8 px entre deux images d'une liste à revoir.
 
 Contrôle : `controle-ecran.js` refuse deux images collées (cas fautif dans `EcranTest`). La tournure est tenue par
-`GlisserDeposerTest`, pas par le contrôle d'écran : il ne juge pas la langue. La place et l'aspect des bouts à la fin sont
-à juger par `nadia-prof`.
+`GlisserDeposerTest`, pas par le contrôle d'écran : il ne juge pas la langue. 
+Rejoué par `nadia-prof` à `9a60ee68` : les deux points sont acceptés.

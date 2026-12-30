@@ -1,7 +1,7 @@
 # Audit d'écran : glisser-déposer
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03
-- **Objet** : jar construit depuis `round-three` à `f50f3ff9`
+- **Objet** : jar construit depuis `round-three` à `f50f3ff9`, puis rejeu complet à `9a60ee68`
 - **Critères** : `criteres-prealables.md` (R11 à R14, G1 à G9, M5, sections 1, 2 et 4), `design-s03.md` (T1 à T7), fenêtres
   d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py` donne un seul couple, « ordre ». Je le juge par forme, car le
@@ -10,15 +10,26 @@
 | Couple | Jeux joués (paquet) | Verdict | Problèmes |
 |---|---|---|---|
 | ordre, en Rang | `cp-ranger-nombres`, `cm1-fractions` | **VALIDE** | |
-| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE SOUS RESERVE** | `P0881`, `P0883` point 1 |
-| ordre, en phrase | `cm1-phrase-ponctuee` | **REFUSE** | `P0880` (G8). Réserve : `P0881` |
+| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE SOUS RESERVE** | `P0881` |
+| ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE SOUS RESERVE** | `P0881` |
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
 
-## Refus de la phrase
+## Rejeu à `9a60ee68`
 
-G8 : après une erreur, une pose déplace les places et les étiquettes, et à 640 px « Valider » descend de 75 px. À corriger :
-`P0880`. Je rejoue ensuite la forme en phrase (R14).
+Les 14 jeux aux trois fenêtres, quatre parties chacun au moins : que des réponses fausses, une erreur par plateau, deux
+erreurs, sans faute.
+
+- **`P0880`, levé** : la phrase, refusée à `f50f3ff9`, ne bouge plus. Places, réserve, bouts et « Valider » comparés avant et
+  après chaque choix et chaque pose, avant et après une erreur : 0 px d'écart dans les trois formes.
+- **`P0883` point 1, levé** : à la fin, les deux bouts se lisent comme sur le plateau, avec leur flèche. « est mangé par le
+  suivant » et « au bout de la chaîne » encadrent la liste : accepté.
+- **`P0881`, rouvert** : l'accent du "À" touche encore la lettre qui descend. Les mots se lisent, donc réserve et non refus.
+- G8 : le plateau vide finit au plus bas à 895 px sur 1024, 836 sur 1133 et 536 sur 551.
+- E7 : le verdict finit au plus bas à 296, 269 et 242 px.
+- `controle-ecran.js` à chaque état, sans défaut.
+
+Les sections suivantes sont celles du passage à `f50f3ff9`.
 
 ## Points demandés
 
