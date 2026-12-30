@@ -21,10 +21,9 @@ contenu selon M3e et `ADR-0008`.
 
 ## Correction
 
-À décider par `camille-po` :
+Décision de `camille-po` le 2026-12-30 : `cm1-emc-symboles-memory` est abandonné et remplacé par
+`cm1-antonymes-memory` (`FRA-CM1-11`, source `cm1-antonymes`, `backlog.md`, S2-5). Une paire tirée de `EMC-CM1-06`
+mêlerait deux lignes sur un plateau et changerait l'énoncé du paquet.
 
-1. Remplacer le paquet par un memory d'une autre source validée de CM1.
-2. Ajouter une sixième paire hors des symboles, prise dans `cm1-emc-principes-republique` (`EMC-CM1-06`), et changer
-   l'énoncé du paquet.
-
-Sans l'un des deux, le CM1 a 2 memory sur les 3 demandés.
+Reste à faire : écriture du paquet par `marc-dev`, verdict de `nadia-prof` (R9, R10). `EMC-CM1-05` reste couverte
+par `cm1-emc-symboles`.
