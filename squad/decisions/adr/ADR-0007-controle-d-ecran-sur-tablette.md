@@ -2,7 +2,7 @@
 
 - **Date** : 2026-12-29
 - **Auteur** : `theo-archi`
-- **Statut** : Acceptée
+- **Statut** : Remplacée par `ADR-0009`
 - **Remplace** : `ADR-0006`, qui garde les sources des fenêtres, les appareils écartés et ses mesures
 
 ## Contexte

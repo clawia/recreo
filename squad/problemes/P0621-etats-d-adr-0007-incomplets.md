@@ -1,6 +1,6 @@
 # P0621 - ADR-0007 ne liste ni l'élément choisi après une erreur ni les autres ordres
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s02
 - Propriétaire : `theo-archi`
 
@@ -19,5 +19,5 @@ L'ADR a été écrite avant l'audit d'écran de `nadia-prof`.
 
 ## Correction
 
-À dire par `theo-archi` : une nouvelle décision, ou rien. Le contrôle est plus strict que l'ADR, et aucune de ses
-règles ni exceptions ne change.
+`ADR-0009` remplace `ADR-0007` : elle ajoute l'élément choisi après une erreur et tous les ordres des cibles à relier. Les
+tailles, les minimums de texte et les exceptions ne changent pas. Les citations d'`ADR-0007` restantes : `P0622`.

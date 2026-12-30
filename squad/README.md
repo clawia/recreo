@@ -34,7 +34,7 @@ Un sprint s'arrête et se découpe à 2 millions de tokens générés.
   `sNN.md`. Un résultat local ne vaut pas Done.
 - **Pédagogique** : verdict VALIDE, VALIDE SOUS RESERVE ou REFUSE. Le texte d'un contenu est jugé dans
   `squad/conformite/<jeu>.md`, l'écran dans `squad/conformite/ecran-<mecanique>.md`. `nadia-prof` joue aux tailles de
-  contrôle d'`ADR-0007`, avec erreurs, jusqu'à la révélation et à la fin de partie. Un refus porte un motif complet.
+  contrôle d'`ADR-0009`, avec erreurs, jusqu'à la révélation et à la fin de partie. Un refus porte un motif complet.
 - Après **deux refus**, la story retourne à Camille pour être redécoupée.
 
 ## Problèmes
