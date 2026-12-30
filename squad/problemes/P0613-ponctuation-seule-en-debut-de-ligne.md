@@ -1,6 +1,6 @@
 # P0613 - Un "?" seul sur sa ligne et un guillemet séparé de son mot
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `marc-dev`
 
@@ -21,8 +21,5 @@ Les textes neufs sont écrits avec une espace ordinaire.
 
 ## Correction
 
-À faire : espace insécable avant "?", "!", ":", ";" et "»", et après "«", dans les consignes et les paquets à associer. Aucun
-mot ne change, je n'ai pas à relire. Si `comparer-contenu.py` signale les consignes reprises, ne corriger que celles des
-jeux à associer.
-
-Réserve non bloquante.
+Espace insécable dans les paquets à associer et les consignes des jeux à associer de `catalogue.yaml`. Aucun mot ne
+change. Aucun test ne surveille la règle.

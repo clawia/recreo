@@ -11,21 +11,21 @@ lignesDeReferentiel: ["EMC-CM1-11"]
 # S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-emc-fait-opinion-associer.md.
 # Matiere premiere : cm1-emc-fait-opinion.
 plateaux:
-  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
     explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
     categories:
       - nom: "Fait"
         elements: ["Il a plu ce matin sur la cour.", "Hugo a marqué trois buts à la récréation.", "Le thermomètre de la cour indique trois degrés."]
       - nom: "Opinion"
         elements: ["Le foot est le sport le plus intéressant du monde.", "Cette histoire est plus drôle que celle d'hier.", "Les récréations du matin sont les plus agréables."]
-  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
     explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
     categories:
       - nom: "Fait"
         elements: ["La classe compte vingt-quatre élèves.", "La cantine a servi des carottes mardi."]
       - nom: "Opinion"
         elements: ["Les carottes sont meilleures que les courgettes.", "Le bleu est la plus belle couleur.", "Lire est plus amusant que dessiner.", "La cour est trop petite."]
-  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
+  - indice: "Peut-on le vérifier ? Ou quelqu'un peut-il penser le contraire ?"
     explication: "Un fait se vérifie. Une opinion dit ce que quelqu'un pense ou préfère."
     categories:
       - nom: "Fait"

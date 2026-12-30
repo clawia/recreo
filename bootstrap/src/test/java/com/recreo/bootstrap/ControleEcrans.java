@@ -30,11 +30,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 class ControleEcrans {
 
     /**
-     * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET et
-     * TROUVE sont ceux d'un plateau ; les deux premiers n'existent que dans le navigateur, qui part de la page
-     * vide (ADR-0007).
+     * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET, CHOISI
+     * et TROUVE sont ceux d'un plateau ; les trois premiers n'existent que dans le navigateur : PARTIEL et COMPLET
+     * partent de la page vide (ADR-0007), CHOISI de la page après une erreur, un élément choisi (P0610).
      */
-    enum Etat { AVANT, PARTIEL, COMPLET, INDICE, TROUVE, REVELATION }
+    enum Etat { AVANT, PARTIEL, COMPLET, INDICE, CHOISI, TROUVE, REVELATION }
 
     /** Les états d'un memory (R13). */
     enum EtatMemory { CACHE, UNE_CARTE, DEUX_DIFFERENTES, PAIRE_TROUVEE, AIDE, FIN }
@@ -54,11 +54,16 @@ class ControleEcrans {
         return jeu.mecanique() == Mecanique.MEMORY ? List.of() : jeu.paquet().source().questions(new Random(1));
     }
 
+    /** Tous les plateaux d'un memory (R13). */
+    static List<PlateauMemory> plateaux(Jeu jeu) {
+        return jeu.paquet().source().toutes(new Random(1)).stream().map(PlateauMemory.class::cast).toList();
+    }
+
     static List<Etat> etats(Question question) {
         if (question instanceof QuestionAAssocier plateau) {
             // Sous 4 cibles, un plateau ne se révèle pas (P0503).
             return plateau.cibles().size() < 4
-                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.TROUVE)
+                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.CHOISI, Etat.TROUVE)
                     : List.of(Etat.values());
         }
         return question.erreursAvantRevelation() > 1
@@ -74,7 +79,7 @@ class ControleEcrans {
         var fausses = JeuxJouablesTest.mauvaisesReponses(question);
         for (var reponse : fausses.subList(0, switch (etat) {
             case AVANT, PARTIEL, COMPLET, TROUVE -> 0;
-            case INDICE -> 1;
+            case INDICE, CHOISI -> 1;
             case REVELATION -> fausses.size();
         })) {
             enCours = enCours.repondre(reponse);
@@ -89,10 +94,10 @@ class ControleEcrans {
         return "jeu/page";
     }
 
-    @GetMapping("/controle/{jeu}/memory/{etat}")
-    String memory(@PathVariable String jeu, @PathVariable EtatMemory etat, Model modele) {
+    @GetMapping("/controle/{jeu}/memory/{rang}/{etat}")
+    String memory(@PathVariable String jeu, @PathVariable int rang, @PathVariable EtatMemory etat, Model modele) {
         var servi = jeux.get(jeu).jeu();
-        var plateau = (PlateauMemory) servi.paquet().source().toutes(new Random(1)).getFirst();
+        var plateau = plateaux(servi).get(rang);
         modele.addAttribute("memory", EcranMemory.de(servi, jouer(plateau, etat)));
         modele.addAttribute("vue", "memory");
         return "jeu/page";

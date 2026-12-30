@@ -244,14 +244,15 @@ summary { list-style: none; cursor: pointer; }
 
 .cibles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .plateau--classer.plateau--cibles-3 .cibles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cible { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 2px; border-radius: 18px; background: var(--carte); box-shadow: 0 6px 0 var(--ombre); cursor: pointer; }
+.cible { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 9px 2px 2px; border-radius: 18px; background: var(--carte); box-shadow: 0 6px 0 var(--ombre); cursor: pointer; }
 .cible-titre { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 2px; border: 3px solid var(--bleu-fonce); border-radius: 12px; background: var(--carte); font-weight: 700; line-height: 1.1; cursor: pointer; }
 .cible-titre > span { min-width: 0; }
 .cible-titre .categorie-nom { font-size: 24px; }
 .cible-titre .cible-nom { font-size: 28px; }
 .cible-titre .cible-nom.longue { font-size: 20px; }
-/* M2g : la croix d'une cible refusée à l'élément choisi. */
-.cible-titre > .icone { position: absolute; top: 0; right: 0; background: var(--carte); border-radius: 50%; visibility: hidden; }
+/* M2g : la croix d'une cible refusée à l'élément choisi. P0610 : au-dessus du nom, dans la place que la cible lui
+   garde et dans l'écart qui la précède. */
+.cible-titre > .icone { position: absolute; bottom: 100%; right: 0; width: 20px; height: 20px; background: var(--carte); border-radius: 50%; visibility: hidden; }
 .cible--refusee .cible-titre { border: 3px dashed var(--gris); }
 .cible--refusee .cible-titre > .icone { visibility: visible; }
 .depot { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 58px; border: 3px dashed var(--gris); border-radius: 14px; }
@@ -263,17 +264,20 @@ summary { list-style: none; cursor: pointer; }
 .reserve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .plateau--phrases .reserve { grid-template-columns: minmax(0, 1fr); }
 .place { display: flex; min-width: 0; min-height: 58px; }
-.element { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 58px; padding: 0 4px; border: 3px solid var(--rouge-fonce); border-radius: 14px; background: var(--vitre); font-size: 28px; line-height: 1.1; cursor: pointer; }
+.element { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 58px; padding: 0 4px 5px; border: 3px solid var(--rouge-fonce); border-radius: 14px; background: var(--vitre); font-size: 28px; line-height: 1.1; cursor: pointer; }
 .element.longue { font-size: 20px; }
-.element img { max-width: 100%; height: 96px; margin-top: 4px; }
+.element img { max-width: 100%; height: 96px; }
 .element img[src*="/oeuvres/"] { min-width: 148px; height: 148px; object-fit: contain; }
 .element:disabled { color: var(--encre); cursor: default; }
 .element--A_REPLACER { border: 3px dashed var(--gris); background: var(--faux-fond); }
 .element--JUSTE { border: 5px solid var(--vert-fonce); background: var(--juste-fond); }
 .element--REPONSE { border: 5px double var(--bleu-fonce); background: var(--revele-fond); }
-.element--choisi { border: 5px solid var(--encre); box-shadow: 0 4px 0 var(--ombre); }
+/* Le cadre passe à 5 px sans agrandir l'élément : rien ne bouge au choix (P0610). */
+.element--choisi { border: 3px solid var(--encre); box-shadow: 0 0 0 2px var(--encre), 0 6px 0 var(--ombre); }
 .marques { display: grid; justify-items: center; }
-.element .marque { line-height: 1; }
+/* P0612 : sous le "p" de la marque, un écart avec la bordure, sans agrandir l'élément vide. */
+.element:not(.longue) .element-texte { line-height: 1; }
+.element .marque { line-height: 0.95; }
 .marques > * { grid-area: 1 / 1; visibility: hidden; }
 .element--choisi .marque--choisi, .element:disabled .marque--etat,
 .place .element:not(.element--choisi) .marque--etat { visibility: visible; }
@@ -281,7 +285,7 @@ summary { list-style: none; cursor: pointer; }
 .envoi { display: flex; flex-direction: column; text-align: center; }
 .restants { line-height: 1.1; }
 .envoi .bouton:disabled { border-style: dashed; background: var(--essaye-fond); cursor: default; }
-.vignette { vertical-align: middle; height: 96px; max-width: 160px; object-fit: contain; }
+.vignette { vertical-align: middle; height: 96px; max-width: 100%; object-fit: contain; }
 
 /* B4 et B5 : en paysage, seules les positions changent. */
 @media (orientation: landscape) and (min-width: 700px) {
@@ -297,10 +301,16 @@ summary { list-style: none; cursor: pointer; }
     .plateau-consigne { gap: 0; }
     .plateau-consigne .consigne { line-height: 1.2; }
     .envoi .bouton { min-height: 48px; }
+    /* P0612 */
+    .plateau-consigne .adulte { margin-top: 8px; }
     .plateau--nombreux .reserve { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .plateau--phrases .reserve, .plateau--support .reserve { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plateau--relier .cibles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .plateau--relier.plateau--cibles-5 .cibles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    /* P0611 : à 6 ou 7 cibles, chaque colonne a la largeur de son nom, et aucun ne passe à la ligne selon le tirage. */
+    .plateau--relier.plateau--cibles-6 .cibles, .plateau--relier.plateau--cibles-7 .cibles { grid-template-columns: repeat(4, auto); }
+    /* Un élément posé ne change pas la largeur des colonnes. */
+    .plateau--relier.plateau--cibles-6 .depot, .plateau--relier.plateau--cibles-7 .depot { contain: inline-size; }
     .plateau--classer.plateau--cibles-4 .cibles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .plateau--support.plateau--relier .cibles, .plateau--support.plateau--classer .cibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
