@@ -1,0 +1,32 @@
+# P0893 - Au puzzle, trois tuiles touchent leur bordure une fois justes
+
+- Statut : ouvert
+- Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
+- Propriétaire : `lea-dev`, routage par `sofia-sm`
+
+## Symptôme
+
+Dans une place, les lettres de "trom", "enne" et "bour" vont jusqu'à la bordure de la tuile quand elle est juste ou révélée. Le
+texte reste lisible. Même défaut que `P0612`, sur les côtés.
+
+## Preuve
+
+Joué à `9a60ee68`, aux trois fenêtres. Écart entre le texte et l'intérieur de la bordure, du côté le plus proche :
+
+| Tuile | Jeu | Posée, bordure de 3 px | Juste ou révélée, bordure de 5 px |
+|---|---|---|---|
+| "trom" | `puzzle-instruments-cp` | 2 px | 0 px |
+| "enne" | `puzzle-geographie-cm1` | 2 px | 0 px |
+| "bour" | `puzzle-instruments-cp` | 2,1 px | 0,1 px |
+| "bain" | `puzzle-geographie-cm1` | 4,3 px | 2,3 px |
+
+`controle-ecran.js` ne signale rien : le texte ne sort pas de son bloc.
+
+## Cause
+
+La place fait 70 à 74 px de large et la bordure passe de 3 à 5 px. Lecture des mesures, le style n'est pas analysé.
+
+## Correction
+
+À faire : 2 px au moins entre le texte et la bordure dans tous les états, comme le test de `P0612`, sans changer la taille d'une
+place entre deux états (T4) et avec les places sur une ligne (M4c).

@@ -4,14 +4,15 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-figures-puzzle.yaml`, `1345b5e8`
 - **Source** : `cp-figures-planes`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M4) et 9)
-- **Verdict** : **VALIDE**, réserves levées le 2026-12-30
+- **Verdict** : **VALIDE SOUS RESERVE** de `P0892`. Les réserves FIP-R1 à FIP-R4 sont levées
 - **Couverture** : `MAT-CP-11`, déjà couverte. Exercice de plus : nommer une figure dessinée.
 
 ## Relu
 
 - Les 4 dessins, lus dans le code des SVG, sont bien un carré, un rectangle, un triangle et un cercle. Le texte
   alternatif ne nomme pas la figure. Le cercle a la voix de l'adulte (M4a).
-- Plateau 1, explications, consigne et consigne de l'adulte proposées : acceptés.
+- Plateau 1, explications et consigne proposées : acceptés.
+- Consigne de l'adulte : acceptée d'abord, à tort. Elle écrit le mot du plateau 4 (M4i) : `P0892`, avec le texte de remplacement.
 
 ## Réserves levées (R8)
 

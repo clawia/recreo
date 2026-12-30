@@ -24,7 +24,7 @@ l'échelle 4, dans la réserve après une erreur. Aucune rangée de pixels vide 
 
 - colonne, 640 et 744 px de large : "jeudi", "le papillon", "François Ier roi", "la tige grandit" ;
 - phrase, 640 px : "julien" ;
-- puzzle, aux trois fenêtres : "j", "g", "dys", "p". L'accent y prolonge une lettre seule.
+- puzzle : "j", "g" et "dys" aux trois fenêtres, "p" à 640 et 1024 px. L'accent y prolonge une lettre seule.
 
 `controle-ecran.js`, lancé sur ces mêmes écrans, ne signale rien. Liste non exhaustive : seuls les plus petits écarts sont
 relevés.
