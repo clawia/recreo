@@ -73,6 +73,15 @@ class PartieTest {
     /** V6 et E6 : aucun écran ne les écrit. */
     static final Pattern INTERDITS = Pattern.compile("(?i)perdu|game over|plus de c|presque|bravo|dommage");
 
+    /**
+     * P0404 : la minuterie d'A2 ramenée à 0 dans les parties qui ne la mesurent pas. Le délai reste gardé par
+     * unAppuiTropTotEstIgnore et GestesTest, qui n'emploient pas ce script.
+     */
+    static final String SANS_DELAI_A2 = """
+            const minuterie = window.setTimeout.bind(window);
+            window.setTimeout = (fonction, delai, ...reste) => minuterie(fonction, delai === 500 ? 0 : delai, ...reste);
+            """;
+
     static final String REPOS = "!document.querySelector('.htmx-request, .htmx-settling, .htmx-added')";
 
     static Playwright playwright;
@@ -98,6 +107,7 @@ class PartieTest {
     @BeforeEach
     void ouvrirLaPage() {
         contexte = navigateur.newContext(new Browser.NewContextOptions().setViewportSize(640, 1024));
+        contexte.addInitScript(SANS_DELAI_A2);
         page = contexte.newPage();
     }
 
@@ -250,6 +260,10 @@ class PartieTest {
 
     @Test
     void unAppuiTropTotEstIgnore() {
+        // Une page sans le script : ici le délai est ce qu'on mesure.
+        contexte.close();
+        contexte = navigateur.newContext(new Browser.NewContextOptions().setViewportSize(640, 1024));
+        page = contexte.newPage();
         page.clock().install();
         demarrer("trois-cp");
         page.clock().pauseAt(System.currentTimeMillis() + 60_000);

@@ -320,6 +320,7 @@ class PartieParMecaniqueTest {
                 .setViewportSize(largeur, hauteur)
                 .setHasTouch(tactile)
                 .setReducedMotion(ReducedMotion.REDUCE));
+        contexte.addInitScript(PartieTest.SANS_DELAI_A2);
         page = contexte.newPage();
     }
 

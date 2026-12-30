@@ -236,6 +236,74 @@ class ControleDesItemsTest {
         assertEquals(List.of(), ecarts.stream().limit(40).toList(), ecarts.size() + " écarts");
     }
 
+    /** S2-1, Q1 et H1 : le texte et l'œuvre d'un plateau restent affichés dans tous ses états. */
+    @Test
+    void leSupportDUnPlateauResteAfficheDansTousSesEtats() {
+        var absents = new ArrayList<String>();
+        int textes = 0;
+        int images = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau)) {
+                        continue;
+                    }
+                    boolean image = plateau.illustration().isPresent();
+                    if (plateau.support().isEmpty() && !image) {
+                        continue;
+                    }
+                    for (var etat : ControleEcrans.etats(plateau)) {
+                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/" + etat);
+                        var lus = page.locator(".plateau-support .support:visible").allTextContents();
+                        boolean dessinee = page.locator(".plateau-support img:visible").count() == 1;
+                        if (!lus.equals(plateau.support()) || dessinee != image) {
+                            absents.add(jeu.paquet().id() + " " + plateau.id() + " " + etat);
+                        }
+                    }
+                    textes += plateau.support().isEmpty() ? 0 : 1;
+                    images += image ? 1 : 0;
+                }
+            }
+        }
+        assertTrue(textes > 0 && images > 0, "plateaux à texte : " + textes + ", à image : " + images);
+        assertEquals(List.of(), absents);
+    }
+
+    /** P0414 : sur chaque jeu à question, la consigne est hors de la carte et la question seule est en gras. */
+    @Test
+    void laConsigneEtLaQuestionSeDistinguent() {
+        var confondues = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY
+                        || jeu.mecanique() == Mecanique.ASSOCIER) {
+                    continue;
+                }
+                page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                lus++;
+                var distinctes = (Boolean) page.evaluate("""
+                        () => {
+                            const graisse = (e) => Number(getComputedStyle(e).fontWeight);
+                            const consigne = document.querySelector('.jeu .consigne');
+                            const enonce = document.querySelector('.jeu .enonce');
+                            return !consigne.closest('.enonce-carte') && graisse(consigne) < 700
+                                && graisse(enonce) >= 700;
+                        }""");
+                if (!distinctes) {
+                    confondues.add(jeu.id());
+                }
+            }
+        }
+        assertTrue(lus > 100, "jeux lus : " + lus);
+        assertEquals(List.of(), confondues);
+    }
+
     private static boolean lueEtCourte(Question question) {
         return question instanceof QuestionAChoix choix && choix.texteAVoixHaute().isPresent()
                 && !choix.propositionsEnImages()
