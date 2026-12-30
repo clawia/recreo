@@ -14,3 +14,9 @@ pour mot, aux textes que j'avais acceptés d'avance, et rien d'autre n'a changé
 
 - **C2, C3** : un seul chiffre par plateau, seuls les zéros et l'unité décident. Les 12 égalités sont justes, et chaque
   élément n'a qu'une cible égale.
+
+## Milliers relus (R8)
+
+`P0650`, point 4, relu le 2026-12-30 sur `8abc2f51` : accepté, le verdict reste **VALIDE**. Une espace insécable sépare les
+milliers aux 16 endroits, comme dans `cm1-grands-nombres`. C'est la seule différence avec la version précédente. Les 12
+égalités sont recalculées justes, et aucune cible en trop n'est égale à un élément. Texte seul, écran non rejoué.

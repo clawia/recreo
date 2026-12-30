@@ -17,3 +17,9 @@
 - **NMA-R1** (C5) : l'ensemble des phrases répartissait les rôles entre filles et garçons. `240de0c0` écrit "Il « range » sa
   chambre." au plateau 2 et "Mamie lave la « voiture »." au plateau 3, les textes acceptés d'avance. Comparé à `2aa7fb3f` :
   seules des espaces sont devenues insécables en plus. Les 16 mots restent dans la bonne case.
+
+## Texte accepté d'avance (`P0650`)
+
+- Plateau 4, catégorie "Verbe" : "Il « dort » bien fort." devient "Le bébé « dort » dans son lit.", avec une espace
+  insécable après « et avant ». "Dormir fort" se dit peu. Le reste du plateau ne change pas.
+- Le verdict reste **VALIDE**, avant et après ce changement. `cp-nature-mot`, repris de `round-two`, garde sa phrase (R1).

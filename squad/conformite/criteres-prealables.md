@@ -701,6 +701,28 @@ Six œuvres et les 5 images demandées en font 11, et l'époque contemporaine n'
 donc 6 images et non 5** : la sixième est de l'époque contemporaine, avec un détail qui la date (un train, une usine). Une
 image refusée se remplace.
 
+H12, jugé le 2026-12-30 sur les fichiers servis (`60daa916`), réduits à 148 px de large. Les 12 images sont **acceptées**.
+Le détail est ce que l'indice fait regarder et que l'explication nomme (H8).
+
+| Image | Époque ou civilisation | Détail visible à 148 px |
+|---|---|---|
+| `oeuvre-01` | Moyen Âge | texte et notes écrits à la main sur parchemin, grandes lettres décorées |
+| `oeuvre-02` | Égypte antique | corps de lion, tête humaine, coiffe à larges pans |
+| `oeuvre-03` | Grèce antique | vase à figures noires sur fond orange. La scène ne se lit pas à cette taille : ni l'indice ni l'explication n'en parlent |
+| `oeuvre-04` | époque contemporaine | locomotive à vapeur, grosse cheminée |
+| `oeuvre-05` | Grèce antique | vase à figures noires sur fond orange, deux combattants aux boucliers ronds |
+| `oeuvre-06` | Moyen Âge | vitrail : morceaux de verre colorés tenus par des traits de plomb, roi couronné |
+| `oeuvre-hippopotame` | Égypte antique | animal bleu, plantes dessinées sur le corps |
+| `oeuvre-grande-vague` | Japon | vague aux contours dessinés, montagne au loin, écriture japonaise |
+| `oeuvre-averse-sur-le-pont` | Japon | pluie en traits fins, chapeaux larges sur un pont de bois, écriture japonaise |
+| `oeuvre-autoportrait-leyster` | Temps modernes | grande collerette blanche, coiffe |
+| `oeuvre-jeune-femme-aiguiere` | Temps modernes | grande coiffe blanche, longue robe |
+| `oeuvre-rue-sous-la-pluie` | époque contemporaine | chapeaux hauts de forme, hauts immeubles |
+
+`oeuvre-04` ne va que dans un plateau par époque : elle est américaine, et aucune autre image ne l'est (H6). Le compte de H6
+est atteint : 12 images, deux par époque ou civilisation. Les plateaux et les textes alternatifs restent à juger, et
+`P0750` à traiter avant.
+
 **`FRA-CP-05`**. Décoder, c'est partir d'un mot écrit inconnu et trouver ce qu'il dit. Au puzzle, l'image ou la voix donne
 le mot d'abord (M4a) et l'enfant l'écrit : c'est encoder, donc `FRA-CP-09`, déjà couverte. Sans image ni voix, rien ne
 dit quel mot former. `cp-assemblage-syllabique` ne couvre pas la ligne non plus : "TO - MA - TE" et "TOMATE" se
