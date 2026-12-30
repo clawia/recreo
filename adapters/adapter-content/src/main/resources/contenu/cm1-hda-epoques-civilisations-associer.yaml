@@ -14,49 +14,49 @@ lignesDeReferentiel: ["HDA-CM1-04"]
 # H7 : un plateau classe par epoque ou par civilisation. H10 : les deux plateaux par epoque partagent 06 et 11.
 # H11 : les images du Japon ne sont que dans le plateau par civilisation. H6 : 04 seulement par epoque.
 plateaux:
-  - indice: "Regarde la matière, les vêtements et les objets. À quelle période les associes-tu ?"
-    explication: "Un vase à figures noires et le corps de lion à tête humaine : Antiquité. Le parchemin et le vitrail : Moyen Âge. La collerette et la grande coiffe : Temps modernes."
+  - indice: "Regarde la matière, les vêtements et les objets. À quelle période les associes-tu ?"
+    explication: "Un vase à figures noires et le corps de lion à tête humaine : Antiquité. Le parchemin et le vitrail : Moyen Âge. La collerette et la grande coiffe : Temps modernes."
     categories:
       - nom: "Antiquité"
         elements:
-          - {image: "oeuvre-02", texteAlternatif: "Une statue de pierre : un corps de lion couché, avec une tête humaine et une coiffe à larges pans."}
+          - {image: "oeuvre-02", texteAlternatif: "Une statue de pierre : un corps de lion couché, avec une tête humaine et une coiffe à larges pans."}
           - {image: "oeuvre-03", texteAlternatif: "Un vase à anses en terre cuite, orange et noir, avec des figures noires."}
       - nom: "Moyen Âge"
         elements:
           - {image: "oeuvre-01", texteAlternatif: "Une page écrite à la main, avec des lignes rouges, des notes carrées et de grandes lettres décorées."}
-          - {image: "oeuvre-06", texteAlternatif: "Un vitrail : un roi couronné fait de verres colorés, tenus par des traits de plomb."}
+          - {image: "oeuvre-06", texteAlternatif: "Un vitrail : un roi couronné fait de verres colorés, tenus par des traits de plomb."}
       - nom: "Temps modernes"
         elements:
           - {image: "oeuvre-09", texteAlternatif: "Une femme peint, assise, avec une grande collerette blanche et une coiffe."}
           - {image: "oeuvre-11", texteAlternatif: "Une femme à grande coiffe blanche et longue robe ouvre une fenêtre."}
   - indice: "Cherche une machine, des vêtements, une matière ou un objet qui indiquent la période."
-    explication: "L'hippopotame bleu couvert de plantes et le vase à figures noires : Antiquité. Le vitrail : Moyen Âge. La grande coiffe : Temps modernes. La locomotive et les chapeaux hauts de forme : époque contemporaine."
+    explication: "L'hippopotame bleu couvert de plantes et le vase à figures noires : Antiquité. Le vitrail : Moyen Âge. La grande coiffe : Temps modernes. La locomotive et les chapeaux hauts de forme : époque contemporaine."
     categories:
       - nom: "Antiquité"
         elements:
           - {image: "oeuvre-07", texteAlternatif: "Une petite statue bleue d'hippopotame, avec des plantes dessinées sur le corps."}
-          - {image: "oeuvre-05", texteAlternatif: "Un vase à deux anses, orange et noir : deux combattants aux boucliers ronds."}
+          - {image: "oeuvre-05", texteAlternatif: "Un vase à deux anses, orange et noir : deux combattants aux boucliers ronds."}
       - nom: "Moyen Âge"
         elements:
-          - {image: "oeuvre-06", texteAlternatif: "Un vitrail : un roi couronné fait de verres colorés, tenus par des traits de plomb."}
+          - {image: "oeuvre-06", texteAlternatif: "Un vitrail : un roi couronné fait de verres colorés, tenus par des traits de plomb."}
       - nom: "Temps modernes"
         elements:
           - {image: "oeuvre-11", texteAlternatif: "Une femme à grande coiffe blanche et longue robe ouvre une fenêtre."}
       - nom: "Époque contemporaine"
         elements:
-          - {image: "oeuvre-04", texteAlternatif: "Une photographie : des gens assis à l'avant d'une locomotive à vapeur à grosse cheminée."}
+          - {image: "oeuvre-04", texteAlternatif: "Une photographie : des gens assis à l'avant d'une locomotive à vapeur à grosse cheminée."}
           - {image: "oeuvre-12", texteAlternatif: "Des passants sous des parapluies, avec des chapeaux hauts de forme, entre de hauts immeubles."}
   - indice: "Regarde la forme des objets, les couleurs, l'écriture et la façon de dessiner."
-    explication: "La coiffe à larges pans et l'hippopotame bleu : Égypte antique. Les vases à figures noires : Grèce antique. Les contours dessinés et l'écriture dans un cadre : Japon."
+    explication: "La coiffe à larges pans et l'hippopotame bleu : Égypte antique. Les vases à figures noires : Grèce antique. Les contours dessinés et l'écriture dans un cadre : Japon."
     categories:
       - nom: "Égypte antique"
         elements:
-          - {image: "oeuvre-02", texteAlternatif: "Une statue de pierre : un corps de lion couché, avec une tête humaine et une coiffe à larges pans."}
+          - {image: "oeuvre-02", texteAlternatif: "Une statue de pierre : un corps de lion couché, avec une tête humaine et une coiffe à larges pans."}
           - {image: "oeuvre-07", texteAlternatif: "Une petite statue bleue d'hippopotame, avec des plantes dessinées sur le corps."}
       - nom: "Grèce antique"
         elements:
           - {image: "oeuvre-03", texteAlternatif: "Un vase à anses en terre cuite, orange et noir, avec des figures noires."}
-          - {image: "oeuvre-05", texteAlternatif: "Un vase à deux anses, orange et noir : deux combattants aux boucliers ronds."}
+          - {image: "oeuvre-05", texteAlternatif: "Un vase à deux anses, orange et noir : deux combattants aux boucliers ronds."}
       - nom: "Japon"
         elements:
           - {image: "oeuvre-08", texteAlternatif: "Une grande vague aux contours dessinés, une montagne au loin et des signes d'écriture dans un cadre."}

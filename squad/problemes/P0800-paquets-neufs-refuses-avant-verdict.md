@@ -1,6 +1,6 @@
 # P0800 - La branche des paquets à ordonner est rouge tant que les verdicts manquent
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03
 - Propriétaire : `sofia-sm`
 
@@ -20,6 +20,5 @@ n'entrent au catalogue qu'après la fusion de l'écran (S3-1).
 
 ## Correction
 
-Avant la fusion dans `round-three` : verdict de `nadia-prof` par paquet, ligne dans `paquets.md`, puis entrée au
-catalogue dans le même commit. L'outil refuse aussi un paquet valide sans jeu au catalogue : un verdict écrit avant S3-1
-laisse la branche rouge.
+Faite le 2026-12-30 après la fusion de S3-1 : les 15 paquets, tous VALIDE (`1350cc31`), sont inscrits dans `paquets.md`
+et au catalogue dans le même commit.

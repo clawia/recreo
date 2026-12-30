@@ -193,3 +193,25 @@ Mêmes règles que les paquets à associer.
 | cm1-anglais-memory | LVE-CM1-04 | validé | cm1-anglais-memory.md:7 | oui |
 | cm1-antonymes-memory | FRA-CM1-11 | validé | cm1-antonymes-memory.md:7 | oui |
 | cm1-tables-memory | MAT-CM1-02 | validé | cm1-tables-memory.md:7 | oui |
+
+## Paquets neufs de round-three, à ordonner (S3-4) et plateaux d'œuvres (S3-7)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-ranger-nombres-glisser | MAT-CP-02 | validé | cp-ranger-nombres-glisser.md:7 | oui |
+| cp-semaine-glisser | MAT-CP-09 | validé | cp-semaine-glisser.md:7 | oui |
+| cp-qlm-saisons-glisser | QLM-CP-13 | validé | cp-qlm-saisons-glisser.md:7 | oui |
+| cp-frise-glisser | QLM-CP-14 | validé | cp-frise-glisser.md:7 | oui |
+| cp-qlm-cycle-de-vie-glisser | QLM-CP-02 | validé | cp-qlm-cycle-de-vie-glisser.md:7 | oui |
+| cp-qlm-hygiene-glisser | QLM-CP-04 | validé | cp-qlm-hygiene-glisser.md:7 | oui |
+| cm1-grands-nombres-glisser | MAT-CM1-01 | validé | cm1-grands-nombres-glisser.md:7 | oui |
+| cm1-fractions-glisser | MAT-CM1-06 | validé | cm1-fractions-glisser.md:7 | oui |
+| cm1-mesures-glisser | MAT-CM1-08 | validé | cm1-mesures-glisser.md:7 | oui |
+| cm1-periodes-glisser | HG-CM1-01 | validé | cm1-periodes-glisser.md:7 | oui |
+| cm1-faits-dates-glisser | HG-CM1-02 | validé | cm1-faits-dates-glisser.md:7 | oui |
+| cm1-sciences-developpement-glisser | SCI-CM1-08 | validé | cm1-sciences-developpement-glisser.md:7 | oui |
+| cm1-sciences-chaine-glisser | SCI-CM1-17 | validé | cm1-sciences-chaine-glisser.md:7 | oui |
+| cm1-phrase-ponctuee-glisser | FRA-CM1-10 | validé | cm1-phrase-ponctuee-glisser.md:7 | oui |
+| cm1-hda-epoques-civilisations-associer | HDA-CM1-04 | validé | cm1-hda-epoques-civilisations-associer.md:7 | oui |
