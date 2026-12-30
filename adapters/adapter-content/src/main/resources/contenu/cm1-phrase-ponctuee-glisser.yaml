@@ -16,7 +16,7 @@ plateaux:
   - elements: ["Le", "chien", "court", "vite", "."]
     enTrop: ["le"]
     indice: "Regarde la première lettre du premier mot."
-    explication: "La phrase commence par « Le » avec une majuscule et finit par un point."
+    explication: "La phrase commence par « Le » avec une majuscule et finit par un point."
   - elements: ["Où", "vas-tu", "ce", "soir", "?"]
     enTrop: ["."]
     indice: "Demande-toi si la phrase raconte ou pose une question."
@@ -24,11 +24,11 @@ plateaux:
   - elements: ["Nous", "jouons", "avec", "Julien", "."]
     enTrop: ["julien"]
     indice: "Pense à la façon d'écrire un prénom."
-    explication: "« Julien » est un prénom : il prend une majuscule."
+    explication: "« Julien » est un prénom : il prend une majuscule."
   - elements: ["Ma", "sœur", "joue", "dehors", "."]
     enTrop: ["ma"]
     indice: "Regarde la première lettre du premier mot."
-    explication: "La phrase commence par « Ma » avec une majuscule et finit par un point."
+    explication: "La phrase commence par « Ma » avec une majuscule et finit par un point."
   - elements: ["Pourquoi", "pleures-tu", "?"]
     enTrop: ["."]
     indice: "Demande-toi si la phrase raconte ou pose une question."

@@ -1,6 +1,6 @@
 # P0802 - « Valider » remonte de 21 px quand un élément de 20 caractères quitte la réserve
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, l'écran du glisser-déposer étant à elle (S3-1)
 
@@ -23,9 +23,14 @@ Les deux éléments font 20 caractères. Les fenêtres 744 x 1133 et 1024 x 640 
 
 ## Cause
 
-Pas établie. Les trois sauts suivent le départ d'un élément de 20 caractères de la réserve ; une hauteur de rangée qui
-dépend de lui (texte ou marque sur une ligne de plus) l'expliquerait, sans que je l'aie mesurée.
+Mesurée en 640 x 1024 sur les trois plateaux, en colonne. Dans la réserve (deux colonnes de 304 px), « époque
+contemporaine » et « Charlemagne empereur » passent sur deux lignes : texte de 56 px, rangée de 88 px au lieu de
+66,8 px. Le gabarit, qui donne la taille commune, restait sur une ligne (`white-space: nowrap`) : seule la rangée de
+l'élément grandissait, et elle perdait 21 px quand il la quittait.
 
 ## Correction
 
-À faire dans l'écran. Les textes sont validés et le contrôle ne change pas.
+Le 2026-12-30, dans `recreo.css` : le gabarit de la réserve en colonne passe à la ligne comme l'élément
+(`.suite--colonne .reserve .gabarit`). Toutes les rangées prennent la hauteur de la plus grande tuile. Textes et contrôle
+inchangés. Cas fautif : `ControleDesItemsTest.leControleVoitUnGabaritDeReserveQuiNePassePasALaLigne`, avec un plateau
+de `colonne-fictive`.

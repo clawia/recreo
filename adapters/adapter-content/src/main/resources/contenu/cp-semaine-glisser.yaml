@@ -32,7 +32,7 @@ plateaux:
     fin: "près du dimanche"
     elements: ["lundi", "mercredi", "vendredi", "dimanche"]
     indice: "Récite les jours à partir de lundi."
-    explication: "Lundi, mercredi, vendredi, dimanche : on saute un jour à chaque fois."
+    explication: "Lundi, mercredi, vendredi, dimanche : on saute un jour à chaque fois."
   - debut: "près du lundi"
     fin: "près du dimanche"
     elements: ["mercredi", "jeudi", "vendredi", "samedi", "dimanche"]

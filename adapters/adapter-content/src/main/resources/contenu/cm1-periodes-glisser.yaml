@@ -35,9 +35,9 @@ plateaux:
     fin: "le plus récent"
     elements: ["un silex taillé", "des arènes romaines", "un château fort", "Versailles", "une locomotive"]
     indice: "Dis à quelle période appartient chaque trace."
-    explication: "Le silex : Préhistoire. Les arènes : Antiquité. Le château fort : Moyen Âge. Le château de Versailles : Temps modernes. La locomotive : époque contemporaine."
+    explication: "Le silex : Préhistoire. Les arènes : Antiquité. Le château fort : Moyen Âge. Le château de Versailles : Temps modernes. La locomotive : époque contemporaine."
   - debut: "le plus ancien"
     fin: "le plus récent"
     elements: ["on peint à Lascaux", "César en Gaule", "les croisades", "l'édit de Nantes", "la tour Eiffel"]
     indice: "Dis à quelle période appartient chaque fait."
-    explication: "Lascaux : il y a environ 20 000 ans. César en Gaule : à partir de 58 avant Jésus-Christ. Les croisades : de 1095 à 1291. L'édit de Nantes : 1598. La tour Eiffel : 1889."
+    explication: "Lascaux : il y a environ 20 000 ans. César en Gaule : à partir de 58 avant Jésus-Christ. Les croisades : de 1095 à 1291. L'édit de Nantes : 1598. La tour Eiffel : 1889."

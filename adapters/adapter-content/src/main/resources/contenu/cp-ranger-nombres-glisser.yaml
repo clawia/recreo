@@ -21,12 +21,12 @@ plateaux:
     fin: "le plus grand"
     elements: ["27", "45", "72", "81"]
     indice: "Regarde d'abord les dizaines."
-    explication: "27, 45, 72, 81 : 2, 4, 7 puis 8 dizaines."
+    explication: "27, 45, 72, 81 : 2, 4, 7 puis 8 dizaines."
   - debut: "le plus petit"
     fin: "le plus grand"
     elements: ["16", "61", "66", "70"]
     indice: "Compare les dizaines, puis les unités."
-    explication: "61 et 66 ont 6 dizaines : 1 unité, c'est moins que 6 unités."
+    explication: "61 et 66 ont 6 dizaines : 1 unité, c'est moins que 6 unités."
   - debut: "le plus petit"
     fin: "le plus grand"
     elements: ["9", "12", "21", "90", "100"]
@@ -36,4 +36,4 @@ plateaux:
     fin: "le plus grand"
     elements: ["39", "43", "48", "84", "93"]
     indice: "Regarde d'abord les dizaines."
-    explication: "43 et 48 ont 4 dizaines : 3 unités, c'est moins que 8 unités."
+    explication: "43 et 48 ont 4 dizaines : 3 unités, c'est moins que 8 unités."

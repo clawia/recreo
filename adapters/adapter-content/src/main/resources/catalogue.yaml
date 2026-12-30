@@ -914,8 +914,8 @@ jeux:
     paquet: cm1-sciences-developpement-glisser
     nombreDeManches: 3
   - id: glisser-sciences-chaine-cm1
-    titre: "Qui est mangé par qui ?"
-    consigne: "Range la chaîne : chacun est mangé par le suivant."
+    titre: "Qui est mangé par qui ?"
+    consigne: "Range la chaîne : chacun est mangé par le suivant."
     mecanique: glisser-deposer
     paquet: cm1-sciences-chaine-glisser
     nombreDeManches: 3
@@ -926,7 +926,7 @@ jeux:
     paquet: cm1-phrase-ponctuee-glisser
     nombreDeManches: 3
   - id: associer-hda-epoques-civilisations-cm1
-    titre: "D'où vient cette œuvre ?"
+    titre: "D'où vient cette œuvre ?"
     consigne: "Regarde bien chaque image, puis range-la."
     mecanique: associer
     paquet: cm1-hda-epoques-civilisations-associer
