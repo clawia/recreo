@@ -2,7 +2,8 @@
 Au jeu a choix, la disposition est dans la cle (P0412), selon la regle de Disposition.java.
 
 Usage : python squad/outils/marc-dev/couples-r11.py
-L'item est nomme comme dans le controle d'ecran. Sa longueur compte tous les caracteres qu'il peut afficher.
+L'item est nomme comme dans le controle d'ecran. Sa longueur compte tous les caracteres qu'il peut afficher. Une
+collection a denombrer compte aussi ses objets : la plus chargee est la plus longue.
 Il faut PyYAML.
 """
 import sys
@@ -31,6 +32,9 @@ def items(paquet):
     if paquet["type"] in PLATEAUX:
         return [(f"plateau-{rang}", {**plateau, "type": paquet["type"]})
                 for rang, plateau in enumerate(paquet["plateaux"])]
+    if paquet["type"] == "collections":
+        return [(f"collection-{rang}", {**collection, "type": "collections"})
+                for rang, collection in enumerate(paquet["collections"])]
     if paquet["type"] != "additions-bornees":
         return [(f"item-{rang}", item) for rang, item in enumerate(paquet["items"])]
     somme = paquet["parametres"]["sommeMaximale"]
@@ -64,6 +68,8 @@ def type_d_item(item, adulte):
     """Les types de R11 que l'item combine."""
     if item.get("type") in PLATEAUX:
         return type_de_plateau(item, adulte)
+    if item.get("type") == "collections":
+        return "collections + lecture par l'adulte" if adulte else "collections"
     offertes = propositions(item)
     oeuvres = en_images(offertes)
     types = []
@@ -112,6 +118,9 @@ def textes_d_un_plateau(plateau):
 def longueur(item):
     if item.get("type") in PLATEAUX:
         return sum(map(len, textes_d_un_plateau(item)))
+    if item.get("type") == "collections":
+        textes = [item["nombre"], *item["distracteurs"], item["indice"]]
+        return sum(map(len, textes)) + int(item["nombre"])
     textes = [str(item[cle]) for cle in TEXTES if cle in item and cle != "bonneReponse"]
     textes += propositions(item) or [str(item.get("bonneReponse", ""))]
     tableau = item.get("tableauSupport", {})
