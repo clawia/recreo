@@ -1,0 +1,17 @@
+schema: 1
+id: cp-puzzle-fictif
+type: tuiles
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+plateaux:
+  - texteAVoixHaute: "Le mot est lune."
+    tuiles: ["lu", "ne"]
+    indice: "Écoute le début."
+  - illustration: "image-fictive"
+    illustrationTexteAlternatif: "Un animal."
+    tuiles: ["ch", "a", "t"]
+    enTrop: ["d"]
+    indice: "Écoute la fin."
+  - texteAVoixHaute: "Le mot est papa."
+    tuiles: ["p", "a", "p", "a"]
+    indice: "Deux fois le même son."

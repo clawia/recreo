@@ -2,6 +2,8 @@ package com.recreo.domain.content;
 
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.QuestionAAssocier;
+import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionAOrdonner;
 import java.util.List;
 import java.util.Random;
 
@@ -24,7 +26,32 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             } else if (manche instanceof PlateauMemory memory) {
                 // M3a
                 borner(ou + "paires d'un memory", memory.paires().size(), cp ? 4 : 6, cp ? 6 : 8);
+            } else if (manche instanceof QuestionAOrdonner ordre) {
+                // M5a, l'élément en trop d'une phrase compris.
+                int elements = ordre.suite().tuiles().size();
+                if (ordre.type() == QuestionAOrdonner.Type.RANGEMENT) {
+                    borner(ou + "éléments à ranger", elements, cp ? 3 : 4, cp ? 5 : 6);
+                } else {
+                    borner(ou + "éléments d'une phrase", elements, cp ? 3 : 4, cp ? 6 : 7);
+                    borner(ou + "élément en trop", elements - ordre.suite().attendue().size(), 0, 1);
+                }
+            } else if (manche instanceof QuestionAComposer puzzle) {
+                verifierLePuzzle(ou, puzzle, cp);
             }
+        }
+    }
+
+    /** M4a, M4b et M4e. */
+    private static void verifierLePuzzle(String ou, QuestionAComposer puzzle, boolean cp) {
+        int aPlacer = puzzle.suite().attendue().size();
+        int tuiles = puzzle.suite().tuiles().size();
+        borner(ou + "tuiles en trop", tuiles - aPlacer, cp ? 0 : 1, cp ? 1 : 2);
+        borner(ou + "tuiles du mot", cp ? tuiles : aPlacer, cp ? 2 : 3, cp ? 5 : 8);
+        if (cp && puzzle.illustration().isEmpty() && puzzle.texteAVoixHaute().isEmpty()) {
+            throw new IllegalArgumentException(ou + "le mot est donné par une image ou par texteAVoixHaute");
+        }
+        if (!cp && puzzle.definition().isEmpty()) {
+            throw new IllegalArgumentException(ou + "le mot est donné par un énoncé");
         }
     }
 

@@ -1,0 +1,13 @@
+schema: 1
+id: cp-phrase-fictive
+type: phrase
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+plateaux:
+  - elements: ["Le", "chat", "dort"]
+    indice: "Cherche la majuscule."
+  - elements: ["Il", "a", "a", "bu", "."]
+    indice: "Cherche la majuscule."
+  - elements: ["Le", "chien", "court", "."]
+    enTrop: ["le"]
+    indice: "Cherche la majuscule."

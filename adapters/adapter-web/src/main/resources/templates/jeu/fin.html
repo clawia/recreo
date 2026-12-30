@@ -3,7 +3,7 @@
 <body>
   <!--/* E10 : ni points, ni note, ni fraction. A6 : chaque question révélée se relit avec ses supports. */-->
   <div th:fragment="fin(bilan)" class="fin" th:with="trouvees=${bilan.trouveesDuPremierCoup()}, jouees=${bilan.jouees()}, unite=${bilan.unite()},
-                                             plateaux=${bilan.jeu().mecanique().id() == 'associer'}">
+                                             plateaux=${bilan.jeu().mecanique().enPlateaux()}">
     <svg th:replace="~{commun/icones :: etoile}"></svg>
     <h1 tabindex="-1">La partie est finie</h1>
     <p class="trouvees"
@@ -22,7 +22,7 @@
         <!--/* Un plateau révélé se relit rangé (M2n, E10). */-->
         <th:block th:if="${plateaux}">
           <th:block th:each="q : ${bilan.aRevoir()}">
-            <li th:replace="~{jeu/associer :: revision(${q})}"></li>
+            <li th:replace="~{|jeu/${bilan.jeu().mecanique().id()}| :: revision(${q})}"></li>
           </th:block>
         </th:block>
         <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' ? {} : bilan.aRevoir()}"

@@ -1,0 +1,32 @@
+schema: 1
+jeux:
+  - id: rangement-fictif
+    titre: "Un titre"
+    consigne: "Une consigne."
+    mecanique: glisser-deposer
+    paquet: cm1-rangement-fictif
+    nombreDeManches: 3
+  - id: phrase-fictive
+    titre: "Un titre"
+    consigne: "Une consigne."
+    mecanique: glisser-deposer
+    paquet: cp-phrase-fictive
+    nombreDeManches: 3
+  - id: puzzle-cp-fictif
+    titre: "Un titre"
+    consigne: "Une consigne."
+    mecanique: puzzle
+    paquet: cp-puzzle-fictif
+    nombreDeManches: 3
+  - id: puzzle-cm1-fictif
+    titre: "Un titre"
+    consigne: "Une consigne."
+    mecanique: puzzle
+    paquet: cm1-puzzle-fictif
+    nombreDeManches: 3
+  - id: trou-fictif
+    titre: "Un titre"
+    consigne: "Une consigne."
+    mecanique: texte-a-trou
+    paquet: cp-trou-fictif
+    nombreDeManches: 3

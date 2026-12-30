@@ -9,6 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -228,6 +229,144 @@ class CatalogueYamlTest {
     void unPaquetNeSertPasAUneMecaniqueQuiNeSaitPasLeJouer() {
         refuse(CATALOGUE_MEMORY, CATEGORIES, "ne sait pas jouer");
         refuse(CATALOGUE_ASSOCIER, memory("CP", 4), "ne sait pas jouer");
+    }
+
+    /** M5a, l'élément en trop d'une phrase compris. */
+    @ParameterizedTest
+    @CsvSource({
+        "rangement, CP, 3, 0, true", "rangement, CP, 5, 0, true", "rangement, CP, 2, 0, false",
+        "rangement, CP, 6, 0, false", "rangement, CM1, 4, 0, true", "rangement, CM1, 6, 0, true",
+        "rangement, CM1, 3, 0, false", "rangement, CM1, 7, 0, false", "phrase, CP, 3, 0, true",
+        "phrase, CP, 5, 1, true", "phrase, CP, 2, 0, false", "phrase, CP, 6, 1, false", "phrase, CM1, 4, 0, true",
+        "phrase, CM1, 6, 1, true", "phrase, CM1, 3, 0, false", "phrase, CM1, 7, 1, false",
+    })
+    void lesElementsDUneSuiteSontBornes(String type, String niveau, int aPlacer, int enTrop, boolean acceptes) {
+        juger(catalogueDe("glisser-deposer"), suites(type, niveau, aPlacer, enTrop), acceptes,
+                type.equals("phrase") ? "éléments d'une phrase" : "éléments à ranger");
+    }
+
+    /** M4a et M4e. */
+    @ParameterizedTest
+    @CsvSource({
+        "CP, 2, 0, true, ''", "CP, 5, 0, true, ''", "CP, 4, 1, true, ''", "CP, 1, 1, true, ''",
+        "CP, 6, 0, false, tuiles du mot", "CP, 5, 1, false, tuiles du mot", "CP, 3, 2, false, tuiles en trop",
+        "CM1, 3, 1, true, ''", "CM1, 8, 2, true, ''", "CM1, 2, 1, false, tuiles du mot",
+        "CM1, 9, 1, false, tuiles du mot", "CM1, 4, 0, false, tuiles en trop", "CM1, 4, 3, false, tuiles en trop",
+    })
+    void lesTuilesDUnPuzzleSontBornees(String niveau, int aPlacer, int enTrop, boolean acceptees, String message) {
+        juger(catalogueDe("puzzle"), suites("tuiles", niveau, aPlacer, enTrop), acceptees, message);
+    }
+
+    /** M5a : 3 éléments ou 6 à une phrase de CP, l'élément en trop est le seul. */
+    @Test
+    void unePhraseADeuxElementsEnTropEstRefusee() {
+        refuse(catalogueDe("glisser-deposer"), suites("phrase", "CP", 3, 2), "élément en trop");
+    }
+
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '`', delimiter = '|', value = {
+        "debut: \"d\"     | detail: \"d\"   | clé inconnue 'detail'",
+        "debut: \"d\"     | indice: \"x\"   | duplicate key",
+        "fin: \"f\"       | sens: \"f\"      | clé inconnue 'sens'",
+        "indice: \"i\"    | explication: \"i\" | 'indice' est absent",
+        "[\"a\", \"b\",   | [\"a\", \"a\",    | deux éléments sont identiques",
+    })
+    void unRangementFautifEstRefuse(String juste, String fautif, String message) {
+        var paquet = suites("rangement", "CP", 3, 0).replace("    explication: \"e\"\n", "");
+        refuse(catalogueDe("glisser-deposer"),
+                paquet.replaceFirst(Pattern.quote(juste), Matcher.quoteReplacement(fautif)), message);
+    }
+
+    @Test
+    void unRangementSansSesDeuxBoutsEstRefuse() {
+        var juste = suites("rangement", "CP", 3, 0);
+        refuse(catalogueDe("glisser-deposer"), remplacer(juste, "    fin: \"f\"\n", ""), "'fin' est absent");
+        refuse(catalogueDe("glisser-deposer"), remplacer(juste, "  - debut: \"d\"\n    fin", "  - fin"),
+                "'debut' est absent");
+    }
+
+    /** M5d, M5j et la tuile en trop qui ne serait pas fausse. */
+    @Test
+    void uneSuiteImpossibleAJugerEstRefusee() {
+        var phrase = suites("phrase", "CP", 3, 1);
+        var catalogue = catalogueDe("glisser-deposer");
+        refuse(catalogue, remplacer(phrase, "[\"a\", \"b\", \"c\"]", "[\"a\", \"a\", \"a\"]"), "identiques");
+        refuse(catalogue, remplacer(phrase, "[\"z0\"]", "[\"a\"]"), "une tuile en trop a le texte");
+        lire(catalogue, remplacer(phrase, "[\"z0\"]", "[\"A\"]"));
+        lire(catalogue, remplacer(phrase, "\"a\"", "\"" + "m".repeat(60) + "\""));
+        refuse(catalogue, remplacer(phrase, "\"a\"", "\"" + "m".repeat(61) + "\""), "dépasse 60 caractères");
+    }
+
+    /** M4a, M4b et M4d. */
+    @Test
+    void unPuzzleQuiNeDonnePasLeMotOuLEcritEstRefuse() {
+        var cp = suites("tuiles", "CP", 3, 0);
+        var cm1 = suites("tuiles", "CM1", 3, 1);
+        var catalogue = catalogueDe("puzzle");
+        refuse(catalogue, remplacer(cp, "- texteAVoixHaute: \"v\"\n    ", "- "), "texteAVoixHaute");
+        refuse(catalogue, remplacer(cm1, "enonce: \"Le mot.\"", "texteAVoixHaute: \"v\""), "par un énoncé");
+        refuse(catalogue, remplacer(cm1, "Le mot.", "Un ÁBC ici."), "le mot abc est écrit");
+        refuse(catalogue, remplacer(cm1, "indice: \"i\"", "indice: \"C'est abc.\""), "le mot abc est écrit");
+        refuse(catalogue, remplacer(cm1, "indice: \"i\"",
+                "illustration: \"x\"\n    illustrationTexteAlternatif: \"Un abc.\"\n    indice: \"i\""),
+                "le mot abc est écrit");
+        refuse(catalogue, remplacer(cm1, "indice: \"i\"", "indice: \"Le mot.\""), "l'indice répète l'énoncé");
+        refuse(catalogue, remplacer(cp, "[\"a\", \"b\", \"c\"]", "[\"a\", \"a\", \"a\"]"),
+                "toutes les tuiles sont identiques");
+        // Le mot entier : "abcd" n'écrit pas "abc".
+        lire(catalogue, remplacer(cm1, "Le mot.", "Un abcd ici."));
+    }
+
+    /** E9. */
+    @ParameterizedTest
+    @CsvSource({"glisser-deposer, rangement", "puzzle, tuiles"})
+    void leNombreDePlateauxDUneSuiteEstBorne(String mecanique, String type) {
+        var paquet = suites(type, "CP", 3, 0);
+        for (int manches : new int[] {2, 4}) {
+            refuse(catalogueDe(mecanique).replace("nombreDeManches: 3", "nombreDeManches: " + manches), paquet,
+                    "plateaux");
+        }
+    }
+
+    /** M6a. */
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '`', delimiter = '|', value = {
+        "Un énoncé", "Un __ énoncé", "Un ____ énoncé", "Un ___ énoncé ___", "Un ___ énoncé _",
+    })
+    void unTexteATrouSansSonTrouUniqueEstRefuse(String enonce) {
+        var catalogue = CATALOGUE.replace("mecanique: choix", "mecanique: texte-a-trou");
+        lire(catalogue, remplacer(PAQUET, "Un énoncé", "Un ___ énoncé"));
+        refuse(catalogue, remplacer(PAQUET, "Un énoncé", enonce), "un seul trou");
+    }
+
+    @Test
+    void unTexteATrouNAPasDePropositionsEnImages() {
+        var images = remplacer(remplacer(PAQUET, "Un énoncé", "Un ___ énoncé"), "bonneReponse: \"a\"",
+                "bonneReponse: \"oeuvre-a\"").replace("[\"b\", \"c\"]", "[\"oeuvre-b\", \"oeuvre-c\"]");
+        refuse(CATALOGUE.replace("mecanique: choix", "mecanique: texte-a-trou"), images, "un seul trou");
+    }
+
+    private static String catalogueDe(String mecanique) {
+        return CATALOGUE.replace("mecanique: choix", "mecanique: " + mecanique)
+                .replace("nombreDeManches: 10", "nombreDeManches: 3");
+    }
+
+    /** Trois plateaux identiques. Le mot d'un puzzle à 3 tuiles est "abc". */
+    private static String suites(String type, String niveau, int aPlacer, int enTrop) {
+        var elements = liste(IntStream.range(0, aPlacer).mapToObj(i -> String.valueOf((char) ('a' + i))));
+        var cles = switch (type) {
+            case "rangement" -> "  - debut: \"d\"\n    fin: \"f\"\n    elements: " + elements;
+            case "phrase" -> "  - elements: " + elements;
+            default -> (niveau.equals("CP") ? "  - texteAVoixHaute: \"v\"" : "  - enonce: \"Le mot.\"")
+                    + "\n    tuiles: " + elements;
+        };
+        var trop = enTrop == 0 ? "" : "    enTrop: " + liste(IntStream.range(0, enTrop).mapToObj(i -> "z" + i)) + "\n";
+        var plateau = cles + "\n" + trop + "    indice: \"i\"\n    explication: \"e\"\n";
+        return entete(type, niveau) + plateau.repeat(3);
+    }
+
+    private static String liste(Stream<String> textes) {
+        return textes.map(texte -> "\"" + texte + "\"").collect(Collectors.joining(", ", "[", "]"));
     }
 
     private static String entete(String type, String niveau) {

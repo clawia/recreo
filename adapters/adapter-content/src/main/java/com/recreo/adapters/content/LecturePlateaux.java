@@ -8,13 +8,15 @@ import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAAssocier.Element;
 import com.recreo.domain.mechanic.QuestionAAssocier.Forme;
+import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionAOrdonner;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiFunction;
 
-/** Les plateaux des paquets de type {@code categories}, {@code paires} et {@code memory}. */
+/** Les plateaux des paquets : un type de paquet par méthode. */
 final class LecturePlateaux {
 
     private LecturePlateaux() {
@@ -62,6 +64,37 @@ final class LecturePlateaux {
             plateau.seulement(Set.of("paires"));
             return PlateauMemory.de(id, plateau.liste("paires").stream().map(LecturePlateaux::paireDeCartes).toList());
         });
+    }
+
+    static Source rangement(Champs paquet) {
+        return plateaux(paquet, (id, plateau) -> {
+            plateau.seulement(Set.of("debut", "fin", "elements", "indice", "explication"));
+            return QuestionAOrdonner.rangement(id, plateau.texte("debut"), plateau.texte("fin"),
+                    plateau.textes("elements"), Optional.of(plateau.texte("indice")),
+                    plateau.texteFacultatif("explication"));
+        });
+    }
+
+    static Source phrase(Champs paquet) {
+        return plateaux(paquet, (id, plateau) -> {
+            plateau.seulement(Set.of("elements", "enTrop", "indice", "explication"));
+            return QuestionAOrdonner.phrase(id, plateau.textes("elements"), enTrop(plateau),
+                    Optional.of(plateau.texte("indice")), plateau.texteFacultatif("explication"));
+        });
+    }
+
+    static Source tuiles(Champs paquet) {
+        return plateaux(paquet, (id, plateau) -> {
+            plateau.seulement(Set.of("enonce", "illustration", "illustrationTexteAlternatif", "texteAVoixHaute",
+                    "tuiles", "enTrop", "indice", "explication"));
+            return QuestionAComposer.ecrite(id, plateau.texteFacultatif("enonce"), TypeDePaquet.illustration(plateau),
+                    plateau.texteFacultatif("texteAVoixHaute"), plateau.textes("tuiles"), enTrop(plateau),
+                    Optional.of(plateau.texte("indice")), plateau.texteFacultatif("explication"));
+        });
+    }
+
+    private static List<String> enTrop(Champs plateau) {
+        return plateau.contient("enTrop") ? plateau.textes("enTrop") : List.of();
     }
 
     private static Source plateaux(Champs paquet, BiFunction<String, Champs, Manche> lecture) {

@@ -8,7 +8,10 @@ public enum Mecanique {
     DESIGNATION("designation", Famille.DESIGNER, QuestionADesignation.class),
     SAISIE("saisie", Famille.ECRIRE, QuestionASaisir.class),
     ASSOCIER("associer", Famille.CLASSER, QuestionAAssocier.class),
-    MEMORY("memory", Famille.MEMORISER, PlateauMemory.class);
+    MEMORY("memory", Famille.MEMORISER, PlateauMemory.class),
+    GLISSER_DEPOSER("glisser-deposer", Famille.ORDONNER, QuestionAOrdonner.class),
+    PUZZLE("puzzle", Famille.COMPOSER, QuestionAComposer.class),
+    TEXTE_A_TROU("texte-a-trou", Famille.CHOISIR, QuestionAChoix.class);
 
     private final String id;
     private final Famille famille;
@@ -33,6 +36,11 @@ public enum Mecanique {
 
     public Famille famille() {
         return famille;
+    }
+
+    /** Une manche est un plateau où l'on place des éléments puis valide (E9, M2n). */
+    public boolean enPlateaux() {
+        return this == ASSOCIER || this == GLISSER_DEPOSER || this == PUZZLE;
     }
 
     /** Le type de manche que cette mécanique sait jouer. */
