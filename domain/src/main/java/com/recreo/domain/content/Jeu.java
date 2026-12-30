@@ -2,11 +2,13 @@ package com.recreo.domain.content;
 
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionAComposer;
 import java.util.Optional;
 import java.util.List;
 import java.util.Random;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /** Une entrée du catalogue : un paquet joué avec une mécanique. */
 public record Jeu(
@@ -43,6 +45,17 @@ public record Jeu(
         }
         if (mecanique == Mecanique.MEMORY && nombreDeManches != 1) {
             throw new IllegalArgumentException("une partie de memory compte un seul plateau");
+        }
+        // M4i : les consignes restent à l'écran pendant tout le jeu.
+        if (mecanique == Mecanique.PUZZLE) {
+            var consignes = Stream.concat(Stream.of(consigne), consigneAdulte.stream()).toList();
+            for (var manche : manches) {
+                var question = (QuestionAComposer) manche;
+                if (consignes.stream().anyMatch(question::motEcritDans)) {
+                    throw new IllegalArgumentException("une consigne du jeu " + id + " écrit le mot "
+                            + question.mot());
+                }
+            }
         }
         if (mecanique == Mecanique.TEXTE_A_TROU) {
             manches.forEach(manche -> verifierLeTrou(paquet, (QuestionAChoix) manche));

@@ -30,10 +30,9 @@ public record QuestionAComposer(
         }
         // E1 et M4d : le mot n'est écrit nulle part avant la fin du plateau.
         var mot = String.join("", suite.attendue());
-        var entier = Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(nu(mot)) + "(?![\\p{L}\\p{N}])");
         Stream.of(definition, indice, illustration.map(Illustration::texteAlternatif))
                 .flatMap(Optional::stream)
-                .filter(texte -> entier.matcher(nu(texte)).find())
+                .filter(texte -> ecrit(mot, texte))
                 .findFirst()
                 .ifPresent(texte -> {
                     throw new IllegalArgumentException("le mot " + mot + " est écrit dans : " + texte);
@@ -53,6 +52,17 @@ public record QuestionAComposer(
     /** Le mot à montrer à la fin, d'un seul tenant (M4j). */
     public String mot() {
         return String.join("", suite.attendue());
+    }
+
+    /** Vrai si le texte écrit le mot en entier. */
+    public boolean motEcritDans(String texte) {
+        return ecrit(mot(), texte);
+    }
+
+    private static boolean ecrit(String mot, String texte) {
+        return Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(nu(mot)) + "(?![\\p{L}\\p{N}])")
+                .matcher(nu(texte))
+                .find();
     }
 
     @Override
