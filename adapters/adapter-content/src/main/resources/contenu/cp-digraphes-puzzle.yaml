@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["FRA-CP-04"]
 # S3-5. Mots et voix de l'adulte repris de cp-digraphe-du-son. Chaque plateau a un graphème
 # concurrent en trop (M4g), sans quoi le digraphe serait donné.
-# Catalogue proposé, non ajouté : titre "Les sons", consigne "Forme avec les tuiles le mot que l'adulte te dit.",
-# consigneAdulte "Dites le mot en entier, autant de fois qu'il le demande.", 5 manches.
 plateaux:
   - texteAVoixHaute: "Le mot est loup."
     tuiles: ["l", "ou", "p"]

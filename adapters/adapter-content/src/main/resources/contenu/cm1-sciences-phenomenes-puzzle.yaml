@@ -8,8 +8,6 @@ descripteur:
   competence: "Identifier quelques phénomènes géologiques et météorologiques (séisme, éruption, tempête, inondation) et les risques associés."
 lignesDeReferentiel: ["SCI-CM1-16"]
 # S3-5. Phénomènes et définitions repris de cm1-sciences-phenomenes (énoncés et commentaires HIS-3).
-# Catalogue proposé, non ajouté : titre "La Terre et le ciel", consigne "Lis la définition, puis écris
-# le mot avec les tuiles.", 4 manches.
 plateaux:
   - enonce: "Une secousse du sol due à un mouvement des plaques de la Terre."
     tuiles: ["sé", "is", "me"]

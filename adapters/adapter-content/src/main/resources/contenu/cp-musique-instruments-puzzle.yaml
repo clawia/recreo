@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["MUS-CP-05"]
 # S3-5. Instruments repris de cp-musique-instruments. Une devinette précède le mot, que l'adulte peut
 # dire (P0840). MUS-1 : aucun texte ne suppose que l'enfant a entendu l'instrument.
-# Catalogue proposé, non ajouté : titre "Devine l'instrument", consigne "Trouve le mot de la devinette, puis écris-le avec les tuiles.",
-# consigneAdulte "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler.", 5 manches.
 plateaux:
   - enonce: "C'est un instrument à cordes. On les pince ou on les gratte."
     texteAVoixHaute: "Le mot est guitare."

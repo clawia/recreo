@@ -8,8 +8,6 @@ descripteur:
   competence: "Lire et comprendre des mots et expressions familiers"
 lignesDeReferentiel: ["LVE-CM1-04"]
 # S3-5. Mots et traductions repris de cm1-anglais. Le mot français sert de définition.
-# Catalogue proposé, non ajouté : titre "Les mots anglais", consigne "Écris le mot anglais avec les
-# tuiles.", 5 manches.
 plateaux:
   - enonce: "En anglais : « maison »."
     tuiles: ["h", "ou", "se"]

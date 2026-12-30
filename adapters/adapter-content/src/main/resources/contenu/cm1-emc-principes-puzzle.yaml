@@ -8,8 +8,6 @@ descripteur:
   competence: "Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations."
 lignesDeReferentiel: ["EMC-CM1-06"]
 # S3-5. Principes et définitions repris de cm1-emc-principes-republique, sources dans ses commentaires.
-# Catalogue proposé, non ajouté : titre "Les mots de la République", consigne "Lis la définition, puis
-# écris le mot avec les tuiles.", 5 manches.
 plateaux:
   - enonce: "Le principe qui permet à chacun de donner son avis, sans nuire aux autres."
     tuiles: ["li", "ber", "té"]

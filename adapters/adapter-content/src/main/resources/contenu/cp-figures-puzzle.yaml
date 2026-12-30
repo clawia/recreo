@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["MAT-CP-11"]
 # S3-5. Dessins, texte alternatif et noms repris de cp-figures-planes. Le cercle a la voix de
 # l'adulte (M4a : "rond" est un autre nom possible).
-# Catalogue proposé, non ajouté : titre "Le nom des figures", consigne "Écris le nom de la figure.",
-# consigneAdulte "Pour le cercle, dites le mot sans l'épeler.", 4 manches.
 plateaux:
   - illustration: "figure-carre-droit"
     illustrationTexteAlternatif: "Une figure géométrique à reconnaître."

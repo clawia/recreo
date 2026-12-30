@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["SCI-CM1-09"]
 # S3-5. Fonctions, définitions et organes repris de cm1-sciences-nutrition. La ligne compte trois
 # fonctions : trois plateaux.
-# Catalogue proposé, non ajouté : titre "Les fonctions du corps", consigne "Lis la définition, puis
-# écris le mot avec les tuiles.", 3 manches.
 plateaux:
   - enonce: "La fonction qui transforme les aliments en éléments utiles au corps."
     tuiles: ["di", "ge", "s", "tion"]

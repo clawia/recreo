@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["QLM-CP-03"]
 # S3-5. Parties du corps reprises de cp-qlm-corps-sens (main, genou, ventre, tête, jambes, ici au
 # singulier). Orthographe : "m" et non "n" devant "b" (règle du "m" devant m, b, p).
-# Catalogue proposé, non ajouté : titre "Devine la partie du corps", consigne "Trouve le mot de la devinette, puis écris-le avec les tuiles.",
-# consigneAdulte "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler.", 5 manches.
 plateaux:
   - enonce: "Elle est au bout du bras. Elle a cinq doigts."
     texteAVoixHaute: "Le mot est main."

@@ -9,8 +9,6 @@ descripteur:
 lignesDeReferentiel: ["HG-CM1-11", "HG-CM1-12", "HG-CM1-13"]
 # S3-5. Mots et définitions repris de cm1-histoire-geographie-nommer-en-geographie : HG-CM1-11
 # (périurbain, agriculture), HG-CM1-12 (télésiège), HG-CM1-13 (éolienne, énergie fossile).
-# Catalogue proposé, non ajouté : titre "Les mots de géographie", consigne "Lis la définition, puis
-# écris le mot avec les tuiles.", 5 manches.
 plateaux:
   - enonce: "Cet espace s'étend tout autour d'une grande ville, avec des pavillons et des commerces."
     tuiles: ["pé", "ri", "ur", "bain"]
