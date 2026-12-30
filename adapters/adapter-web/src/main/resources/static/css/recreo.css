@@ -305,7 +305,8 @@ summary { list-style: none; cursor: pointer; }
 .place .element:not(.element--choisi) .marque--etat { visibility: visible; }
 
 .envoi { display: flex; flex-direction: column; text-align: center; }
-.restants { line-height: 1.1; }
+/* La ligne garde sa place quand il ne reste rien à placer : rien ne bouge à la pose (G8, P0770). */
+.restants { min-height: 1.1em; line-height: 1.1; }
 .envoi .bouton:disabled { border-style: dashed; background: var(--essaye-fond); cursor: default; }
 .vignette { vertical-align: middle; height: 96px; max-width: 100%; object-fit: contain; }
 
@@ -345,8 +346,8 @@ summary { list-style: none; cursor: pointer; }
 .casiers { display: flex; gap: 8px; }
 .casier, .suite .place { display: grid; min-width: 0; min-height: 0; }
 .casier > *, .suite .place > * { grid-area: 1 / 1; min-width: 0; }
-.trou { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 3px dashed var(--gris); border-radius: 14px; background: var(--carte); cursor: pointer; }
-.trou > .icone { visibility: hidden; }
+.casier > .trou { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 3px dashed var(--gris); border-radius: 14px; background: var(--carte); cursor: pointer; }
+.casier > .trou > .icone { visibility: hidden; }
 .cible--refusee > .trou { background: var(--essaye-fond); }
 .cible--refusee > .trou > .icone { visibility: visible; }
 .casier:has([data-element]) > .trou, .casier:has([data-element]) > .trou > .icone { visibility: hidden; }
@@ -359,8 +360,6 @@ summary { list-style: none; cursor: pointer; }
 .gabarit::before { content: attr(data-texte); }
 .gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
 .gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
-/* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
-.suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
 .suite .element .element-texte + .marques { margin-top: 2px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
@@ -385,6 +384,27 @@ summary { list-style: none; cursor: pointer; }
 .suite--colonne .casier .marques { flex: none; }
 .suite--colonne .casier .gabarit::after { margin-top: 0; }
 
+/* Puzzle (M4c) : les places d'un mot sur une ligne. La réserve est plus large que les places, pour « À replacer ». */
+.suite-enonce { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.suite-enonce .enonce-carte { display: flex; flex-direction: column; gap: 8px; }
+.suite-enonce .illustration { max-height: 200px; }
+.suite--mot .casiers, .suite--mot .reserve { display: flex; flex-wrap: wrap; justify-content: center; }
+.suite--mot .casier { min-width: 70px; }
+.suite--mot .place { min-width: 84px; }
+.suite--mot :is(.element, .gabarit) { padding-inline: 0; }
+.suite--mot .casier :is(.element, .gabarit) { min-height: 84px; }
+.suite--mot .marque { justify-content: center; text-align: center; }
+.suite--mot .marque .icone { display: none; }
+.suite--mot .gabarit::after { content: "À\A replacer"; white-space: pre; text-align: center; }
+/* T4 : dans une place, l'icône et la bordure, sans mot. */
+.suite--mot .casier .marque--etat .icone { display: block; }
+.suite--mot .casier .marque-mot { display: none; }
+.suite--mot .casier .gabarit::after { content: ""; height: 20px; }
+.legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.legende .icone { width: 20px; height: 20px; }
+.echantillon { display: inline-block; width: 28px; height: 20px; border: 5px double var(--bleu-fonce); border-radius: 6px; }
+.verdict .mot { text-align: center; font-weight: 700; }
+
 .rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
 .rangement--suite li { padding: 0 8px; border: 2px solid var(--gris); border-radius: 8px; font-size: 28px; }
 
@@ -396,6 +416,10 @@ summary { list-style: none; cursor: pointer; }
     .suite-places { grid-area: places; }
     .suite .reserve { grid-area: reserve; }
     .suite .envoi { grid-area: envoi; }
+    /* Puzzle : l'énoncé à gauche, les places et la réserve en face. */
+    .suite--mot { grid-template-columns: 240px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
+        grid-template-areas: "consigne consigne envoi" "enonce places places" "enonce reserve reserve"; }
+    .suite-enonce { grid-area: enonce; }
     /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. */
     .suite--colonne .reserve { grid-template-columns: minmax(0, 1fr); margin-top: 31px; }
     .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }

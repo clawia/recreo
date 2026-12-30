@@ -248,7 +248,8 @@ class CatalogueYamlTest {
     /** M4a et M4e. */
     @ParameterizedTest
     @CsvSource({
-        "CP, 2, 0, true, ''", "CP, 5, 0, true, ''", "CP, 4, 1, true, ''", "CP, 1, 1, true, ''",
+        "CP, 2, 0, true, ''", "CP, 5, 0, true, ''", "CP, 4, 1, true, ''",
+        "CP, 1, 0, false, toutes les tuiles sont identiques", "CP, 1, 1, false, tuiles à placer",
         "CP, 6, 0, false, tuiles du mot", "CP, 5, 1, false, tuiles du mot", "CP, 3, 2, false, tuiles en trop",
         "CM1, 3, 1, true, ''", "CM1, 8, 2, true, ''", "CM1, 2, 1, false, tuiles du mot",
         "CM1, 9, 1, false, tuiles du mot", "CM1, 4, 0, false, tuiles en trop", "CM1, 4, 3, false, tuiles en trop",

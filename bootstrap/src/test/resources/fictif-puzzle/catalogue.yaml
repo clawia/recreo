@@ -1,0 +1,15 @@
+schema: 1
+jeux:
+  - id: mot-long-fictif
+    titre: "Un titre"
+    consigne: "Forme le mot avec les tuiles, puis appuie sur le bouton Valider."
+    mecanique: puzzle
+    paquet: cm1-mot-long-fictif
+    nombreDeManches: 3
+  - id: mot-image-fictif
+    titre: "Un titre"
+    consigne: "Forme le mot avec les tuiles."
+    consigneAdulte: "Lisez la consigne, puis le mot."
+    mecanique: puzzle
+    paquet: cp-mot-image-fictif
+    nombreDeManches: 3

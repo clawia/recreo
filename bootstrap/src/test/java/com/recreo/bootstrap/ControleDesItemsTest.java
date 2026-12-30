@@ -76,9 +76,10 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif-associer").jeux().stream(),
                     new CatalogueYaml("/fictif-memory").jeux().stream(),
                     new CatalogueYaml("/fictif-ordre").jeux().stream(),
-                    // Le puzzle et le texte à trou n'ont pas encore de gabarit (S3-2, S3-3).
+                    new CatalogueYaml("/fictif-puzzle").jeux().stream(),
+                    // Le texte à trou de ces fixtures n'est pas contrôlé ici.
                     new CatalogueYaml("/fictif-suites").jeux().stream()
-                            .filter(jeu -> jeu.mecanique() == Mecanique.GLISSER_DEPOSER),
+                            .filter(jeu -> jeu.mecanique() != Mecanique.TEXTE_A_TROU),
                     Stream.of(new Jeu(FAUTIF, "Fautif", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 1),
                             memoryFautif()))
                     .flatMap(flux -> flux)
@@ -592,7 +593,7 @@ class ControleDesItemsTest {
         assertEquals(List.of(), trop);
     }
 
-    /** Ce que le contrôle commun ne voit pas d'une suite : le bas limite (G8) et la taille des places (ADR-0011). */
+    /** Ce que le contrôle commun ne voit pas d'une suite : bas limite (G8), taille des places, ligne d'un mot (M4c). */
     private static final String SUITE = """
             (basLimite) => {
                 const defauts = [];
@@ -605,9 +606,12 @@ class ControleDesItemsTest {
                         defauts.push(`places de ${nom} inégale : ${[...lues]}`);
                     }
                 }
+                if (document.querySelector('.suite--mot') && new Set(places.map((b) => Math.round(b.top))).size > 1) {
+                    defauts.push('places sur plusieurs lignes');
+                }
                 const longs = [...document.querySelectorAll('[data-nom]')].some((e) => e.dataset.nom.length > 20);
-                const bas = Math.max(...boites('.suite .consigne, .bout, .casier, [data-element], [data-valider], '
-                    + '.restants').map((b) => b.bottom + window.scrollY));
+                const bas = Math.max(...boites('.suite .consigne, .suite-enonce, .bout, .casier, [data-element], '
+                    + '[data-valider], .restants').map((b) => b.bottom + window.scrollY));
                 if (!longs && bas > basLimite) {
                     defauts.push(`plateau a ${Math.round(bas)} px pour ${basLimite}`);
                 }
@@ -678,6 +682,83 @@ class ControleDesItemsTest {
             for (var attendu : List.of("places de hauteur inégale", "plateau a ", "le plateau bouge a la pose")) {
                 assertTrue(defauts.stream().anyMatch(d -> d.startsWith(attendu)), () -> attendu + " : " + defauts);
             }
+        }
+    }
+
+    /** Cas fautifs d'un mot : des places sur deux lignes (M4c), un énoncé qui pousse le plateau trop bas (G8). */
+    @Test
+    void leControleVoitUnMotSurDeuxLignesEtUnEnonceTropHaut() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            Fenetre.PORTRAIT_ETROIT.appliquer(page);
+            page.navigate("http://localhost:" + port + "/controle/mot-long-fictif/0/AVANT");
+            page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .casiers { max-width: 400px; }
+                    .suite-enonce { min-height: 900px; }"""));
+
+            var defauts = defautsDUneSuite(page, Fenetre.PORTRAIT_ETROIT);
+
+            for (var attendu : List.of("places sur plusieurs lignes", "plateau a ")) {
+                assertTrue(defauts.stream().anyMatch(d -> d.startsWith(attendu)), () -> attendu + " : " + defauts);
+            }
+        }
+    }
+
+    /**
+     * P0770 : poser le dernier élément, qui vide le message des restants, ne fait remonter ni les cibles ni
+     * « Valider ».
+     */
+    private static boolean lesCiblesBougentALaPose(Page page) {
+        var hauts = """
+                () => JSON.stringify([...document.querySelectorAll('.cibles, [data-valider]')]
+                    .map((e) => Math.round(e.getBoundingClientRect().top)))""";
+        var vide = page.evaluate(hauts);
+        placer(page, Integer.MAX_VALUE);
+        return !vide.equals(page.evaluate(hauts));
+    }
+
+    @Test
+    void lesCiblesNeRemontentPasALaDernierePose() {
+        var bougent = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau)) {
+                        continue;
+                    }
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    lus++;
+                    if (lesCiblesBougentALaPose(page)) {
+                        bougent.add(jeu.paquet().id() + " " + plateau.id());
+                    }
+                }
+            }
+        }
+        assertTrue(lus >= 5, "plateaux lus : " + lus);
+        assertEquals(List.of(), bougent);
+    }
+
+    /** Cas fautif : sans hauteur gardée au message, la ligne du haut rétrécit. */
+    @Test
+    void leControleVoitDesCiblesQuiRemontent() {
+        var jeu = catalogue.jeux().stream()
+                .filter(j -> ControleEcrans.questions(j).getFirst() instanceof QuestionAAssocier)
+                .findFirst().orElseThrow();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+            // Un message assez haut pour fixer la hauteur de la première ligne, quelle que soit la consigne.
+            page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .restants { min-height: 0 !important; line-height: 8; }"""));
+
+            assertTrue(lesCiblesBougentALaPose(page));
         }
     }
 

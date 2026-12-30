@@ -43,7 +43,7 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
         return Plateau.de(question);
     }
 
-    /** Pour la mécanique glisser-déposer. */
+    /** Pour les mécaniques glisser-déposer et puzzle. */
     public Rangee rangee() {
         return Rangee.de(question);
     }

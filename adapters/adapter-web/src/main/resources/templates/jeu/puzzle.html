@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Ordre du document : verdict, consigne, énoncé et image, places, réserve, « Valider » (ADR-0013). */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--plateau"
+       th:with="rangee=${ecran.rangee()}, q=${ecran.question().question()}, etat=${ecran.question().etat().name()},
+                erreurs=${ecran.question().erreurs()}">
+    <th:block th:replace="~{jeu/suite :: verdict(${ecran}, ${rangee}, ~{:: .bilan-mot})}">
+      <!--/* M4j et T9 : le mot d'un seul tenant. T4 : une place ne porte que l'icône, la légende est ici. */-->
+      <div class="bilan-mot">
+        <p class="mot" th:if="${etat != 'A_REPONDRE'}" th:text="${q.mot()}">mot</p>
+        <p class="legende" th:if="${rangee.montre('JUSTE') or rangee.montre('REPONSE')}">
+          <span class="marque" th:if="${rangee.montre('JUSTE')}"><svg th:replace="~{commun/icones :: icone('juste')}"></svg>Juste</span>
+          <span class="marque" th:if="${rangee.montre('REPONSE')}"><span class="echantillon" aria-hidden="true"></span>Réponse</span>
+        </p>
+      </div>
+    </th:block>
+
+    <form th:attr="hx-post=@{/partie/reponse}, data-plateau='ranger', data-glisser=${rangee.glisser()} ? 'oui' : null"
+          th:style="|--places: ${rangee.places().size()}|" class="suite suite--mot">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+      <input type="hidden" name="reponse" value="">
+
+      <div class="question suite-consigne" tabindex="-1" data-enonce>
+        <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+        <!--/* T3, M4e : le nombre, sans dire lesquelles. */-->
+        <p class="case-vide" th:if="${rangee.enTrop() > 0 and !rangee.fini()}"
+           th:text="|Il restera ${rangee.enTrop()} ${rangee.enTrop() > 1 ? 'tuiles' : 'tuile'}.|"></p>
+      </div>
+
+      <!--/* M4d : l'image ou la définition est l'énoncé. M9h : le mot à dicter est replié à chaque affichage. */-->
+      <div class="suite-enonce">
+        <div class="enonce-carte" th:if="${q.illustration().isPresent() or q.definition().isPresent()}">
+          <th:block th:if="${q.illustration().isPresent()}">
+            <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">
+          </th:block>
+          <p th:if="${q.definition().isPresent()}" class="enonce"
+             th:classappend="${#strings.length(q.enonce()) > 80 ? 'enonce--longue' : ''}" th:text="${q.enonce()}"></p>
+        </div>
+        <th:block th:if="${ecran.jeu().consigneAdulte().isPresent() or q.texteAVoixHaute().isPresent()}">
+          <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, true)}"></div>
+        </th:block>
+      </div>
+
+      <th:block th:replace="~{jeu/suite :: places(${rangee})}"/>
+      <th:block th:replace="~{jeu/suite :: reserve(${rangee})}"/>
+      <th:block th:replace="~{jeu/suite :: envoi(${rangee})}"/>
+    </form>
+  </div>
+
+  <li th:fragment="revision(q)" class="carte">
+    <th:block th:if="${q.illustration().isPresent()}">
+      <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">
+    </th:block>
+    <p th:if="${q.definition().isPresent()}" th:text="${q.enonce()}"></p>
+    <p class="mot" th:text="${q.mot()}"></p>
+  </li>
+</body>
+</html>

@@ -1,0 +1,21 @@
+schema: 1
+id: cm1-mot-long-fictif
+type: tuiles
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  # Huit places, deux tuiles en trop et une définition de plus de 80 caractères.
+  - enonce: "Une définition assez longue pour occuper plusieurs lignes dans la colonne de gauche en paysage."
+    tuiles: ["m", "o", "m", "m", "e", "m", "e", "nt"]
+    enTrop: ["mm", "en"]
+    indice: "Compte les consonnes doubles avant de placer les tuiles."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - enonce: "Une définition."
+    tuiles: ["at", "ten", "tion"]
+    enTrop: ["sion"]
+    indice: "Écoute la fin du mot."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - enonce: "Une définition."
+    tuiles: ["é", "l", "é", "ph", "an", "t"]
+    enTrop: ["f"]
+    indice: "Écoute le milieu du mot."
