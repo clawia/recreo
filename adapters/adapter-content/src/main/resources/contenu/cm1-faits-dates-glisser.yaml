@@ -1,0 +1,35 @@
+schema: 1
+id: cm1-faits-dates-glisser
+type: rangement
+descripteur:
+  matiere: "Histoire-géographie"
+  niveau: "CM1"
+  domaine: "Repères historiques et géographiques"
+  competence: "Se repérer dans le temps : situer un fait dans le temps (grande période, siècle ou millénaire), ou remettre des faits dans l'ordre chronologique (référentiel CM1, lignes HG-CM1-01, HG-CM1-02, HG-CM1-05, HG-CM1-07)"
+lignesDeReferentiel: ["HG-CM1-02"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-faits-dates-glisser.md.
+# Matiere premiere : cm1-histoire-geographie-situer-dans-le-temps.
+# Propose pour le catalogue : titre "Les faits dans l'ordre", consigne "Range les faits du plus ancien au plus récent.".
+# M5g : les dates ne sont que dans l'explication.
+plateaux:
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["Clovis devient roi", "Charlemagne empereur", "Jeanne d'Arc à Orléans", "la prise de la Bastille"]
+    indice: "Pense à la période de chaque fait."
+    explication: "Clovis : 481. Charlemagne : 800. Jeanne d'Arc : 1429. La Bastille : 1789."
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["Charlemagne empereur", "Hugues Capet roi", "Saint Louis roi", "François Ier roi"]
+    indice: "Pense au siècle de chaque roi."
+    explication: "Charlemagne : 800. Hugues Capet : 987. Saint Louis : 1226. François Ier : 1515."
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["l'édit de Nantes", "Louis XIV devient roi", "la prise de la Bastille", "Napoléon empereur"]
+    indice: "Pense au siècle de chaque fait."
+    explication: "L'édit de Nantes : 1598. Louis XIV : 1643. La Bastille : 1789. Napoléon : 1804."
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["Napoléon empereur", "l'école obligatoire", "la Grande Guerre", "les femmes votent", "l'homme sur la Lune"]
+    indice: "Demande-toi ce qui est le plus proche d'aujourd'hui."
+    explication: "Napoléon : 1804. L'école obligatoire : 1882. La Grande Guerre : 1914. Le droit de vote des femmes : 1944. La Lune : 1969."

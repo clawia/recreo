@@ -1,0 +1,29 @@
+schema: 1
+id: cm1-periodes-glisser
+type: rangement
+descripteur:
+  matiere: "Histoire-géographie"
+  niveau: "CM1"
+  domaine: "Repères historiques et géographiques"
+  competence: "Se repérer dans le temps : situer un fait dans le temps (grande période, siècle ou millénaire), ou remettre des faits dans l'ordre chronologique (référentiel CM1, lignes HG-CM1-01, HG-CM1-02, HG-CM1-05, HG-CM1-07)"
+lignesDeReferentiel: ["HG-CM1-01"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-periodes-glisser.md.
+# Matiere premiere : cm1-histoire-geographie-situer-dans-le-temps.
+# Propose pour le catalogue : titre "Les grandes périodes", consigne "Range du plus ancien au plus récent.".
+plateaux:
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["la Préhistoire", "l'Antiquité", "le Moyen Âge", "les Temps modernes", "l'époque contemporaine"]
+    indice: "Pense à ce que les hommes savaient faire à chaque période."
+    explication: "La Préhistoire finit vers 3 000 avant Jésus-Christ, l'Antiquité en 476, le Moyen Âge en 1492 et les Temps modernes en 1789."
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["un silex taillé", "des arènes romaines", "un château fort", "le Roi-Soleil", "une locomotive"]
+    indice: "Dis à quelle période appartient chaque trace."
+    explication: "Le silex : Préhistoire. Les arènes : Antiquité. Le château fort : Moyen Âge. Le Roi-Soleil : Temps modernes. La locomotive : époque contemporaine."
+  - debut: "le plus ancien"
+    fin: "le plus récent"
+    elements: ["on taille des silex", "on bâtit des arènes", "on bâtit des châteaux forts", "Louis XIV est roi", "on invente l'avion"]
+    indice: "Dis à quelle période appartient chaque fait."
+    explication: "Les silex : Préhistoire. Les arènes : Antiquité. Les châteaux forts : Moyen Âge. Louis XIV règne à partir de 1643. L'avion vole vers 1900."

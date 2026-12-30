@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-sciences-chaine-glisser
+type: rangement
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "La planète Terre. Les êtres vivants dans leur environnement"
+  competence: "Décrire un milieu proche : les êtres vivants qui le peuplent et les relations alimentaires qui les relient (chaîne alimentaire)."
+lignesDeReferentiel: ["SCI-CM1-17"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-chaine-glisser.md.
+# Matiere premiere : cm1-sciences-chaine-alimentaire.
+# Propose pour le catalogue : titre "Qui est mangé par qui ?", consigne "Range la chaîne : chacun est mangé par le suivant.".
+# Chaines ecrites pour ce paquet : la source s'arrete a 3 maillons.
+plateaux:
+  - debut: "est mangé par le suivant"
+    fin: "au bout de la chaîne"
+    elements: ["la feuille de chêne", "la chenille", "la mésange", "l'épervier"]
+    indice: "Pour chaque être vivant, demande-toi qui peut le manger."
+    explication: "La chenille mange la feuille, la mésange mange la chenille, l'épervier mange la mésange."
+  - debut: "est mangé par le suivant"
+    fin: "au bout de la chaîne"
+    elements: ["l'herbe", "la sauterelle", "la grenouille", "la couleuvre"]
+    indice: "Pour chaque être vivant, demande-toi qui peut le manger."
+    explication: "La sauterelle mange l'herbe, la grenouille mange la sauterelle, la couleuvre mange la grenouille."
+  - debut: "est mangé par le suivant"
+    fin: "au bout de la chaîne"
+    elements: ["les algues", "le têtard", "la larve de libellule", "la perche", "le héron"]
+    indice: "Pour chaque être vivant, demande-toi qui peut le manger."
+    explication: "Le têtard broute les algues, la larve mange le têtard, la perche mange la larve, le héron mange la perche."
+  - debut: "est mangé par le suivant"
+    fin: "au bout de la chaîne"
+    elements: ["les micro-algues", "le plancton animal", "la sardine", "le thon", "le requin"]
+    indice: "Pour chaque être vivant, demande-toi qui peut le manger."
+    explication: "Le plancton animal mange les micro-algues, la sardine mange le plancton, le thon mange la sardine, le requin mange le thon."
+  - debut: "est mangé par le suivant"
+    fin: "au bout de la chaîne"
+    elements: ["le grain de blé", "le mulot", "la vipère", "la buse"]
+    indice: "Pour chaque être vivant, demande-toi qui peut le manger."
+    explication: "Le mulot mange le grain, la vipère mange le mulot, la buse mange la vipère."
