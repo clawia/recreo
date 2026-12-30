@@ -28,7 +28,17 @@ deux parties par jeu et par fenêtre. Chaque couple est joué avec bonne répons
   "Réponse" ne touchent plus la bordure.
 - **Consigne et question (`P0414`) : accepté.** La consigne est hors de la carte, avec son icône, en 24 px maigre. La question
   est seule dans la carte, en gras. Sur l'énoncé de 283 caractères de `cm1-eps-roles`, l'œil va à la question.
-- **D6** : les propositions finissent au plus bas à 501 px sur 1024, 172 sur 1133 et 172 sur 551.
+- **D6** : tenu. Remesuré le 2026-12-30 sur `bootstrap/target/recreo.jar` du 2026-12-29 à 23 h 52, à l'arrivée de 343 items
+  visés par D6, tirés dans 57 jeux, une partie par jeu. Bas le plus bas, en px :
+
+  | Bas limite | Propositions | Consigne et question |
+  |---|---|---|
+  | 1024 | 547 | 389 |
+  | 1133 | 348 | 459 |
+  | 551 | 348 | 399 |
+
+  172 px est le bas des rouleaux côte à côte, pas le maximum : dès 700 px de large, les propositions sont à droite de la
+  question et commencent à 80 px. Les items visés et non tirés ne sont pas mesurés ici.
 - Non rejoué : la saisie et la désignation, dont la consigne a le même style, et les 11 énoncés corrigés de
   `cm1-division-posee` (`P0430`).
 

@@ -27,4 +27,10 @@ Je ne sais pas.
 
 ## Correction
 
-À faire par les propriétaires cités.
+1. Fait par `nadia-prof` le 2026-12-30 : D6 est tenu. 172 px est une mesure exacte, donnée à tort comme la plus basse.
+   Mesures corrigées dans `ecran-choix.md`.
+2. Fait par `nadia-prof` le 2026-12-30 : `NMA-R1`, `MOA-R1`, `VIA-R1`, `VIA-R2`, `ETA-R1`, `MEA-R1` et `MEA-R2` relues (R8) et
+   levées, les cinq paquets passent à VALIDE dans leurs fiches et dans `paquets.md`. Reste à faire : `FOA-R1`, `FRX-R1`,
+   `SYN-A1` et `SYA-R1`, non exigées, sont aussi dans les YAML depuis `240de0c0`, sans relecture R8. `backlog.md` les
+   donne encore à appliquer (`camille-po`).
+3. et 4. À faire par les propriétaires cités.
