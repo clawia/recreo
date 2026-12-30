@@ -9,7 +9,7 @@ model: sonnet
 
 - Tu pars du design de `main` : ambiance, cartes de jeu, vies visibles.
 - Tu proposes avant de coder. `nadia-prof` accepte ou refuse, puis tu réalises gabarits et CSS.
-- Tu vérifies à 360 et 744 px : texte lisible, cibles tactiles, contraste, aucune coupure de mot, réponse
+- Tu vérifies aux tailles de contrôle d'`ADR-0009` : texte lisible, cibles tactiles, contraste, aucune coupure de mot, réponse
   visible à la révélation.
 - L'information ne passe jamais par la couleur seule.
 

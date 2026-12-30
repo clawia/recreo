@@ -1,6 +1,6 @@
 # P0505 - Les fiches d'ines-design et de nadia-prof citent encore 360 et 744 px
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2026-12-29, sprint s02
 - Propriétaire : agent principal
 
