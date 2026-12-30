@@ -25,4 +25,5 @@ Les verdicts sont dans les fiches, pas ici.
 - Pas rejoués à `9a60ee68` : le memory et les trois couples d'associer sans image. Leur gabarit n'a pas changé, et les règles de
   style modifiées visent les suites et les images.
 - Troisième passage à `18c52de4` : tuiles + image + lecture par l'adulte, seul, pour `P0892`.
+- Quatrième passage à `4d4cc7e5` : l'ordre, dans ses trois formes, pour `P0894`. Le style modifié ne vise que la colonne.
 - Restent à rejouer après correction : les réserves `P0881` et `P0893`.

@@ -1,7 +1,8 @@
 # Audit d'écran : glisser-déposer
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03
-- **Objet** : jar construit depuis `round-three` à `f50f3ff9`, puis rejeu complet à `9a60ee68`
+- **Objet** : jar construit depuis `round-three` à `f50f3ff9`, puis rejeu complet à `9a60ee68` et
+  rejeu à `4d4cc7e5` pour `P0894`
 - **Critères** : `criteres-prealables.md` (R11 à R14, G1 à G9, M5, sections 1, 2 et 4), `design-s03.md` (T1 à T7), fenêtres
   d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py` donne un seul couple, « ordre ». Je le juge par forme, car le
@@ -14,6 +15,24 @@
 | ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE SOUS RESERVE** | `P0881` |
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
+
+## Rejeu à `4d4cc7e5` (`P0894`)
+
+Les 14 jeux aux trois fenêtres, chaque plateau avec une erreur puis avec des réponses fausses, et une partie sans faute. À chaque état
+relevé, la même page est mesurée avec le style d'avant `7a8b3f5a` et avec le nouveau.
+
+- **Colonne à 1024 x 640, accepté** : le mot et sa marque se rapprochent, 8 px au lieu de 12, et restent distincts. Aucun
+  texte ne passe à la ligne. Les rangées des 11 jeux mesuraient déjà 48 px et y restent : le passage de 72 à 48 px ne
+  concerne que le plateau fictif du contrôle.
+- Tuile la plus large du catalogue, "Charlemagne empereur" avec « À replacer » : 9,8 px libres de chaque côté, 7,8 avant.
+- **Portrait inchangé** : 0 écart de position ou de taille sur 1892 états en colonne, à 640 et 744 px de large.
+- **Rang et phrase inchangés** : 0 écart sur 932 états, aux trois fenêtres.
+- G8 : rien ne bouge au choix ni à la pose, 8340 poses comparées. Plateau vide à 536 px au plus sur 551. E7 : verdict à
+  242 px au plus en paysage.
+- `controle-ecran.js` à chaque état relevé et à la fin de partie, sans défaut.
+- `P0881` reste ouvert : le portrait n'a pas changé. La réserve et le verdict de la colonne sont maintenus.
+
+Joué sous Windows seulement, à la souris. Une partie des captures relue.
 
 ## Rejeu à `9a60ee68`
 
