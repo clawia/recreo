@@ -102,9 +102,9 @@ items:
     bonneReponse: "une rue"
     distracteurs: ["une plage", "une montagne"]
     indice: "Regarde les maisons et le trottoir de chaque côté de la rue."
-  - enonce: "Que vois-tu sur cette œuvre ?"
+  - enonce: "Que fait cette personne ?"
     illustration: oeuvre-femme-au-luth
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
-    bonneReponse: "une femme"
-    distracteurs: ["un homme", "un enfant"]
-    indice: "Regarde la personne assise près de la fenêtre."
+    illustrationTexteAlternatif: "Une personne est assise près d'une fenêtre. Elle tient un objet au ventre rond et au long manche."
+    bonneReponse: "de la musique"
+    distracteurs: ["de la peinture", "du jardinage"]
+    indice: "Regarde l'objet que la personne tient dans ses mains."

@@ -517,6 +517,11 @@ Application :
 | `cp-decrire-une-oeuvre` | `P0590` | 5 | `illustrationTexteAlternatif` | "De l'eau se dresse très haut au-dessus de barques. Au loin, une montagne." |
 | `cp-decrire-une-oeuvre` | `P0590` | 6 | `illustrationTexteAlternatif` | "De grands animaux à longue crinière avancent ensemble. Des hommes les mènent." |
 | `cp-decrire-une-oeuvre` | `P0590` | 7 | `illustrationTexteAlternatif` | "Des gens marchent sur des pavés, sous des parapluies, entre de hauts immeubles." |
+| `cp-decrire-une-oeuvre` | `P0415` | 8 | `enonce` | "Que fait cette personne ?" |
+| `cp-decrire-une-oeuvre` | `P0415` | 8 | `illustrationTexteAlternatif` | "Une personne est assise près d'une fenêtre. Elle tient un objet au ventre rond et au long manche." |
+| `cp-decrire-une-oeuvre` | `P0415` | 8 | `bonneReponse` | "de la musique" |
+| `cp-decrire-une-oeuvre` | `P0415` | 8 | `distracteurs` | "de la peinture", "du jardinage" |
+| `cp-decrire-une-oeuvre` | `P0415` | 8 | `indice` | "Regarde l'objet que la personne tient dans ses mains." |
 
 Pour `cm1-conjugaison-present` (`P0003`), les 25 indices sont remplacés aux mêmes conditions, et la clé
 `indicesNommentLaReponse` est retirée du YAML pour qu'ils s'affichent. C'est aussi un écart admis. L'enfant
