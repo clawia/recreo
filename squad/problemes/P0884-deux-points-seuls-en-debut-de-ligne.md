@@ -6,7 +6,7 @@
 
 ## Symptôme
 
-À 640 x 1024, un signe précédé d'un espace ordinaire passe seul à la ligne, comme dans `P0613` :
+À 640 x 1024, un signe précédé d'une espace ordinaire passe seul à la ligne, comme dans `P0613` :
 
 - `cm1-conjugaison-present`, item 17 du YAML, indice : le ":" qui suit "'vous danserez'" ;
 - `cm1-sciences-familles-materiaux`, item 10 du YAML, énoncé : le "?" de "Lequel choisir ?".

@@ -21,6 +21,6 @@ fenêtre.
 
 ## Correction
 
-Proposée, à juger par `nadia-prof` avant le code : `design-s03-proposition.md`, section 6.
+Acceptée par `nadia-prof` (`conformite/design-s03.md`, section 6). Pas encore codée.
 
 Réserve non bloquante : D6 ne vise pas les items avec image.

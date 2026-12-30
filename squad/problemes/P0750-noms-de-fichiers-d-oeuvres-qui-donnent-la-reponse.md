@@ -1,4 +1,4 @@
-# P0750 - Six noms de fichiers d'oeuvres retenues pour `HDA-CM1-04` donnent le titre ou l'auteur
+# P0750 - Six noms de fichiers d'œuvres retenues pour `HDA-CM1-04` donnent le titre ou l'auteur
 
 - Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03
@@ -7,7 +7,7 @@
 ## Symptôme
 
 H5 interdit titre, auteur, date et pays dans le nom du fichier avant la révélation. Les 6 images ajoutées s'appellent
-`oeuvre-01` à `oeuvre-06`. Les 6 oeuvres du registre retenues par `nadia-prof` gardent leur nom :
+`oeuvre-01` à `oeuvre-06`. Les 6 œuvres du registre retenues par `nadia-prof` gardent leur nom :
 `oeuvre-hippopotame`, `oeuvre-grande-vague`, `oeuvre-averse-sur-le-pont`, `oeuvre-autoportrait-leyster`,
 `oeuvre-jeune-femme-aiguiere`, `oeuvre-rue-sous-la-pluie`.
 

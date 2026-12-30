@@ -1,4 +1,4 @@
-# P0790 - comparer-contenu.py n'admet pas le passage des 7 paquets au texte a trou
+# P0790 - comparer-contenu.py n'admet pas le passage des 7 paquets au texte à trou
 
 - Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint 3
