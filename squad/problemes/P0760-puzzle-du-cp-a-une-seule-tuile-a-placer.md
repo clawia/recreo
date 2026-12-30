@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `lea-dev`, le 2026-12-30, sprint s03 ; écrit par `theo-archi`
-- Propriétaire : `theo-archi` pour la décision, puis un développeur ; routage par `sofia-sm`, avant S3-5
+- Propriétaire : `lea-dev`, avec S3-2
 
 ## Symptôme
 
@@ -25,5 +25,5 @@ ni M4a, M4e ou T8 ne parlent d'une seule tuile à placer. Le code suit l'ADR.
 Tranché par `nadia-prof` le 2026-12-30 : **au CP, au moins 2 tuiles à placer**, avec ou sans tuile en trop (M4a et O1 de
 `criteres-prealables.md`). Avec une seule, l'enfant choisit un graphème, il n'encode pas un mot. Le total reste de 2 à 5.
 
-Reste à faire avant S3-5 : `theo-archi` remplace la borne d'`ADR-0011` par une nouvelle décision ; `Paquet` la contrôle ;
-`CatalogueYamlTest` refuse « CP, 1, 0 » et « CP, 1, 1 », et accepte « CP, 2, 0 ».
+La règle est dans `ADR-0013`, qui remplace `ADR-0011`. Reste à faire avec S3-2 : `Paquet` la contrôle ; `CatalogueYamlTest`
+refuse « CP, 1, 0 » et « CP, 1, 1 », et accepte « CP, 2, 0 ».
