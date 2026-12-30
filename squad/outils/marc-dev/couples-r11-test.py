@@ -62,6 +62,19 @@ class Couples(unittest.TestCase):
                           ("associer", "paires + image", "-"): (1, 4, "r", "plateau-0"),
                           ("memory", "paires", "-"): (1, 5, "m", "plateau-0")}, outil.couples(jeux, paquets))
 
+    def test_les_ordres_et_les_tuiles(self):
+        rangement = {"debut": "a", "fin": "b", "elements": ["1", "22"], "indice": "i"}
+        phrase = {"elements": ["Le", "chat"], "enTrop": ["le"], "indice": "i", "explication": "e"}
+        tuiles = {"illustration": "d", "texteAVoixHaute": "m", "tuiles": ["ch", "a"], "indice": "i"}
+        jeux = [{"mecanique": "glisser-deposer", "paquet": "r"}, {"mecanique": "glisser-deposer", "paquet": "p"},
+                {"mecanique": "puzzle", "paquet": "t"}]
+        paquets = {"r": {"type": "rangement", "plateaux": [rangement]},
+                   "p": {"type": "phrase", "plateaux": [phrase, {**phrase, "indice": "iiii"}]},
+                   "t": {"type": "tuiles", "plateaux": [tuiles]}}
+        self.assertEqual({("glisser-deposer", "ordre", "-"): (3, 13, "p", "plateau-1"),
+                          ("puzzle", "tuiles + image + lecture par l'adulte", "-"): (1, 5, "t", "plateau-0")},
+                         outil.couples(jeux, paquets))
+
 
 if __name__ == "__main__":
     unittest.main()

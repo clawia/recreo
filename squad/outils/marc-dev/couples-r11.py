@@ -18,7 +18,11 @@ ROULEAU_AU_PLUS = 12
 COTE_A_COTE_AU_PLUS = 4
 COTE_A_COTE_AU_PLUS_SI_LU = 6
 # Les types de paquet a plateaux (ADR-0008) et le type d'item de R11.
-PLATEAUX = {"categories": "catégories", "paires": "paires", "memory": "paires"}
+# "tuiles" : le puzzle, que R11 ne nomme pas (ADR-0011).
+PLATEAUX = {"categories": "catégories", "paires": "paires", "memory": "paires",
+            "rangement": "ordre", "phrase": "ordre", "tuiles": "tuiles"}
+SUITES = {"rangement", "phrase", "tuiles"}
+TEXTES_D_UNE_SUITE = ("debut", "fin", "enonce", "texteAVoixHaute", "indice", "explication")
 TEXTES = ("enonce", "bonneReponse", "indice", "explication", "texteSupport", "texteAVoixHaute")
 
 
@@ -82,16 +86,19 @@ def elements(plateau):
 
 def type_de_plateau(plateau, adulte):
     en_image = "illustration" in plateau or (
-        plateau["type"] != "memory" and any(isinstance(e, dict) for e in elements(plateau)))
+        plateau["type"] in ("categories", "paires") and any(isinstance(e, dict) for e in elements(plateau)))
     types = [PLATEAUX[plateau["type"]]]
     for present, nom in ((en_image, "image"), ("support" in plateau, "texte support"),
-                         (adulte, "lecture par l'adulte")):
+                         (adulte or "texteAVoixHaute" in plateau, "lecture par l'adulte")):
         if present:
             types.append(nom)
     return " + ".join(types)
 
 
 def textes_d_un_plateau(plateau):
+    if plateau["type"] in SUITES:
+        return [*(plateau[cle] for cle in TEXTES_D_UNE_SUITE if cle in plateau),
+                *plateau.get("elements", plateau.get("tuiles", [])), *plateau.get("enTrop", [])]
     if plateau["type"] == "memory":
         return [t for paire in plateau["paires"] for t in [*paire["cartes"], paire["lecture"]]]
     if plateau["type"] == "categories":
