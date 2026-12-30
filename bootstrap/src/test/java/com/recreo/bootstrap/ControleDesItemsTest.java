@@ -1051,7 +1051,7 @@ class ControleDesItemsTest {
                         .setContent(".element, .gabarit { letter-spacing: " + espacement + "; }")));
                 var defauts = new ConcurrentLinkedQueue<String>();
 
-                controler(page, affichage, defauts);
+                controler(page, List.of(affichage), defauts, new AtomicInteger());
 
                 assertFalse(defauts.contains("large : le plateau bouge à la pose d'un élément"),
                         () -> espacement + " : " + defauts);
