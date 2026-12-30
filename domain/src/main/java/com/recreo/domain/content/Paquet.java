@@ -47,6 +47,10 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         int tuiles = puzzle.suite().tuiles().size();
         borner(ou + "tuiles en trop", tuiles - aPlacer, cp ? 0 : 1, cp ? 1 : 2);
         borner(ou + "tuiles du mot", cp ? tuiles : aPlacer, cp ? 2 : 3, cp ? 5 : 8);
+        if (cp) {
+            // P0760 : avec une seule, l'enfant choisit un graphème, il n'écrit pas un mot.
+            borner(ou + "tuiles à placer", aPlacer, 2, tuiles);
+        }
         if (cp && puzzle.illustration().isEmpty() && puzzle.texteAVoixHaute().isEmpty()) {
             throw new IllegalArgumentException(ou + "le mot est donné par une image ou par texteAVoixHaute");
         }
