@@ -4,19 +4,15 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-qlm-cycle-de-vie-glisser.yaml`, `be1b05c4`
 - **Source** : `cp-qlm-cycle-de-vie`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M5) et 9)
-- **Verdict** : **REFUSE** : une erreur de fait (C1)
+- **Verdict** : **VALIDE** le 2026-12-30, après un refus le même jour
 - **Couverture** : `QLM-CP-02`, déjà couverte. Exercice de plus sur « il naît, grandit ».
 
-## Motif
+## Motif levé (R2)
 
-- **VIE-1** (C1), plateau 3, explication : « s'enferme dans la chrysalide » est faux. La chenille devient la chrysalide,
-  elle n'entre pas dedans (Wikipédia fr, « Chrysalide », lu le 2026-12-30).
+Textes identiques aux textes acceptés d'avance, comparés mot pour mot dans `4b3ad2fd`. Aucun autre plateau n'a changé.
 
-## Correction
-
-Les textes ci-dessous sont acceptés d'avance, mot pour mot. Le reste du paquet est accepté et ne change pas.
-
-- Plateau 3, explication : "La chenille sort de l'œuf. Elle se transforme en chrysalide, puis en papillon."
+- **VIE-1** (C1), plateau 3, explication : la chenille se transforme en chrysalide, elle ne s'y enferme plus (Wikipédia fr,
+  « Chrysalide », lu le 2026-12-30).
 
 ## Relu
 

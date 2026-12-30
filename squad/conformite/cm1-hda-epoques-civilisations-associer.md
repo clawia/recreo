@@ -4,24 +4,15 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-hda-epoques-civilisations-associer.yaml`, `51967f95`
 - **Source** : `cm1-hda-epoque-civilisation`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M2), 8 et 9)
-- **Verdict** : **VALIDE SOUS RESERVE**, à lever avant l'entrée au catalogue
-- **Couverture** : `HDA-CM1-04`, entière côté texte. La ligne passe à couverte quand les réserves sont levées et l'écran du couple validé (R15).
+- **Verdict** : **VALIDE**, réserves levées le 2026-12-30
+- **Couverture** : `HDA-CM1-04`, entière côté texte. La ligne passe à couverte quand l'écran du couple est validé (R15).
 
-## Réserves
+## Réserves levées (R8)
 
-- **HDC-R1** (H8), plateau 2, explication : « la faïence bleue : Antiquité » apprend une règle fausse, il existe des faïences
-  bleues d'autres époques. Le détail accepté en H12 est l'animal bleu couvert de plantes.
-- **HDC-R2** (H8), plateau 3, `oeuvre-10` : l'explication s'appuie sur l'écriture dans un cadre. Elle se voit sur l'image,
-  mais le texte alternatif n'en parle pas. Un enfant au lecteur d'écran n'a pas le détail.
+Textes identiques aux textes acceptés d'avance, comparés mot pour mot dans `4b3ad2fd`. Aucun autre plateau n'a changé.
 
-## Corrections
-
-Les textes ci-dessous sont acceptés d'avance, mot pour mot. Le reste du paquet est accepté et ne change pas. Chaque texte s'écrit sur une ligne.
-
-- Plateau 2, explication : "L'hippopotame bleu couvert de plantes et le vase à figures noires : Antiquité. Le vitrail : Moyen
-  Âge. La grande coiffe : Temps modernes. La locomotive et les chapeaux hauts de forme : époque contemporaine."
-- Plateau 3, texte alternatif d'`oeuvre-10` : "La pluie tombe en traits fins sur un pont de bois. Des passants portent de
-  larges chapeaux. Des signes sont écrits dans des cadres."
+- **HDC-R1** (H8) : l'explication du plateau 2 cite l'hippopotame bleu couvert de plantes, et non la faïence bleue.
+- **HDC-R2** (H8) : au plateau 3, le texte alternatif d'`oeuvre-10` parle des signes écrits dans des cadres.
 
 ## Condition pour le catalogue
 
@@ -34,7 +25,7 @@ Les 3 plateaux se jouent dans chaque partie : H6 et H10 ne sont tenus qu'à cett
 | H5 | Tenu. Ni titre, ni auteur, ni date, ni pays dans les textes alternatifs, les indices et les noms de fichiers |
 | H6 | Tenu. 12 images. Par époque : 4, 2, 2 et 2. Par civilisation : 2, 2 et 2. `oeuvre-04` n'est que par époque |
 | H7 | Tenu. Plateaux 1 et 2 par époque, plateau 3 par civilisation |
-| H8 | Tenu sous HDC-R1 et HDC-R2 |
+| H8 | Tenu |
 | H9 | Voir « Faits » |
 | H10 | Tenu. 3 plateaux de 6 images. Les plateaux 1 et 2 n'ont en commun que `oeuvre-06` et `oeuvre-11` |
 | H11 | Tenu. Le Japon n'est que dans le plateau 3 |

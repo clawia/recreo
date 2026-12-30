@@ -4,44 +4,21 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-faits-dates-glisser.yaml`, `d1532068`
 - **Source** : `cm1-histoire-geographie-situer-dans-le-temps`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M5) et 9)
-- **Verdict** : **VALIDE SOUS RESERVE**, à lever avant l'entrée au catalogue
+- **Verdict** : **VALIDE**, réserves levées le 2026-12-30
 - **Couverture** : `HG-CM1-02`, déjà couverte. Exercice de plus sur « ordonner des faits ».
 
-## Réserves
+## Réserves levées (R8)
 
-- **DAT-R1** (E1), plateau 1, indice : Clovis, Charlemagne et Jeanne d'Arc sont tous trois du Moyen Âge. Penser à la période
-  n'aide pas à les ranger.
-- **DAT-R2** (exactitude), plateau 4 : la loi de 1882 rend l'instruction obligatoire, pas l'école. Et les femmes obtiennent
-  le droit de vote en 1944 mais votent en 1945 : l'élément et sa date ne parlent pas du même fait.
-- **DAT-R3** (M5j), plateaux 1 et 3 : "Jeanne d'Arc à Orléans" fait 22 caractères, "la prise de la Bastille" 23, "Louis XIV
-  devient roi" 21. C'est admis à 20 px, mais ces plateaux perdent le glisser (T1 de `design-s03.md`).
-- **DAT-R4** (HIS-3) : aucun fait ne porte sa source en commentaire du YAML. Recopier le tableau « Faits ».
+Textes identiques aux textes acceptés d'avance, comparés mot pour mot dans `4b3ad2fd`. Aucun autre plateau n'a changé.
 
-## Corrections
-
-Les textes ci-dessous sont acceptés d'avance, mot pour mot. Le reste du paquet est accepté et ne change pas. Chaque texte s'écrit sur une ligne.
-
-Plateau 1 :
-
-- éléments : "Clovis devient roi", "Charlemagne empereur", "le siège d'Orléans", "prise de la Bastille"
-- indice : "Pense au siècle de chaque fait."
-- explication : "Clovis : 481. Charlemagne : 800. Jeanne d'Arc délivre Orléans : 1429. La Bastille : 1789."
-
-Plateau 3 :
-
-- éléments : "l'édit de Nantes", "Louis XIV roi", "prise de la Bastille", "Napoléon empereur"
-- indice et explication inchangés.
-
-Plateau 4 :
-
-- éléments : "Napoléon empereur", "l'école gratuite", "la Grande Guerre", "les femmes votent", "l'homme sur la Lune"
-- indice inchangé.
-- explication : "Napoléon : 1804. L'école publique gratuite : 1881. La Grande Guerre : 1914. Les femmes votent pour la
-  première fois en France : 1945. La Lune : 1969."
+- **DAT-R1** (E1) : l'indice du plateau 1 fait penser au siècle, qui départage les quatre faits.
+- **DAT-R2** (exactitude) : le plateau 4 donne l'école gratuite, 1881, et le premier vote des femmes, 1945.
+- **DAT-R3** (M5j) : aux plateaux 1 et 3, aucun élément ne dépasse 20 caractères.
+- **DAT-R4** (HIS-3) : les 15 lignes du tableau « Faits » sont en commentaire du YAML.
 
 ## Faits
 
-Toutes les dates du paquet et les deux dates corrigées, lues le 2026-12-30 sur Wikipédia en français.
+Dates lues le 2026-12-30 sur Wikipédia en français.
 
 | Fait | Vérifié | Page |
 |---|---|---|

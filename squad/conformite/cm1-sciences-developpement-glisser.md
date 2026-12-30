@@ -4,27 +4,17 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-sciences-developpement-glisser.yaml`, `d1532068`
 - **Source** : `cm1-sciences-etapes-developpement`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M5) et 9)
-- **Verdict** : **REFUSE** : un autre ordre est juste et compté faux (C1, M5c)
+- **Verdict** : **VALIDE** le 2026-12-30, après un refus le même jour
 - **Couverture** : `SCI-CM1-08`, déjà couverte. Exercice de plus.
 
-## Motifs
+## Motifs levés (R2)
 
-- **DEV-1** (C1, M5c), plateau 4 : une poule pond avant de couver. « La poule pond, la poule couve l'œuf, le poussin éclot,
-  le poussin grandit » est juste, et le jeu le refuse.
-- **DEV-2** (M5c, M5f), plateaux 2 et 3 : la vie est un cycle. « La grenouille pond » peut précéder « l'œuf dans la mare »,
-  et le fruit donne la graine qui germe. « Au début » ne dit pas de quoi.
+Textes identiques aux textes acceptés d'avance, comparés mot pour mot dans `4b3ad2fd`. Aucun autre plateau n'a changé.
 
-## Corrections
-
-Les textes ci-dessous sont acceptés d'avance, mot pour mot. Le reste du paquet est accepté et ne change pas.
-
-Plateaux 2, 3 et 4, les deux bouts : "au début de sa vie" et "plus tard dans sa vie".
-
-Plateau 4 :
-
-- éléments : "le poussin éclot", "le poussin grandit", "la poule pond", "la poule vieillit"
-- indice : "Suis la vie d'un seul oiseau."
-- explication : "Le poussin éclot et grandit. Devenu une poule, l'oiseau pond, puis il vieillit."
+- **DEV-1** (C1, M5c), plateau 4 : l'œuf couvé, qui pouvait suivre la ponte, n'y est plus. Le plateau suit un seul oiseau,
+  du poussin à la poule qui vieillit, dans un seul ordre.
+- **DEV-2** (M5c, M5f), plateaux 2, 3 et 4 : les deux bouts sont "au début de sa vie" et "plus tard dans sa vie". Le départ
+  du cycle est écrit.
 
 ## Relu
 
