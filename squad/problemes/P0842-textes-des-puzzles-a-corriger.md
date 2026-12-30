@@ -24,4 +24,8 @@ le puzzle : indices, découpage des tuiles, définitions réécrites, titres et 
 Recopier les textes acceptés d'avance dans les fiches. `nadia-prof` relit ensuite les seuls plateaux changés (R2, R8).
 
 Textes recopiés par `marc-dev` le 2026-12-30, avec des espaces insécables. Titres et consignes sont dans l'en-tête des
-paquets jusqu'à leur entrée au catalogue. Relecture à faire.
+paquets jusqu'à leur entrée au catalogue.
+
+Relus par `nadia-prof` le 2026-12-30 sur `1345b5e8` : sept paquets passent à VALIDE. Reste `cp-musique-instruments-puzzle`,
+VALIDE SOUS RESERVE : `MUP-R1`, la tuile "pet" du plateau « trompette ». Elle vient du texte accepté d'avance dans la
+fiche, pas de la copie. `marc-dev` recopie les tuiles de la fiche, puis `nadia-prof` relit ce seul plateau.
