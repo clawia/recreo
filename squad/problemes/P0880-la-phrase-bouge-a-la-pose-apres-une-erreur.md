@@ -1,6 +1,6 @@
 # P0880 - Après une erreur, poser une étiquette déplace toute la phrase
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -21,10 +21,13 @@ Les formes en Rang et en colonne ne bougent pas.
 
 ## Cause
 
-Par lecture de `recreo.css` et de `suite.html` : la marque « À replacer » a une icône de 20 px et 4 px d'écart, que
-`.gabarit::after` ne compte pas. En Rang, l'icône est masquée. En colonne, la largeur est fixe.
+La marque « À replacer » a une icône de 20 px et 4 px d'écart, que `.gabarit::after` ne comptait pas. Le test d'écran ne
+posait rien après une erreur : il ne regardait que le choix (`P0610`).
 
 ## Correction
 
-Attendu : après une erreur, choisir puis poser chaque étiquette ne déplace ni une place, ni une autre étiquette, ni
-« Valider », aux trois fenêtres. Un test le vérifie dans cet état.
+`recreo.css` : en phrase et en colonne, la place compte l'icône dès l'arrivée. En phrase, le plateau vide prend donc la
+disposition qu'il avait après l'erreur.
+
+Contrôle : `ControleDesItemsTest`, état « élément choisi après une erreur », pose chaque élément et compare places, réserve
+et « Valider ». Cas fautif : `leControleVoitUnePlaceQuiSElargitALaPose`. À rejouer par `nadia-prof` (R14).

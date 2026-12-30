@@ -408,7 +408,11 @@ class ControleDesItemsTest {
         } else if (affichage.chemin().endsWith("/COMPLET")) {
             placer(page, Integer.MAX_VALUE);
         } else if (affichage.chemin().endsWith("/CHOISI")) {
-            if (choisirApresUneErreur(page)) {
+            boolean bougeAuChoix = choisirApresUneErreur(page);
+            if (page.locator("[data-plateau=ranger]").count() > 0 && bougeALaPose(page)) {
+                defauts.add(affichage.ou() + " : le plateau bouge à la pose d'un élément");
+            }
+            if (bougeAuChoix) {
                 defauts.add(affichage.ou() + " : le plateau bouge au choix d'un élément");
             }
             if (page.locator("[data-plateau=relier]").count() > 0) {
@@ -567,6 +571,50 @@ class ControleDesItemsTest {
         page.evaluate("() => document.querySelectorAll('[data-cible]')"
                 + ".forEach((cible) => cible.classList.add('cible--refusee'))");
         return !avant.equals(apres);
+    }
+
+    /**
+     * P0880 et G8 : après une erreur, chaque élément de la réserve est posé sur la première place libre qui le
+     * reçoit. Rend vrai si une place, une case de la réserve ou « Valider » s'est déplacé.
+     */
+    private static boolean bougeALaPose(Page page) {
+        var places = """
+                () => JSON.stringify([...document.querySelectorAll('.casier, .reserve > .place, [data-valider]')]
+                    .map((e) => e.getBoundingClientRect())
+                    .map((r) => [r.x, r.y + window.scrollY, r.width, r.height].map(Math.round)))""";
+        var avant = page.evaluate(places);
+        boolean bouge = false;
+        var libre = page.locator(".casier:not(.cible--refusee):not(:has([data-element])) > [data-placer]");
+        for (var rang : page.locator("[data-place] > [data-element]").all().stream()
+                .map(e -> e.getAttribute("data-element")).toList()) {
+            var element = page.locator("[data-place] > [data-element='" + rang + "']");
+            if (!element.getAttribute("class").contains("element--choisi")) {
+                element.dispatchEvent("click");
+            }
+            if (libre.count() > 0) {
+                libre.first().dispatchEvent("click");
+                bouge |= !avant.equals(page.evaluate(places));
+            }
+        }
+        return bouge;
+    }
+
+    /** P0880, cas fautif : une place qui ne compte pas la marque s'élargit à la pose. */
+    @Test
+    void leControleVoitUnePlaceQuiSElargitALaPose() {
+        var jeu = catalogue.jeux().stream()
+                .filter(j -> j.paquet().id().equals("cp-phrase-fictive"))
+                .findFirst().orElseThrow();
+        var affichage = new Affichage("fautif", "/controle/" + jeu.id() + "/0/CHOISI", Fenetre.PAYSAGE);
+        var defauts = new ConcurrentLinkedQueue<String>();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions()
+                    .setContent(".suite .gabarit::after { display: none; }")));
+            controler(page, affichage, defauts);
+        }
+        assertTrue(defauts.contains("fautif : le plateau bouge à la pose d'un élément"), defauts::toString);
     }
 
     /** Cas fautifs de l'état « élément choisi après une erreur » : une croix sur le nom, un élément qui descend. */

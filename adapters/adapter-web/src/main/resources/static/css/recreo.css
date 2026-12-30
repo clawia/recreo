@@ -360,6 +360,9 @@ summary { list-style: none; cursor: pointer; }
 .gabarit::before { content: attr(data-texte); }
 .gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
 .gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
+/* P0880 : « À replacer » porte une icône de 20 px et 4 px d'écart. La place les compte dès l'arrivée, sinon la pose
+   l'élargit après une erreur. En Rang et au puzzle, l'icône est masquée. */
+.suite--phrase .gabarit::after, .suite--colonne .gabarit::after { padding-left: 24px; min-height: 20px; }
 /* P0802 : en colonne, la tuile de la réserve passe à la ligne. Le gabarit aussi, sinon la rangée perd une ligne quand
    la tuile la quitte. */
 .suite--colonne .reserve .gabarit { white-space: normal; text-align: center; }
@@ -387,7 +390,9 @@ summary { list-style: none; cursor: pointer; }
 .suite--colonne .casier :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 52px; padding-bottom: 0; }
 .suite--colonne .casier .element .element-texte + .marques { margin-top: 0; }
 .suite--colonne .casier .marques { flex: none; }
-.suite--colonne .casier .gabarit::after { margin-top: 0; }
+/* P0880 : la marque du gabarit ne rétrécit pas plus que celle de l'élément, sinon un texte long passe à la ligne à la
+   pose seulement. */
+.suite--colonne .casier .gabarit::after { margin-top: 0; flex: none; }
 
 /* Puzzle (M4c) : les places d'un mot sur une ligne. La réserve est plus large que les places, pour « À replacer ». */
 .suite-enonce { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -434,7 +439,7 @@ summary { list-style: none; cursor: pointer; }
     .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }
     .suite--colonne .element .element-texte + .marques { margin-top: 0; }
     .suite--colonne .marques { flex: none; }
-    .suite--colonne .gabarit::after { margin-top: 0; }
+    .suite--colonne .gabarit::after { margin-top: 0; flex: none; }
 }
 
 /* ---- Memory : empilé en portrait. Une carte ne change ni de place ni de taille (M3j). ---- */
