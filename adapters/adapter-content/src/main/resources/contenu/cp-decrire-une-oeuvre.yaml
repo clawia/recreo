@@ -46,9 +46,8 @@
 # rendu (176 px) - verification visuelle finale a la seule main de nadia-prof, qu'aucun automate ne
 # remplace ici.
 #
-# illustrationTexteAlternatif identique sur les huit items et ne nommant rien (CON-5, meme regime
-# que ce1-solides) : une image qui porterait son sujet dans le texte alternatif donnerait la reponse
-# a un lecteur d'ecran.
+# P0590 : illustrationTexteAlternatif decrit l'image sans nommer la reponse, textes acceptes par nadia-prof.
+# Item 8 inchange : sa question est a revoir (P0415).
 #
 # TYP-1 (ADR-0067) : l'espace qui precede "?" est insecable.
 schema: 1
@@ -63,43 +62,43 @@ lignesDeReferentiel: ["ART-CP-09"]
 items:
   - enonce: "Cet hippopotame, est-ce une statue, une peinture ou un dessin ?"
     illustration: oeuvre-hippopotame
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "Un hippopotame debout sur ses quatre pattes. On voit son ombre sous lui."
     bonneReponse: "une statue"
     distracteurs: ["une peinture", "un dessin"]
     indice: "Regarde l'ombre sous les pattes de l'hippopotame, qui montre un objet posé."
   - enonce: "Que vois-tu sur cette œuvre ?"
     illustration: oeuvre-moissonneurs
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "Des gens coupent de hautes tiges. D'autres mangent, assis sous un arbre."
     bonneReponse: "un champ de blé"
     distracteurs: ["une plage", "un désert"]
     indice: "Regarde ce grand terrain qui occupe presque toute l'image."
   - enonce: "Que vois-tu sur cette œuvre ?"
     illustration: oeuvre-chambre
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "Une pièce avec un lit, deux chaises et une petite table."
     bonneReponse: "une chambre"
     distracteurs: ["une cuisine", "une salle de classe"]
     indice: "Observe les meubles et le lit installés dans cette pièce."
   - enonce: "Cette œuvre montre un visage. Avec quoi ce visage est-il fait ?"
     illustration: oeuvre-quatre-saisons
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "Un visage à l'écorce épaisse, avec des branches coupées. Des fruits sont posés sur la tête."
     bonneReponse: "du bois"
     distracteurs: ["des pierres", "du papier"]
     indice: "Regarde bien l'écorce, les nœuds et les branches coupées de ce visage."
   - enonce: "Que vois-tu sur cette œuvre ?"
     illustration: oeuvre-grande-vague
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "De l'eau se dresse très haut au-dessus de barques. Au loin, une montagne."
     bonneReponse: "une vague"
     distracteurs: ["un désert", "une forêt"]
     indice: "Observe l'eau qui se soulève très haut au-dessus des petits bateaux."
   - enonce: "Que vois-tu sur cette œuvre ?"
     illustration: oeuvre-marche-aux-chevaux
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "De grands animaux à longue crinière avancent ensemble. Des hommes les mènent."
     bonneReponse: "des chevaux"
     distracteurs: ["des vaches", "des moutons"]
     indice: "Regarde bien les animaux et leurs longues crinières."
   - enonce: "Que vois-tu sur cette œuvre ?"
     illustration: oeuvre-rue-sous-la-pluie
-    illustrationTexteAlternatif: "Une reproduction d'œuvre à regarder attentivement avant de répondre."
+    illustrationTexteAlternatif: "Des gens marchent sur des pavés, sous des parapluies, entre de hauts immeubles."
     bonneReponse: "une rue"
     distracteurs: ["une plage", "une montagne"]
     indice: "Regarde les maisons et le trottoir de chaque côté de la rue."

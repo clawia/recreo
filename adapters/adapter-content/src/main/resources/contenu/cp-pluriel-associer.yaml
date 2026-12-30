@@ -19,14 +19,14 @@ plateaux:
       - nom: "Plusieurs"
         elements: ["les crayons", "des branches", "des billes"]
   - indice: "Un, une, le, la parlent d'une seule chose."
-    explication: "Une pomme : une seule. Les cartes : plusieurs, avec un s."
+    explication: "Une pomme : une seule. Les cartes : plusieurs, avec un s."
     categories:
       - nom: "Un seul"
         elements: ["une pomme", "un panier", "la gomme"]
       - nom: "Plusieurs"
         elements: ["les cartes", "les marches", "des images"]
   - indice: "Les et des parlent de plusieurs choses."
-    explication: "Un verre : un seul. Des feuilles : plusieurs, avec un s."
+    explication: "Un verre : un seul. Des feuilles : plusieurs, avec un s."
     categories:
       - nom: "Un seul"
         elements: ["une nappe", "un mot", "un verre"]

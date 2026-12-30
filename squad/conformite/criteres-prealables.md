@@ -438,6 +438,13 @@ Application :
 | `cm1-sciences-regimes-alimentaires` | `RGA-R1` | 8 | `distracteurs` | "à le faire grandir plus vite que les autres enfants", "à guérir une blessure" |
 | `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 7 | `distracteurs` | "parce que le site devient alors plus lent à charger", "parce que cette date ne pourra plus servir sur un autre site" |
 | `cm1-sciences-usages-numeriques` | `USN-CM1-R5` | 10 | `distracteurs` | "parce que l'appareil perd alors sa connexion à internet", "parce que cette application devient payante après quelques jours" |
+| `cp-decrire-une-oeuvre` | `P0590` | 1 | `illustrationTexteAlternatif` | "Un hippopotame debout sur ses quatre pattes. On voit son ombre sous lui." |
+| `cp-decrire-une-oeuvre` | `P0590` | 2 | `illustrationTexteAlternatif` | "Des gens coupent de hautes tiges. D'autres mangent, assis sous un arbre." |
+| `cp-decrire-une-oeuvre` | `P0590` | 3 | `illustrationTexteAlternatif` | "Une pièce avec un lit, deux chaises et une petite table." |
+| `cp-decrire-une-oeuvre` | `P0590` | 4 | `illustrationTexteAlternatif` | "Un visage à l'écorce épaisse, avec des branches coupées. Des fruits sont posés sur la tête." |
+| `cp-decrire-une-oeuvre` | `P0590` | 5 | `illustrationTexteAlternatif` | "De l'eau se dresse très haut au-dessus de barques. Au loin, une montagne." |
+| `cp-decrire-une-oeuvre` | `P0590` | 6 | `illustrationTexteAlternatif` | "De grands animaux à longue crinière avancent ensemble. Des hommes les mènent." |
+| `cp-decrire-une-oeuvre` | `P0590` | 7 | `illustrationTexteAlternatif` | "Des gens marchent sur des pavés, sous des parapluies, entre de hauts immeubles." |
 
 Pour `cm1-conjugaison-present` (`P0003`), les 25 indices sont remplacés aux mêmes conditions, et la clé
 `indicesNommentLaReponse` est retirée du YAML pour qu'ils s'affichent. C'est aussi un écart admis. L'enfant
