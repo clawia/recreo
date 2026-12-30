@@ -128,3 +128,59 @@ oeuvres:
     identifiantDObjet: "1949.6.1"
     urlDeLaSource: "https://www.nga.gov/collection/art-object-page.37003.html"
     licenceDeLaReproduction: CC0-1.0
+
+  # HDA-CM1-04. Noms de fichiers neutres (H5). Le musee ne nomme aucun auteur (champ vide ou "Unknown").
+  # anneeDeLOeuvre est la borne haute de la datation de la fiche (negative avant notre ere).
+  - identifiant: oeuvre-01
+    titre: "Manuscript Leaf, from a Gradual (Feuillet d'un graduel)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: 1350
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "31.134.7b"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/467420"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-02
+    titre: "Sphinx of Hatshepsut (Sphinx d'Hatchepsout)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: -1458
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "31.3.166"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/544442"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-03
+    titre: "Terracotta hydria (Hydrie en terre cuite)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: -510
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "16.70"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/249066"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-04
+    titre: "Artists' Excursion on the Baltimore and Ohio Railroad (Excursion d'artistes en train)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: 1858
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "1991.1151"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/266449"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-05
+    titre: "Terracotta amphora (Amphore en terre cuite)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: -520
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "21.88.76"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/251100"
+    licenceDeLaReproduction: CC0-1.0
+
+  - identifiant: oeuvre-06
+    titre: "Prophet King from a Tree of Jesse Window (Roi prophete d'un vitrail de l'arbre de Jesse)"
+    auteur: "anonyme"
+    anneeDeLOeuvre: 1270
+    lieuDeConservation: "Metropolitan Museum of Art, New York"
+    identifiantDObjet: "2000.406"
+    urlDeLaSource: "https://www.metmuseum.org/art/collection/search/473277"
+    licenceDeLaReproduction: CC0-1.0
