@@ -16,6 +16,7 @@ import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionADenombrer;
 import com.recreo.domain.mechanic.QuestionAOrdonner;
 import com.recreo.domain.mechanic.QuestionASuite;
 import com.recreo.domain.mechanic.Suite;
@@ -47,7 +48,7 @@ class JeuxJouablesTest {
     static Stream<Jeu> jeux() {
         return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(),
                         new CatalogueYaml("/fictif-memory").jeux(), new CatalogueYaml("/fictif-suites").jeux(),
-                        new CatalogueYaml("").jeux())
+                        new CatalogueYaml("/fictif-denombrer").jeux(), new CatalogueYaml("").jeux())
                 .flatMap(List::stream);
     }
 
@@ -216,6 +217,7 @@ class JeuxJouablesTest {
                     choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
             case QuestionADesignation designation -> Stream.of(designation.dessin().id());
             case QuestionASaisir saisie -> Stream.empty();
+            case QuestionADenombrer collection -> Stream.empty();
             case QuestionAComposer puzzle -> puzzle.illustration().stream().map(Illustration::id);
             case QuestionAOrdonner ordre -> Stream.empty();
             case QuestionAAssocier plateau -> Stream.concat(plateau.illustration().stream(),
@@ -255,6 +257,12 @@ class JeuxJouablesTest {
                     .map(QuestionADesignation.Zone::id)
                     .filter(zone -> !designation.juste(zone))
                     .limit(designation.erreursAvantRevelation()).toList();
+            // Les deux nombres faux, avec les paquets faits.
+            case QuestionADenombrer collection -> collection.propositions().stream()
+                    .filter(nombre -> nombre != collection.nombre())
+                    .map(nombre -> QuestionADenombrer.reponse(nombre,
+                            QuestionADenombrer.emplacements(collection.bonneReponse())))
+                    .toList();
             // M9k : 20 lettres larges, le pire cas du contrôle d'écran.
             case QuestionASaisir saisie -> Stream.of("m", "w", "o").map(lettre -> lettre.repeat(20)).toList();
             // Chaque cible juste décalée de 1, 2 puis 3 rangs : la réponse est fausse et jamais ignorée.

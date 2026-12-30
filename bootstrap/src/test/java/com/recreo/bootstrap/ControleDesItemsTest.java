@@ -77,6 +77,7 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif-memory").jeux().stream(),
                     new CatalogueYaml("/fictif-ordre").jeux().stream(),
                     new CatalogueYaml("/fictif-puzzle").jeux().stream(),
+                    new CatalogueYaml("/fictif-denombrer").jeux().stream(),
                     // Le texte à trou de ces fixtures n'est pas contrôlé ici.
                     new CatalogueYaml("/fictif-suites").jeux().stream()
                             .filter(jeu -> jeu.mecanique() != Mecanique.TEXTE_A_TROU),
@@ -287,8 +288,9 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
-                // Un plateau n'a pas de question : la consigne suffit.
-                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY || jeu.mecanique().enPlateaux()) {
+                // Un plateau ou une collection n'a pas de question : la consigne suffit.
+                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY || jeu.mecanique().enPlateaux()
+                        || jeu.mecanique() == Mecanique.DENOMBRER) {
                     continue;
                 }
                 page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
@@ -393,7 +395,15 @@ class ControleDesItemsTest {
         }
         // La police embarquée (D2) est chargée avant la mesure.
         page.evaluate("document.fonts.ready.then(() => true)");
-        if (affichage.chemin().endsWith("/PARTIEL")) {
+        if (affichage.chemin().endsWith("/MARQUE")) {
+            marquer(page, 10);
+        } else if (affichage.chemin().endsWith("/REFUS")) {
+            marquer(page, 3);
+            page.locator("[data-grouper]").dispatchEvent("click");
+            assertTrue(page.locator("[data-message=refus]").isVisible(), "paquet refusé");
+        } else if (affichage.chemin().endsWith("/PAQUETS")) {
+            finirLesPaquets(page);
+        } else if (affichage.chemin().endsWith("/PARTIEL")) {
             placer(page, 1);
         } else if (affichage.chemin().endsWith("/COMPLET")) {
             placer(page, Integer.MAX_VALUE);
@@ -408,6 +418,136 @@ class ControleDesItemsTest {
             }
         }
         affichage.fenetre().defauts(page).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+    }
+
+    /** Marque les {@code combien} premiers objets seuls. */
+    private static void marquer(Page page, int combien) {
+        var seuls = page.locator("[data-objet]:not(.objet--groupe)");
+        for (int i = 0; i < combien; i++) {
+            seuls.nth(i).dispatchEvent("click");
+        }
+    }
+
+    private static void finirLesPaquets(Page page) {
+        while (page.locator("[data-objet]:not(.objet--groupe)").count() >= 10) {
+            marquer(page, 10);
+            page.locator("[data-grouper]").dispatchEvent("click");
+        }
+        assertEquals(3, page.locator("[data-nombre]:enabled").count(), "nombres actifs");
+    }
+
+    /**
+     * Ce que le contrôle commun ne voit pas d'une collection : M11e (aucune ligne complète de 5 ou 10), M11f (rien
+     * ne bouge au groupement) et M11k (bas limite à l'arrivée, puis paquets finis).
+     */
+    private static List<String> defautsDUneCollection(Page page, Fenetre fenetre) {
+        var defauts = new ArrayList<String>();
+        var colonnes = ((Number) page.evaluate("""
+                () => {
+                    const hauts = [...document.querySelectorAll('[data-objet]')]
+                        .map((o) => Math.round(o.getBoundingClientRect().top));
+                    return hauts.filter((h) => h === hauts[0]).length;
+                }""")).intValue();
+        if (colonnes == 5 || colonnes == 10) {
+            defauts.add("lignes de " + colonnes);
+        }
+        var bas = """
+                (selecteur) => Math.max(...[...document.querySelectorAll(selecteur)]
+                    .filter((e) => e.checkVisibility({visibilityProperty: true}))
+                    .map((e) => e.getBoundingClientRect().bottom + window.scrollY))""";
+        var arrivee = ((Number) page.evaluate(bas, ".denombrement .consigne, [data-objet], [data-grouper]"))
+                .doubleValue();
+        if (arrivee > fenetre.basLimite) {
+            defauts.add("collection a " + Math.round(arrivee) + " px pour " + fenetre.basLimite);
+        }
+        var positions = """
+                () => JSON.stringify([...document.querySelectorAll('.case, [data-grouper], [data-paquet], [data-nombre]')]
+                    .map((e) => e.getBoundingClientRect())
+                    .map((r) => [r.x, r.y, r.width, r.height].map(Math.round)))""";
+        var avant = page.evaluate(positions);
+        finirLesPaquets(page);
+        if (!avant.equals(page.evaluate(positions))) {
+            defauts.add("la collection bouge au groupement");
+        }
+        var finis = ((Number) page.evaluate(bas, "[data-paquet], [data-objet], [data-nombre]")).doubleValue();
+        if (finis > fenetre.basLimite) {
+            defauts.add("nombres a " + Math.round(finis) + " px pour " + fenetre.basLimite);
+        }
+        return defauts;
+    }
+
+    @Test
+    void lesCollectionsTiennentSansDefilerEtRienNyBouge() {
+        var defauts = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.mecanique() != Mecanique.DENOMBRER) {
+                    continue;
+                }
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    for (var fenetre : FENETRES) {
+                        fenetre.appliquer(page);
+                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                        page.evaluate("document.fonts.ready.then(() => true)");
+                        lus++;
+                        var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
+                        defautsDUneCollection(page, fenetre).forEach(d -> defauts.add(ou + d));
+                    }
+                }
+            }
+        }
+        assertTrue(lus >= 3 * FENETRES.length, "collections lues : " + lus);
+        assertEquals(List.of(), defauts);
+    }
+
+    /** Cas fautifs d'une collection : des lignes de 10, des objets trop bas, une case qui bouge au groupement. */
+    @Test
+    void leControleVoitDesDizainesUneCollectionTropBasseEtUnPaquetQuiPousse() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            Fenetre.PAYSAGE.appliquer(page);
+            page.navigate("http://localhost:" + port + "/controle/collections-fictives/0/AVANT");
+            page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .collection { grid-template-columns: repeat(10, 48px) !important; padding-top: 500px; }
+                    .case:has(.objet--groupe) { margin-top: 4px; }"""));
+
+            var defauts = defautsDUneCollection(page, Fenetre.PAYSAGE);
+
+            for (var attendu : List.of("lignes de 10", "collection a ", "la collection bouge au groupement",
+                    "nombres a ")) {
+                assertTrue(defauts.stream().anyMatch(d -> d.startsWith(attendu)), () -> attendu + " : " + defauts);
+            }
+        }
+    }
+
+    /** E10 : l'écran de fin, avec toutes les collections à revoir. */
+    @Test
+    void lEcranDeFinDesCollectionsNEstNiCoupeNiSuperpose() {
+        var defauts = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.mecanique() != Mecanique.DENOMBRER) {
+                    continue;
+                }
+                for (var fenetre : FENETRES) {
+                    fenetre.appliquer(page);
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    lus++;
+                    fenetre.defauts(page).forEach(d -> defauts.add(jeu.id() + " " + fenetre.largeur + " : " + d));
+                }
+            }
+        }
+        assertTrue(lus > 0, "aucun jeu à dénombrer");
+        assertEquals(List.of(), defauts);
     }
 
     /**
