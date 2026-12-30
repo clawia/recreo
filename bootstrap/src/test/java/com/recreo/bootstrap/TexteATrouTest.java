@@ -192,6 +192,8 @@ class TexteATrouTest {
             largeurs.add(trou.boundingBox().width);
         }
         assertEquals(largeurs.get(0), largeurs.get(1));
+        // P0820 : le trou reste dans la ligne de sa phrase.
+        assertEquals("inline-grid", page.locator(".trou").evaluate("t => getComputedStyle(t).display"));
         var mot = (Number) page.evaluate("""
                 () => {
                     const pinceau = document.createElement('canvas').getContext('2d');

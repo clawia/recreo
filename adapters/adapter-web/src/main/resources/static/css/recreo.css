@@ -345,8 +345,8 @@ summary { list-style: none; cursor: pointer; }
 .casiers { display: flex; gap: 8px; }
 .casier, .suite .place { display: grid; min-width: 0; min-height: 0; }
 .casier > *, .suite .place > * { grid-area: 1 / 1; min-width: 0; }
-.trou { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 3px dashed var(--gris); border-radius: 14px; background: var(--carte); cursor: pointer; }
-.trou > .icone { visibility: hidden; }
+.casier > .trou { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 3px dashed var(--gris); border-radius: 14px; background: var(--carte); cursor: pointer; }
+.casier > .trou > .icone { visibility: hidden; }
 .cible--refusee > .trou { background: var(--essaye-fond); }
 .cible--refusee > .trou > .icone { visibility: visible; }
 .casier:has([data-element]) > .trou, .casier:has([data-element]) > .trou > .icone { visibility: hidden; }
