@@ -308,38 +308,219 @@ l'œuvre, visible à 148 px de large (H8, M2l). Les œuvres précises ne sont pa
 
 ## Sprint 3
 
-Contenu : ligne 3 de « Sprints suivants ».
+**Objectif** :
 
-**Plafond de `DEC-0003`**, au catalogue de `8bab0018` :
+- 122 lignes sur 138 couvertes (CP 54/59, CM1 68/79), soit 2 de plus : `MAT-CP-01`, `HDA-CM1-04`. 123 (CP 55/59)
+  si `nadia-prof` admet le puzzle pour `FRA-CP-05` ;
+- au moins 24 nouvelles entrées de catalogue validées des familles « composer » et « ordonner », 11 au CP et 13
+  au CM1 ;
+- 7 jeux à phrase trouée passés du jeu à choix au texte à trou, 2 au CP et 5 au CM1.
 
-| Niveau | « choisir » | Hors « choisir » | Jeux | Part de « choisir » | Entrées hors « choisir » à ajouter avant la clôture du sprint 4 |
+**Plafond de `DEC-0003`**, mesuré à la clôture du sprint 4. Au catalogue de `8bab0018` :
+
+| Niveau | « choisir » | Hors « choisir » | Jeux | Part de « choisir » | Entrées hors « choisir » qui manquent pour 70 % |
 |---|---|---|---|---|---|
 | CP | 55 | 14 (8 associer, 2 memory, 2 saisie, 2 désignation) | 69 | 79,7 % | 10 |
 | CM1 | 58 | 12 (9 associer, 3 memory) | 70 | 82,9 % | 13 |
 
-Le texte à trou et le quiz sont de la famille « choisir » (`DEC-0002`). Chaque jeu de ces deux formes relève le
-nombre à ajouter : 7 entrées hors « choisir » pour 3 jeux « choisir » de plus.
+Après le sprint, avec l'objectif tenu : CP 56 « choisir » sur 81 (69,1 %), dont `MAT-CP-01` ; CM1 58 sur 84
+(69,0 %), dont `HDA-CM1-04` à associer. La marge est d'une entrée par niveau.
+
+Le texte à trou et le quiz sont de la famille « choisir » (`DEC-0002`). Un paquet compte une fois par famille :
+passer un jeu à choix en texte à trou ne change pas la part. Un jeu « choisir » sur un paquet qui n'en a pas la
+relève, au sprint 4 compris pour le quiz.
+
+### Ordre et répartition
+
+| Étape | `lea-dev` | `marc-dev` |
+|---|---|---|
+| 0 | S3-0 contrat avec `theo-archi` | S3-7 images au registre ; S3-8 (`P0644`, `P0650`) |
+| 1 | S3-1 glisser-déposer | S3-3 texte à trou |
+| 2 | S3-2 puzzle | S3-4 contenus à ordonner, S3-7 plateaux |
+| 3 | S3-6 dénombrer ; S3-8 (`P0642`, `P0643`) | S3-5 contenus du puzzle, S3-6 paquet |
+
+`lea-dev` tient le domaine, l'application, les gabarits et les gestes. `marc-dev` tient le gabarit commun, le
+style, le contenu et les contrôles.
+
+Si le sprint approche 2 millions de tokens générés, S3-3 passe au sprint 4, puis le paquet de `FRA-CP-05`. S3-4,
+S3-5, S3-6 et S3-7 restent : ils portent les lignes et le plafond.
+
+### S3-0 - Contrat de l'ordre, des tuiles et du trou
+
+En tant qu'élève, je veux que les jeux à ordonner, à composer et à trou se lisent tous de la même façon.
+Transverse.
+
+- Un ADR fixe la forme de la réponse, les types de paquet et les gestes communs au glisser-déposer, au puzzle
+  et au dénombrement. `theo-archi` dit s'il complète ou remplace `ADR-0008`.
+- `Mecanique` déclare glisser-déposer (famille « ordonner »), puzzle (« composer ») et texte à trou
+  (« choisir »). `MecaniqueTest` passe.
+- `CatalogueYamlTest` refuse un paquet hors schéma, dont ceux qui enfreignent M4a, M5a, M5d ou M6a.
+- `comparer-contenu.py` accepte un paquet neuf validé, et le changement de mécanique des 7 jeux de S3-3 sans
+  changement de texte (R4). Un test le vérifie.
+
+### S3-1 - Glisser-déposer
+
+En tant qu'élève, je veux remettre des éléments dans l'ordre, afin de ranger des nombres, des mots, des étapes et
+des événements.
+
+- **Mécanique** : glisser-déposer (M5).
+- **Lignes** : aucune à elle seule, voir S3-4.
+- Des tests côté serveur vérifient E1 à E6, E8, les vies (V1 à V7, V9) et M5a à M5d, aux deux niveaux.
+- G1 et G2 sont vérifiés par des tests d'acceptation, au doigt et au clavier (D8).
+- Une partie compte 3 à 5 plateaux (E9), et l'écran de fin tient E10.
+- Le contrôle d'écran couvre tous les états du plateau aux fenêtres d'`ADR-0009`, avec ses cas fautifs dans le
+  même commit.
+- Verdict de `nadia-prof` dans `squad/conformite/ecran-glisser-deposer.md`.
+
+### S3-2 - Puzzle
+
+En tant qu'élève, je veux construire un mot avec des tuiles, afin de l'écrire correctement.
+
+- **Mécanique** : puzzle (M4).
+- **Lignes** : aucune à elle seule, voir S3-5.
+- Des tests côté serveur vérifient E1 à E6, E8, les vies et M4a, M4b et M4d, aux deux niveaux.
+- Les emplacements d'un mot tiennent sur une ligne à 640 px (M4c), vérifié par le contrôle d'écran sur tous les
+  mots servis.
+- G1, G2 et D8 comme en S3-1.
+- Verdict de `nadia-prof` dans `squad/conformite/ecran-puzzle.md`.
+
+### S3-3 - Texte à trou
+
+En tant qu'élève, je veux voir le mot que je choisis prendre sa place dans la phrase, afin de relire la phrase
+entière.
+
+- **Mécanique** : texte à trou (M6).
+- **Lignes** : des lignes déjà couvertes, aucune nouvelle. Les entrées à choix des paquets `cp-mot-manquant`,
+  `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`,
+  `cm1-homophones` et `cm1-mots-de-liaison` changent de mécanique, sans changer un mot (R4).
+- Des tests côté serveur vérifient M6a, M6b, E1 à E5 et les vies avec deux et trois propositions.
+- Verdict de `nadia-prof` dans `squad/conformite/ecran-texte-a-trou.md`.
+
+### S3-4 - Contenus à ordonner
+
+En tant qu'élève, je veux de nouveaux exercices où je range.
+
+- **Mécanique** : glisser-déposer. Contenu neuf (R9), relu plateau par plateau par `nadia-prof`.
+- **Lignes** : des lignes déjà couvertes, aucune nouvelle. 6 entrées au CP, 8 au CM1.
+- M5a à M5d sont tenus sur chaque plateau.
+- Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié.
+
+### S3-5 - Contenus du puzzle
+
+En tant qu'élève, je veux de nouveaux exercices où j'écris un mot avec des tuiles.
+
+- **Mécanique** : puzzle. Contenu neuf (R9).
+- **Lignes** : 5 entrées au CP et 5 au CM1 sur des lignes déjà couvertes, plus `FRA-CP-05` si `nadia-prof`
+  l'admet. `cp-assemblage-syllabique`, sans verdict, sert alors de source de faits (`P0103`), pas de verdict.
+- M4a à M4d sont tenus sur chaque mot.
+- Une ligne nouvelle passe à « couverte » dans la matrice avec son run et son verdict.
+
+### S3-6 - Dénombrer
+
+En tant qu'élève de CP, je veux faire moi-même des paquets de dix, afin de compter une grande collection.
+
+- **Mécanique** : la collection se groupe avec les gestes de S3-0, puis l'enfant choisit le nombre. Famille
+  « choisir » (`DEC-0002`).
+- **Lignes** : `MAT-CP-01`.
+- N1 à N3 sont tenus : l'enfant marque les objets et forme les paquets de dix, les collections dépassent 20 et
+  une partie dépasse 60, les nombres proposés visent les erreurs de comptage.
+- Les objets sont dessinés en SVG (D10), et aucun paquet de dix n'est coupé par la largeur de l'écran.
+- D4, D5, D8, G1 et G2 sont tenus aux fenêtres d'`ADR-0009`.
+- Sections 1 à 4, plus les critères propres que `nadia-prof` écrit avant le code. Verdict dans
+  `squad/conformite/ecran-denombrer.md`, puis la ligne passe à « couverte » avec son run et son verdict.
+
+### S3-7 - Œuvres, époques et civilisations
+
+En tant qu'élève de CM1, je veux situer une œuvre d'après ce que j'y vois.
+
+- **Mécanique** : associer, pour classer.
+- **Lignes** : `HDA-CM1-04`.
+- Les images de « Images attendues pour `HDA-CM1-04` » sont au registre, et `ReproductionsLibresTest` passe.
+- H5 à H9 sont tenus, avec M2l : image de 148 px de large au moins, 6 éléments au plus par plateau.
+- Si H6 n'est pas tenu à la fin de l'étape 2, la ligne sort du sprint, l'objectif baisse d'une ligne et une
+  entrée CM1 de S3-4 ou S3-5 s'ajoute pour le plafond.
+- Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à « couverte » avec son run et son
+  verdict.
+
+### S3-8 - Réserves du sprint 2
+
+En tant qu'élève, je veux que les défauts relevés sur mes jeux soient corrigés.
+
+- **Lignes** : aucune nouvelle.
+- `P0642` : aucune encre commune entre le mot et sa marque, sans perdre l'écart de `P0612` ni dépasser 551 px en
+  paysage.
+- `P0643` : deux paires trouvées se distinguent à 1024 x 640.
+- `P0644` : espace insécable avant « : » dans la consigne, et un contrôle échoue sur une espace ordinaire.
+- `P0650`, point 4 : les milliers de `cm1-mesures-associer` sont écrits avec une espace ; `nadia-prof` dit si la
+  phrase de `cp-nature-mot-associer` change et juge le texte corrigé (R8).
+- `P0415` : l'item 8 de `cp-decrire-une-oeuvre` porte sur un élément visible à la taille affichée ; si
+  `nadia-prof` le refuse, l'item change d'œuvre (R2).
+- `nadia-prof` rejoue les couples que les corrections de gabarit ou de style touchent (R14).
 
 ### Réserves et problèmes repris
 
-| Sujet | Attendu | Qui |
+| Sujet | Sprint 3 | Où | Qui |
+|---|---|---|---|
+| `P0642`, `P0643` | oui | S3-8 | `lea-dev` |
+| `P0644`, `P0650` point 4 | oui | S3-8 | `marc-dev` |
+| `P0415`, image trop sombre | oui : autre question, à défaut autre œuvre | S3-8 | `camille-po`, `marc-dev` |
+| `P0502`, troisième œuvre coupée en portrait | proposition | hors développement | `ines-design` |
+| `P0671`, processus arrêté sans preuve | oui | points de vigilance de `s03.md` | `sofia-sm` |
+| `P0406`, ordre des jeux de saisie | oui : aucun critère ne dépend de l'ordre, il reste non contrôlé ; fiche à fermer en « abandonné » | hors développement | `camille-po` |
+| `P0407`, « en l'etat » sans accent | oui | hors développement | `camille-po` |
+| `P0103`, paquets sans validation | au sprint 4, sauf les sources de S3-5 et S3-7 | | `camille-po` |
+| `PCL-R1`, `FRI-R3` | au sprint 4 : réserves non bloquantes sur des lignes couvertes | | `camille-po` |
+
+### Hors développement
+
+| Tâche | Qui | Quand |
 |---|---|---|
-| `P0642`, marque qui touche le mot | correction, puis `nadia-prof` rejoue les couples à associer (R14) | `lea-dev` |
-| `P0643`, paires non séparées en paysage | correction, puis `nadia-prof` rejoue le memory (R14) | `lea-dev` |
-| `P0644`, espace avant « : » | correction | `marc-dev` |
-| `P0502`, troisième œuvre coupée en portrait | proposition | `ines-design` |
-| `P0415`, image trop sombre | décision : autre question ou autre œuvre | `camille-po` |
-| `P0406`, ordre des jeux de saisie | décision | `camille-po` |
-| `P0407`, « en l'etat » sans accent | correction des référentiels | `camille-po` |
-| `P0404`, durée des tests de `bootstrap` | suite de la mesure du sprint 2 | `yanis-qa` |
-| `P0622`, citations d'`ADR-0007` dans le code | citer `ADR-0009` | un développeur |
-| `P0650`, points de relecture | routage | `sofia-sm` |
+| Faisabilité, et ADR de S3-0 | `theo-archi` | avant l'étape 1 |
+| Design du glisser-déposer, du puzzle, du texte à trou et du dénombrement, et `P0502` | `ines-design` | avant l'étape 1 |
+| Critères : compléments à M4, M5 et M6, critères propres au dénombrement, avis sur `FRA-CP-05` au puzzle et sur `MAT-CP-10` au glisser-déposer (pour le sprint 5) | `nadia-prof` | avant l'étape 1 |
+| Relecture des textes | `relecteur-pedagogique` | avant le Done pédagogique |
+| Liste des couples touchés (R14), puis audit d'écran (R12) | `nadia-prof` | avant la clôture |
+| `P0406`, `P0407` | `camille-po` | pendant le sprint |
+| Relevé de tokens et décision sur S3-3 | `sofia-sm` | avant son premier commit, dans `s03.md` |
+
+### Paquets à ordonner et au puzzle
+
+Identifiants de paquets neufs (R9). La source donne la matière première, pas un verdict. Chaque paquet a de quoi
+remplir au moins 3 plateaux (E9).
+
+| Paquet | Ce que l'enfant fait | Ligne | Source |
+|---|---|---|---|
+| `cp-ranger-nombres-glisser` | range des nombres | `MAT-CP-02` | `cp-ranger-nombres` |
+| `cp-semaine-glisser` | range les jours | `MAT-CP-09` | `cp-semaine` |
+| `cp-qlm-saisons-glisser` | range les mois et les saisons | `QLM-CP-13` | `cp-qlm-saisons` |
+| `cp-frise-glisser` | range les moments de la journée | `QLM-CP-14` | `cp-frise-de-la-journee` |
+| `cp-qlm-cycle-de-vie-glisser` | range les âges d'un être vivant | `QLM-CP-02` | `cp-qlm-cycle-de-vie` |
+| `cp-qlm-hygiene-glisser` | range les étapes d'un geste d'hygiène | `QLM-CP-04` | `cp-qlm-hygiene` |
+| `cp-mot-dicte-puzzle` | écrit un mot | `FRA-CP-09` | `cp-mot-dicte` |
+| `cp-digraphes-puzzle` | écrit un mot à digraphe | `FRA-CP-04` | `cp-digraphe-du-son` |
+| `cp-qlm-corps-puzzle` | écrit une partie du corps | `QLM-CP-03` | `cp-qlm-corps-sens` |
+| `cp-figures-puzzle` | écrit le nom d'une figure dessinée | `MAT-CP-11` | `cp-figures-planes` |
+| `cp-musique-instruments-puzzle` | écrit le nom d'un instrument | `MUS-CP-05` | `cp-musique-instruments` |
+| `cm1-grands-nombres-glisser` | range des grands nombres | `MAT-CM1-01` | `cm1-grands-nombres` |
+| `cm1-fractions-glisser` | range des fractions | `MAT-CM1-06` | `cm1-fractions` |
+| `cm1-mesures-glisser` | range des mesures d'unités différentes | `MAT-CM1-08` | `cm1-mesures` |
+| `cm1-periodes-glisser` | range les grandes périodes | `HG-CM1-01` | `cm1-histoire-geographie-situer-dans-le-temps` |
+| `cm1-faits-dates-glisser` | range des faits | `HG-CM1-02` | `cm1-histoire-geographie-situer-dans-le-temps` |
+| `cm1-sciences-developpement-glisser` | range les étapes du développement | `SCI-CM1-08` | `cm1-sciences-etapes-developpement` |
+| `cm1-sciences-chaine-glisser` | range une chaîne alimentaire | `SCI-CM1-17` | `cm1-sciences-chaine-alimentaire` |
+| `cm1-phrase-ponctuee-glisser` | range les mots et la ponctuation d'une phrase | `FRA-CM1-10` | `cm1-reperes` |
+| `cm1-anglais-puzzle` | écrit un mot anglais | `LVE-CM1-04` | `cm1-anglais` |
+| `cm1-sciences-nutrition-puzzle` | écrit le nom d'une fonction du corps | `SCI-CM1-09` | `cm1-sciences-nutrition` |
+| `cm1-sciences-phenomenes-puzzle` | écrit le nom d'un phénomène | `SCI-CM1-16` | `cm1-sciences-phenomenes` |
+| `cm1-geographie-puzzle` | écrit un mot de géographie | `HG-CM1-11` | `cm1-histoire-geographie-nommer-en-geographie` |
+| `cm1-emc-principes-puzzle` | écrit un principe de la République | `EMC-CM1-06` | `cm1-emc-principes-republique` |
+
+Total : 24 entrées, 11 au CP et 13 au CM1. Un paquet refusé deux fois est remplacé par `camille-po`.
 
 ## Sprints suivants
 
 | Sprint | Contenu |
 |---|---|
-| 3 | Glisser-déposer, puzzle, texte à trou (M4, M5, M6) ; `MAT-CP-01` (N1 à N3) ; `HDA-CM1-04` une fois les images au registre (H5 à H9) |
 | 4 | Droite graduée et quiz avec support (M7, M8), mesure du plafond de familles (`DEC-0003`) |
 | 5 et suivants | Les lignes restantes, puis `MAT-CM1-12` si elle est faisable |
 
