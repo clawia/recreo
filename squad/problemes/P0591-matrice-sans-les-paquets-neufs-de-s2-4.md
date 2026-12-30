@@ -1,6 +1,6 @@
 # P0591 - La matrice ne cite pas les paquets neufs de S2-4
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `camille-po`, routage par `sofia-sm`
 
@@ -19,4 +19,5 @@ validés. La colonne des paquets sources de `matrice.md` ne les cite pas encore.
 
 ## Correction
 
-Ajouter les paquets à la colonne de leurs lignes dans `matrice.md`.
+La colonne des paquets sources de `matrice.md` cite les paquets neufs de S2-4 et de S2-5.
+`totaux-couverture.py` passe.

@@ -306,6 +306,36 @@ Chaque image : reproduction CC0-1.0, œuvre anonyme antérieure à 1900 ou auteu
 musée avec identifiant d'objet, attribution et date (`ReproductionsLibresTest`, H9), et un détail qui situe
 l'œuvre, visible à 148 px de large (H8, M2l). Les œuvres précises ne sont pas choisies.
 
+## Sprint 3
+
+Contenu : ligne 3 de « Sprints suivants ».
+
+**Plafond de `DEC-0003`**, au catalogue de `8bab0018` :
+
+| Niveau | « choisir » | Hors « choisir » | Jeux | Part de « choisir » | Entrées hors « choisir » à ajouter avant la clôture du sprint 4 |
+|---|---|---|---|---|---|
+| CP | 55 | 14 (8 associer, 2 memory, 2 saisie, 2 désignation) | 69 | 79,7 % | 10 |
+| CM1 | 58 | 12 (9 associer, 3 memory) | 70 | 82,9 % | 13 |
+
+Le texte à trou et le quiz sont de la famille « choisir » (`DEC-0002`). Chaque jeu de ces deux formes relève le
+nombre à ajouter : 7 entrées hors « choisir » pour 3 jeux « choisir » de plus.
+
+### Réserves et problèmes repris
+
+| Sujet | Attendu | Qui |
+|---|---|---|
+| `P0642`, marque qui touche le mot | correction, puis `nadia-prof` rejoue les couples à associer (R14) | `lea-dev` |
+| `P0643`, paires non séparées en paysage | correction, puis `nadia-prof` rejoue le memory (R14) | `lea-dev` |
+| `P0644`, espace avant « : » | correction | `marc-dev` |
+| `FOA-R1`, `FRX-R1`, `SYN-A1`, `SYA-R1`, réserves non exigées des paquets à associer | texte accepté d'avance dans chaque fiche | `marc-dev` |
+| `P0502`, troisième œuvre coupée en portrait | proposition | `ines-design` |
+| `P0415`, image trop sombre | décision : autre question ou autre œuvre | `camille-po` |
+| `P0406`, ordre des jeux de saisie | décision | `camille-po` |
+| `P0407`, « en l'etat » sans accent | correction des référentiels | `camille-po` |
+| `P0404`, durée des tests de `bootstrap` | suite de la mesure du sprint 2 | `yanis-qa` |
+| `P0622`, citations d'`ADR-0007` dans le code | citer `ADR-0009` | un développeur |
+| `P0650`, points de relecture | routage | `sofia-sm` |
+
 ## Sprints suivants
 
 | Sprint | Contenu |
