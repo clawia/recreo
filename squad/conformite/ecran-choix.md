@@ -18,7 +18,17 @@
 | œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0502` |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
-## Rejeu du sprint 3
+## Rejeu du sprint 3 à `9a60ee68`
+
+2026-12-30, aux trois fenêtres d'`ADR-0009`, après la correction de `P0884` : 18 jeux, au moins un par couple et par disposition, et les
+6 jeux à choix où un signe passait seul à la ligne. Quatre parties chacun : que des réponses fausses, une erreur par question, sans
+faute, mêlées. `controle-ecran.js` sur 4 866 écrans, fin comprise, sans défaut.
+
+- **`P0884`, levé** : plus aucun signe seul en début de ligne, ni espace ordinaire devant un signe double.
+- Verdicts du tableau maintenus. Le verdict finit au plus bas à 300, 273 et 273 px.
+- `P0502` reste ouvert : le code n'est pas livré.
+
+## Rejeu du sprint 3 à `f50f3ff9`
 
 2026-12-30, jar construit depuis `f50f3ff9`, aux trois fenêtres d'`ADR-0009` : 12 jeux, au moins un par couple et par
 disposition, deux parties chacun, avec bonne réponse, erreur, révélation et fin. `controle-ecran.js` sans défaut.
@@ -26,7 +36,6 @@ disposition, deux parties chacun, avec bonne réponse, erreur, révélation et f
 - **`P0415`, levé** : l'item 8 de `cp-decrire-une-oeuvre` demande "Que fait cette personne ?". L'instrument tenu à deux mains
   se reconnaît à 174 x 200 px.
 - `P0502` reste ouvert : à 640 x 1024, la troisième œuvre est coupée par le bas de la fenêtre.
-- Réserve non bloquante, `P0884` : un "?" seul en début de ligne dans `cm1-sciences-familles-materiaux`, à 640 px.
 
 ## Rejeu du sprint 2
 

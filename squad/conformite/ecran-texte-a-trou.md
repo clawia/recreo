@@ -1,14 +1,24 @@
 # Audit d'écran : texte à trou
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03
-- **Objet** : jar construit depuis `round-three` à `f50f3ff9`
+- **Objet** : jar construit depuis `round-three` à `f50f3ff9`, puis rejeu à `9a60ee68`
 - **Critères** : `criteres-prealables.md` (R11 à R14, M6, sections 1, 2 et 4), `design-s03.md` (T10), fenêtres d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py`
 
 | Couple | Jeux joués (paquet) | Verdict | Réserve |
 |---|---|---|---|
-| élément court | `cp-mot-manquant`, `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`, `cm1-homophones`, `cm1-mots-de-liaison` | **VALIDE SOUS RESERVE** | `P0884`, un indice |
+| élément court | `cp-mot-manquant`, `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`, `cm1-homophones`, `cm1-mots-de-liaison` | **VALIDE** | |
 | phrase | `cp-pluriel`, premier item, le seul du couple | **VALIDE** | |
+
+## Rejeu à `9a60ee68`
+
+Les 7 jeux aux trois fenêtres. Les 151 items sont vus à 640 px, 149 à 1024 px et 148 à 744 px de large : manquent des items de
+`cm1-homophones`, vus à une autre fenêtre. `controle-ecran.js` sur 2 879 écrans, fin comprise, sans défaut.
+
+- **`P0884`, levé** : dans l'indice de `cm1-conjugaison-present`, le ":" reste avec "danserez'".
+- M6h : mêmes hauteurs qu'au tableau ci-dessous. E7 : 300, 273 et 273 px au plus bas.
+
+Les sections suivantes sont celles du passage à `f50f3ff9`.
 
 ## Tenu
 

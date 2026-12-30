@@ -32,3 +32,5 @@ contenu ne changent pas, donc R1 non plus.
 
 Contrôle : `controle-ecran.js` refuse un signe seul en début de ligne ou un « « » seul en fin de ligne, aux tailles
 jouées. Cas fautifs dans `EcranTest`, lecture tenue par `CatalogueYamlTest`.
+
+Rejoué par `nadia-prof` à `9a60ee68` : les 7 jeux à trou et 18 jeux à choix, sans défaut.
