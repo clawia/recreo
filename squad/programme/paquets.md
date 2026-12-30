@@ -215,3 +215,11 @@ Mêmes règles que les paquets à associer.
 | cm1-sciences-chaine-glisser | SCI-CM1-17 | validé | cm1-sciences-chaine-glisser.md:7 | oui |
 | cm1-phrase-ponctuee-glisser | FRA-CM1-10 | validé | cm1-phrase-ponctuee-glisser.md:7 | oui |
 | cm1-hda-epoques-civilisations-associer | HDA-CM1-04 | validé | cm1-hda-epoques-civilisations-associer.md:7 | oui |
+
+## Paquets neufs de round-three, à dénombrer (S3-6)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-nombres-collections-denombrer | MAT-CP-01 | validé | cp-nombres-collections-denombrer.md:7 | oui |
