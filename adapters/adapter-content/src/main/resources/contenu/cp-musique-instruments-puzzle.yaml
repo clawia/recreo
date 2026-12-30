@@ -38,7 +38,7 @@ plateaux:
     explication: "On écrit : le tambour."
   - enonce: "C'est un instrument à vent en métal, avec des pistons."
     texteAVoixHaute: "Le mot est trompette."
-    tuiles: ["trom", "pet", "te"]
+    tuiles: ["trom", "p", "e", "tte"]
     enTrop: ["tron"]
     indice: "Devant « p », le son « on » change d'écriture."
     explication: "On écrit : la trompette."
