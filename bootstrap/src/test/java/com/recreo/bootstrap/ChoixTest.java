@@ -129,7 +129,7 @@ class ChoixTest {
         assertTrue(!page.locator("body").innerText().toLowerCase().contains("aventure"));
     }
 
-    /** ADR-0007 : enonce--longue au-delà de 80 caractères. */
+    /** ADR-0009 : enonce--longue au-delà de 80 caractères. */
     @Test
     void uneQuestionDePlusDe80CaracteresEstMarqueeLongue() {
         var longues = new TreeMap<Integer, Integer>();
@@ -269,7 +269,7 @@ class ChoixTest {
 
     /**
      * P0413 et B3 : cote a cote, les lettres d'une marque restent a 6 px au moins de la bordure, et le rouleau garde
-     * sa hauteur apres la reponse. D6 aux fenetres d'ADR-0007, contre leur bas limite.
+     * sa hauteur apres la reponse. D6 aux fenetres d'ADR-0009, contre leur bas limite.
      */
     @ParameterizedTest
     @CsvSource({"640, 1024, 1024", "744, 1133, 1133", "1024, 640, 551"})

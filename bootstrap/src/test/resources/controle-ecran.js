@@ -1,5 +1,5 @@
-// Lit la position réelle des textes et des éléments (ADR-0007) et rend la liste des défauts.
-// basLimite : le bas "sans défiler" de la fenêtre (ADR-0007).
+// Lit la position réelle des textes et des éléments (ADR-0009) et rend la liste des défauts.
+// basLimite : le bas "sans défiler" de la fenêtre (ADR-0009).
 (basLimite) => {
     const defauts = [];
     const vue = document.documentElement.clientWidth;
@@ -38,7 +38,7 @@
         if (taille < 20) {
             defauts.push(`texte de ${taille} px : ${nom(parent)}`);
         }
-        // ADR-0007 : question 28 px (24 si enonce--longue, B2), consigne 24, proposition courte 28.
+        // ADR-0009 : question 28 px (24 si enonce--longue, B2), consigne 24, proposition courte 28.
         const minimum = parent.matches('.jeu .enonce--longue, .jeu .enonce--longue *, .jeu .consigne, .jeu .consigne *')
             ? 24
             : (parent.matches('.categorie-nom')

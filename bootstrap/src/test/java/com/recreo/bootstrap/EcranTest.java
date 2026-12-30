@@ -22,7 +22,7 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 
-/** D3 à D6 et E7 sur le gabarit commun, aux trois fenêtres d'ADR-0007. */
+/** D3 à D6 et E7 sur le gabarit commun, aux trois fenêtres d'ADR-0009. */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import(EssaiEcrans.class)
 class EcranTest {

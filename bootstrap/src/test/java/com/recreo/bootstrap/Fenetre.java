@@ -7,7 +7,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/** Les tailles de contrôle d'ADR-0007. "Visible sans défiler" : le bas de l'élément ne dépasse pas basLimite. */
+/** Les tailles de contrôle d'ADR-0009. "Visible sans défiler" : le bas de l'élément ne dépasse pas basLimite. */
 enum Fenetre {
     PORTRAIT_ETROIT(640, 1024, 1024),
     PORTRAIT(744, 1133, 1133),

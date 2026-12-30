@@ -10,7 +10,7 @@ import java.util.Random;
 
 /**
  * Tout ce qu'un gabarit de question affiche. Il ne lit ni la session ni le hasard, donc le jeu et le
- * contrôle d'écran emploient le même gabarit (ADR-0007).
+ * contrôle d'écran emploient le même gabarit (ADR-0009).
  *
  * @param numero rang de la question, à partir de 1
  */

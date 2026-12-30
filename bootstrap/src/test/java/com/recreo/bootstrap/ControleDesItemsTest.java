@@ -43,8 +43,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
 /**
- * R13 et ADR-0007 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
- * révélation, aux trois fenêtres d'ADR-0007. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
+ * R13 et ADR-0009 : tous les items de tous les jeux du catalogue, avant réponse, avec l'indice et à la
+ * révélation, aux trois fenêtres d'ADR-0009. La liste vient du catalogue : un paquet ajouté est contrôlé sans rien écrire.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import({ControleDesItemsTest.Jeux.class, ControleEcrans.class})

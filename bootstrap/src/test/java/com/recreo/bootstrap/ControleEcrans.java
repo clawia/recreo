@@ -24,7 +24,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-/** Affiche un item dans un état de R13, avec le gabarit du jeu. La porte reste dans les tests (ADR-0007). */
+/** Affiche un item dans un état de R13, avec le gabarit du jeu. La porte reste dans les tests (ADR-0009). */
 @TestComponent
 @Controller
 class ControleEcrans {
@@ -32,7 +32,7 @@ class ControleEcrans {
     /**
      * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET, CHOISI
      * et TROUVE sont ceux d'un plateau ; les trois premiers n'existent que dans le navigateur : PARTIEL et COMPLET
-     * partent de la page vide (ADR-0007), CHOISI de la page après une erreur, un élément choisi (P0610).
+     * partent de la page vide (ADR-0009), CHOISI de la page après une erreur, un élément choisi (P0610).
      */
     enum Etat { AVANT, PARTIEL, COMPLET, INDICE, CHOISI, TROUVE, REVELATION }
 
