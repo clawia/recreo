@@ -1,18 +1,26 @@
 # Audit d'écran : memory
 
-- **Juge** : `nadia-prof`, 2026-12-30, sprint s02
-- **Objet** : jar construit depuis `round-three` à `8bab0018`
+- **Juge** : `nadia-prof`, 2026-12-30. Sprint s02 à `8bab0018`, rejoué au sprint s03 à `f50f3ff9`
+- **Objet** : jar construit depuis `round-three` à `f50f3ff9`
 - **Critères** : `criteres-prealables.md` (R11 à R14, M3, V8, sections 2 et 4), `design-s02.md` (B9, B10), fenêtres
   d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py`
 
 | Couple | Jeux joués (paquet) | Verdict | Réserves |
 |---|---|---|---|
-| paires | `cp-complements-10`, `cp-pluriel`, `cm1-tables`, `cm1-anglais`, `cm1-antonymes` | **VALIDE SOUS RESERVE** | `P0643`, `P0644` |
+| paires | `cp-complements-10`, `cp-pluriel`, `cm1-tables`, `cm1-anglais`, `cm1-antonymes` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-memory`.
 
-## Tenu
+## Sprint 3
+
+Les 5 jeux rejoués aux trois fenêtres, deux parties chacun, jusqu'à la fin :
+
+- **`P0643`, levé** : en paysage, un trait et 8 px de chaque côté séparent deux paires trouvées.
+- **`P0644`, levé** : plus d'espace ordinaire avant un signe double dans les textes affichés.
+- Aucune carte ne bouge, `controle-ecran.js` sans défaut pendant le jeu.
+
+## Tenu au sprint 2
 
 - M3a : la dernière carte finit au plus bas à 757 px sur 1024, 724 sur 1133 et 540 sur 551.
 - M3b, B10 : deux cartes différentes restent visibles, le bandeau dit "Appuie sur une carte pour continuer." L'appui
@@ -30,7 +38,7 @@ Les noms de paquets sont écrits sans leur fin `-memory`.
   cartes. Quitter demande une confirmation. Une session perdue mène aux jeux.
 - La coche ne touche pas les lettres qui descendent ("léger", "des nappes").
 
-## Joué
+## Joué au sprint 2
 
 Chromium sans fenêtre, piloté par script : chaque carte est un clic sur l'écran servi. 640 x 1024, 744 x 1133, 1024 x 640.
 

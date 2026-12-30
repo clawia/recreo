@@ -360,6 +360,11 @@ summary { list-style: none; cursor: pointer; }
 .gabarit::before { content: attr(data-texte); }
 .gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
 .gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
+/* P0802 : en colonne, la tuile de la réserve passe à la ligne. Le gabarit aussi, sinon la rangée perd une ligne quand
+   la tuile la quitte. */
+.suite--colonne .reserve .gabarit { white-space: normal; text-align: center; }
+/* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
+.suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
 .suite .element .element-texte + .marques { margin-top: 2px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
@@ -457,6 +462,57 @@ summary { list-style: none; cursor: pointer; }
     .lectures li + li { margin-top: 8px; padding-top: 8px; border-top: 2px solid var(--gris); }
 }
 
+/* ---- Dénombrer : des cases de 48 px à 8 px d'écart. 11 colonnes, 12 à partir de 700 px (M11e) ---- */
+.denombrement { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.invisible { visibility: hidden; }
+.collection { display: grid; grid-template-columns: repeat(11, 48px); grid-auto-rows: 48px; gap: 8px; justify-content: center; align-content: start; }
+.case { display: flex; border-radius: 50%; }
+/* T12 : la case reste, en pointillés, quand l'objet est dans un paquet. */
+.case:has(.objet--groupe) { border: 2px dashed var(--gris); }
+.objet { display: block; width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.objet--groupe { visibility: hidden; }
+.case:has(.objet--groupe) > .objet { width: 44px; height: 44px; }
+.objet:disabled, .paquet:disabled, .grouper:disabled { cursor: default; }
+.objet, .paquet, .grouper, .nombre { touch-action: manipulation; }
+.jeton { display: block; width: 100%; height: 100%; }
+.jeton-disque { fill: var(--bleu); stroke: var(--bleu-fonce); stroke-width: 2px; }
+.jeton-marque { fill: none; stroke: var(--encre); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.objet[aria-pressed="true"] .jeton-marque { visibility: visible; }
+.grouper:disabled { border-style: dashed; background: var(--essaye-fond); }
+/* Une seule phrase visible, dans une hauteur gardée. */
+.denombrement-message { display: grid; align-content: start; min-height: 3.6em; line-height: 1.2; text-align: center; }
+.denombrement-message > p { grid-area: 1 / 1; }
+.paquets { display: grid; grid-template-columns: repeat(7, 72px); grid-auto-rows: 48px; gap: 8px; justify-content: center; }
+.paquet { width: 72px; height: 48px; padding: 0; border: 2px solid var(--bleu-fonce); border-radius: 10px; background: var(--carte); cursor: pointer; }
+.dizaine { display: block; width: 68px; height: 44px; }
+.nombres { display: grid; grid-template-columns: repeat(3, minmax(0, 160px)); gap: 8px; justify-content: center; }
+.nombre { min-height: 72px; }
+.nombre:disabled { border-color: var(--gris); background: var(--carte); }
+.nombre.proposition--essayee { background: var(--essaye-fond); border: 3px dashed var(--gris); }
+.nombre.proposition--juste { background: var(--juste-fond); border: 5px solid var(--vert-fonce); }
+.quitter-dialogue { width: min(100% - 24px, 480px); border: 4px solid var(--gris); border-radius: 18px; background: var(--creme); color: var(--encre); text-align: center; }
+.quitter-dialogue[open] { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.paquets-revus { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.paquet-revu { display: flex; justify-content: center; align-items: center; width: 72px; height: 48px; border: 2px solid var(--bleu-fonce); border-radius: 10px; }
+.seul-revu { display: flex; width: 32px; height: 32px; }
+
+@media (min-width: 700px) {
+    .collection { grid-template-columns: repeat(12, 48px); }
+}
+
+/* La collection à gauche avec les nombres dessous, les paquets en face. Le bloc « Adulte » passe en bas. */
+@media (orientation: landscape) and (min-width: 700px) {
+    .denombrement { display: grid; grid-template-columns: 664px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto auto; column-gap: 16px; align-items: start;
+        grid-template-areas: "collection consigne" "collection grouper" "collection message" "collection paquets" "nombres paquets" "adulte adulte"; }
+    .denombrement-consigne { grid-area: consigne; }
+    .denombrement > .adulte { grid-area: adulte; }
+    .collection { grid-area: collection; }
+    .grouper { grid-area: grouper; }
+    .denombrement-message { grid-area: message; }
+    .paquets { grid-area: paquets; grid-template-columns: repeat(3, 72px); align-content: start; }
+    .nombres { grid-area: nombres; }
+}
+
 /* ---- Désignation : contour identique pour toutes les zones ---- */
 .dessin { position: relative; width: 100%; max-width: 352px; margin: 0 auto; background: var(--carte); }
 .dessin > img { display: block; width: 100%; }
@@ -489,7 +545,7 @@ summary { list-style: none; cursor: pointer; }
 
 @media (min-width: 700px) {
     .entete { grid-template-areas: "quitter avancement coeurs"; }
-    .jeu:not(.jeu--saisie):not(.jeu--plateau):not(.jeu--memory) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .jeu:not(.jeu--saisie):not(.jeu--plateau):not(.jeu--memory):not(.jeu--denombrer) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .illustration { max-height: 240px; }
     .jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

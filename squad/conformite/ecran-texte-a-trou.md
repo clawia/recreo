@@ -1,0 +1,47 @@
+# Audit d'écran : texte à trou
+
+- **Juge** : `nadia-prof`, 2026-12-30, sprint s03
+- **Objet** : jar construit depuis `round-three` à `f50f3ff9`
+- **Critères** : `criteres-prealables.md` (R11 à R14, M6, sections 1, 2 et 4), `design-s03.md` (T10), fenêtres d'`ADR-0009`
+- **Couples** : `python squad/outils/marc-dev/couples-r11.py`
+
+| Couple | Jeux joués (paquet) | Verdict | Réserve |
+|---|---|---|---|
+| élément court | `cp-mot-manquant`, `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`, `cm1-homophones`, `cm1-mots-de-liaison` | **VALIDE SOUS RESERVE** | `P0884`, un indice |
+| phrase | `cp-pluriel`, premier item, le seul du couple | **VALIDE** | |
+
+## Tenu
+
+- **`P0820`** : le trou reste dans sa phrase.
+- M6a, M6b : la phrase reste entière. À la confirmation et à la révélation, le mot juste y est, souligné.
+- M6d : après une erreur, le trou est vide, le mot essayé porte une croix et "Essayé", et ne répond plus.
+- M6e : révélation à la première erreur avec 2 propositions, à la deuxième avec 3, à la troisième avec 4.
+- M6f : "Donc, il ne peut pas entrer dans la salle.", "Où vas-tu ?". La liste garde "donc" et "où".
+- M6g : le trou garde sa largeur après une erreur. Son nom accessible est "mot à trouver".
+- M6h : bas des propositions, en px :
+
+  | Bas limite | À l'arrivée | Après une erreur |
+  |---|---|---|
+  | 1024 | 393 | 523 |
+  | 1133 | 286 | 412 |
+  | 551 | 286 | 412 |
+
+- E7 : le verdict finit au plus bas à 300, 273 et 246 px.
+- T10 : à 640 px, quatre propositions sont sur deux lignes de deux.
+- E10 : l'écran de fin montre la phrase avec "___" et la réponse dessous. Accepté.
+- Vies : au CP, partie menée au bout. Au CM1, fin après la troisième révélation.
+
+## Joué
+
+Chromium sans fenêtre, piloté par script, contre l'application lancée. 640 x 1024, 744 x 1133, 1024 x 640.
+
+- Les 151 items des 7 jeux, chacun à chacune des trois fenêtres, dont le plus long (`cm1-accord-sujet-verbe`). Parties
+  toujours fausses, mêlées, une erreur par question, sans faute.
+- `controle-ecran.js` à chaque état, sans défaut.
+- Une partie au clavier seul par fenêtre, sur `cm1-conjugaison-present`.
+- Une partie des captures relue.
+
+## Non joué
+
+- Chaque item dans chacun de ses états. Vraie tablette, autre navigateur, lecteur d'écran, enfant. La réserve F1 des
+  critères reste ouverte.

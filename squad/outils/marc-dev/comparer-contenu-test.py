@@ -204,6 +204,12 @@ class PaquetsNeufs(unittest.TestCase):
     def test_un_paquet_neuf_valide_est_admis(self):
         self.assertEqual([], self.ecarts({"cp-repris": self.REPRIS, "cp-neuf-associer": self.NEUF}))
 
+    def test_un_paquet_neuf_de_collections_ne_nomme_aucune_image(self):
+        collections = {"type": "collections",
+                       "collections": [{"nombre": "24", "distracteurs": ["42", "25"], "indice": "Par dix."}]}
+        self.assertEqual([], self.ecarts({"cp-repris": self.REPRIS, "cp-neuf-associer": collections}))
+        self.assertEqual(set(), outil.images_nommees(collections))
+
     def test_un_paquet_sans_verdict_est_refuse(self):
         for nom in ("cp-inconnu-associer", "cp-refuse-associer"):
             servis = {"cp-repris": self.REPRIS, "cp-neuf-associer": self.NEUF, nom: self.NEUF}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Ordre du document : verdict, consigne, collection, « Faire un paquet », message, paquets, nombres (ADR-0014).
+         Le paysage ne change que les positions. Aucun total ni compte avant la fin (M11d). */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--denombrer"
+       th:with="d=${ecran.denombrement()}, q=${ecran.question().question()}, etat=${ecran.question().etat().name()},
+                erreurs=${ecran.question().erreurs()}, indice=${ecran.question().indice().orElse(null)}">
+    <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
+              th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
+                       phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|)">
+      <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+        <div class="details">
+          <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+          <p class="explication" th:if="${etat != 'A_REPONDRE'}" th:text="${q.explication().get()}">explication</p>
+          <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+            <input type="hidden" name="question" th:value="${ecran.numero()}">
+            <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+          </form>
+        </div>
+      </div>
+    </th:block>
+
+    <form class="denombrement" data-plateau="denombrer" th:attr="hx-post=@{/partie/reponse}">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+
+      <div class="denombrement-consigne question" tabindex="-1" data-enonce>
+        <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+      </div>
+      <th:block th:if="${ecran.jeu().consigneAdulte().isPresent()}">
+        <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, null, true)}"></div>
+      </th:block>
+
+      <div class="collection">
+        <span class="case" th:each="objet : ${d.objets()}">
+          <!--/* Le nom « Ligne 2, place 5 » dépend de la largeur : recreo.js l'écrit (M11d). */-->
+          <button type="button" class="objet" th:classappend="${objet.groupe() ? 'objet--groupe' : ''}"
+                  aria-label="Objet" aria-pressed="false" th:disabled="${d.fini()}"
+                  th:attr="data-objet=${objet.rang()}, data-emplacement=${objet.groupe() ? objet.emplacement() : null}">
+            <svg th:replace="~{:: jeton}"></svg>
+          </button>
+        </span>
+      </div>
+
+      <button type="button" class="bouton bouton--bleu grouper" data-grouper th:disabled="${d.fini()}">Faire un paquet</button>
+
+      <div class="denombrement-message" role="status">
+        <th:block th:unless="${d.fini()}">
+          <p data-message="refus" class="invisible">Un paquet a dix objets. Recompte ceux que tu as marqués.</p>
+          <p data-message="attente" th:classappend="${#strings.isEmpty(d.nombres().get(0).reponse()) and
+              #strings.isEmpty(d.nombres().get(1).reponse()) and #strings.isEmpty(d.nombres().get(2).reponse())} ? '' : 'invisible'">Finis tes paquets de dix avant de répondre.</p>
+        </th:block>
+      </div>
+
+      <div class="paquets">
+        <button type="button" class="paquet" th:each="e : ${d.emplacements()}"
+                th:classappend="${e.plein() ? '' : 'invisible'}" aria-label="Paquet de dix" th:disabled="${d.fini()}"
+                th:attr="data-paquet=${e.rang()}">
+          <svg th:replace="~{:: dizaine}"></svg>
+        </button>
+      </div>
+
+      <div class="nombres">
+        <button type="submit" name="reponse" th:each="n : ${d.nombres()}" th:value="${n.reponse()}" data-garde
+                th:class="|proposition proposition--${n.etat()} nombre|" th:disabled="${n.reponse() == ''}"
+                th:attr="data-nombre=${n.texte()}, data-essaye=${n.etat() != 'ouverte'} ? 'oui' : null,
+                         aria-label=${n.etat() == 'essayee'} ? |${n.texte()}, déjà essayé| : (${n.etat() == 'juste'} ? |${n.texte()}, la bonne réponse| : null)">
+          <span class="proposition-texte" th:text="${n.texte()}"></span>
+          <span th:if="${n.etat() == 'essayee'}" class="marque"><svg th:replace="~{commun/icones :: icone('faux')}"></svg>Essayé</span>
+          <span th:if="${n.etat() == 'juste'}" class="marque"><svg th:replace="~{commun/icones :: icone('juste')}"></svg>Réponse</span>
+        </button>
+      </div>
+    </form>
+
+    <!--/* M11m : la question de « Quitter » s'ouvre par-dessus la collection, sans charger de page. */-->
+    <dialog class="quitter-dialogue" data-quitter>
+      <h2>Tu veux arrêter la partie&#160;?</h2>
+      <form method="dialog">
+        <button type="submit" class="bouton bouton--vert bouton--large">Continuer à jouer</button>
+      </form>
+      <form method="post" th:action="@{/partie/arret}">
+        <button type="submit" class="bouton bouton--bleu bouton--large">Arrêter la partie</button>
+      </form>
+    </dialog>
+  </div>
+
+  <!--/* Un jeton, et sa marque : une forme, dans le même dessin (M11b). */-->
+  <svg th:fragment="jeton" class="jeton" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="jeton-disque" cx="24" cy="24" r="15"/>
+    <g class="jeton-marque">
+      <circle cx="24" cy="24" r="21"/>
+      <path d="M15 24 L22 31 L34 17"/>
+    </g>
+  </svg>
+
+  <!--/* Un paquet montre ses dix jetons (M11f). */-->
+  <svg th:fragment="dizaine" class="dizaine" viewBox="0 0 68 44" aria-hidden="true">
+    <th:block th:each="i : ${#numbers.sequence(0, 9)}">
+      <circle class="jeton-disque" th:attr="cx=${10 + (i % 5) * 12}, cy=${i < 5 ? 14 : 30}" r="5"/>
+    </th:block>
+  </svg>
+
+  <li th:fragment="revision(q)" class="carte">
+    <div class="paquets-revus">
+      <span class="paquet-revu" th:each="p : ${#numbers.sequence(1, q.paquets())}">
+        <svg th:replace="~{:: dizaine}"></svg>
+      </span>
+      <th:block th:if="${q.seuls() > 0}">
+        <span class="seul-revu" th:each="s : ${#numbers.sequence(1, q.seuls())}">
+          <svg th:replace="~{:: jeton}"></svg>
+        </span>
+      </th:block>
+    </div>
+    <p th:text="${q.explication().get()}">4 paquets de dix et 7&#160;: 47</p>
+  </li>
+</body>
+</html>

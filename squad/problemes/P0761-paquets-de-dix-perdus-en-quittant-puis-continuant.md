@@ -1,6 +1,6 @@
 # P0761 - « Quitter » puis « Continuer à jouer » efface les paquets de dix
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi` (point ouvert d'`ADR-0012`), le 2026-12-30, sprint s03 ; écrit par `nadia-prof`
 - Propriétaire : `lea-dev`, avec S3-6
 
@@ -22,5 +22,6 @@ plateau a peu de placements à refaire.
 
 Tranché par `nadia-prof` (M11m de `criteres-prealables.md`) : recharger la page peut tout effacer ; « Continuer à jouer »
 rend les paquets déjà formés, les marques d'objets seuls peuvent être perdues. Le moyen est dans
-`ADR-0014`, qui remplace `ADR-0012` : la question de « Quitter » s'ouvre dans un dialogue, sans charger de page. Reste à
-faire avec S3-6 : le dialogue, et `DenombrerTest` qui vérifie M11m.
+`ADR-0014`, qui remplace `ADR-0012` : la question de « Quitter » s'ouvre dans un dialogue, sans charger de page. Livré
+avec S3-6 : le dialogue de `jeu/denombrer.html`, et `DenombrerTest`
+(`quitterPuisContinuerRendLesPaquets`, cas fautif `sansDialogueLesPaquetsSontPerdus`).

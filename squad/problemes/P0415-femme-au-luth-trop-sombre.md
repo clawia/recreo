@@ -1,6 +1,6 @@
 # P0415 - "La femme au luth" est trop sombre pour reconnaître une femme
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s01
 - Propriétaire : `camille-po`
 
@@ -44,4 +44,4 @@ personne. Texte accepté, item 8 :
 `criteres-prealables.md`, dans le même commit : sinon `comparer-contenu.py` échoue. La réserve se lève quand `nadia-prof`
 a joué l'item.
 
-Appliqué par `marc-dev` le 2026-12-30. Reste le jeu de l'item par `nadia-prof`.
+Appliqué par `marc-dev` le 2026-12-30. Joué par `nadia-prof` à `f50f3ff9` : accepté.

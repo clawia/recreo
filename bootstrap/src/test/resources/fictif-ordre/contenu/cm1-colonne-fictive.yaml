@@ -19,3 +19,8 @@ plateaux:
     elements: ["cinq cent mille", "six cent mille", "sept cent mille", "huit cent mille"]
     indice: "Compare les éléments deux par deux avant de les placer."
     explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["Maman amène un melon", "lundi", "mardi", "jeudi"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."

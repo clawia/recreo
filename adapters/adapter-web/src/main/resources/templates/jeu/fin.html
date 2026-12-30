@@ -25,7 +25,13 @@
             <li th:replace="~{|jeu/${bilan.jeu().mecanique().id()}| :: revision(${q})}"></li>
           </th:block>
         </th:block>
-        <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' ? {} : bilan.aRevoir()}"
+        <!--/* Une collection révélée se relit en paquets (ADR-0014). */-->
+        <th:block th:if="${bilan.jeu().mecanique().id() == 'denombrer'}">
+          <th:block th:each="q : ${bilan.aRevoir()}">
+            <li th:replace="~{jeu/denombrer :: revision(${q})}"></li>
+          </th:block>
+        </th:block>
+        <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' or bilan.jeu().mecanique().id() == 'denombrer' ? {} : bilan.aRevoir()}"
             th:with="images=${q.propositionsEnImages()}">
           <th:block th:if="${!images and q.illustration().isPresent()}">
             <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">

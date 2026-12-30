@@ -1,0 +1,18 @@
+schema: 1
+id: cp-collections-fictives
+type: collections
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+collections:
+  - nombre: "79"
+    distracteurs: ["78", "69"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "70"
+    distracteurs: ["71", "60"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "24"
+    distracteurs: ["42", "25"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "23"
+    distracteurs: ["32", "13"]
+    indice: "Compte les paquets par dix, puis les objets seuls."

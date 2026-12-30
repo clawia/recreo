@@ -190,9 +190,111 @@
         }
     }, true);
 
-    // B8 : un second appui au même endroit dans les 500 ms est ignoré. Le clavier n'a pas d'endroit.
+    // Dénombrer (ADR-0014) : marquer, grouper et défaire ne vivent que dans la page. Le serveur revérifie.
+    const denombrement = () => document.querySelector('[data-plateau="denombrer"]');
+
+    const objets = (plateau) => [...plateau.querySelectorAll('[data-objet]')];
+
+    // M11d : un objet s'annonce par sa ligne et sa place, qui dépendent du nombre de colonnes affiché.
+    const nommerLesObjets = () => {
+        const plateau = denombrement();
+        if (!plateau) {
+            return;
+        }
+        const colonnes = getComputedStyle(plateau.querySelector('.collection')).gridTemplateColumns.split(' ').length;
+        objets(plateau).forEach((objet, k) => objet.setAttribute('aria-label',
+            `Ligne ${Math.floor(k / colonnes) + 1}, place ${k % colonnes + 1}`));
+    };
+
+    const marquer = (objet, marque) => objet.setAttribute('aria-pressed', String(marque));
+
+    // M11g : les nombres s'activent quand il reste moins de dix objets hors des paquets.
+    const compterLesSeuls = (plateau, refus) => {
+        const tous = objets(plateau);
+        const repondable = tous.filter((objet) => !objet.classList.contains('objet--groupe')).length < 10;
+        const emplacements = tous.map((objet) => objet.dataset.emplacement ?? '-').join(' ');
+        for (const nombre of plateau.querySelectorAll('[data-nombre]')) {
+            const ouvert = repondable && !nombre.dataset.essaye;
+            nombre.value = ouvert ? `${nombre.dataset.nombre} ${emplacements}` : '';
+            nombre.disabled = !ouvert;
+        }
+        plateau.querySelector('[data-message="refus"]').classList.toggle('invisible', !refus);
+        plateau.querySelector('[data-message="attente"]').classList.toggle('invisible', refus || repondable);
+    };
+
+    const grouper = (plateau) => {
+        const marques = objets(plateau).filter((objet) => objet.getAttribute('aria-pressed') === 'true');
+        const libre = plateau.querySelector('[data-paquet].invisible');
+        if (marques.length !== 10 || !libre) {
+            compterLesSeuls(plateau, true);
+            return;
+        }
+        for (const objet of marques) {
+            objet.dataset.emplacement = libre.dataset.paquet;
+            objet.classList.add('objet--groupe');
+            marquer(objet, false);
+        }
+        libre.classList.remove('invisible');
+        compterLesSeuls(plateau, false);
+    };
+
+    const defaire = (plateau, paquet) => {
+        const rendus = objets(plateau).filter((objet) => objet.dataset.emplacement === paquet.dataset.paquet);
+        for (const objet of rendus) {
+            delete objet.dataset.emplacement;
+            objet.classList.remove('objet--groupe');
+            marquer(objet, true);
+        }
+        paquet.classList.add('invisible');
+        compterLesSeuls(plateau, false);
+        rendus[0].focus({preventScroll: true});
+    };
+
+    document.addEventListener('click', (evenement) => {
+        const plateau = evenement.target.closest('[data-plateau="denombrer"]');
+        const bouton = evenement.target.closest('button');
+        if (!plateau || !bouton) {
+            return;
+        }
+        if (bouton.matches('[data-objet]')) {
+            marquer(bouton, bouton.getAttribute('aria-pressed') !== 'true');
+            compterLesSeuls(plateau, false);
+        } else if (bouton.matches('[data-grouper]')) {
+            grouper(plateau);
+        } else if (bouton.matches('[data-paquet]')) {
+            defaire(plateau, bouton);
+        }
+    });
+
+    // M11m : « Quitter » ouvre le dialogue de l'écran quand il en a un, et la page reste.
+    document.addEventListener('click', (evenement) => {
+        const quitter = evenement.target.closest('.quitter');
+        const dialogue = ecran()?.querySelector('[data-quitter]');
+        if (quitter && dialogue?.showModal) {
+            evenement.preventDefault();
+            dialogue.addEventListener('close', () => quitter.focus(), {once: true});
+            dialogue.showModal();
+        }
+    });
+
+    window.addEventListener('resize', nommerLesObjets);
+    nommerLesObjets();
+
+    // B8 : un second appui au même endroit dans les 500 ms est ignoré. Le clavier n'a pas d'endroit. Au
+    // dénombrement, deux objets voisins sont à moins de 30 px : on compare les boutons (M11l).
+    let dernier = {bouton: null, a: 0};
     document.addEventListener('click', (evenement) => {
         if (!evenement.target.closest('[data-plateau]') || evenement.detail === 0) {
+            return;
+        }
+        if (evenement.target.closest('[data-plateau="denombrer"]')) {
+            const bouton = evenement.target.closest('button');
+            if (bouton && bouton === dernier.bouton && evenement.timeStamp - dernier.a < DELAI) {
+                evenement.preventDefault();
+                evenement.stopImmediatePropagation();
+            } else {
+                dernier = {bouton, a: evenement.timeStamp};
+            }
             return;
         }
         const double = evenement.timeStamp - appui.a < DELAI
@@ -213,7 +315,7 @@
     });
 
     document.addEventListener('click', (evenement) => {
-        const plateau = evenement.target.closest('[data-plateau]');
+        const plateau = evenement.target.closest('[data-plateau]:not([data-plateau="denombrer"])');
         if (!plateau || evenement.target.closest('[data-valider]')) {
             return;
         }
@@ -277,6 +379,7 @@
         glisse = null;
         envoi = false;
         armer();
+        nommerLesObjets();
         // M3m : le focus reste sur la carte touchée, et la page ne bouge pas.
         const carte = ecran()?.querySelector('[data-focus]');
         if (carte) {

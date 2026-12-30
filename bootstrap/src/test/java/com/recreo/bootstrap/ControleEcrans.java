@@ -10,6 +10,7 @@ import com.recreo.domain.mechanic.MemoryEnCours;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
+import com.recreo.domain.mechanic.QuestionADenombrer;
 import com.recreo.domain.mechanic.QuestionASuite;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.ArrayList;
@@ -33,9 +34,15 @@ class ControleEcrans {
     /**
      * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET, CHOISI
      * et TROUVE sont ceux d'un plateau ; les trois premiers n'existent que dans le navigateur : PARTIEL et COMPLET
-     * partent de la page vide (ADR-0009), CHOISI de la page après une erreur, un élément choisi (P0610).
+     * partent de la page vide (ADR-0009), CHOISI de la page après une erreur, un élément choisi (P0610). MARQUE (dix
+     * objets), REFUS et PAQUETS sont ceux d'une collection, dans le navigateur aussi.
      */
-    enum Etat { AVANT, PARTIEL, COMPLET, INDICE, CHOISI, TROUVE, REVELATION }
+    enum Etat { AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, INDICE, CHOISI, TROUVE, REVELATION }
+
+    private static final List<Etat> D_UN_PLATEAU = List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE,
+            Etat.CHOISI, Etat.TROUVE, Etat.REVELATION);
+    /** Sous 4 cibles ou 4 textes, un plateau ne se révèle pas (P0503). */
+    private static final List<Etat> SANS_REVELATION = D_UN_PLATEAU.subList(0, D_UN_PLATEAU.size() - 1);
 
     /** Les états d'un memory (R13). */
     enum EtatMemory { CACHE, UNE_CARTE, DEUX_DIFFERENTES, PAIRE_TROUVEE, AIDE, FIN }
@@ -62,15 +69,14 @@ class ControleEcrans {
 
     static List<Etat> etats(Question question) {
         if (question instanceof QuestionAAssocier plateau) {
-            // Sous 4 cibles, un plateau ne se révèle pas (P0503).
-            return plateau.cibles().size() < 4
-                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.CHOISI, Etat.TROUVE)
-                    : List.of(Etat.values());
+            return plateau.cibles().size() < 4 ? SANS_REVELATION : D_UN_PLATEAU;
         }
         if (question instanceof QuestionASuite suite) {
-            return JeuxJouablesTest.sansRevelation(suite)
-                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.CHOISI, Etat.TROUVE)
-                    : List.of(Etat.values());
+            return JeuxJouablesTest.sansRevelation(suite) ? SANS_REVELATION : D_UN_PLATEAU;
+        }
+        if (question instanceof QuestionADenombrer) {
+            return List.of(Etat.AVANT, Etat.MARQUE, Etat.REFUS, Etat.PAQUETS, Etat.INDICE, Etat.TROUVE,
+                    Etat.REVELATION);
         }
         return question.erreursAvantRevelation() > 1
                 ? List.of(Etat.AVANT, Etat.INDICE, Etat.REVELATION)
@@ -84,7 +90,7 @@ class ControleEcrans {
         var enCours = QuestionEnCours.nouvelle(question);
         var fausses = JeuxJouablesTest.mauvaisesReponses(question);
         for (var reponse : fausses.subList(0, switch (etat) {
-            case AVANT, PARTIEL, COMPLET, TROUVE -> 0;
+            case AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, TROUVE -> 0;
             case INDICE, CHOISI -> 1;
             case REVELATION -> fausses.size();
         })) {

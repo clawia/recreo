@@ -10,13 +10,23 @@
 |---|---|---|---|
 | élément court | `cp-comparer-nombres`, `cp-additions-jusqu-a-10`, `cp-le-bon-son`, `cm1-problemes-etapes`, `cp-nature-mot`, `cm1-conjugaison-present`, `cm1-mots-de-liaison`, `cm1-eps-roles`, `cm1-fractions`, `cp-nombres-jusqu-a-100`, `cm1-grands-nombres`, `cm1-division-posee`, `cm1-multiplication-posee`, `cm1-multiplications-divisions-10-100` | **VALIDE** | aucune |
 | phrase | `cm1-sciences-mouvement`, `cp-eps-corps-effort`, `cm1-sciences-nutrition` | **VALIDE** | aucune |
-| élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE SOUS RESERVE** | `P0415` |
+| élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE** | aucune |
 | phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE** | aucune |
 | élément court + tableau | `cm1-sciences-extraire-information` | **VALIDE** | aucune |
 | élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif` | **VALIDE** | aucune |
 | phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE** | aucune |
 | œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0502` |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
+
+## Rejeu du sprint 3
+
+2026-12-30, jar construit depuis `f50f3ff9`, aux trois fenêtres d'`ADR-0009` : 12 jeux, au moins un par couple et par
+disposition, deux parties chacun, avec bonne réponse, erreur, révélation et fin. `controle-ecran.js` sans défaut.
+
+- **`P0415`, levé** : l'item 8 de `cp-decrire-une-oeuvre` demande "Que fait cette personne ?". L'instrument tenu à deux mains
+  se reconnaît à 174 x 200 px.
+- `P0502` reste ouvert : à 640 x 1024, la troisième œuvre est coupée par le bas de la fenêtre.
+- Réserve non bloquante, `P0884` : un "?" seul en début de ligne dans `cm1-sciences-familles-materiaux`, à 640 px.
 
 ## Rejeu du sprint 2
 

@@ -11,7 +11,8 @@ public enum Mecanique {
     MEMORY("memory", Famille.MEMORISER, PlateauMemory.class),
     GLISSER_DEPOSER("glisser-deposer", Famille.ORDONNER, QuestionAOrdonner.class),
     PUZZLE("puzzle", Famille.COMPOSER, QuestionAComposer.class),
-    TEXTE_A_TROU("texte-a-trou", Famille.CHOISIR, QuestionAChoix.class);
+    TEXTE_A_TROU("texte-a-trou", Famille.CHOISIR, QuestionAChoix.class),
+    DENOMBRER("denombrer", Famille.CHOISIR, QuestionADenombrer.class);
 
     private final String id;
     private final Famille famille;

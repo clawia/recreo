@@ -14,16 +14,17 @@ public final class QuestionEnCours {
 
     private final Question question;
     private final List<String> erreurs;
-    private final boolean trouvee;
+    /** La réponse juste, une fois donnée. */
+    private final Optional<String> juste;
 
-    private QuestionEnCours(Question question, List<String> erreurs, boolean trouvee) {
+    private QuestionEnCours(Question question, List<String> erreurs, Optional<String> juste) {
         this.question = question;
         this.erreurs = List.copyOf(erreurs);
-        this.trouvee = trouvee;
+        this.juste = juste;
     }
 
     public static QuestionEnCours nouvelle(Question question) {
-        return new QuestionEnCours(question, List.of(), false);
+        return new QuestionEnCours(question, List.of(), Optional.empty());
     }
 
     /** Rend le même état quand la réponse ne compte pas : non recevable, déjà essayée ou question finie (V7). */
@@ -32,11 +33,11 @@ public final class QuestionEnCours {
             return this;
         }
         if (question.juste(reponse)) {
-            return new QuestionEnCours(question, erreurs, true);
+            return new QuestionEnCours(question, erreurs, Optional.of(reponse));
         }
         var suivantes = new ArrayList<>(erreurs);
         suivantes.add(reponse);
-        return new QuestionEnCours(question, suivantes, false);
+        return new QuestionEnCours(question, suivantes, Optional.empty());
     }
 
     public Question question() {
@@ -48,8 +49,13 @@ public final class QuestionEnCours {
         return erreurs;
     }
 
+    /** Vide au départ, la réponse juste si la question est trouvée, sinon la dernière fausse (ADR-0014). */
+    public Optional<String> derniereReponse() {
+        return juste.or(() -> erreurs.isEmpty() ? Optional.empty() : Optional.of(erreurs.getLast()));
+    }
+
     public Etat etat() {
-        if (trouvee) {
+        if (juste.isPresent()) {
             return Etat.TROUVEE;
         }
         return erreurs.size() >= question.erreursAvantRevelation() ? Etat.REVELEE : Etat.A_REPONDRE;
@@ -79,6 +85,6 @@ public final class QuestionEnCours {
     }
 
     public boolean trouveeDuPremierCoup() {
-        return trouvee && erreurs.isEmpty();
+        return juste.isPresent() && erreurs.isEmpty();
     }
 }

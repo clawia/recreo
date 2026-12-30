@@ -1,0 +1,30 @@
+schema: 1
+id: cp-nombres-collections-denombrer
+type: collections
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100"
+lignesDeReferentiel: ["MAT-CP-01"]
+#
+# S3-6, contenu neuf (R9). Criteres : N1 a N3, M11.
+# 197 objets, deux collections au-dela de 60. Distracteurs (N3, M11h) :
+# 26 : 62 inversion, 27 un objet de plus ;
+# 40 : 30 paquet oublie, 41 un objet de plus ;
+# 63 : 53 paquet oublie, 36 inversion ;
+# 68 : 86 inversion, 67 un objet de moins.
+# Le nombre juste est tour a tour le plus petit, celui du milieu et le plus grand.
+collections:
+  - nombre: "26"
+    distracteurs: ["62", "27"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "40"
+    distracteurs: ["30", "41"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "63"
+    distracteurs: ["53", "36"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
+  - nombre: "68"
+    distracteurs: ["86", "67"]
+    indice: "Compte les paquets par dix, puis les objets seuls."
