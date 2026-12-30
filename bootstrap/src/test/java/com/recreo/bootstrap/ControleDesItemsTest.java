@@ -1007,6 +1007,30 @@ class ControleDesItemsTest {
         }
     }
 
+    /**
+     * P0894 : une police un peu plus large, comme d'un système à l'autre, fait passer à la ligne la tuile de 20
+     * caractères posée en colonne. La place doit avoir cette taille dès l'arrivée : à 0,3 px par lettre elle tient
+     * sur une ligne, à 1 px sur deux.
+     */
+    @Test
+    void uneTuilePlusLargeNeFaitPasBougerUnPlateauEnColonne() {
+        var affichage = new Affichage("large", "/controle/colonne-fictive/3/CHOISI", Fenetre.PAYSAGE);
+        try (var playwright = Playwright.create()) {
+            for (var espacement : List.of("0.3px", "1px")) {
+                var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                        .setReducedMotion(ReducedMotion.REDUCE));
+                page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions()
+                        .setContent(".element, .gabarit { letter-spacing: " + espacement + "; }")));
+                var defauts = new ConcurrentLinkedQueue<String>();
+
+                controler(page, affichage, defauts);
+
+                assertFalse(defauts.contains("large : le plateau bouge à la pose d'un élément"),
+                        () -> espacement + " : " + defauts);
+            }
+        }
+    }
+
     private static int factorielle(int n) {
         return n < 2 ? 1 : n * factorielle(n - 1);
     }

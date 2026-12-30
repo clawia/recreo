@@ -365,9 +365,9 @@ summary { list-style: none; cursor: pointer; }
 /* P0880 : « À replacer » porte une icône de 20 px et 4 px d'écart. La place les compte dès l'arrivée, sinon la pose
    l'élargit après une erreur. En Rang et au puzzle, l'icône est masquée. */
 .suite--phrase .gabarit::after, .suite--colonne .gabarit::after { padding-left: 24px; min-height: 20px; }
-/* P0802 : en colonne, la tuile de la réserve passe à la ligne. Le gabarit aussi, sinon la rangée perd une ligne quand
-   la tuile la quitte. */
-.suite--colonne .reserve .gabarit { white-space: normal; text-align: center; }
+/* P0802, P0894 : en colonne, une tuile passe à la ligne. Le gabarit aussi, dans la réserve et dans les places, sinon la
+   rangée change de hauteur quand la tuile la quitte ou y arrive. */
+.suite--colonne .gabarit { white-space: normal; text-align: center; }
 /* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
 .suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
@@ -443,9 +443,10 @@ summary { list-style: none; cursor: pointer; }
     .suite--mot { grid-template-columns: 300px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
         grid-template-areas: "consigne consigne envoi" "enonce places places" "enonce reserve reserve"; }
     .suite-enonce { grid-area: enonce; }
-    /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. */
+    /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. P0894 : 8 px avant la marque et rien sur les
+       côtés, pour que 20 caractères tiennent sur une ligne avec quelques pixels de marge. */
     .suite--colonne .reserve { grid-template-columns: minmax(0, 1fr); margin-top: 31px; }
-    .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }
+    .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 8px; min-height: 48px; padding: 0; }
     .suite--colonne .element .element-texte + .marques { margin-top: 0; }
     .suite--colonne .marques { flex: none; }
     .suite--colonne .reserve .element :is(.element-texte, .element-texte + .marques) { top: 0; }
