@@ -1,6 +1,6 @@
 # P0844 - PuzzleTest a échoué deux fois, puis passé
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03 (S3-5)
 - Propriétaire : `lea-dev`
 
@@ -20,9 +20,13 @@
 
 ## Cause
 
-Non vérifiée. Hypothèses : classes compilées avant la fusion restées dans `target/`, ou attentes fixes de 550 ms trop
-courtes quand le poste est chargé.
+`attendre()` patientait 550 ms fixes après un envoi. Le nouvel écran n'accepte les appuis que 500 ms après son
+arrivée : au-delà d'environ 30 ms d'aller-retour, le geste suivant partait sur l'ancien écran ou était ignoré.
+
+Reproduit en allongeant de 150 ms la minuterie de `recreo.js` : 22 échecs sur 38 dans `PuzzleTest`,
+`GlisserDeposerTest` et `AssocierTest`, dont les lignes 176 de `PuzzleTest`.
 
 ## Correction
 
-Aucune.
+`attendre()` attend aussi `#ecran[data-pret]`, dans `PuzzleTest`, `GlisserDeposerTest`, `AssocierTest` et
+`DenombrerTest`. Avec la minuterie allongée, 50 tests sur 50.

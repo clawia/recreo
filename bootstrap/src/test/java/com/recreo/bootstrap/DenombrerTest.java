@@ -407,6 +407,8 @@ class DenombrerTest {
     /** La page accepte les appuis, et le même bouton peut être appuyé de nouveau. */
     private void attendre() {
         page.waitForTimeout(550);
+        // P0844 : après un envoi, le nouvel écran peut arriver plus tard que ce délai.
+        page.locator("#ecran[data-pret]").waitFor();
     }
 
     private int nombre() {

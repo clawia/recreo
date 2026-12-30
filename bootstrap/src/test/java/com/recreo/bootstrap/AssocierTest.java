@@ -498,6 +498,8 @@ class AssocierTest {
     /** A2 et B8 : la page accepte les appuis, et le précédent n'est plus « au même endroit ». */
     private void attendre() {
         page.waitForTimeout(550);
+        // P0844 : après un envoi, le nouvel écran peut arriver plus tard que ce délai.
+        page.locator("#ecran[data-pret]").waitFor();
     }
 
     private Locator element(String nom) {

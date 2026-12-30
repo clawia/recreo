@@ -49,6 +49,4 @@ Durée par classe de `bootstrap`, `mvn -B verify` local, JDK 25, 20 coeurs, 2026
 
 La durée en CI n'est pas mesurée : la branche n'est pas poussée.
 
-`ControleDesItemsTest` n'est pas réduit : R13 demande chaque item, chaque état et chaque fenêtre, et la classe joue déjà
-sur 4 navigateurs. Une réduction sans perte reste possible et n'est pas faite : `lesQuestionsSansSupportTiennentSansDefiler`
-(83 s avant) recharge des écrans que `aucunItemNEstCoupeNiSuperpose` visite, et la mesure de D6 pourrait s'y ajouter.
+`ControleDesItemsTest` : voir `P0803`.
