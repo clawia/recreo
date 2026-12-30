@@ -18,9 +18,12 @@
         }
     }
 
-    // M2l : une œuvre à associer fait au moins 148 px de large.
+    // M2l : une œuvre à associer est dessinée sur 148 px de large au moins. Son cadre peut être plus large qu'elle.
     for (const image of document.querySelectorAll('[data-element] img[src*="/oeuvres/"]')) {
-        const large = image.getBoundingClientRect().width;
+        const boite = image.getBoundingClientRect();
+        const large = getComputedStyle(image).objectFit === 'contain' && image.naturalWidth > 0
+            ? image.naturalWidth * Math.min(boite.width / image.naturalWidth, boite.height / image.naturalHeight)
+            : boite.width;
         if (visible(image) && large < 147.5) {
             defauts.push(`oeuvre de ${Math.round(large)} px de large`);
         }
@@ -68,6 +71,17 @@
                 defauts.push(`texte sorti de son bloc : ${nom(bloc)}`);
             }
         }
+        // P0884 : un signe double ou un guillemet ne passe pas seul à la ligne.
+        for (const signe of texte.textContent.matchAll(/[^\s] (?=[:;!?»])|« (?=[^\s])/g)) {
+            const hauts = [signe.index, signe.index + signe[0].length].map((rang) => {
+                plage.setStart(texte, rang);
+                plage.setEnd(texte, rang + 1);
+                return plage.getBoundingClientRect().top;
+            });
+            if (Math.abs(hauts[1] - hauts[0]) > 5) {
+                defauts.push(`signe seul en debut de ligne : ${nom(parent)}`);
+            }
+        }
         if (!parent.closest('[data-coupure-permise]')) {
             for (const mot of texte.textContent.matchAll(/[^\s-]+/g)) {
                 plage.setStart(texte, mot.index);
@@ -78,6 +92,45 @@
             }
         }
     }
+    // P0881 : l'encre de la marque, accent compris, reste sous celle du mot, jambes comprises.
+    const pinceau = document.createElement('canvas').getContext('2d');
+    const encre = (element, rang) => {
+        const noeud = [...element.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).pop();
+        if (!noeud) {
+            return null;
+        }
+        pinceau.font = getComputedStyle(element).font;
+        const mesure = pinceau.measureText(noeud.textContent.trim());
+        const plage = document.createRange();
+        plage.selectNodeContents(noeud);
+        const ligne = [...plage.getClientRects()].at(rang);
+        const base = ligne.top + mesure.fontBoundingBoxAscent;
+        return {left: ligne.left, right: ligne.right, top: ligne.top,
+            haut: base - mesure.actualBoundingBoxAscent, bas: base + mesure.actualBoundingBoxDescent};
+    };
+    for (const mot of document.querySelectorAll('.element .element-texte')) {
+        for (const marque of mot.closest('.element').querySelectorAll('.marque')) {
+            if (!visible(mot) || !visible(marque)) {
+                continue;
+            }
+            const a = encre(mot, -1);
+            const b = encre(marque, 0);
+            // Côte à côte, elles ne se rejoignent pas.
+            if (a && b && b.top > a.top + 5 && Math.min(a.right, b.right) > Math.max(a.left, b.left)
+                    && b.haut <= a.bas) {
+                defauts.push(`marque qui touche le mot : ${mot.textContent.trim()}`);
+            }
+        }
+    }
+    // P0883 : deux images d'une liste à revoir ne sont pas collées.
+    const revues = [...document.querySelectorAll('.rangement img')].filter(visible)
+        .map((image) => image.getBoundingClientRect());
+    revues.forEach((a, i) => {
+        if (revues.slice(i + 1).some((b) => Math.min(a.right, b.right) > Math.max(a.left, b.left)
+                && Math.max(b.top - a.bottom, a.top - b.bottom) < 4)) {
+            defauts.push('images collees');
+        }
+    });
     // M3m : le texte d'une carte tient sur deux lignes.
     for (const texte of document.querySelectorAll('.carte-texte')) {
         const plage = document.createRange();

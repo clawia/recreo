@@ -280,7 +280,9 @@ summary { list-style: none; cursor: pointer; }
 .element { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 58px; padding: 0 4px 5px; border: 3px solid var(--rouge-fonce); border-radius: 14px; background: var(--vitre); font-size: 28px; line-height: 1.1; cursor: pointer; }
 .element.longue { font-size: 20px; }
 .element img { max-width: 100%; height: 96px; }
-.element img[src*="/oeuvres/"] { min-width: 148px; height: 148px; object-fit: contain; }
+/* P0882 et M2l : 148 px de large au moins pour le dessin lui-même. Une œuvre en hauteur monte jusqu'à 216 px, une
+   œuvre en largeur s'arrête à 222 px. */
+.element img[src*="/oeuvres/"] { width: auto; height: auto; min-width: 148px; max-width: min(100%, 222px); max-height: 216px; }
 .element:disabled { color: var(--encre); cursor: default; }
 .element--A_REPLACER { border: 3px dashed var(--gris); background: var(--faux-fond); }
 .element--JUSTE { border: 5px solid var(--vert-fonce); background: var(--juste-fond); }
@@ -360,6 +362,9 @@ summary { list-style: none; cursor: pointer; }
 .gabarit::before { content: attr(data-texte); }
 .gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
 .gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
+/* P0880 : « À replacer » porte une icône de 20 px et 4 px d'écart. La place les compte dès l'arrivée, sinon la pose
+   l'élargit après une erreur. En Rang et au puzzle, l'icône est masquée. */
+.suite--phrase .gabarit::after, .suite--colonne .gabarit::after { padding-left: 24px; min-height: 20px; }
 /* P0802 : en colonne, la tuile de la réserve passe à la ligne. Le gabarit aussi, sinon la rangée perd une ligne quand
    la tuile la quitte. */
 .suite--colonne .reserve .gabarit { white-space: normal; text-align: center; }
@@ -367,6 +372,9 @@ summary { list-style: none; cursor: pointer; }
 .suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
 .suite .element .element-texte + .marques { margin-top: 2px; }
+/* P0881 : dans la réserve, le mot monte et sa marque descend, sans déplacer aucun élément (G8). */
+.suite .reserve .element .element-texte { position: relative; top: -2px; }
+.suite .reserve .element .element-texte + .marques { position: relative; top: 2px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
 .element--glisse { position: relative; z-index: 1; pointer-events: none; }
 
@@ -387,7 +395,9 @@ summary { list-style: none; cursor: pointer; }
 .suite--colonne .casier :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 52px; padding-bottom: 0; }
 .suite--colonne .casier .element .element-texte + .marques { margin-top: 0; }
 .suite--colonne .casier .marques { flex: none; }
-.suite--colonne .casier .gabarit::after { margin-top: 0; }
+/* P0880 : la marque du gabarit ne rétrécit pas plus que celle de l'élément, sinon un texte long passe à la ligne à la
+   pose seulement. */
+.suite--colonne .casier .gabarit::after { margin-top: 0; flex: none; }
 
 /* Puzzle (M4c) : les places d'un mot sur une ligne. La réserve est plus large que les places, pour « À replacer ». */
 .suite-enonce { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -404,6 +414,10 @@ summary { list-style: none; cursor: pointer; }
 /* T4 : dans une place, l'icône et la bordure, sans mot. */
 .suite--mot .casier .marque--etat .icone { display: block; }
 .suite--mot .casier .marque-mot { display: none; }
+/* P0891 : « À replacer » tient sur deux lignes, comme dans le gabarit. Sur une tuile posée qu'on peut reprendre, elle
+   n'est jamais montrée : elle n'élargit pas la place. */
+.suite--mot .reserve .marque--etat { width: min-content; }
+.suite--mot .casier .element:not(:disabled) .marque--etat { display: none; }
 .suite--mot .casier .gabarit::after { content: ""; height: 20px; }
 .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .legende .icone { width: 20px; height: 20px; }
@@ -411,6 +425,8 @@ summary { list-style: none; cursor: pointer; }
 .verdict .mot { text-align: center; font-weight: 700; }
 
 .rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
+/* P0883 : deux œuvres à revoir ne sont pas collées. */
+.rangement li:has(img) + li:has(img) { margin-top: 8px; }
 .rangement--suite li { padding: 0 8px; border: 2px solid var(--gris); border-radius: 8px; font-size: 28px; }
 
 @media (orientation: landscape) and (min-width: 700px) {
@@ -432,7 +448,8 @@ summary { list-style: none; cursor: pointer; }
     .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }
     .suite--colonne .element .element-texte + .marques { margin-top: 0; }
     .suite--colonne .marques { flex: none; }
-    .suite--colonne .gabarit::after { margin-top: 0; }
+    .suite--colonne .reserve .element :is(.element-texte, .element-texte + .marques) { top: 0; }
+    .suite--colonne .gabarit::after { margin-top: 0; flex: none; }
 }
 
 /* ---- Memory : empilé en portrait. Une carte ne change ni de place ni de taille (M3j). ---- */

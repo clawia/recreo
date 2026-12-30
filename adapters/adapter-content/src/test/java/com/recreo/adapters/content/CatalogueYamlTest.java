@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -97,6 +100,17 @@ class CatalogueYamlTest {
         lire(catalogue, SAISIE);
         refuse(catalogue, remplacer(SAISIE, "exigenceDeForme: libre", "exigenceDeForme: stricte"),
                 "exigence de forme inconnue : stricte");
+    }
+
+    /** P0884 : un signe double ne passe pas seul à la ligne, et les mots ne changent pas. */
+    @Test
+    void lesSignesDoublesSontTenusParUneEspaceInsecable() {
+        var paquet = PAQUET.replace("Un énoncé", "Le mot « chat » : lequel ?").replace("Un indice", "Pense : oui !");
+        var question = (QuestionAChoix) lire(CATALOGUE, paquet).jeux().getFirst().paquet().source()
+                .questions(new Random(1)).getFirst();
+
+        assertEquals("Le mot «\u00a0chat\u00a0»\u00a0: lequel\u00a0?", question.enonce());
+        assertEquals(Optional.of("Pense\u00a0: oui\u00a0!"), question.indice());
     }
 
     @Test

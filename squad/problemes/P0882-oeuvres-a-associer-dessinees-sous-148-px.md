@@ -1,6 +1,6 @@
 # P0882 - Six œuvres à associer sont dessinées sous 148 px de large
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -26,10 +26,12 @@ Joué à `f50f3ff9`. Largeur de l'image dessinée, identique aux trois fenêtres
 
 ## Cause
 
-`recreo.css` : `.element img[src*="/oeuvres/"]` fixe la hauteur à 148 px avec `object-fit: contain`. Le cadre fait 148 px de
-large, pas l'image dedans. `controle-ecran.js` mesure le cadre, donc la CI ne voit pas le défaut.
+`recreo.css` : `.element img[src*="/oeuvres/"]` fixait la hauteur à 148 px avec `object-fit: contain`. `controle-ecran.js`
+mesurait le cadre, pas l'image dessinée.
 
 ## Correction
 
-Attendu : chaque œuvre dessinée sur 148 px de large au moins, aux trois fenêtres, dans la réserve et une fois posée. La plus
-haute demande 215 px. Défiler est admis sur ce plateau (M2m). Le contrôle mesure l'image dessinée.
+L'image garde ses proportions, sur 148 px de large au moins, 216 px de haut et 222 px de large au plus. Les œuvres carrées
+passent de 148 à 216 px de côté et le plateau s'allonge : défiler est admis (M2m).
+
+Contrôle : la largeur mesurée est celle du dessin. Cas fautif dans `EcranTest`. À rejouer par `nadia-prof` (R14).

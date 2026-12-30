@@ -97,6 +97,9 @@ class EcranTest {
         assertTrue(bas(".verdict") <= taille.basLimite, () -> "bas du verdict a " + bas(".verdict"));
     }
 
+    private static final String NEUF_PIXELS =
+            "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>";
+
     static Stream<Arguments> fautes() {
         return Stream.of(
                 Arguments.of("cible de", "<button style='width:40px;height:48px'></button>"),
@@ -132,6 +135,18 @@ class EcranTest {
                         "<span class='element-texte' style='font-size:19px'>plus de vingt lettres ici</span>"),
                 Arguments.of("oeuvre de 100 px de large",
                         "<span data-element='0'><img src='/oeuvres/a.jpg' style='width:100px;height:60px'></span>"),
+                // Le cadre fait 148 px, l'image dessinée dedans 99.
+                Arguments.of("oeuvre de 99 px de large", "<span data-element='0'><img src=\"data:image/svg+xml,"
+                        + "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='300'><!--/oeuvres/--></svg>\""
+                        + " style='width:148px;height:148px;object-fit:contain'></span>"),
+                Arguments.of("signe seul en debut de ligne", "<p style='width:70px'>abcdef ?</p>"),
+                Arguments.of("signe seul en debut de ligne", "<p style='width:70px'>abcd « efgh</p>"),
+                Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
+                        + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
+                        + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),
+                Arguments.of("images collees", "<ul class='rangement' style='list-style:none'><li><img src=\"" + NEUF_PIXELS
+                        + "\" style='display:block'></li><li><img src=\"" + NEUF_PIXELS
+                        + "\" style='display:block'></li></ul>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='carte-texte' style='font-size:24px'>loup</span>"),
                 Arguments.of("carte sur 3 lignes",
