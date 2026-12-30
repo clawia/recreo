@@ -7,6 +7,7 @@ squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P
 designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411.
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
 (ligne a 5 colonnes comme les autres). Il n'est compare a rien. Un paquet sans verdict est refuse.
+Une image neuve de oeuvres/ inscrite au registre des droits est admise avant le paquet qui la nommera.
 Il faut PyYAML et un clone qui porte le commit de reference.
 """
 import copy
@@ -23,6 +24,7 @@ STATIQUE = "adapters/adapter-web/src/main/resources/static/"
 DOSSIERS_D_IMAGES = ("illustrations", "oeuvres")
 CRITERES = "squad/conformite/criteres-prealables.md"
 PAQUETS = "squad/programme/paquets.md"
+REGISTRE = "squad/corpus/oeuvres-domaine-public.yaml"
 CONJUGAISON = "cm1-conjugaison-present"
 CLE_RETIREE = "indicesNommentLaReponse"
 TYPES_A_CHOIX = {"question", "additions-bornees"}
@@ -172,14 +174,16 @@ def images_nommees(contenu, cle=None):
     return set()
 
 
-def ecarts_images(images, lire_reference, neufs):
+def ecarts_images(images, lire_reference, neufs, au_registre=frozenset()):
     """images : chemin -> octets. lire_reference rend None pour une image absente de round-two.
-    neufs : les contenus des paquets neufs valides."""
+    neufs : les contenus des paquets neufs valides. au_registre : les identifiants du registre des droits,
+    qui ne valent que pour le dossier oeuvres."""
     admises = {i for contenu in neufs for i in images_nommees(contenu)}
     for chemin, octets in sorted(images.items()):
         reference = lire_reference(chemin)
         if reference is None:
-            if Path(chemin).stem not in admises:
+            inscrite = Path(chemin).parent.name == "oeuvres" and Path(chemin).stem in au_registre
+            if Path(chemin).stem not in admises and not inscrite:
                 yield f"{chemin} : image neuve qu'aucun paquet neuf valide ne nomme"
         elif octets != reference:
             yield f"{chemin} : differe de {REFERENCE}"
@@ -235,7 +239,9 @@ def principal():
 
     images = {f.as_posix(): f.read_bytes()
               for dossier in DOSSIERS_D_IMAGES for f in Path(STATIQUE, dossier).glob("*")}
-    erreurs += ecarts_images(images, git_show, [servis[nom] for nom in neufs & servis.keys()])
+    registre = yaml.safe_load(Path(REGISTRE).read_bytes())["oeuvres"]
+    erreurs += ecarts_images(images, git_show, [servis[nom] for nom in neufs & servis.keys()],
+                             {oeuvre["identifiant"] for oeuvre in registre})
 
     for erreur in erreurs:
         print(f"::error::{erreur}")
