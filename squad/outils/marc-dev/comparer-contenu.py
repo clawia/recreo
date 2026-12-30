@@ -8,6 +8,7 @@ designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte p
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
 (ligne a 5 colonnes comme les autres). Il n'est compare a rien. Un paquet sans verdict est refuse.
 Une image neuve de oeuvres/ inscrite au registre des droits est admise avant le paquet qui la nommera.
+Les reproductions de RENOMMEES sont comparees, contenu et fichier, sous leur ancien nom.
 Il faut PyYAML et un clone qui porte le commit de reference.
 """
 import copy
@@ -27,6 +28,15 @@ PAQUETS = "squad/programme/paquets.md"
 REGISTRE = "squad/corpus/oeuvres-domaine-public.yaml"
 CONJUGAISON = "cm1-conjugaison-present"
 CLE_RETIREE = "indicesNommentLaReponse"
+# P0750 : reproductions de round-two servies sous un nom neutre (H5), ancien identifiant -> nouveau.
+RENOMMEES = {
+    "oeuvre-hippopotame": "oeuvre-07",
+    "oeuvre-grande-vague": "oeuvre-08",
+    "oeuvre-autoportrait-leyster": "oeuvre-09",
+    "oeuvre-averse-sur-le-pont": "oeuvre-10",
+    "oeuvre-jeune-femme-aiguiere": "oeuvre-11",
+    "oeuvre-rue-sous-la-pluie": "oeuvre-12",
+}
 TYPES_A_CHOIX = {"question", "additions-bornees"}
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 # "texte alternatif du ..." : le dessin dont les items changent.
@@ -116,9 +126,25 @@ def classer(references):
     return a_choix, references.keys() - a_choix
 
 
+def renommer(contenu):
+    """Le contenu de reference avec les identifiants de P0750."""
+    if isinstance(contenu, dict):
+        return {cle: renommer(valeur) for cle, valeur in contenu.items()}
+    if isinstance(contenu, list):
+        return [renommer(valeur) for valeur in contenu]
+    return RENOMMEES.get(contenu, contenu) if isinstance(contenu, str) else contenu
+
+
+def chemin_de_reference(chemin):
+    """Le chemin de l'image dans round-two : une image renommee y porte son ancien nom."""
+    fichier = Path(chemin)
+    anciens = {neuf: ancien for ancien, neuf in RENOMMEES.items()}
+    return fichier.with_stem(anciens.get(fichier.stem, fichier.stem)).as_posix()
+
+
 def attendu(nom, reference, admises):
     """Le paquet de reference avec les seuls ecarts admis."""
-    paquet = copy.deepcopy(reference)
+    paquet = renommer(reference)
     for cible, rang, champ, valeur in admises:
         if cible == nom:
             paquet["items"][rang - 1][champ] = valeur
@@ -180,7 +206,7 @@ def ecarts_images(images, lire_reference, neufs, au_registre=frozenset()):
     qui ne valent que pour le dossier oeuvres."""
     admises = {i for contenu in neufs for i in images_nommees(contenu)}
     for chemin, octets in sorted(images.items()):
-        reference = lire_reference(chemin)
+        reference = lire_reference(chemin_de_reference(chemin))
         if reference is None:
             inscrite = Path(chemin).parent.name == "oeuvres" and Path(chemin).stem in au_registre
             if Path(chemin).stem not in admises and not inscrite:

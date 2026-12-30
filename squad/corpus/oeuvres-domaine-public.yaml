@@ -10,7 +10,7 @@
 
 schema: 1
 oeuvres:
-  - identifiant: oeuvre-hippopotame
+  - identifiant: oeuvre-07
     titre: "Hippopotame dit \"William\""
     auteur: "anonyme"
     anneeDeLOeuvre: -1878
@@ -39,7 +39,7 @@ oeuvres:
     urlDeLaSource: "https://www.nga.gov/artworks/142008-four-seasons-one-head"
     licenceDeLaReproduction: CC0-1.0
 
-  - identifiant: oeuvre-grande-vague
+  - identifiant: oeuvre-08
     titre: "Under the Wave off Kanagawa (Sous la vague au large de Kanagawa)"
     auteur: "Katsushika Hokusai"
     anneeDeLOeuvre: 1831
@@ -79,7 +79,7 @@ oeuvres:
     urlDeLaSource: "https://www.artic.edu/artworks/28560/the-bedroom"
     licenceDeLaReproduction: CC0-1.0
 
-  - identifiant: oeuvre-rue-sous-la-pluie
+  - identifiant: oeuvre-12
     titre: "Paris Street; Rainy Day (Rue de Paris, temps de pluie)"
     auteur: "Gustave Caillebotte"
     anneeDeLOeuvre: 1877
@@ -99,7 +99,7 @@ oeuvres:
     urlDeLaSource: "https://www.metmuseum.org/art/collection/search/436535"
     licenceDeLaReproduction: CC0-1.0
 
-  - identifiant: oeuvre-averse-sur-le-pont
+  - identifiant: oeuvre-10
     titre: "Sudden Shower over Shin-Ohashi Bridge and Atake (Averse soudaine sur le pont Shin-Ohashi)"
     auteur: "Utagawa Hiroshige"
     anneeDeLOeuvre: 1857
@@ -109,7 +109,7 @@ oeuvres:
     urlDeLaSource: "https://www.metmuseum.org/art/collection/search/55433"
     licenceDeLaReproduction: CC0-1.0
 
-  - identifiant: oeuvre-jeune-femme-aiguiere
+  - identifiant: oeuvre-11
     titre: "Young Woman with a Water Pitcher (Jeune femme a l'aiguiere)"
     auteur: "Johannes Vermeer"
     anneeDeLOeuvre: 1662
@@ -119,7 +119,7 @@ oeuvres:
     urlDeLaSource: "https://www.metmuseum.org/art/collection/search/437881"
     licenceDeLaReproduction: CC0-1.0
 
-  - identifiant: oeuvre-autoportrait-leyster
+  - identifiant: oeuvre-09
     titre: "Self-Portrait (Autoportrait)"
     auteur: "Judith Leyster"
     anneeDeLOeuvre: 1630

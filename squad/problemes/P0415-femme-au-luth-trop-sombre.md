@@ -43,3 +43,5 @@ personne. Texte accepté, item 8 :
 `marc-dev` applique ces cinq champs au YAML et recopie les cinq lignes dans « Textes corrigés avant de servir » de
 `criteres-prealables.md`, dans le même commit : sinon `comparer-contenu.py` échoue. La réserve se lève quand `nadia-prof`
 a joué l'item.
+
+Appliqué par `marc-dev` le 2026-12-30. Reste le jeu de l'item par `nadia-prof`.

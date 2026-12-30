@@ -215,6 +215,15 @@ class PaquetsNeufs(unittest.TestCase):
         ecarts = list(outil.ecarts_images(images, {}.get, [], {"oeuvre-01"}))
         self.assertEqual(["s/illustrations/oeuvre-01.jpg : image neuve qu'aucun paquet neuf valide ne nomme"], ecarts)
 
+    def test_une_image_renommee_se_compare_sous_son_ancien_nom(self):
+        references = {"s/oeuvres/oeuvre-hippopotame.jpg": b"r"}
+        self.assertEqual([], list(outil.ecarts_images({"s/oeuvres/oeuvre-07.jpg": b"r"}, references.get, [])))
+        self.assertEqual([f"s/oeuvres/oeuvre-07.jpg : differe de {outil.REFERENCE}"],
+                         list(outil.ecarts_images({"s/oeuvres/oeuvre-07.jpg": b"autre"}, references.get, [])))
+        self.assertEqual({"items": [{"illustration": "oeuvre-07", "distracteurs": ["oeuvre-chambre"]}]},
+                         outil.attendu("cp-fictif", {"items": [{"illustration": "oeuvre-hippopotame",
+                                                                "distracteurs": ["oeuvre-chambre"]}]}, []))
+
     def test_le_jeu_d_un_paquet_neuf_est_admis_et_exige(self):
         valides = {"cp-neuf-associer": True}
         neufs = frozenset(valides)

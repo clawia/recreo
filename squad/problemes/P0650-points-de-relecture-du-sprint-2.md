@@ -1,6 +1,6 @@
 # P0650 - Relecture du sprint 2 : points qui ne relèvent pas du relecteur
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2026-12-30, sprint s02
 - Propriétaire : `marc-dev`, routage par `sofia-sm`
 
@@ -37,4 +37,4 @@ Je ne sais pas.
    `cp-nature-mot-associer` change et juge le texte corrigé (R8). L'espace de `memory-pluriel-cp` suit `P0644`.
    Milliers écrits avec une espace insécable par `marc-dev` le 2026-12-30. Jugé par `nadia-prof`
    le même jour : milliers acceptés (R8). La phrase devient "Le bébé « dort » dans son lit.", à appliquer par
-   `marc-dev` (`conformite/cp-nature-mot-associer.md`).
+   `marc-dev` (`conformite/cp-nature-mot-associer.md`). Appliqué le même jour.

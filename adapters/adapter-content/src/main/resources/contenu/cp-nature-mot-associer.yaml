@@ -39,4 +39,4 @@ plateaux:
       - nom: "Nom"
         elements: ["La « maîtresse » écrit au tableau.", "Les petits « oiseaux » chantent dans l'arbre."]
       - nom: "Verbe"
-        elements: ["Il « dort » bien fort.", "Tu « dessines » un beau soleil."]
+        elements: ["Le bébé « dort » dans son lit.", "Tu « dessines » un beau soleil."]
