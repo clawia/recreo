@@ -39,8 +39,8 @@ deux parties par jeu et par fenêtre. Chaque couple est joué avec bonne répons
 
   172 px est le bas des rouleaux côte à côte, pas le maximum : dès 700 px de large, les propositions sont à droite de la
   question et commencent à 80 px. Les items visés et non tirés ne sont pas mesurés ici.
-- Non rejoué : la saisie et la désignation, dont la consigne a le même style, et les 11 énoncés corrigés de
-  `cm1-division-posee` (`P0430`).
+- Non rejoués : les 11 énoncés corrigés de `cm1-division-posee` (`P0430`). La saisie et la désignation sont rejouées
+  dans leurs fiches (`P0661`).
 
 Les sections suivantes sont celles du sprint 1, aux anciennes fenêtres.
 

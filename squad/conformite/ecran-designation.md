@@ -9,6 +9,35 @@
 |---|---|---|
 | désignation, image | `designation-plan-de-la-classe`, `designation-frise-de-la-journee` | **VALIDE SOUS RESERVE** |
 
+## Rejeu du sprint 2 (`P0661`)
+
+2026-12-30, jar construit le même jour depuis `485498bc`, aux trois fenêtres d'`ADR-0009`. Chromium 161 sans
+fenêtre, piloté par script, une partie des captures relue. Doigt simulé à 640 x 1024 et 1024 x 640, souris à 744 x 1133.
+
+**Verdict maintenu**, pour les deux réserves de contenu `PCL-R1` et `FRI-R3`. La réserve `P0431` est éteinte : 360 px n'est
+plus une cible (`DEC-0005`), et après une erreur le plan finit à 628 px pour 1024 et à 420 px pour 551.
+
+29 parties : les 6 items du plan et les 11 de la frise, chacun trouvé du premier coup, corrigé après une ou deux erreurs et
+révélé, à chaque fenêtre, jusqu'à l'écran de fin.
+
+- `controle-ecran.js` : aucun défaut sur 617 écrans, fin comprise.
+- M10f, bas du dessin à l'arrivée, et bas de "Continuer" et du libellé après la réponse, en px :
+
+  | Bas limite | Plan, arrivée | Plan, après la réponse | Frise, arrivée | Frise, après la réponse |
+  |---|---|---|---|---|
+  | 1024 | 533 | 626 | 395 | 488 |
+  | 1133 | 420 | 486 | 244 | 310 |
+  | 551 | 420 | 486 | 244 | 310 |
+
+- Dès 700 px de large, le dessin est à droite de l'énoncé : accepté. Consigne hors de la carte, avec son icône : acceptée.
+- M10c : plus petite zone de 50,3 px, plus petit écart de 8,44 px. M10d, M10g à M10j et M10l : tenus. Double appui : une
+  seule erreur.
+- **M10a** : à la souris, aucun appui hors zone ne compte. Au doigt simulé, le navigateur rattache à la zone la plus proche un
+  appui tombé à moins de 10 px d'elle (`P0662`) : accepté. Un défilement commencé sur une zone est sans effet, joué à
+  320 px de haut pour le plan et 220 px pour la frise.
+
+Les sections suivantes sont celles du sprint 1, aux anciennes fenêtres.
+
 ## Disposition après la réponse (`P0421`)
 
 **Acceptée.** Après la réponse, la consigne disparaît, l'énoncé reste, et "Continuer" est à droite du libellé, qui passe
@@ -18,7 +47,6 @@ de `design-s01.md`.
 
 ## Réserves
 
-- `P0431` : après une erreur, à 360 x 640, le bas du plan sort de la fenêtre.
 - Réserves de contenu déjà ouvertes : `PCL-R1`, `FRI-R3`.
 
 `P0424` : texte alternatif corrigé et servi sur les 6 items. La ligne ajoutée au tableau de la section 5 de

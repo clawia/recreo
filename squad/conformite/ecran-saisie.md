@@ -10,6 +10,30 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Rejeu du sprint 2 (`P0661`)
+
+2026-12-30, jar construit le même jour depuis `485498bc`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. Chromium 161 sans
+fenêtre, piloté par script, une partie des captures relue. Doigt simulé à 640 x 1024 et 1024 x 640, souris à 744 x 1133.
+
+**Verdicts du tableau maintenus.** 51 parties : les 11 calculs et les 12 mots, chacun trouvé du premier coup, corrigé après une
+ou deux erreurs et révélé, à chaque fenêtre, jusqu'à l'écran de fin. 9 parties de plus à 1024 x 360, chaque item révélé.
+
+- `controle-ecran.js` : aucun défaut sur les 1 001 écrans des trois fenêtres, fin comprise.
+- Consigne hors de la carte, avec son icône (`P0414`) : acceptée. Dans la colonne de 480 px, elle passe sur deux lignes dans
+  les deux jeux.
+- Verdict, indice et "Continuer" finissent à 273 px au plus.
+- En paysage, l'énoncé, le champ et "Valider" finissent à l'arrivée à 334 px en calcul et 512 px en dictée, pour 551. En
+  dictée après une erreur, le champ finit à 615 px et "Valider" à 679 px : il faut défiler. Accepté : E7 vise le verdict
+  et l'indice, et toucher le champ remonte l'énoncé en haut de la fenêtre.
+- M9l à 1024 x 360, deux refus de 20 caractères : le champ finit à 285 px en calcul et 307 px en dictée, l'énoncé reste
+  visible. La réserve F2 reste ouverte : si le clavier et les barres laissent moins de 307 px, M9l n'est plus tenu.
+- Égalité complétée, refus dans l'ordre, dernière réponse gardée dans le champ, cœurs et comptes de l'écran de fin : justes
+  sur toutes les parties. Mot dicté invisible à l'arrivée et après une erreur.
+- M9a à M9d, M9g, double clic, Entrée maintenue, "Continuer" au clavier, quitter puis reprendre, session perdue : tenus.
+  M9b : les 11 nombres en lettres et les 11 à zéro initial sont acceptés, sept opérations sont refusées.
+
+Les sections suivantes sont celles du sprint 1, aux anciennes fenêtres.
+
 ## Points rejugés
 
 - `P0420` : l'égalité est complétée à la confirmation, à la révélation et sur l'écran de fin, sur les 11 calculs aux deux

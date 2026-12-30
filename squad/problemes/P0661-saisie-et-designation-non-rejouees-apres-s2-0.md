@@ -1,6 +1,6 @@
 # P0661 - La saisie et la désignation ne sont pas rejouées après S2-0
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `yanis-qa`, le 2026-12-30, sprint s02
 - Propriétaire : `nadia-prof`, routage par `sofia-sm`
 
@@ -21,4 +21,5 @@ Le rejeu a porté sur le jeu à choix.
 
 ## Correction
 
-Rejouer les couples de saisie et de désignation aux trois fenêtres d'`ADR-0009`, avant le Done pédagogique (étape 9).
+Rejoués par `nadia-prof` le 2026-12-30 aux trois fenêtres d'`ADR-0009`, jusqu'à la révélation et à la fin de partie.
+Verdicts maintenus : « Rejeu du sprint 2 » d'`ecran-saisie.md` et d'`ecran-designation.md`.
