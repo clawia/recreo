@@ -370,6 +370,9 @@ summary { list-style: none; cursor: pointer; }
 .suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
 .suite .element .element-texte + .marques { margin-top: 2px; }
+/* P0881 : dans la réserve, le mot monte et sa marque descend, sans déplacer aucun élément (G8). */
+.suite .reserve .element .element-texte { position: relative; top: -2px; }
+.suite .reserve .element .element-texte + .marques { position: relative; top: 2px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
 .element--glisse { position: relative; z-index: 1; pointer-events: none; }
 
@@ -439,6 +442,7 @@ summary { list-style: none; cursor: pointer; }
     .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }
     .suite--colonne .element .element-texte + .marques { margin-top: 0; }
     .suite--colonne .marques { flex: none; }
+    .suite--colonne .reserve .element :is(.element-texte, .element-texte + .marques) { top: 0; }
     .suite--colonne .gabarit::after { margin-top: 0; flex: none; }
 }
 

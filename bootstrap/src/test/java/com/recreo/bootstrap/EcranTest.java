@@ -132,6 +132,9 @@ class EcranTest {
                         "<span class='element-texte' style='font-size:19px'>plus de vingt lettres ici</span>"),
                 Arguments.of("oeuvre de 100 px de large",
                         "<span data-element='0'><img src='/oeuvres/a.jpg' style='width:100px;height:60px'></span>"),
+                Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
+                        + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
+                        + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='carte-texte' style='font-size:24px'>loup</span>"),
                 Arguments.of("carte sur 3 lignes",

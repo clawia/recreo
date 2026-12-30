@@ -78,6 +78,36 @@
             }
         }
     }
+    // P0881 : l'encre de la marque, accent compris, reste sous celle du mot, jambes comprises.
+    const pinceau = document.createElement('canvas').getContext('2d');
+    const encre = (element, rang) => {
+        const noeud = [...element.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).pop();
+        if (!noeud) {
+            return null;
+        }
+        pinceau.font = getComputedStyle(element).font;
+        const mesure = pinceau.measureText(noeud.textContent.trim());
+        const plage = document.createRange();
+        plage.selectNodeContents(noeud);
+        const ligne = [...plage.getClientRects()].at(rang);
+        const base = ligne.top + mesure.fontBoundingBoxAscent;
+        return {left: ligne.left, right: ligne.right, top: ligne.top,
+            haut: base - mesure.actualBoundingBoxAscent, bas: base + mesure.actualBoundingBoxDescent};
+    };
+    for (const mot of document.querySelectorAll('.element .element-texte')) {
+        for (const marque of mot.closest('.element').querySelectorAll('.marque')) {
+            if (!visible(mot) || !visible(marque)) {
+                continue;
+            }
+            const a = encre(mot, -1);
+            const b = encre(marque, 0);
+            // Côte à côte, elles ne se rejoignent pas.
+            if (a && b && b.top > a.top + 5 && Math.min(a.right, b.right) > Math.max(a.left, b.left)
+                    && b.haut <= a.bas) {
+                defauts.push(`marque qui touche le mot : ${mot.textContent.trim()}`);
+            }
+        }
+    }
     // M3m : le texte d'une carte tient sur deux lignes.
     for (const texte of document.querySelectorAll('.carte-texte')) {
         const plage = document.createRange();
