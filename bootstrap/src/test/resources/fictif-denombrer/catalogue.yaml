@@ -1,0 +1,9 @@
+schema: 1
+jeux:
+  - id: collections-fictives
+    titre: "Paquets de dix"
+    consigne: "Fais des paquets de dix, puis choisis le nombre."
+    consigneAdulte: "Laissez l'enfant toucher les objets un par un. Ne comptez pas à sa place."
+    mecanique: denombrer
+    paquet: cp-collections-fictives
+    nombreDeManches: 4

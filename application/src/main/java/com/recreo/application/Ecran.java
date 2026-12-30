@@ -29,6 +29,9 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
     }
 
     static String unite(Jeu jeu) {
+        if (jeu.mecanique() == Mecanique.DENOMBRER) {
+            return "Collection";
+        }
         return jeu.mecanique().enPlateaux() ? "Plateau" : "Question";
     }
 
@@ -46,6 +49,11 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
     /** Pour les mécaniques glisser-déposer et puzzle. */
     public Rangee rangee() {
         return Rangee.de(question);
+    }
+
+    /** Pour la mécanique dénombrer seulement. */
+    public Denombrement denombrement() {
+        return Denombrement.de(question);
     }
 
     /** Le même écran après un envoi qui n'a rien coûté (V7). */

@@ -18,17 +18,20 @@ import java.util.function.Function;
 /** Ce que la clé {@code type} d'un paquet change : ses clés propres et la façon d'en lire les questions. */
 record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
 
-    static final Map<String, TypeDePaquet> TYPES = Map.of(
-            "rangement", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::rangement),
-            "phrase", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::phrase),
-            "tuiles", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::tuiles),
-            "categories", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::categories),
-            "paires", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::paires),
-            "memory", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::memory),
-            "question", new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions),
-            "designation", new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions),
-            "additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions),
-            "saisie", new TypeDePaquet(Set.of("items", "exigenceDeForme"), TypeDePaquet::saisies));
+    static final Map<String, TypeDePaquet> TYPES = Map.ofEntries(
+            Map.entry("collections", new TypeDePaquet(Set.of("collections"), LectureCollections::collections)),
+            Map.entry("rangement", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::rangement)),
+            Map.entry("phrase", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::phrase)),
+            Map.entry("tuiles", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::tuiles)),
+            Map.entry("categories", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::categories)),
+            Map.entry("paires", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::paires)),
+            Map.entry("memory", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::memory)),
+            Map.entry("question",
+                    new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions)),
+            Map.entry("designation",
+                    new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions)),
+            Map.entry("additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions)),
+            Map.entry("saisie", new TypeDePaquet(Set.of("items", "exigenceDeForme"), TypeDePaquet::saisies)));
 
     /** Le schéma de round-two n'a pas de clé pour des propositions en images : ce préfixe les désigne. */
     private static final String PREFIXE_D_UNE_OEUVRE = "oeuvre-";

@@ -22,6 +22,15 @@ class Couples(unittest.TestCase):
                          outil.type_d_item(item(bonneReponse="oeuvre-1", distracteurs=["oeuvre-2"]), False))
         self.assertEqual("image", outil.type_d_item({"enonce": "e", "illustration": "i", "zones": []}, False))
 
+    def test_les_collections_se_comptent_avec_leurs_objets(self):
+        def collection(nombre):
+            return {"nombre": nombre, "distracteurs": ["1", "2"], "indice": "Par dix."}
+
+        jeux = [{"mecanique": "denombrer", "paquet": "c", "consigneAdulte": "a"}]
+        paquets = {"c": {"type": "collections", "collections": [collection("24"), collection("79"), collection("61")]}}
+        self.assertEqual({("denombrer", "collections + lecture par l'adulte", "-"): (3, 91, "c", "collection-1")},
+                         outil.couples(jeux, paquets))
+
     def test_chaque_couple_garde_son_item_le_plus_long(self):
         jeux = [{"mecanique": "choix", "paquet": "p"}]
         paquets = {"p": {"type": "question", "items": [item(), item(enonce="plus long"), item()]}}
