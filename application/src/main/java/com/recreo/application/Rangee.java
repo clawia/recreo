@@ -1,21 +1,23 @@
 package com.recreo.application;
 
 import com.recreo.application.Plateau.Marque;
+import com.recreo.domain.mechanic.QuestionAComposer;
 import com.recreo.domain.mechanic.QuestionAOrdonner;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
+import com.recreo.domain.mechanic.QuestionASuite;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
- * Un plateau à ordonner tel qu'il s'affiche entre deux envois (ADR-0011). Le texte attendu d'une place non acquise
+ * Un plateau à ordonner ou à composer tel qu'il s'affiche entre deux envois (ADR-0013). Le texte attendu d'une place non acquise
  * n'y figure qu'à la fin du plateau.
  *
  * @param reserve les tuiles à placer, dans l'ordre du tirage
  */
-public record Rangee(QuestionAOrdonner question, List<Place> places, List<Pion> reserve, boolean fini) {
+public record Rangee(QuestionASuite question, List<Place> places, List<Pion> reserve, boolean fini) {
 
     /** Jusqu'à cette longueur, les éléments d'un rangement tiennent sur une ligne. */
     private static final int ELEMENT_D_UN_RANG_AU_PLUS = 5;
@@ -23,7 +25,7 @@ public record Rangee(QuestionAOrdonner question, List<Place> places, List<Pion> 
     /** Au-delà, un élément est une phrase (M2l). */
     private static final int ELEMENT_COURT_AU_PLUS = 20;
 
-    public enum Forme { RANG, COLONNE, PHRASE }
+    public enum Forme { RANG, COLONNE, PHRASE, MOT }
 
     /** @param refusees les places refusées à cette tuile, séparées par une espace (G6) */
     public record Pion(int rang, String texte, Marque marque, String refusees) {
@@ -34,7 +36,7 @@ public record Rangee(QuestionAOrdonner question, List<Place> places, List<Pion> 
     }
 
     static Rangee de(QuestionEnCours encours) {
-        var question = (QuestionAOrdonner) encours.question();
+        var question = (QuestionASuite) encours.question();
         var suite = question.suite();
         var erreurs = encours.erreurs();
         var etat = encours.etat();
@@ -60,13 +62,31 @@ public record Rangee(QuestionAOrdonner question, List<Place> places, List<Pion> 
 
     /** Déduite du contenu, jamais écrite au paquet. */
     public Forme forme() {
-        if (question.type() == QuestionAOrdonner.Type.PHRASE) {
+        if (question instanceof QuestionAComposer) {
+            return Forme.MOT;
+        }
+        if (question instanceof QuestionAOrdonner ordre && ordre.type() == QuestionAOrdonner.Type.PHRASE) {
             return Forme.PHRASE;
         }
         return textes().stream().allMatch(t -> t.length() <= ELEMENT_D_UN_RANG_AU_PLUS) ? Forme.RANG : Forme.COLONNE;
     }
 
-    /** Les textes de toutes les tuiles : chaque place a la taille de la plus grande (ADR-0011). */
+    /** M5b : le bout écrit avant les places, pour un rangement seulement. */
+    public Optional<String> debut() {
+        return question instanceof QuestionAOrdonner ordre ? ordre.debut() : Optional.empty();
+    }
+
+    public Optional<String> boutDeFin() {
+        return question instanceof QuestionAOrdonner ordre ? ordre.fin() : Optional.empty();
+    }
+
+    /** Vrai quand une place porte cette marque : la légende d'un mot en dépend (T4). */
+    public boolean montre(String marque) {
+        return places.stream().anyMatch(place -> place.pion()
+                .map(pion -> pion.marque().name().equals(marque)).orElse(false));
+    }
+
+    /** Les textes de toutes les tuiles : chaque place a la taille de la plus grande (ADR-0013). */
     public List<String> textes() {
         return question.suite().tuiles();
     }

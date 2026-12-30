@@ -385,6 +385,27 @@ summary { list-style: none; cursor: pointer; }
 .suite--colonne .casier .marques { flex: none; }
 .suite--colonne .casier .gabarit::after { margin-top: 0; }
 
+/* Puzzle (M4c) : les places d'un mot sur une ligne. La réserve est plus large que les places, pour « À replacer ». */
+.suite-enonce { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.suite-enonce .enonce-carte { display: flex; flex-direction: column; gap: 8px; }
+.suite-enonce .illustration { max-height: 200px; }
+.suite--mot .casiers, .suite--mot .reserve { display: flex; flex-wrap: wrap; justify-content: center; }
+.suite--mot .casier { min-width: 70px; }
+.suite--mot .place { min-width: 84px; }
+.suite--mot :is(.element, .gabarit) { padding-inline: 0; }
+.suite--mot .casier :is(.element, .gabarit) { min-height: 84px; }
+.suite--mot .marque { justify-content: center; text-align: center; }
+.suite--mot .marque .icone { display: none; }
+.suite--mot .gabarit::after { content: "À\A replacer"; white-space: pre; text-align: center; }
+/* T4 : dans une place, l'icône et la bordure, sans mot. */
+.suite--mot .casier .marque--etat .icone { display: block; }
+.suite--mot .casier .marque-mot { display: none; }
+.suite--mot .casier .gabarit::after { content: ""; height: 20px; }
+.legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.legende .icone { width: 20px; height: 20px; }
+.echantillon { display: inline-block; width: 28px; height: 20px; border: 5px double var(--bleu-fonce); border-radius: 6px; }
+.verdict .mot { text-align: center; font-weight: 700; }
+
 .rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
 .rangement--suite li { padding: 0 8px; border: 2px solid var(--gris); border-radius: 8px; font-size: 28px; }
 
@@ -396,6 +417,10 @@ summary { list-style: none; cursor: pointer; }
     .suite-places { grid-area: places; }
     .suite .reserve { grid-area: reserve; }
     .suite .envoi { grid-area: envoi; }
+    /* Puzzle : l'énoncé à gauche, les places et la réserve en face. */
+    .suite--mot { grid-template-columns: 240px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
+        grid-template-areas: "consigne consigne envoi" "enonce places places" "enonce reserve reserve"; }
+    .suite-enonce { grid-area: enonce; }
     /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. */
     .suite--colonne .reserve { grid-template-columns: minmax(0, 1fr); margin-top: 31px; }
     .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }

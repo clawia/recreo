@@ -279,7 +279,7 @@ class JeuxJouablesTest {
     }
 
     /**
-     * {@code restantes} erreurs de plus, chacune avec le moins de places justes (ADR-0011). Quand la première
+     * {@code restantes} erreurs de plus, chacune avec le moins de places justes (ADR-0013). Quand la première
      * trouvée ne laisse plus assez d'erreurs possibles, les suivantes sont essayées.
      */
     private static Optional<List<String>> seTromper(QuestionEnCours encours, int restantes) {

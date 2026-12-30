@@ -1,0 +1,19 @@
+schema: 1
+id: cp-mot-image-fictif
+type: tuiles
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+plateaux:
+  - illustration: "figure-cercle-grand"
+    illustrationTexteAlternatif: "Une figure."
+    texteAVoixHaute: "Le mot est mouton."
+    tuiles: ["m", "ou", "t", "on"]
+    enTrop: ["au"]
+    indice: "Écoute la première syllabe."
+  - illustration: "figure-triangle-pose"
+    illustrationTexteAlternatif: "Une figure."
+    tuiles: ["ch", "a", "p", "eau", "x"]
+    indice: "Écoute la fin du mot."
+  - texteAVoixHaute: "Le mot est lune."
+    tuiles: ["lu", "ne"]
+    indice: "Écoute le début du mot."

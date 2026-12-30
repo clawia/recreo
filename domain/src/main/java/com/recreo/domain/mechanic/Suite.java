@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 
 /**
  * Des tuiles à poser à leur place. Une réponse donne, pour chaque place dans l'ordre, le rang de sa tuile :
- * {@code "2 3 0"}. Tout se juge sur les textes, donc deux tuiles de même texte s'échangent (ADR-0011).
+ * {@code "2 3 0"}. Tout se juge sur les textes, donc deux tuiles de même texte s'échangent (ADR-0013).
  *
  * @param tuiles les textes des tuiles dans l'ordre d'affichage, celles en trop comprises
  * @param attendue le texte attendu à chaque place
