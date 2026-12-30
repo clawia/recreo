@@ -1,10 +1,10 @@
 # Texte : cp-musique-instruments-puzzle
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-musique-instruments-puzzle.yaml`, `1345b5e8`
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-musique-instruments-puzzle.yaml`, `a0befb1f`
 - **Source** : `cp-musique-instruments`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (sections 3, 5 (M4) et 9)
-- **Verdict** : **VALIDE SOUS RESERVE**, à lever avant de servir le paquet
+- **Verdict** : **VALIDE**, réserve levée le 2026-12-30
 - **Couverture** : `MUS-CP-05`, déjà couverte. Exercice de plus sur le nom et la famille. La
   reconnaissance à l'oreille reste non couverte.
 
@@ -18,11 +18,11 @@ Relu sur `1345b5e8`, comparé à `d3c8db7b` : textes identiques aux textes accep
 
 Titre, consigne et consigne de l'adulte proposés : acceptés. Explications : acceptées.
 
-## Réserve
+## Réserve levée
 
-- **MUP-R1** (C5, ton), plateau 5 : la tuile "pet" se lit seule à l'écran, comme "cul" dans `cm1-geographie-puzzle`. Elle
-  vient de mon texte accepté d'avance, pas de la copie. Texte accepté, à recopier mot pour mot :
-  tuiles `["trom", "p", "e", "tte"]`, en trop `["tron"]`. Énoncé, indice et explication inchangés.
+- **MUP-R1** (C5, ton), plateau 5 : la tuile "pet" se lisait seule à l'écran. Relu sur `a0befb1f`, ce seul plateau : tuiles
+  `["trom", "p", "e", "tte"]`, en trop `["tron"]`. Elles forment "trompette", et aucune ne se lit comme un mot
+  déplacé. Énoncé, indice et explication inchangés.
 
 ## `P0840` : la voix de l'adulte est acceptée
 

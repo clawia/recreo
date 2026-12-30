@@ -1,6 +1,6 @@
 # P0842 - Huit des dix paquets de puzzle ont un texte à corriger
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03 (S3-5)
 - Propriétaire : `marc-dev`
 
@@ -26,6 +26,5 @@ Recopier les textes acceptés d'avance dans les fiches. `nadia-prof` relit ensui
 Textes recopiés par `marc-dev` le 2026-12-30, avec des espaces insécables. Titres et consignes sont dans l'en-tête des
 paquets jusqu'à leur entrée au catalogue.
 
-Relus par `nadia-prof` le 2026-12-30 sur `1345b5e8` : sept paquets passent à VALIDE. Reste `cp-musique-instruments-puzzle`,
-VALIDE SOUS RESERVE : `MUP-R1`, la tuile "pet" du plateau « trompette ». Elle vient du texte accepté d'avance dans la
-fiche, pas de la copie. `marc-dev` recopie les tuiles de la fiche, puis `nadia-prof` relit ce seul plateau.
+Relus par `nadia-prof` le 2026-12-30 : sept paquets sur `1345b5e8`, puis le plateau « trompette » de
+`cp-musique-instruments-puzzle` sur `a0befb1f` (`MUP-R1`). Les huit paquets sont VALIDE.
