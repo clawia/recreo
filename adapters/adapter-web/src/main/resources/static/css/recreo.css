@@ -337,6 +337,8 @@ summary { list-style: none; cursor: pointer; }
 .cible--refusee > .trou { background: var(--essaye-fond); }
 .cible--refusee > .trou > .icone { visibility: visible; }
 .casier:has([data-element]) > .trou, .casier:has([data-element]) > .trou > .icone { visibility: hidden; }
+/* G6 : prise par une autre tuile, la place refusée ne montre plus sa croix. Un cadre autour la marque. */
+.casier.cible--refusee:has([data-element]) { border-radius: 14px; outline: 3px dashed var(--gris); outline-offset: 2px; }
 .casier button:disabled { pointer-events: none; cursor: default; }
 .suite .depot { flex-direction: row; min-height: 0; border: 0; }
 .casier > .depot:not(:has(*)) { pointer-events: none; }

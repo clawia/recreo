@@ -162,6 +162,22 @@ class GlisserDeposerTest {
         assertEquals(1, reserve("12").count(), "un appui sur une place refusée ne compte pas");
         place(2).click();
         assertEquals("12, place 2 sur 4", element("12").getAttribute("aria-label"));
+
+        // Prise par une autre tuile, la place refusée à « 12 » reste marquée.
+        attendre();
+        element("12").click();
+        attendre();
+        element("21").click();
+        attendre();
+        place(3).click();
+        attendre();
+        element("12").click();
+        assertEquals("dashed", casier(3).evaluate("c => getComputedStyle(c).outlineStyle"));
+        assertEquals("none", casier(2).evaluate("c => getComputedStyle(c).outlineStyle"));
+        attendre();
+        element("21").click();
+        assertEquals("21, place 3 sur 4", element("21").getAttribute("aria-label"));
+        assertEquals(1, reserve("12").count());
     }
 
     /** Le texte attendu d'une place non acquise n'est écrit nulle part avant la fin du plateau (ADR-0011). */
