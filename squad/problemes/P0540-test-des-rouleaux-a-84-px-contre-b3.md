@@ -1,4 +1,4 @@
-# P0540 - Le test des rouleaux cote à cote exige 84 px, B3 en accepte 92
+# P0540 - Le test des rouleaux côte à côte exige 84 px, B3 en accepte 92
 - Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-29, sprint s02
 - Propriétaire : `lea-dev`

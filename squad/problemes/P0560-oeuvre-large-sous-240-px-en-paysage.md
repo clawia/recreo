@@ -1,4 +1,4 @@
-# P0560 - En paysage, une oeuvre large est dessinee a moins de 240 px de haut
+# P0560 - En paysage, une œuvre large est dessinée à moins de 240 px de haut
 
 - Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-29, sprint s02

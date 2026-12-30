@@ -10,7 +10,7 @@
 
 ## 1. Tablette (S2-0)
 
-Couleurs, Andika, cartes, coeurs et en-tête ne changent pas.
+Couleurs, Andika, cartes, cœurs et en-tête ne changent pas.
 
 | Fenêtre | Jeu à choix, désignation | Saisie | Plateaux |
 |---|---|---|---|
@@ -73,11 +73,11 @@ la réserve.
 | Classer : les 8 éléments dans une seule catégorie | tient | la page défile, "Valider" reste dans la colonne de gauche |
 
 Limites demandées aux contenus : 20 caractères au plus par élément (28 px sur une ligne), deux lignes au plus par
-titre de catégorie, images de 96 px au moins. Pour des images d'oeuvres, **6 éléments au plus** par plateau et
+titre de catégorie, images de 96 px au moins. Pour des images d'œuvres, **6 éléments au plus** par plateau et
 148 px de large : à 8 éléments, je ne les fais pas tenir en paysage.
 
 **Éléments qui sont des phrases** (`cm1-emc-fait-opinion-associer`, `cp-nature-mot-associer`, et
-`cm1-hda-epoque-associer` si les oeuvres sont décrites par des mots). La limite de 20 caractères ne tient pas.
+`cm1-hda-epoque-associer` si les œuvres sont décrites par des mots). La limite de 20 caractères ne tient pas.
 Je propose : 6 éléments au plus, 60 caractères au plus, texte à 20 px sur deux lignes, réserve sur une colonne,
 deux colonnes égales de 460 px en paysage. La page y défile d'environ 30 px. En portrait, tout tient.
 
@@ -105,7 +105,7 @@ L'écran de fin montre chaque plateau révélé, rangé, sous forme de liste "é
 - Deux cartes différentes restent visibles jusqu'à l'appui suivant (M3b). Cet appui les cache et retourne la
   carte touchée.
 - Après 6 essais sans paire, "Montrer une paire" apparaît dans le bandeau (M3d).
-- Pas de coeurs (V8), pas de compteur d'essais, pas d'animation de retournement.
+- Pas de cœurs (V8), pas de compteur d'essais, pas d'animation de retournement.
 
 | Cartes | Portrait 640 | Paysage 1024 x 552, liste à gauche (300 px) |
 |---|---|---|

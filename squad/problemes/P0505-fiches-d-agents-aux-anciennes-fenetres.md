@@ -21,4 +21,4 @@ Les fiches ont été écrites avant `DEC-0005`.
 
 Une fiche d'agent est de la configuration : `sofia-sm` ne la modifie pas sur la demande d'un autre agent. Avec
 l'accord de l'utilisatrice, remplacer dans les deux lignes "360 et 744 px" par "aux tailles de contrôle
-d'`ADR-0007`".
+d'`ADR-0009`".

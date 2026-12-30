@@ -13,8 +13,7 @@ Le lecteur est renvoyé à une décision au statut `Remplacée par`.
 `git grep -n "ADR-0007" -- '*.java' '*.js'` : `Ecran.java`, `ChoixTest.java`, `ControleDesItemsTest.java`,
 `ControleEcrans.java`, `DesignationTest.java`, `EcranTest.java`, `EssaiEcrans.java`, `Fenetre.java`, `controle-ecran.js`.
 
-Documents : `criteres-prealables.md` ligne 12, `s02.md` (cadre et points de vigilance) et le texte proposé par `P0505`.
-La liste des états de R13, dans `criteres-prealables.md`, n'a pas l'élément choisi après une erreur.
+Documents : `ADR-0008`, tableau des règles exécutables (ligne M2m).
 
 ## Cause
 
@@ -22,5 +21,5 @@ La liste des états de R13, dans `criteres-prealables.md`, n'a pas l'élément c
 
 ## Correction
 
-Citer `ADR-0009` : un développeur dans le code, après la fusion de `P0640`, qui modifie `ControleDesItemsTest` et
-`ControleEcrans` ; `nadia-prof` dans ses critères ; `sofia-sm` dans `s02.md` ; l'agent principal dans `P0505`.
+Citer `ADR-0009` dans le code : un développeur. `ADR-0008` ne s'amende pas : sa citation reste jusqu'à la décision qui
+la remplacera.
