@@ -151,11 +151,11 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 
 | N° | Critère | Vérification |
 |---|---|---|
-| G3 | Au départ, tous les emplacements sont vides et les éléments sont dans la réserve, tirés au sort, jamais dans l'ordre juste | Test |
-| G4 | Une erreur est un appui sur "Valider" avec au moins un élément mal placé. Un plateau coûte au plus un cœur (V2). Révélation à la troisième validation fausse. Avec 2 ou 3 emplacements, G6 peut la rendre impossible : accepté (`P0503`) | Test |
+| G3 | Au départ, tous les emplacements sont vides et les éléments sont dans la réserve, tirés au sort. En M5, jamais dans l'ordre juste (M5d). En M4, le tirage peut donner le mot (O5) | Test |
+| G4 | Une erreur est un appui sur "Valider" avec au moins un élément mal placé. Un plateau coûte au plus un cœur (V2). Révélation à la troisième validation fausse. Sous 4 textes différents, G6 la rend impossible : accepté (`P0503`) | Test |
 | G5 | Un élément est juste quand il est à son rang. Les justes restent, marqués par une forme, et ne bougent plus. Les autres reviennent dans la réserve. Le message dit combien il en reste à replacer | Test et jeu |
 | G6 | Quand un élément est choisi, les emplacements déjà refusés pour lui sont marqués par une forme et inactifs (M2g). Un appui dessus ne compte pas | Test et jeu |
-| G7 | À la révélation, chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau s'affiche. L'écran de fin montre chaque plateau révélé, rangé | Test et jeu |
+| G7 | À la révélation, chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau s'affiche s'il en a une. L'écran de fin montre chaque plateau révélé, rangé | Test et jeu |
 | G8 | Plateau vide, aux trois fenêtres : l'énoncé ou l'image, la réserve, tous les emplacements et "Valider" sont visibles sans défiler. Seule exception : un plateau dont un élément dépasse 20 caractères, ou qui a un texte support. Choisir ou poser un élément ne déplace rien d'autre | Test d'écran |
 | G9 | Un élément posé annonce son rang ("place 2 sur 4") au lecteur d'écran. Tout se joue au clavier, et le focus reste sur le plateau après une pose | Test et jeu |
 
@@ -225,7 +225,7 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 | M4f | Deux tuiles qui portent le même texte sont interchangeables, pour le juste comme pour G6 | Test |
 | M4g | Une tuile en trop vise l'erreur que le mot fait faire : au CP un graphème concurrent ("on" pour "ou"), au CM1 une graphie de même son ("sion" pour "tion") ou un accent. Aucun autre mot juste pour l'énoncé ne se forme avec les tuiles | Lecture |
 | M4h | Tuiles et mot en minuscules, avec leurs accents. Majuscule aux seuls noms propres. Une tuile mesure au moins 48 x 48 px, à 28 px (D4, M4c) | Test d'écran |
-| M4i | Avant la fin du plateau, le mot entier n'est ni dans l'énoncé, ni dans l'indice, ni dans le texte alternatif, ni dans un nom de fichier, ni ailleurs dans le HTML. Seule exception : le bloc "Adulte", replié (M9h). Ni la définition ni l'indice n'emploie un mot de la même famille | Test pour le mot, lecture pour la famille |
+| M4i | Avant la fin du plateau, le mot entier n'est ni dans l'énoncé, ni dans l'indice, ni dans le texte alternatif, ni ailleurs dans le texte ou les noms accessibles de la page. Seule exception : le bloc "Adulte", replié (M9h). Ni la définition ni l'indice n'emploie un mot de la même famille | Test pour le mot, lecture pour la famille |
 | M4j | À la confirmation et à la révélation, le mot se lit aussi d'un seul tenant, sans séparation entre les tuiles, avec son article s'il en a un | Test et jeu |
 
 Une image que l'enfant peut nommer autrement ("rond" pour "cercle") est accompagnée de la voix de l'adulte. Pour un mot
@@ -244,11 +244,11 @@ anglais, le mot français peut servir de définition.
 
 | N° | Critère | Vérification |
 |---|---|---|
-| M5e | Au sprint 3, chaque plateau a un seul ordre juste. Deux éléments égaux (1/2 et 2/4, 1 m et 100 cm) ou simultanés ne sont pas dans le même plateau | Test pour les doublons de texte, lecture pour le reste |
+| M5e | Au sprint 3, chaque plateau a un seul ordre juste. Dans un rangement, deux éléments égaux (1/2 et 2/4, 1 m et 100 cm) ou simultanés ne sont pas dans le même plateau | Test pour les doublons de texte, lecture pour le reste |
 | M5f | Une suite qui recommence (jours, mois, saisons) a son point de départ écrit. Une suite de jours ne passe pas de dimanche à lundi, une suite de mois ne passe pas de décembre à janvier | Lecture |
-| M5g | Aucun élément ne porte son rang : ni date, ni "d'abord", ni numéro. L'explication donne les dates | Lecture |
+| M5g | Aucun élément ne porte son rang : ni date, ni "d'abord", ni numéro. Un plateau de faits datés a une explication, qui donne les dates | Lecture |
 | M5h | L'ordre vient des faits, pas des habitudes d'une famille (C5). Un ordre qui peut changer d'une maison à l'autre est donné par un texte support, affiché pendant tout le plateau | Lecture et jeu |
-| M5i | Les emplacements sont sur une seule ligne ou une seule colonne, jamais repliés sur deux lignes. Les deux bouts de M5b restent écrits pendant tout le plateau, aussi pour des étapes ("au début", "à la fin") | Test d'écran et jeu |
+| M5i | Les emplacements d'un rangement sont sur une seule ligne ou une seule colonne. Ceux d'une phrase peuvent aller à la ligne. Les deux bouts de M5b restent écrits pendant tout le plateau, aussi pour des étapes ("au début", "à la fin") | Test d'écran et jeu |
 | M5j | Un élément suit M2l : 20 caractères au plus à 28 px, ou 60 au plus à 20 px | Test |
 
 **Texte à trou**
@@ -356,7 +356,7 @@ Précise N1 à N3 (section 8) pour S3-6. L'enfant marque des objets, en fait des
 | M11b | Un appui marque un objet, un second le démarque. La marque est une forme. Marquer, démarquer ou défaire un paquet ne coûte rien | Test et jeu |
 | M11c | L'enfant décide quand son paquet est prêt, par un bouton. S'il n'y a pas dix objets marqués, le paquet ne se forme pas, les marques restent, et une phrase dit de recompter, sans donner le nombre d'objets marqués. Ce n'est pas une erreur | Test et jeu |
 | M11d | Avant la réponse, rien ne compte à la place de l'enfant : ni compteur, ni nombre de paquets écrit, ni numéro d'objet, ni total, à l'écran comme au lecteur d'écran. Un objet s'annonce par sa ligne et sa position dans la ligne | Test sur le HTML servi |
-| M11e | Au départ, rien ne montre les dizaines : les objets sont identiques, et aucune ligne n'en a 5 ou 10, à aucune des trois fenêtres | Test d'écran |
+| M11e | Au départ, rien ne montre les dizaines : les objets sont identiques, et aucune ligne complète n'en a 5 ou 10, à aucune des trois fenêtres | Test d'écran |
 | M11f | Un objet ne change pas de place tant qu'il n'est pas dans un paquet. Un paquet formé montre ses dix objets et n'est jamais coupé. Les objets restants ne bougent pas | Test et jeu |
 | M11g | Les nombres proposés deviennent actifs quand il reste moins de dix objets hors des paquets. Avant, une phrase dit de finir les paquets | Test |
 | M11h | Trois nombres sont proposés. Les deux faux visent deux erreurs différentes de N3, et chaque erreur de N3 sert au moins une fois dans le paquet de contenu. Pas d'inversion si elle redonne le nombre ou commence par 0 | Test et lecture |
@@ -663,6 +663,24 @@ mes arbitrages de `round-two` (`69d13a14`), et vue des 12 œuvres du registre. A
 | `HDA-CM1-04` | classer des images d'œuvres | **VALIDE SOUS RESERVE** de H5 à H12 |
 | `FRA-CP-05` | puzzle de syllabes | **REFUSE pour couvrir la ligne** |
 | `MAT-CP-10` | glisser-déposer (sprint 5) | **REFUSE** avec M5. Autre forme acceptée sous conditions |
+
+**Réponses aux points ouverts d'`ADR-0010`** (`7353de03`), écrit en même temps que ces critères :
+
+| N° | Réponse |
+|---|---|
+| O1 | Au CP, 2 à 5 tuiles, celle en trop comprise, une au plus. Au CM1, 3 à 8 emplacements, plus 1 ou 2 tuiles en trop (M4e) |
+| O2 | Accepté (M5j). Pas d'image à ordonner au sprint 3 |
+| O3 | Oui : G4 à G7 |
+| O4 | Accepté, dont les rangements de 3 éléments au CP |
+| O5 | Accepté |
+| O6 | Accepté : deux appuis suffisent. Le glisser peut s'ajouter, avec G2 |
+| O7 | Accepté pour les éléments longs. **Refusé pour l'illustration du puzzle** : l'image et les tuiles se voient ensemble (G8). La proposition de design calcule 400 px en paysage |
+
+**À ajouter au contrat** : le type `phrase` admet un élément en trop, comme `tuiles`. Sans lui,
+`cm1-phrase-ponctuee-glisser` ne fait choisir ni majuscule ni ponctuation (C2).
+
+La proposition de design (`282b2a4e`) n'est pas jugée ici. Ses 84 objets et ses 10 tuiles dépassent M11a et M4e. Sa boîte à
+dix cases compte jusqu'à dix à la place de l'enfant, ce que M11c et M11d refusent.
 
 **`HDA-CM1-04`**. H5 à H9 restent. S'y ajoutent :
 
