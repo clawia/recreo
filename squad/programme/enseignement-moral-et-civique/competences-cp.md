@@ -63,7 +63,7 @@
 le **palier 1 visuel** (`ADR-0073`). **Aucun son, aucun geste de tracé, aucune persistance**
 (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** n'existe pas, il est constructible, et
 `theo-archi` en écrit l'ADR en s28 : une ligne qui l'attend est `non couvert`, **jamais** `non
-couvrable en l'etat`.
+couvrable en l'état`.
 
 **Un avertissement qui vaut pour la matière entière et que je place avant le tableau.** Douze lignes
 sur quatorze sont techniquement jouables. **C'est précisément ce qui m'inquiète**, exactement comme
@@ -87,8 +87,8 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 | 8 | Reconnaître les symboles de la République | **`non couvert`** - jouable au choix textuel, **sous `ART-1`** | Connaissance exacte et vérifiable. **La réponse ne se porte jamais par une couleur perçue** : *"de quelle couleur est le drapeau ?"* est refusé, il exclut un enfant daltonien et ne teste pas le symbole. On demande le **nom** : l'hymne, la devise, la figure, la date de la fête nationale |
 | 9 | Connaître la devise et donner un exemple | **`non couvert`** - jouable au choix, **sous `EMC-5`** | La devise elle-même est une restitution exacte. **L'exemple** est la partie utile et la partie risquée : un exemple de fraternité qu'il faut choisir parmi trois demande que les deux autres soient nettement hors sujet, sinon l'item a deux réponses défendables |
 | 10 | Identifier les droits de l'enfant | **`non couvert`** - jouable au choix | Connaissance exacte, terrain sûr, vocabulaire accessible. **`BIA-4` s'applique** : aucun item n'interroge l'enfant sur sa propre situation |
-| 11 | Participer à une décision collective par un vote | **`non couvrable en l'etat`**, nature **irréversible** | **Un vote sans collectif n'est pas un vote.** Le produit peut faire cliquer un enfant seul sur une préférence ; ce n'est ni une décision collective, ni l'acceptation d'un résultat qui lui échappe, qui est le cœur de la compétence. Faire passer un clic pour un vote serait une contrefaçon (`CON-1`). La connaissance *"comment se passe un vote"* est une autre ligne, que je n'ai pas écrite pour ne pas maquiller celle-ci |
-| 12 | Prendre part à un échange réglé | **`non couvrable en l'etat`**, nature **irréversible** | **Production libre argumentée, jugement humain (`ADR-0008`).** Même famille que *rédiger*. Un débat suppose un interlocuteur, une parole tenue et un avis qui peut changer : rien de cela ne se produit par un choix parmi trois, et un score n'y a aucun sens |
+| 11 | Participer à une décision collective par un vote | **`non couvrable en l'état`**, nature **irréversible** | **Un vote sans collectif n'est pas un vote.** Le produit peut faire cliquer un enfant seul sur une préférence ; ce n'est ni une décision collective, ni l'acceptation d'un résultat qui lui échappe, qui est le cœur de la compétence. Faire passer un clic pour un vote serait une contrefaçon (`CON-1`). La connaissance *"comment se passe un vote"* est une autre ligne, que je n'ai pas écrite pour ne pas maquiller celle-ci |
+| 12 | Prendre part à un échange réglé | **`non couvrable en l'état`**, nature **irréversible** | **Production libre argumentée, jugement humain (`ADR-0008`).** Même famille que *rédiger*. Un débat suppose un interlocuteur, une parole tenue et un avis qui peut changer : rien de cela ne se produit par un choix parmi trois, et un score n'y a aucun sens |
 | 13 | Identifier des rôles et services de l'école et de la commune | **`non couvert`** - jouable au choix, **sous `EMC-6`** | *"À qui s'adresse-t-on pour une inscription à l'école ?"* : connaissance vérifiable. **Aucun item ne suppose la commune de l'enfant** : le produit ne la connaît pas et ne peut pas la connaître (`DEC-0028`) |
 | 14 | Connaître les gestes d'alerte et donner l'alerte | **`non couvert`** - jouable au choix, **sous `EMC-7`** | Connaissance utile et exacte. **Piège d'exactitude que je pose d'avance** : *"quel numéro appelle-t-on en cas d'incendie ?"* admet **deux réponses défendables**, 18 et 112. Un item qui n'en couronnerait qu'une serait faux. C'est `HIS-2` appliqué à un contenu où l'erreur ne coûte pas un point mais un réflexe |
 
@@ -152,7 +152,7 @@ vérifie ce qu'un enfant sait, jamais ce qu'il fait.
 |---|---|
 | Lignes du référentiel | **14** |
 | dont `non couvert` | **12** (lignes 1 à 10, 13, 14) |
-| dont `non couvrable en l'etat` | **2** (lignes 11 et 12) |
+| dont `non couvrable en l'état` | **2** (lignes 11 et 12) |
 | dont `non couvrable` de nature **réversible** | **0** |
 | dont `non couvrable` de nature **irréversible** | **2** |
 | **Entrent au dénominateur atteignable** | **12** |

@@ -17,7 +17,7 @@
 > explorer, imaginer et créer ; échanger, partager, argumenter et débattre.
 >
 > **Ce fichier est celui dont le résultat est le plus dur, et il est écrit sans être adouci : les
-> dix lignes sont `non couvrable en l'etat`, et cette matière n'apporte aucune ligne au
+> dix lignes sont `non couvrable en l'état`, et cette matière n'apporte aucune ligne au
 > dénominateur atteignable.** Les dix lignes sont écrites quand même, entièrement. Une matrice qui
 > n'écrirait que les lignes jouables ferait disparaître un enseignement entier du programme sans
 > que rien ne le signale - c'est le même motif qui m'a fait écrire les six lignes d'anglais CP le
@@ -81,16 +81,16 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Chanter en respectant justesse, rythme, nuances | **`non couvrable en l'etat`**, nature **irréversible** | Deux motifs autonomes. **Contrainte fondatrice** : aucun son, donc aucun modèle à imiter. **Jugement humain sur une production libre** (`ADR-0008`) : la justesse d'un enfant qui chante ne se juge qu'à l'oreille. C'est le second motif qui donne la nature - le son rouvrirait le modèle, il ne fournirait pas l'oreille |
-| 2 | Interpréter à plusieurs voix, tenir sa partie | **`non couvrable en l'etat`**, nature **irréversible** | Mêmes motifs, plus un troisième : la ligne suppose **un ensemble**, donc d'autres enfants. Rien de ce que ce produit peut construire ne le fournit |
-| 3 | Mobiliser corps et voix (posture, respiration) | **`non couvrable en l'etat`**, nature **irréversible** | Geste corporel, jugé par un adulte qui regarde et écoute |
-| 4 | Décrire et comparer des éléments sonores | **`non couvrable en l'etat`**, nature **réversible** | **Contrainte fondatrice, aucun son.** La ligne dit *œuvre écoutée* : sans l'écoute, il n'y a rien à décrire. **La condition exacte qui la rouvrirait** : une décision de l'utilisatrice ouvrant la diffusion d'un son par le produit. Ce jour-là, la ligne redevient `non couvert` et rentre au dénominateur |
-| 5 | Repérer l'organisation d'une œuvre écoutée | **`non couvrable en l'etat`**, nature **réversible** | Même motif et même condition de réouverture |
-| 6 | Identifier la famille et le timbre d'un instrument | **`non couvrable en l'etat`**, nature **réversible** | **Et je nomme la contrefaçon, parce qu'elle est la plus tentante du dépôt** : montrer l'image d'un violon et demander son nom **n'est pas** identifier un timbre. En effaçant le son, la réponse reste trouvable - c'est exactement le test de `CON-1`, et l'item ne testerait alors qu'une reconnaissance visuelle. **Je la refuse d'avance** |
-| 7 | Situer une œuvre écoutée dans le temps, l'espace, un genre | **`non couvrable en l'etat`**, nature **réversible** | Même motif. **Recouvrement à ne pas double-compter** : situer une œuvre **connue par son titre**, sans écoute, est une compétence d'**histoire des arts** et elle y a déjà sa ligne. Ici la ligne dit *écoutée*, et c'est l'écoute qui manque |
-| 8 | Imaginer et réaliser une production sonore | **`non couvrable en l'etat`**, nature **irréversible** | Production libre, jugée par un humain (`ADR-0008`), et le produit ne recueille aucun son |
-| 9 | Utiliser un codage simple d'une organisation sonore | **`non couvrable en l'etat`**, nature **réversible** | Le codage est une **représentation d'un son**. Faire apparier deux motifs graphiques sans jamais les entendre n'enseigne rien de musical : c'est un exercice de motifs déguisé en musique. La ligne dit *et la réaliser*, ce que rien ne permet |
-| 10 | Exprimer et justifier un avis sur une musique | **`non couvrable en l'etat`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`), et compétence **sans bonne réponse** : `ART-2` s'applique à l'identique. Une mécanique de choix sanctionnerait le goût d'un enfant |
+| 1 | Chanter en respectant justesse, rythme, nuances | **`non couvrable en l'état`**, nature **irréversible** | Deux motifs autonomes. **Contrainte fondatrice** : aucun son, donc aucun modèle à imiter. **Jugement humain sur une production libre** (`ADR-0008`) : la justesse d'un enfant qui chante ne se juge qu'à l'oreille. C'est le second motif qui donne la nature - le son rouvrirait le modèle, il ne fournirait pas l'oreille |
+| 2 | Interpréter à plusieurs voix, tenir sa partie | **`non couvrable en l'état`**, nature **irréversible** | Mêmes motifs, plus un troisième : la ligne suppose **un ensemble**, donc d'autres enfants. Rien de ce que ce produit peut construire ne le fournit |
+| 3 | Mobiliser corps et voix (posture, respiration) | **`non couvrable en l'état`**, nature **irréversible** | Geste corporel, jugé par un adulte qui regarde et écoute |
+| 4 | Décrire et comparer des éléments sonores | **`non couvrable en l'état`**, nature **réversible** | **Contrainte fondatrice, aucun son.** La ligne dit *œuvre écoutée* : sans l'écoute, il n'y a rien à décrire. **La condition exacte qui la rouvrirait** : une décision de l'utilisatrice ouvrant la diffusion d'un son par le produit. Ce jour-là, la ligne redevient `non couvert` et rentre au dénominateur |
+| 5 | Repérer l'organisation d'une œuvre écoutée | **`non couvrable en l'état`**, nature **réversible** | Même motif et même condition de réouverture |
+| 6 | Identifier la famille et le timbre d'un instrument | **`non couvrable en l'état`**, nature **réversible** | **Et je nomme la contrefaçon, parce qu'elle est la plus tentante du dépôt** : montrer l'image d'un violon et demander son nom **n'est pas** identifier un timbre. En effaçant le son, la réponse reste trouvable - c'est exactement le test de `CON-1`, et l'item ne testerait alors qu'une reconnaissance visuelle. **Je la refuse d'avance** |
+| 7 | Situer une œuvre écoutée dans le temps, l'espace, un genre | **`non couvrable en l'état`**, nature **réversible** | Même motif. **Recouvrement à ne pas double-compter** : situer une œuvre **connue par son titre**, sans écoute, est une compétence d'**histoire des arts** et elle y a déjà sa ligne. Ici la ligne dit *écoutée*, et c'est l'écoute qui manque |
+| 8 | Imaginer et réaliser une production sonore | **`non couvrable en l'état`**, nature **irréversible** | Production libre, jugée par un humain (`ADR-0008`), et le produit ne recueille aucun son |
+| 9 | Utiliser un codage simple d'une organisation sonore | **`non couvrable en l'état`**, nature **réversible** | Le codage est une **représentation d'un son**. Faire apparier deux motifs graphiques sans jamais les entendre n'enseigne rien de musical : c'est un exercice de motifs déguisé en musique. La ligne dit *et la réaliser*, ce que rien ne permet |
+| 10 | Exprimer et justifier un avis sur une musique | **`non couvrable en l'état`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`), et compétence **sans bonne réponse** : `ART-2` s'applique à l'identique. Une mécanique de choix sanctionnerait le goût d'un enfant |
 
 ### Bilan chiffré - éducation musicale CM1
 
@@ -98,7 +98,7 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 |---|---|
 | Lignes du référentiel | **10** |
 | dont `non couvert` | **0** |
-| dont `non couvrable en l'etat` | **10** |
+| dont `non couvrable en l'état` | **10** |
 | dont nature **réversible** (une décision sur le son les rouvre) | **5** (lignes 4, 5, 6, 7, 9) |
 | dont nature **irréversible** | **5** (lignes 1, 2, 3, 8, 10) |
 | **Entrent au dénominateur atteignable** | **0** |

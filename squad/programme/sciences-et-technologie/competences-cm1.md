@@ -87,7 +87,7 @@ image fixe, des propositions en texte (`ADR-0073`). **Aucun son. Aucun geste de 
 persistance** (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** - désigner un lieu ou un objet
 sur une image - n'existe pas : il est refusé au palier 1 par `V1` (2026-08-24), il est
 **constructible**, et `theo-archi` en écrit l'ADR en s28. Une ligne qui l'attend est `non couvert`,
-**jamais** `non couvrable en l'etat` : la distinction change le dénominateur, et je l'ai déjà
+**jamais** `non couvrable en l'état` : la distinction change le dénominateur, et je l'ai déjà
 défendue le 2026-09-02.
 
 La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
@@ -112,7 +112,7 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 | 16 | Phénomènes géologiques, météorologiques, risques | **jouable** au choix textuel, **sous `BIA-2`** | **`BIA-2` s'applique** : un paquet qui situe tous les séismes, toutes les éruptions et toutes les inondations ailleurs enseigne une géographie du malheur, pas de la géologie |
 | 17 | Milieu proche et chaîne alimentaire | **jouable** au choix textuel | *"Qui mange qui ?"* à deux maillons se pose en texte et sert bien la relation alimentaire. **Construire** une chaîne entière serait une manipulation de collection, refusée par `V3` |
 | 18 | Impact humain et préservation | **jouable** au choix textuel, **et c'est la ligne la plus dangereuse du lot** | `SCI-2`. *"Que fais-tu pour la planète ?"* met en cause le foyer de l'enfant, ne lui apprend aucun mécanisme, et sanctionne des conditions de vie dont il n'est pas l'auteur |
-| 19 | Mener une démarche d'investigation | **`non couvrable en l'etat`**, nature **irréversible** | **Geste pratique et compte rendu libre.** Proposer une expérience, l'interpréter et *communiquer sa démarche* ne se produisent ni par un choix ni par une saisie : **jugement humain sur une production libre** (`ADR-0008`), même famille que *rédiger* et que la ligne 9 de questionner le monde CP, jugée le 2026-09-02 avec le même motif. **Et je refuse d'avance la découpe qui la sauverait** : *"choisir l'expérience qui teste cette hypothèse"* est un item honnête et jouable, mais c'est **une autre compétence**, strictement plus étroite. La découper pour gagner une ligne au dénominateur serait une contrefaçon par réduction, de la famille de `CON-1`. Si l'utilisatrice veut cette compétence-là, elle s'écrit comme une **ligne neuve et datée**, pas comme un morceau de celle-ci |
+| 19 | Mener une démarche d'investigation | **`non couvrable en l'état`**, nature **irréversible** | **Geste pratique et compte rendu libre.** Proposer une expérience, l'interpréter et *communiquer sa démarche* ne se produisent ni par un choix ni par une saisie : **jugement humain sur une production libre** (`ADR-0008`), même famille que *rédiger* et que la ligne 9 de questionner le monde CP, jugée le 2026-09-02 avec le même motif. **Et je refuse d'avance la découpe qui la sauverait** : *"choisir l'expérience qui teste cette hypothèse"* est un item honnête et jouable, mais c'est **une autre compétence**, strictement plus étroite. La découper pour gagner une ligne au dénominateur serait une contrefaçon par réduction, de la famille de `CON-1`. Si l'utilisatrice veut cette compétence-là, elle s'écrit comme une **ligne neuve et datée**, pas comme un morceau de celle-ci |
 | 20 | Extraire une information d'un document scientifique | **jouable** au choix textuel, **sur le texte et le tableau** | Forme déjà servie et validée deux fois (`bandit-manchot-comprehension-cm1`, `bandit-manchot-texte-narratif-cp`). **Mention exigée d'avance** : *"document textuel et tableau seuls ; le schéma et le graphique restent non couverts"* - les lire suppose de désigner une zone, donc le palier 2 |
 
 ### Conditions opposables, posées d'avance (nouvelles, datées du 2026-09-03)
@@ -145,7 +145,7 @@ source, et c'est le coût principal de cette matière pour moi.
 |---|---|
 | Lignes du référentiel | **20** |
 | dont `non couvert` | **19** |
-| dont `non couvrable en l'etat` | **1** (ligne 19) |
+| dont `non couvrable en l'état` | **1** (ligne 19) |
 | **Entrent au dénominateur atteignable** | **19** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **19** |
 | dont en attente du **palier 2** | **0** |

@@ -56,21 +56,21 @@ image fixe, des propositions en texte (`ADR-0073`). **Aucun son. Aucun geste de 
 persistance** (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** - désigner un lieu ou un objet
 sur une image - n'existe pas : il est refusé au palier 1 par `V1` (2026-08-24), il est
 **constructible**, et `theo-archi` en écrit l'ADR en s28. Une ligne qui l'attend est `non couvert`,
-**jamais** `non couvrable en l'etat` : la distinction change le dénominateur, et je l'ai déjà
+**jamais** `non couvrable en l'état` : la distinction change le dénominateur, et je l'ai déjà
 défendue le 2026-09-02.
 
 La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Représenter le monde / son imaginaire | **`non couvrable en l'etat`**, nature **irréversible** | Production plastique. Deux motifs autonomes : aucun geste de tracé n'est fourni par ce produit (contrainte fondatrice, `DEC-0046`, `DEC-0066`), et une production libre ne se juge que par un humain (`ADR-0008`). Même famille que *rédiger* et *copier*. Ni un choix ni une saisie ne la produisent |
-| 2 | Employer outils, supports et matériaux | **`non couvrable en l'etat`**, nature **irréversible** | Geste matériel sur une matière physique. Aucune mécanique de ce produit ne l'ouvrira, et une mécanique qui simulerait le pinceau ne ferait pas manipuler l'argile |
-| 3 | Observer les effets des gestes sur la matière et les nommer | **`non couvrable en l'etat`**, nature **irréversible** | L'objet observé est **la production de l'enfant lui-même** : sans production, il n'y a rien à observer. **Recouvrement à ne pas double-compter** : la moitié purement lexicale (nommer *frotter*, *gratter*) est déjà portée par la ligne 11 ; la compter ici ferait entrer deux fois la même chose au dénominateur |
-| 4 | Exprimer une émotion par couleurs, formes, matières | **`non couvrable en l'etat`**, nature **irréversible** | Production libre, jugement humain (`ADR-0008`) |
+| 1 | Représenter le monde / son imaginaire | **`non couvrable en l'état`**, nature **irréversible** | Production plastique. Deux motifs autonomes : aucun geste de tracé n'est fourni par ce produit (contrainte fondatrice, `DEC-0046`, `DEC-0066`), et une production libre ne se juge que par un humain (`ADR-0008`). Même famille que *rédiger* et *copier*. Ni un choix ni une saisie ne la produisent |
+| 2 | Employer outils, supports et matériaux | **`non couvrable en l'état`**, nature **irréversible** | Geste matériel sur une matière physique. Aucune mécanique de ce produit ne l'ouvrira, et une mécanique qui simulerait le pinceau ne ferait pas manipuler l'argile |
+| 3 | Observer les effets des gestes sur la matière et les nommer | **`non couvrable en l'état`**, nature **irréversible** | L'objet observé est **la production de l'enfant lui-même** : sans production, il n'y a rien à observer. **Recouvrement à ne pas double-compter** : la moitié purement lexicale (nommer *frotter*, *gratter*) est déjà portée par la ligne 11 ; la compter ici ferait entrer deux fois la même chose au dénominateur |
+| 4 | Exprimer une émotion par couleurs, formes, matières | **`non couvrable en l'état`**, nature **irréversible** | Production libre, jugement humain (`ADR-0008`) |
 | 5 | Reconnaître et nommer les couleurs, primaires et mélanges | **jouable** au choix textuel, **sous `ART-1`** | Le mélange des couleurs est une **connaissance** : *"Quelle couleur obtient-on en mélangeant le bleu et le jaune ?"* se pose en trois propositions écrites, se vérifie, et ne demande à l'enfant de percevoir aucune couleur |
-| 6 | Dire ce que l'on ressent devant une œuvre | **`non couvrable en l'etat`**, nature **irréversible** | **Cette compétence n'a pas de bonne réponse, et c'est le motif** : une mécanique dont le contrat est *une bonne réponse parmi trois* en fabriquerait une. Sanctionner le ressenti d'un enfant de six ans devant une image est l'inverse exact de ce que la ligne demande. Même famille que `HIS-2`, portée à l'extrême |
-| 7 | Raconter par une suite d'images | **`non couvrable en l'etat`**, nature **irréversible** | Production plastique et narrative. Ordonner des images déjà faites serait une autre compétence, et elle ne se joue pas non plus : elle demanderait la manipulation d'une collection (palier 3), refusée par `V3` |
-| 8 | Transformer une image existante | **`non couvrable en l'etat`**, nature **irréversible** | Production plastique, mêmes deux motifs que la ligne 1 |
+| 6 | Dire ce que l'on ressent devant une œuvre | **`non couvrable en l'état`**, nature **irréversible** | **Cette compétence n'a pas de bonne réponse, et c'est le motif** : une mécanique dont le contrat est *une bonne réponse parmi trois* en fabriquerait une. Sanctionner le ressenti d'un enfant de six ans devant une image est l'inverse exact de ce que la ligne demande. Même famille que `HIS-2`, portée à l'extrême |
+| 7 | Raconter par une suite d'images | **`non couvrable en l'état`**, nature **irréversible** | Production plastique et narrative. Ordonner des images déjà faites serait une autre compétence, et elle ne se joue pas non plus : elle demanderait la manipulation d'une collection (palier 3), refusée par `V3` |
+| 8 | Transformer une image existante | **`non couvrable en l'état`**, nature **irréversible** | Production plastique, mêmes deux motifs que la ligne 1 |
 | 9 | Décrire une œuvre | **`non couvert`** - palier 1 **illustré**, image d'œuvre requise | La forme existe : image fixe, propositions en texte, `ADR-0073`. **Ce qui manque est l'image**, et le produit ne sait dessiner que des tracés géométriques - vingt-cinq illustrations, toutes des polygones, cercles et chemins. **Un item textuel qui décrirait l'œuvre dans l'énoncé serait une contrefaçon** (`CON-1`) : décrire une œuvre qu'on ne voit pas n'est pas décrire une œuvre. `REC-1` s'applique. **Signalé à `camille-po` et non tranché par moi** : reproduire une œuvre existante pose une question de droits qui n'est pas de ma compétence |
 | 10 | Reconnaître des œuvres et les rapprocher | **`non couvert`** - même motif que la ligne 9 | *"Qui a peint la Joconde ?"* sert la culture générale, pas *reconnaître une œuvre*. Même contrefaçon par description que *situer sur une carte* jugé par un quiz de noms |
 | 11 | Nommer outils, supports et gestes | **jouable** au choix textuel | *"À quoi sert un pinceau ?"*, *"Avec quoi modèle-t-on ?"* : vocabulaire concret, court, du niveau du CP, exact et vérifiable |
@@ -107,7 +107,7 @@ enseigne les arts plastiques.
 |---|---|
 | Lignes du référentiel | **11** |
 | dont `non couvert` | **4** (lignes 5, 9, 10, 11) |
-| dont `non couvrable en l'etat` | **7** (lignes 1, 2, 3, 4, 6, 7, 8) |
+| dont `non couvrable en l'état` | **7** (lignes 1, 2, 3, 4, 6, 7, 8) |
 | **Entrent au dénominateur atteignable** | **4** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **2** (lignes 5 et 11) |
 | dont en attente d'une **image d'œuvre** (palier 1 illustré) | **2** (lignes 9 et 10) |

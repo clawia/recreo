@@ -1,6 +1,6 @@
 # P0407 - Des référentiels écrivent "en l'etat" sans accent
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, le 2026-12-29, sprint s01
 - Propriétaire : `camille-po`
 
@@ -20,4 +20,5 @@ Je ne sais pas.
 
 ## Correction
 
-À faire par `camille-po`, avec `totaux-couverture.py` relancé si la mention est lue par un outil.
+Mention accentuée dans les référentiels de `squad/programme`. `git grep "en l'etat" -- "squad/programme/*/competences-*.md"`
+ne rend plus rien. `totaux-couverture.py` ne lit pas cette mention dans les référentiels ; relancé, sans erreur.

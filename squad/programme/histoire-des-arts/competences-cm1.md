@@ -63,7 +63,7 @@ image fixe, des propositions en texte (`ADR-0073`). **Aucun son. Aucun geste de 
 persistance** (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** - désigner un lieu ou un objet
 sur une image - n'existe pas : il est refusé au palier 1 par `V1` (2026-08-24), il est
 **constructible**, et `theo-archi` en écrit l'ADR en s28. Une ligne qui l'attend est `non couvert`,
-**jamais** `non couvrable en l'etat`.
+**jamais** `non couvrable en l'état`.
 
 **Le fait qui gouverne ce fichier** : la mise en garde qui m'était adressée est juste - les
 attendus de **reconnaissance et de situation d'œuvres sont des connaissances**, donc jouables par
@@ -91,10 +91,10 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 | 4 | Associer une œuvre à une époque et à une civilisation | **`non couvert`** - même motif que la ligne 1 | **La meilleure forme d'item de la matière** : l'association a des distracteurs naturels et plausibles, ce qui est rare. La ligne dit *à partir d'éléments observés* : sans image, l'item devient un quiz de titres, qui teste la mémoire d'un nom et non le regard |
 | 5 | Relier une œuvre à des usages et à son contexte | **`non couvert`** - **jouable dès aujourd'hui au choix textuel** | **La seule ligne de la matière qui ne demande aucune image.** L'énoncé peut nommer la caractéristique (*"une église dont les fenêtres sont immenses et les murs percés"*) et demander l'usage ou l'époque : le geste évalué reste bien **le lien caractéristique -> contexte**, qui est la compétence. `HIS-2` est ici la barre critique - le contexte d'une œuvre a souvent plusieurs lectures défendables, et une mécanique de choix en couronnerait une |
 | 6 | Identifier des repères du patrimoine et les situer sur une frise | **`non couvert`** - palier 1 **illustré**, **sur la moitié identification** | **Mention exigée d'avance si la ligne bouge** : *"identification et ordre entre deux œuvres seuls ; le placement sur une frise reste non couvert"* - placer sur une frise est du palier 2. Même découpe que la ligne 14 de questionner le monde CP, jugée le 2026-09-02 |
-| 7 | Donner un avis argumenté sur une œuvre | **`non couvrable en l'etat`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`) : *argumenter* est une production, et sa qualité ne se juge qu'en la lisant. Et la question n'a pas de bonne réponse unique : `ART-2`, même famille que `BIA-5` |
-| 8 | Proposer une interprétation et en discuter | **`non couvrable en l'etat`**, nature **irréversible** | Mêmes deux motifs, plus l'échange oral avec d'autres, que rien de ce produit ne fournit |
-| 9 | Se repérer dans un musée ou un site patrimonial | **`non couvert`** - **palier 2** | Se repérer suppose de **désigner un lieu sur un plan** : c'est exactement le palier 2, refusé au palier 1 par `V1`, constructible, ADR en s28. **Ce n'est pas `non couvrable en l'etat`.** Et je refuse d'avance la contrefaçon : un quiz *"que fait-on dans un musée ?"* sert les règles de comportement, pas le repérage - même refus que celui que j'ai opposé au quiz de noms censé servir *situer sur une carte* (`CON-1`) |
-| 10 | Rendre compte d'une visite ou d'une rencontre | **`non couvrable en l'etat`**, nature **irréversible** | **Compte rendu libre** (`ADR-0008`), et la ligne suppose une **visite réelle** que ce produit ne fournit pas et ne remplace pas. Même famille que *rédiger* |
+| 7 | Donner un avis argumenté sur une œuvre | **`non couvrable en l'état`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`) : *argumenter* est une production, et sa qualité ne se juge qu'en la lisant. Et la question n'a pas de bonne réponse unique : `ART-2`, même famille que `BIA-5` |
+| 8 | Proposer une interprétation et en discuter | **`non couvrable en l'état`**, nature **irréversible** | Mêmes deux motifs, plus l'échange oral avec d'autres, que rien de ce produit ne fournit |
+| 9 | Se repérer dans un musée ou un site patrimonial | **`non couvert`** - **palier 2** | Se repérer suppose de **désigner un lieu sur un plan** : c'est exactement le palier 2, refusé au palier 1 par `V1`, constructible, ADR en s28. **Ce n'est pas `non couvrable en l'état`.** Et je refuse d'avance la contrefaçon : un quiz *"que fait-on dans un musée ?"* sert les règles de comportement, pas le repérage - même refus que celui que j'ai opposé au quiz de noms censé servir *situer sur une carte* (`CON-1`) |
+| 10 | Rendre compte d'une visite ou d'une rencontre | **`non couvrable en l'état`**, nature **irréversible** | **Compte rendu libre** (`ADR-0008`), et la ligne suppose une **visite réelle** que ce produit ne fournit pas et ne remplace pas. Même famille que *rédiger* |
 
 ### Mention exigée d'avance si une ligne bouge
 
@@ -108,7 +108,7 @@ lieu d'art n'est servi par ce produit"*.
 |---|---|
 | Lignes du référentiel | **10** |
 | dont `non couvert` | **7** (lignes 1 à 6, 9) |
-| dont `non couvrable en l'etat` | **3** (lignes 7, 8, 10), toutes de nature **irréversible** |
+| dont `non couvrable en l'état` | **3** (lignes 7, 8, 10), toutes de nature **irréversible** |
 | **Entrent au dénominateur atteignable** | **7** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **1** (ligne 5) |
 | dont en attente d'une **image d'œuvre** (palier 1 illustré) | **5** (lignes 1, 2, 3, 4, 6) |

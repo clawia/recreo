@@ -18,7 +18,7 @@
 > outils, partager des règles et assumer des rôles, apprendre à entretenir sa santé).
 >
 > **Le résultat de ce fichier est dur et il est écrit sans être adouci : huit lignes sur dix sont
-> `non couvrable en l'etat`, toutes de nature irréversible.** Les dix lignes sont écrites quand
+> `non couvrable en l'état`, toutes de nature irréversible.** Les dix lignes sont écrites quand
 > même, entièrement : une matrice qui n'écrirait que les deux lignes jouables ferait passer deux
 > connaissances pour un enseignement.
 >
@@ -76,14 +76,14 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Performance mesurée et comparée à la précédente | **`non couvrable en l'etat`**, nature **irréversible** | Geste moteur mesuré. Aucun capteur, aucune mécanique de ce produit n'observe un corps ; et la performance elle-même se juge par un adulte qui regarde et chronomètre (`ADR-0008`). Le produit ne conserve rien d'une session à l'autre (`DEC-0028`), mais **ce motif-là est superflu** : lever la persistance ne rouvrirait rien tant qu'il n'y a rien à mesurer |
-| 2 | Se déplacer dans l'eau | **`non couvrable en l'etat`**, nature **irréversible** | Geste moteur dans un milieu physique |
-| 3 | Adapter ses déplacements à un milieu inhabituel | **`non couvrable en l'etat`**, nature **irréversible** | Geste moteur. **Une simulation à l'écran d'un parcours d'équilibre ne fait pas tenir en équilibre** : ce serait une contrefaçon (`CON-1`), pas une couverture |
-| 4 | Suivre un itinéraire avec un plan ou une carte | **`non couvrable en l'etat`**, nature **irréversible** | Le geste de la ligne est **le déplacement**, pas la lecture. **Recouvrement à ne pas double-compter** : lire un plan et y situer un repère est une compétence de **géographie**, déjà portée par histoire-géographie CM1 (ligne 9, en attente du palier 2). La compter ici ferait entrer deux fois la même chose au dénominateur, dans le sens qui arrange |
-| 5 | Composer et présenter une chorégraphie ou un enchaînement | **`non couvrable en l'etat`**, nature **irréversible** | Production corporelle libre devant des spectateurs, jugement humain (`ADR-0008`) |
-| 6 | Observer un camarade et lui formuler un retour | **`non couvrable en l'etat`**, nature **irréversible** | Production orale libre, aucune bonne réponse unique, et il n'y a **pas d'autre enfant devant l'écran**. `EPS-3` |
-| 7 | Conduire un affrontement collectif | **`non couvrable en l'etat`**, nature **irréversible** | Se placer et coopérer se font en situation, dans une équipe qui n'existe pas ici. **Et je refuse d'avance la contrefaçon tactique** : un item *"où te places-tu quand ton partenaire a le ballon ?"* mesure une réponse d'école, pas un placement en jeu |
-| 8 | Conduire un affrontement interindividuel | **`non couvrable en l'etat`**, nature **irréversible** | Même motif : adapter ses actions à l'adversaire suppose un adversaire |
+| 1 | Performance mesurée et comparée à la précédente | **`non couvrable en l'état`**, nature **irréversible** | Geste moteur mesuré. Aucun capteur, aucune mécanique de ce produit n'observe un corps ; et la performance elle-même se juge par un adulte qui regarde et chronomètre (`ADR-0008`). Le produit ne conserve rien d'une session à l'autre (`DEC-0028`), mais **ce motif-là est superflu** : lever la persistance ne rouvrirait rien tant qu'il n'y a rien à mesurer |
+| 2 | Se déplacer dans l'eau | **`non couvrable en l'état`**, nature **irréversible** | Geste moteur dans un milieu physique |
+| 3 | Adapter ses déplacements à un milieu inhabituel | **`non couvrable en l'état`**, nature **irréversible** | Geste moteur. **Une simulation à l'écran d'un parcours d'équilibre ne fait pas tenir en équilibre** : ce serait une contrefaçon (`CON-1`), pas une couverture |
+| 4 | Suivre un itinéraire avec un plan ou une carte | **`non couvrable en l'état`**, nature **irréversible** | Le geste de la ligne est **le déplacement**, pas la lecture. **Recouvrement à ne pas double-compter** : lire un plan et y situer un repère est une compétence de **géographie**, déjà portée par histoire-géographie CM1 (ligne 9, en attente du palier 2). La compter ici ferait entrer deux fois la même chose au dénominateur, dans le sens qui arrange |
+| 5 | Composer et présenter une chorégraphie ou un enchaînement | **`non couvrable en l'état`**, nature **irréversible** | Production corporelle libre devant des spectateurs, jugement humain (`ADR-0008`) |
+| 6 | Observer un camarade et lui formuler un retour | **`non couvrable en l'état`**, nature **irréversible** | Production orale libre, aucune bonne réponse unique, et il n'y a **pas d'autre enfant devant l'écran**. `EPS-3` |
+| 7 | Conduire un affrontement collectif | **`non couvrable en l'état`**, nature **irréversible** | Se placer et coopérer se font en situation, dans une équipe qui n'existe pas ici. **Et je refuse d'avance la contrefaçon tactique** : un item *"où te places-tu quand ton partenaire a le ballon ?"* mesure une réponse d'école, pas un placement en jeu |
+| 8 | Conduire un affrontement interindividuel | **`non couvrable en l'état`**, nature **irréversible** | Même motif : adapter ses actions à l'adversaire suppose un adversaire |
 | 9 | Tenir les rôles d'arbitre, d'observateur, de marqueur | **`non couvert`** - jouable sur la seule moitié **connaissance**, **sous `EPS-1`** | La règle appliquée à une situation décrite est une connaissance vérifiable, et c'est bien le travail de l'arbitre : *"Le ballon sort sur la ligne de côté, à qui la remise en jeu ?"*. **Tenir le rôle en situation ne l'est pas.** Mention exigée d'avance : *"connaissance et application de la règle seules ; la tenue du rôle en situation reste non couverte"* |
 | 10 | Effets de l'activité physique et règles de sécurité | **`non couvert`** - jouable au choix textuel, **sous `EPS-2` et `BIA-4`**, et sous `EPS-9` depuis le 2026-09-25 | *"Comment un échauffement doit-il se dérouler ?"*, bonne réponse *"des mouvements doux d'abord, puis de plus en plus vifs"*, est une connaissance exacte, utile, du niveau du CM1 : la progressivité de l'échauffement, que le CP ne sert pas. **Frontière à tenir avec les sciences** (ci-dessous). Exemple remplacé le 2026-09-25 (note ci-dessous) |
 
@@ -132,7 +132,7 @@ sait à propos de l'EPS, pas l'EPS.
 |---|---|
 | Lignes du référentiel | **10** |
 | dont `non couvert` | **2** (lignes 9 et 10) |
-| dont `non couvrable en l'etat` | **8** (lignes 1 à 8), toutes de nature **irréversible** |
+| dont `non couvrable en l'état` | **8** (lignes 1 à 8), toutes de nature **irréversible** |
 | **Entrent au dénominateur atteignable** | **2** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **2** |
 | dont en attente du **palier 2** | **0** |

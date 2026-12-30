@@ -1,6 +1,6 @@
 # P0406 - Les deux jeux de saisie ont changé de place dans le catalogue
 
-- Statut : ouvert
+- Statut : abandonné
 - Trouvé par `marc-dev`, le 2026-12-29, sprint s01
 - Propriétaire : `camille-po`
 
@@ -25,4 +25,4 @@ Les deux entrées ont été ajoutées en fin de fichier.
 
 ## Correction
 
-À décider par `camille-po` : l'ordre voulu du catalogue, et s'il doit être contrôlé.
+Aucune. Aucun critère ne dépend de l'ordre du catalogue : aucun ordre n'est imposé et R1 ne le contrôle pas.

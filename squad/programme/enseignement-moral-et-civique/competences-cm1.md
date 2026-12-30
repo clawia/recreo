@@ -58,7 +58,7 @@
 **Les moyens du produit** : la mécanique de **choix** (`bandit-manchot`), la mécanique de
 **saisie**, le **palier 1 visuel** (`ADR-0073`). **Aucun son, aucun geste de tracé, aucune
 persistance** (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** n'existe pas encore : ce qui
-l'attend est `non couvert`, jamais `non couvrable en l'etat`.
+l'attend est `non couvert`, jamais `non couvrable en l'état`.
 
 `EMC-1` à `EMC-7`, posés le 2026-09-03 dans
 `squad/programme/enseignement-moral-et-civique/competences-cp.md`, **s'appliquent ici à
@@ -80,9 +80,9 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 | 7 | Distinguer droit et devoir | **`non couvert`** - jouable au choix | **Excellente forme d'item** : l'association et la distinction ont ici des distracteurs naturels et plausibles. `BIA-4` s'applique - aucun item n'interroge l'enfant sur sa propre situation |
 | 8 | Distinguer règle et loi ; ce que la loi protège | **`non couvert`** - jouable au choix | Le mot *loi* est au programme et il est accessible au CM1 sur des exemples concrets. **Il n'est pas défini juridiquement dans l'énoncé** : une définition de droit en CM1 est illisible avant d'être fausse |
 | 9 | Rôle des institutions proches | **`non couvert`** - jouable au choix, **sous `EMC-6`** | *"À qui s'adresse-t-on pour signaler un lampadaire cassé ?"* : connaissance vérifiable. **Aucun item ne suppose la commune de l'enfant** : le produit ne la connaît pas et ne peut pas la connaître (`DEC-0028`) |
-| 10 | Sens du vote et de la représentation | **`non couvert`** - jouable au choix, **sur la connaissance seule** | **Point à ne pas lire comme une contradiction avec le CP, et je l'écris avant qu'on me le demande** : sur l'EMC de CP, j'ai classé *"participer à une décision collective par un vote"* en `non couvrable en l'etat`, irréversible, et j'ai refusé d'écrire à côté une ligne de connaissance qui l'aurait maquillée. **Ici, c'est le programme du cycle 3 lui-même qui porte la connaissance du vote et de la représentation** comme un attendu propre : l'écrire est fidèle, pas maquillé. **Mention exigée d'avance** : *"connaissance du vote et de la représentation seule ; participer à une décision collective reste non couvrable"* |
+| 10 | Sens du vote et de la représentation | **`non couvert`** - jouable au choix, **sur la connaissance seule** | **Point à ne pas lire comme une contradiction avec le CP, et je l'écris avant qu'on me le demande** : sur l'EMC de CP, j'ai classé *"participer à une décision collective par un vote"* en `non couvrable en l'état`, irréversible, et j'ai refusé d'écrire à côté une ligne de connaissance qui l'aurait maquillée. **Ici, c'est le programme du cycle 3 lui-même qui porte la connaissance du vote et de la représentation** comme un attendu propre : l'écrire est fidèle, pas maquillé. **Mention exigée d'avance** : *"connaissance du vote et de la représentation seule ; participer à une décision collective reste non couvrable"* |
 | 11 | Distinguer un fait d'une opinion, vérifier une information | **`non couvert`** - jouable au choix, **et c'est la meilleure ligne de la matière** | La forme est exactement celle de `bandit-manchot-comprehension-cm1`, deux fois validée : un énoncé court, trois propositions, une seule défendable. La compétence est réelle, utile, et parfaitement servie par le choix. Condition : les exemples portent sur des sujets **sans enjeu polémique** - la météo, un match, une rumeur de cour de récréation |
-| 12 | S'engager dans un projet collectif et y tenir son rôle | **`non couvrable en l'etat`**, nature **irréversible** | **Engagement réel dans un collectif réel**, jugé par un adulte qui l'observe dans la durée (`ADR-0008`). Il n'y a pas d'autre enfant devant l'écran, et le produit ne conserve rien d'une session à l'autre (`DEC-0028`) - mais **le premier motif suffit et il est irréversible**. `EMC-8` interdit par ailleurs la contrefaçon évidente : *"acceptes-tu d'aider ton groupe ?"* n'a qu'une réponse socialement possible |
+| 12 | S'engager dans un projet collectif et y tenir son rôle | **`non couvrable en l'état`**, nature **irréversible** | **Engagement réel dans un collectif réel**, jugé par un adulte qui l'observe dans la durée (`ADR-0008`). Il n'y a pas d'autre enfant devant l'écran, et le produit ne conserve rien d'une session à l'autre (`DEC-0028`) - mais **le premier motif suffit et il est irréversible**. `EMC-8` interdit par ailleurs la contrefaçon évidente : *"acceptes-tu d'aider ton groupe ?"* n'a qu'une réponse socialement possible |
 
 ### Conditions opposables, posées d'avance (nouvelles, datées du 2026-09-03)
 
@@ -137,7 +137,7 @@ d'un enfant, ce qui serait faux et le resterait quelle que soit la qualité des 
 |---|---|
 | Lignes du référentiel | **12** |
 | dont `non couvert` | **11** (lignes 1 à 11) |
-| dont `non couvrable en l'etat` | **1** (ligne 12), de nature **irréversible** |
+| dont `non couvrable en l'état` | **1** (ligne 12), de nature **irréversible** |
 | **Entrent au dénominateur atteignable** | **11** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **11** |
 | dont en attente du **palier 2** | **0** |

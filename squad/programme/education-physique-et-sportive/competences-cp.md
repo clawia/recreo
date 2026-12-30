@@ -70,15 +70,15 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Courir, sauter, lancer et mesurer une performance | **`non couvrable en l'etat`**, nature **irréversible** | Geste moteur mesuré. Aucun capteur, aucune mécanique de ce produit n'observe un corps. Ni un choix ni une saisie ne le produisent |
-| 2 | Comparer sa performance à la précédente | **`non couvrable en l'etat`**, nature **irréversible** | Deux motifs autonomes : la performance elle-même n'est pas mesurable (ligne 1, irréversible), et le produit ne conserve rien d'une session à l'autre (`DEC-0028`). **Le premier motif suffit et il est irréversible** ; lever la persistance ne rouvrirait rien tant qu'il n'y a rien à conserver |
-| 3 | Se déplacer en s'adaptant au milieu | **`non couvrable en l'etat`**, nature **irréversible** | Geste moteur dans un milieu physique. Une simulation à l'écran d'un parcours d'équilibre ne fait pas tenir en équilibre : ce serait une contrefaçon (`CON-1`) et non une couverture |
+| 1 | Courir, sauter, lancer et mesurer une performance | **`non couvrable en l'état`**, nature **irréversible** | Geste moteur mesuré. Aucun capteur, aucune mécanique de ce produit n'observe un corps. Ni un choix ni une saisie ne le produisent |
+| 2 | Comparer sa performance à la précédente | **`non couvrable en l'état`**, nature **irréversible** | Deux motifs autonomes : la performance elle-même n'est pas mesurable (ligne 1, irréversible), et le produit ne conserve rien d'une session à l'autre (`DEC-0028`). **Le premier motif suffit et il est irréversible** ; lever la persistance ne rouvrirait rien tant qu'il n'y a rien à conserver |
+| 3 | Se déplacer en s'adaptant au milieu | **`non couvrable en l'état`**, nature **irréversible** | Geste moteur dans un milieu physique. Une simulation à l'écran d'un parcours d'équilibre ne fait pas tenir en équilibre : ce serait une contrefaçon (`CON-1`) et non une couverture |
 | 4 | Connaître et respecter les règles de sécurité | **`non couvert`** - jouable sur la seule moitié **connaissance** | *"Que fait-on avant d'entrer dans un bassin ?"*, *"Pourquoi attend-on que le toboggan soit libre avant de glisser ?"* : connaissances exactes, courtes, du niveau du CP, et pédagogiquement utiles. **La mise en œuvre en situation reste hors de portée.** Mention exigée d'avance : *"connaissance de la règle de sécurité seule ; son respect en situation n'est pas servi"*. **Second exemple corrigé le 2026-09-10, voir plus bas** |
-| 5 | Mobiliser son corps pour exprimer une intention | **`non couvrable en l'etat`**, nature **irréversible** | Production corporelle libre devant des spectateurs, jugement humain (`ADR-0008`) |
-| 6 | Regarder la prestation des autres et en parler | **`non couvrable en l'etat`**, nature **irréversible** | Production orale libre, aucune bonne réponse, et il n'y a pas d'autre enfant devant l'écran |
-| 7 | Tenir un rôle dans un jeu collectif | **`non couvrable en l'etat`**, nature **irréversible** | Rôle tenu en situation, dans un groupe qui n'existe pas ici |
+| 5 | Mobiliser son corps pour exprimer une intention | **`non couvrable en l'état`**, nature **irréversible** | Production corporelle libre devant des spectateurs, jugement humain (`ADR-0008`) |
+| 6 | Regarder la prestation des autres et en parler | **`non couvrable en l'état`**, nature **irréversible** | Production orale libre, aucune bonne réponse, et il n'y a pas d'autre enfant devant l'écran |
+| 7 | Tenir un rôle dans un jeu collectif | **`non couvrable en l'état`**, nature **irréversible** | Rôle tenu en situation, dans un groupe qui n'existe pas ici |
 | 8 | Connaître et respecter les règles d'un jeu collectif | **`non couvert`** - jouable sur la seule moitié **connaissance**, **sous `EPS-1`** | La règle d'un jeu est une connaissance vérifiable : *"À la balle au prisonnier, que se passe-t-il quand on est touché ?"*. **La tenue du rôle en situation ne l'est pas.** Mention exigée d'avance : *"connaissance de la règle seule ; la tenue du rôle en situation reste non couverte"* |
-| 9 | Accepter le résultat, gagner et perdre | **`non couvrable en l'etat`**, nature **irréversible** | **Motif propre, et c'est le plus important de cette matière** : un item de choix sur une attitude ne mesure pas l'attitude, il mesure la **réponse attendue**. Tout enfant de six ans sait cocher *"je le félicite"* ; cela ne dit rien de ce qu'il fait quand il perd. Un exercice qui produit un score sur une conduite morale est une **contrefaçon**, et il est pire qu'une absence parce qu'il fait croire à une couverture |
+| 9 | Accepter le résultat, gagner et perdre | **`non couvrable en l'état`**, nature **irréversible** | **Motif propre, et c'est le plus important de cette matière** : un item de choix sur une attitude ne mesure pas l'attitude, il mesure la **réponse attendue**. Tout enfant de six ans sait cocher *"je le félicite"* ; cela ne dit rien de ce qu'il fait quand il perd. Un exercice qui produit un score sur une conduite morale est une **contrefaçon**, et il est pire qu'une absence parce qu'il fait croire à une couverture |
 | 10 | Reconnaître les effets de l'effort sur son corps | **`non couvert`** - jouable au choix textuel, **sous `BIA-4`** | *"Après avoir couru longtemps, que ressent-on ?"* est une connaissance du corps, exacte et de niveau CP. **`BIA-4` s'applique intégralement** : aucun item n'interroge l'enfant sur sa propre pratique ni sur son propre corps. **Frontière à tenir avec *questionner le monde*** (voir ci-dessous) |
 | 11 | Connaître les règles d'échauffement, d'hydratation, de récupération | **`non couvert`** - jouable au choix textuel, **sous `EPS-2`** | Connaissance exacte et utile. **Frontière à tenir avec *questionner le monde*** : ces items portent sur l'**effort**, jamais sur l'hygiène de vie en général |
 
@@ -147,7 +147,7 @@ sait à propos de l'EPS, pas l'EPS.
 |---|---|
 | Lignes du référentiel | **11** |
 | dont `non couvert` | **4** (lignes 4, 8, 10, 11) |
-| dont `non couvrable en l'etat` | **7** (lignes 1, 2, 3, 5, 6, 7, 9) |
+| dont `non couvrable en l'état` | **7** (lignes 1, 2, 3, 5, 6, 7, 9) |
 | dont `non couvrable` de nature **réversible** | **0** |
 | dont `non couvrable` de nature **irréversible** | **7** |
 | **Entrent au dénominateur atteignable** | **4** |

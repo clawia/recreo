@@ -58,7 +58,7 @@ image fixe, des propositions en texte (`ADR-0073`). **Aucun son. Aucun geste de 
 persistance** (`DEC-0028`, `DEC-0046`, `DEC-0066`). Le **palier 2** - désigner un lieu ou un objet
 sur une image - n'existe pas : il est refusé au palier 1 par `V1` (2026-08-24), il est
 **constructible**, et `theo-archi` en écrit l'ADR en s28. Une ligne qui l'attend est `non couvert`,
-**jamais** `non couvrable en l'etat`.
+**jamais** `non couvrable en l'état`.
 
 **Une règle de nature que je pose une fois et qui gouverne huit lignes de ce fichier** : quand une
 ligne cumule les deux motifs - le geste que le produit ne fournit pas **et** le jugement humain sur
@@ -71,16 +71,16 @@ La numérotation ci-dessous suit l'ordre de lecture de la liste de compétences.
 
 | # | Compétence | Situation | Motif |
 |---|---|---|---|
-| 1 | Représenter le monde / son imaginaire | **`non couvrable en l'etat`**, nature **irréversible** | Production plastique. Deux motifs autonomes : aucun geste de tracé n'est fourni par ce produit (contrainte fondatrice, `CLAUDE.md`, `DEC-0046`), et une production libre ne se juge que par un humain (`ADR-0008`). Même famille que *rédiger* et *copier* |
-| 2 | Utiliser un procédé de représentation | **`non couvrable en l'etat`**, nature **irréversible** | La ligne dit **utiliser**, pas reconnaître. Reconnaître un procédé dans une œuvre est un autre geste, il vit en ligne 7, et je refuse qu'on compte celui-ci par celui-là |
-| 3 | Expérimenter l'effet des couleurs, outils, gestes | **`non couvrable en l'etat`**, nature **irréversible** | Expérimenter est un geste sur une matière. Et sa contrefaçon la plus tentante - *"quelle couleur donne une impression de froid ?"* - tombe sous `ART-2` : elle fabrique une bonne réponse à une question de sensibilité |
-| 4 | Fabriquer en volume | **`non couvrable en l'etat`**, nature **irréversible** | Geste matériel hors de tout écran, jugé par un adulte qui regarde l'objet |
-| 5 | Présenter : lieu, spectateur, accrochage | **`non couvrable en l'etat`**, nature **irréversible** | Suppose une production et un lieu réels (`ADR-0008`) |
-| 6 | Choisir matière, outil, geste selon l'effet recherché | **`non couvrable en l'etat`**, nature **irréversible** | L'effet recherché est celui de l'enfant : personne d'autre ne peut dire si le choix le sert. Le fragment de pure connaissance - *"quel outil fait un trait épais ?"* - ne sert pas cette ligne, et je refuse d'avance qu'on l'y compte |
+| 1 | Représenter le monde / son imaginaire | **`non couvrable en l'état`**, nature **irréversible** | Production plastique. Deux motifs autonomes : aucun geste de tracé n'est fourni par ce produit (contrainte fondatrice, `CLAUDE.md`, `DEC-0046`), et une production libre ne se juge que par un humain (`ADR-0008`). Même famille que *rédiger* et *copier* |
+| 2 | Utiliser un procédé de représentation | **`non couvrable en l'état`**, nature **irréversible** | La ligne dit **utiliser**, pas reconnaître. Reconnaître un procédé dans une œuvre est un autre geste, il vit en ligne 7, et je refuse qu'on compte celui-ci par celui-là |
+| 3 | Expérimenter l'effet des couleurs, outils, gestes | **`non couvrable en l'état`**, nature **irréversible** | Expérimenter est un geste sur une matière. Et sa contrefaçon la plus tentante - *"quelle couleur donne une impression de froid ?"* - tombe sous `ART-2` : elle fabrique une bonne réponse à une question de sensibilité |
+| 4 | Fabriquer en volume | **`non couvrable en l'état`**, nature **irréversible** | Geste matériel hors de tout écran, jugé par un adulte qui regarde l'objet |
+| 5 | Présenter : lieu, spectateur, accrochage | **`non couvrable en l'état`**, nature **irréversible** | Suppose une production et un lieu réels (`ADR-0008`) |
+| 6 | Choisir matière, outil, geste selon l'effet recherché | **`non couvrable en l'état`**, nature **irréversible** | L'effet recherché est celui de l'enfant : personne d'autre ne peut dire si le choix le sert. Le fragment de pure connaissance - *"quel outil fait un trait épais ?"* - ne sert pas cette ligne, et je refuse d'avance qu'on l'y compte |
 | 7 | Repérer les effets dans une œuvre observée | **`non couvert`** - palier 1 **illustré**, image d'œuvre requise | **Une des deux seules lignes atteignables.** La forme existe telle quelle : image fixe, propositions en texte, `ADR-0073`. **Ce qui manque est l'image** : le dépôt sert vingt-cinq illustrations, toutes des tracés géométriques, et aucune reproduction d'œuvre. Conditions : `ART-1` à `ART-5`, et `ART-1` mord ici en premier - la couleur ne porte jamais seule la réponse. Un item textuel qui décrirait l'œuvre dans son énoncé serait une contrefaçon (`CON-1`) |
 | 8 | Décrire une œuvre avec un lexique élémentaire | **`non couvert`** - même motif que la ligne 7 | **Mention exigée d'avance si la ligne bouge** : *"support, format, matière, couleur et sujet seuls ; la composition et le cadrage restent non couverts"* - les décrire suppose de désigner une zone de l'image, donc le palier 2 |
-| 9 | Exprimer ce qu'on perçoit, formuler un avis | **`non couvrable en l'etat`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`), et compétence **sans bonne réponse** : `ART-2`. Une mécanique dont le contrat est *une bonne réponse parmi trois* sanctionnerait le regard d'un enfant de neuf ans |
-| 10 | Lier sa production à des œuvres d'artistes | **`non couvrable en l'etat`**, nature **irréversible** | Suppose une production de l'enfant, que le produit ne recueille pas et ne conserve pas (`DEC-0028`). **Recouvrement à ne pas double-compter** : la reconnaissance et la situation d'œuvres, sans lien à une pratique personnelle, sont portées par le référentiel d'**histoire des arts** ; elles ne doivent pas entrer deux fois au dénominateur |
+| 9 | Exprimer ce qu'on perçoit, formuler un avis | **`non couvrable en l'état`**, nature **irréversible** | **Jugement humain sur une production libre** (`ADR-0008`), et compétence **sans bonne réponse** : `ART-2`. Une mécanique dont le contrat est *une bonne réponse parmi trois* sanctionnerait le regard d'un enfant de neuf ans |
+| 10 | Lier sa production à des œuvres d'artistes | **`non couvrable en l'état`**, nature **irréversible** | Suppose une production de l'enfant, que le produit ne recueille pas et ne conserve pas (`DEC-0028`). **Recouvrement à ne pas double-compter** : la reconnaissance et la situation d'œuvres, sans lien à une pratique personnelle, sont portées par le référentiel d'**histoire des arts** ; elles ne doivent pas entrer deux fois au dénominateur |
 
 ### Conditions opposables, posées d'avance (nouvelles, datées du 2026-09-03)
 
@@ -127,7 +127,7 @@ vertes sur dix ne doivent pas laisser croire que le produit enseigne les arts pl
 |---|---|
 | Lignes du référentiel | **10** |
 | dont `non couvert` | **2** (lignes 7 et 8) |
-| dont `non couvrable en l'etat` | **8** (lignes 1 à 6, 9, 10) |
+| dont `non couvrable en l'état` | **8** (lignes 1 à 6, 9, 10) |
 | **Entrent au dénominateur atteignable** | **2** |
 | dont jouables **dès aujourd'hui** par une mécanique existante | **0** |
 | dont en attente d'une **image d'œuvre** (palier 1 illustré) | **2** |
