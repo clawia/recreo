@@ -1,0 +1,35 @@
+schema: 1
+id: cp-qlm-hygiene-glisser
+type: rangement
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Connaître quelques règles d'hygiène de vie (sommeil, alimentation, hygiène du corps) et leur effet sur la santé."
+lignesDeReferentiel: ["QLM-CP-04"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-hygiene-glisser.md.
+# Matiere premiere : cp-qlm-hygiene.
+# Propose pour le catalogue : titre "Les gestes propres", consigne "Range les gestes dans l'ordre.".
+# M5h : des ordres imposes par le geste lui-meme.
+plateaux:
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["mouiller les mains", "prendre du savon", "frotter les mains", "rincer les mains", "essuyer les mains"]
+    indice: "Imagine que tu te laves les mains."
+    explication: "On mouille, on savonne, on frotte, on rince, puis on essuie."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["mettre du dentifrice", "brosser les dents", "cracher la mousse"]
+    indice: "Imagine que tu te brosses les dents."
+    explication: "Le dentifrice va sur la brosse, on brosse, puis on crache."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["se mouiller", "se savonner", "se rincer", "se sécher", "s'habiller"]
+    indice: "Imagine une douche."
+    explication: "On se mouille, on se savonne, on se rince, on se sèche, puis on s'habille."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["prendre un mouchoir", "se moucher", "jeter le mouchoir", "se laver les mains"]
+    indice: "Imagine que tu as le nez qui coule."
+    explication: "Après avoir jeté le mouchoir, on se lave les mains pour enlever les microbes."

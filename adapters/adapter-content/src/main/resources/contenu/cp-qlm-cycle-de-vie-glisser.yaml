@@ -1,0 +1,39 @@
+schema: 1
+id: cp-qlm-cycle-de-vie-glisser
+type: rangement
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Identifier ce qui caractérise un être vivant : il naît, se nourrit, grandit, a des petits, meurt."
+lignesDeReferentiel: ["QLM-CP-02"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-cycle-de-vie-glisser.md.
+# Matiere premiere : cp-qlm-cycle-de-vie.
+# Propose pour le catalogue : titre "Grandir", consigne "Range du plus jeune au plus âgé.".
+plateaux:
+  - debut: "le plus jeune"
+    fin: "le plus âgé"
+    elements: ["le bébé", "l'enfant", "l'adulte"]
+    indice: "Pense à la taille et à ce que chacun sait faire."
+    explication: "Le bébé grandit, devient un enfant, puis un adulte."
+  - debut: "le plus jeune"
+    fin: "le plus âgé"
+    elements: ["l'œuf", "le têtard", "la grenouille"]
+    indice: "Pense à ce que devient la grenouille en grandissant."
+    explication: "Le têtard sort de l'œuf, puis il devient une grenouille."
+  - debut: "le plus jeune"
+    fin: "le plus âgé"
+    elements: ["l'œuf", "la chenille", "la chrysalide", "le papillon"]
+    indice: "Pense à la façon dont un papillon grandit."
+    explication: "La chenille sort de l'œuf, s'enferme dans la chrysalide et en sort papillon."
+  - debut: "le plus jeune"
+    fin: "le plus âgé"
+    elements: ["la graine", "la petite pousse", "le jeune arbre", "le grand arbre"]
+    indice: "Pense à la taille d'une plante qui grandit."
+    explication: "La graine donne une pousse, qui grandit et devient un arbre."
+  - debut: "le plus jeune"
+    fin: "le plus âgé"
+    elements: ["le bébé", "l'enfant", "l'adolescent", "l'adulte", "la personne âgée"]
+    indice: "Pense à la façon dont une personne change en grandissant."
+    explication: "Bébé, enfant, adolescent, adulte, puis personne âgée."
