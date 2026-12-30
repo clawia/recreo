@@ -819,7 +819,7 @@ jeux:
     nombreDeManches: 1
   - id: memory-pluriel-cp
     titre: "Un et plusieurs"
-    consigne: "Retrouve le même mot : un seul et plusieurs."
+    consigne: "Retrouve le même mot : un seul et plusieurs."
     mecanique: memory
     paquet: cp-pluriel-memory
     nombreDeManches: 1

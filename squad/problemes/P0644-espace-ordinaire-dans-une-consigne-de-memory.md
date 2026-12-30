@@ -1,6 +1,6 @@
 # P0644 - Espace ordinaire avant les deux points d'une consigne de memory
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `marc-dev`, routage par `sofia-sm`
 
@@ -21,4 +21,5 @@ règle.
 
 ## Correction
 
-Une espace insécable avant ":".
+Une espace insécable avant ":". `PonctuationTest` (adapter-content) refuse une espace ordinaire avant ": ; ! ? »" et après
+"«" dans les consignes et les paquets des jeux à associer et de memory.
