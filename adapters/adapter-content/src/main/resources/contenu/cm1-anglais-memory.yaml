@@ -8,9 +8,8 @@ descripteur:
   competence: "Lire et comprendre des mots et des expressions familiers"
 lignesDeReferentiel: ["LVE-CM1-04"]
 #
-# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cm1-anglais-memory.md.
 # Matiere premiere : cm1-anglais.
-# Entree proposee au catalogue : titre "Français et anglais", consigne "Retrouve chaque mot français et le mot anglais.", nombreDeManches 1.
 plateaux:
   - paires:
       - cartes: ["maison", "house"]

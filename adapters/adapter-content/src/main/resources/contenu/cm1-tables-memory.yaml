@@ -8,9 +8,8 @@ descripteur:
   competence: "Calcul mental - tables de multiplication (jusqu'à ×10), rappel automatisé"
 lignesDeReferentiel: ["MAT-CM1-02"]
 #
-# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cm1-tables-memory.md.
 # Matiere premiere : cm1-tables-multiplication.
-# Entree proposee au catalogue : titre "Le memory des tables", consigne "Retrouve chaque multiplication et son résultat.", nombreDeManches 1.
 plateaux:
   - paires:
       - cartes: ["3 × 4", "12"]

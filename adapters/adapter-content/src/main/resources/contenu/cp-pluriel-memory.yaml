@@ -8,40 +8,39 @@ descripteur:
   competence: "Reconnaître et utiliser les marques du pluriel les plus fréquentes (-s)"
 lignesDeReferentiel: ["FRA-CP-10"]
 #
-# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cp-pluriel-memory.md.
 # Matiere premiere : cp-pluriel.
-# Entree proposee au catalogue : titre "Un et plusieurs", consigne "Retrouve le même mot : un seul et plusieurs.", nombreDeManches 1.
 plateaux:
   - paires:
       - cartes: ["une fleur", "des fleurs"]
-        lecture: "une fleur, des fleurs"
+        lecture: "une fleur, des fleurs avec un s"
       - cartes: ["un panier", "des paniers"]
-        lecture: "un panier, des paniers"
+        lecture: "un panier, des paniers avec un s"
       - cartes: ["le ballon", "les ballons"]
-        lecture: "le ballon, les ballons"
+        lecture: "le ballon, les ballons avec un s"
       - cartes: ["la gomme", "les gommes"]
-        lecture: "la gomme, les gommes"
+        lecture: "la gomme, les gommes avec un s"
   - paires:
       - cartes: ["une pomme", "des pommes"]
-        lecture: "une pomme, des pommes"
+        lecture: "une pomme, des pommes avec un s"
       - cartes: ["un verre", "des verres"]
-        lecture: "un verre, des verres"
+        lecture: "un verre, des verres avec un s"
       - cartes: ["la carte", "les cartes"]
-        lecture: "la carte, les cartes"
+        lecture: "la carte, les cartes avec un s"
       - cartes: ["une bille", "des billes"]
-        lecture: "une bille, des billes"
+        lecture: "une bille, des billes avec un s"
       - cartes: ["une nappe", "des nappes"]
-        lecture: "une nappe, des nappes"
+        lecture: "une nappe, des nappes avec un s"
   - paires:
       - cartes: ["une corde", "des cordes"]
-        lecture: "une corde, des cordes"
+        lecture: "une corde, des cordes avec un s"
       - cartes: ["une feuille", "des feuilles"]
-        lecture: "une feuille, des feuilles"
+        lecture: "une feuille, des feuilles avec un s"
       - cartes: ["la chaise", "les chaises"]
-        lecture: "la chaise, les chaises"
+        lecture: "la chaise, les chaises avec un s"
       - cartes: ["un crayon", "des crayons"]
-        lecture: "un crayon, des crayons"
+        lecture: "un crayon, des crayons avec un s"
       - cartes: ["une image", "des images"]
-        lecture: "une image, des images"
+        lecture: "une image, des images avec un s"
       - cartes: ["une branche", "des branches"]
-        lecture: "une branche, des branches"
+        lecture: "une branche, des branches avec un s"

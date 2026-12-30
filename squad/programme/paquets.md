@@ -181,3 +181,15 @@ Contenu neuf (R9), hors de `round-two`. **Preuve** : `fichier:ligne` sous `squad
 | cm1-sciences-melanges-associer | SCI-CM1-02 | validé sous réserve | cm1-sciences-melanges-associer.md:7 | oui |
 | cm1-sciences-regimes-associer | SCI-CM1-07 | validé | cm1-sciences-regimes-associer.md:7 | oui |
 | cm1-synonymes-associer | FRA-CM1-11 | validé sous réserve | cm1-synonymes-associer.md:7 | oui |
+
+## Paquets neufs de round-three, memory (S2-5)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-complements-10-memory | MAT-CP-05 | validé | cp-complements-10-memory.md:7 | oui |
+| cp-pluriel-memory | FRA-CP-10 | validé sous réserve | cp-pluriel-memory.md:7 | oui |
+| cm1-anglais-memory | LVE-CM1-04 | validé sous réserve | cm1-anglais-memory.md:7 | oui |
+| cm1-antonymes-memory | FRA-CM1-11 | validé | cm1-antonymes-memory.md:7 | oui |
+| cm1-tables-memory | MAT-CM1-02 | validé | cm1-tables-memory.md:7 | oui |

@@ -8,9 +8,8 @@ descripteur:
   competence: "Compléments à 10"
 lignesDeReferentiel: ["MAT-CP-05"]
 #
-# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cp-complements-10-memory.md.
 # Matiere premiere : cp-complements-10.
-# Entree proposee au catalogue : titre "Les paires qui font 10", consigne "Trouve les deux nombres qui font 10.", nombreDeManches 1.
 plateaux:
   - paires:
       - cartes: ["9", "1"]

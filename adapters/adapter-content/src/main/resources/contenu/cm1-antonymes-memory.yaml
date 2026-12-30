@@ -8,10 +8,9 @@ descripteur:
   competence: "Utiliser des synonymes et antonymes pour préciser ou nuancer un propos"
 lignesDeReferentiel: ["FRA-CM1-11"]
 #
-# S2-5, contenu neuf (R9), a juger par nadia-prof. Hors catalogue tant qu'il n'a pas de verdict.
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cm1-antonymes-memory.md.
 # Matiere premiere : cm1-antonymes. Sur un plateau, chaque mot n'a qu'un contraire sans la phrase (R10) :
 # "sombre" et "joyeux" ne sont pas ensemble, "mou" et "rapide" non plus.
-# Entree proposee au catalogue : titre "Les mots contraires", consigne "Retrouve chaque mot et son contraire.", nombreDeManches 1.
 plateaux:
   - paires:
       - cartes: ["chaud", "froid"]

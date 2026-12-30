@@ -811,3 +811,33 @@ jeux:
     mecanique: associer
     paquet: cm1-mesures-associer
     nombreDeManches: 3
+  - id: memory-complements-10-cp
+    titre: "Les paires qui font 10"
+    consigne: "Trouve les deux nombres qui font 10."
+    mecanique: memory
+    paquet: cp-complements-10-memory
+    nombreDeManches: 1
+  - id: memory-pluriel-cp
+    titre: "Un et plusieurs"
+    consigne: "Retrouve le même mot : un seul et plusieurs."
+    mecanique: memory
+    paquet: cp-pluriel-memory
+    nombreDeManches: 1
+  - id: memory-tables-cm1
+    titre: "Le memory des tables"
+    consigne: "Retrouve chaque multiplication et son résultat."
+    mecanique: memory
+    paquet: cm1-tables-memory
+    nombreDeManches: 1
+  - id: memory-anglais-cm1
+    titre: "Français et anglais"
+    consigne: "Retrouve chaque mot français et sa traduction en anglais."
+    mecanique: memory
+    paquet: cm1-anglais-memory
+    nombreDeManches: 1
+  - id: memory-antonymes-cm1
+    titre: "Les mots contraires"
+    consigne: "Retrouve chaque mot et son contraire."
+    mecanique: memory
+    paquet: cm1-antonymes-memory
+    nombreDeManches: 1

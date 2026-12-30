@@ -1,6 +1,6 @@
 # P0641 - Cinq symboles pour un memory de CM1 qui demande six paires
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s02
 - Propriétaire : `camille-po`, routage par `sofia-sm`
 
@@ -25,5 +25,5 @@ Décision de `camille-po` le 2026-12-30 : `cm1-emc-symboles-memory` est abandonn
 `cm1-antonymes-memory` (`FRA-CM1-11`, source `cm1-antonymes`, `backlog.md`, S2-5). Une paire tirée de `EMC-CM1-06`
 mêlerait deux lignes sur un plateau et changerait l'énoncé du paquet.
 
-Reste à faire : écriture du paquet par `marc-dev`, verdict de `nadia-prof` (R9, R10). `EMC-CM1-05` reste couverte
-par `cm1-emc-symboles`.
+Paquet écrit (`ee3db30e`), verdict VALIDE (`squad/conformite/cm1-antonymes-memory.md`) et entré au catalogue.
+`EMC-CM1-05` reste couverte par `cm1-emc-symboles`.
