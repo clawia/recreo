@@ -1,0 +1,39 @@
+schema: 1
+id: cm1-geographie-puzzle
+type: tuiles
+descripteur:
+  matiere: "Histoire-géographie"
+  niveau: "CM1"
+  domaine: "Repères historiques et géographiques"
+  competence: "Nommer ce que l'énoncé décrit, en géographie : un type d'espace et ses activités, une ressource (eau, énergie, aliment) et son acheminement"
+lignesDeReferentiel: ["HG-CM1-11"]
+# S3-5. Mots et définitions repris de cm1-histoire-geographie-nommer-en-geographie, qui sert les
+# lignes HG-CM1-11 à 13. Le paquet déclare HG-CM1-11 seule, la ligne du backlog.
+# Catalogue proposé, non ajouté : titre "Les mots de géographie", consigne "Lis la définition, puis
+# écris le mot avec les tuiles.", 5 manches.
+plateaux:
+  - enonce: "Cet espace s'étend tout autour d'une grande ville, avec des pavillons et des commerces."
+    tuiles: ["pé", "ri", "ur", "bain"]
+    enTrop: ["pè", "bin"]
+    indice: "Vérifie l'accent du début et le son de la fin."
+    explication: "C'est l'espace périurbain."
+  - enonce: "Dans de nombreux espaces ruraux, l'activité qui fait travailler le plus de monde depuis longtemps."
+    tuiles: ["a", "gri", "cul", "ture"]
+    enTrop: ["kul"]
+    indice: "Pense aux champs. Le son « k » a plusieurs écritures."
+    explication: "C'est l'agriculture."
+  - enonce: "Le vent fait tourner ses grandes hélices, qui produisent de l'électricité."
+    tuiles: ["é", "o", "li", "enne"]
+    enTrop: ["au", "ène"]
+    indice: "Vérifie la deuxième lettre et la fin du mot."
+    explication: "C'est une éolienne."
+  - enonce: "Dans une station de ski, cet appareil suspendu à un câble monte les skieurs assis."
+    tuiles: ["té", "lé", "siè", "ge"]
+    enTrop: ["sié", "je"]
+    indice: "Vérifie le sens de l'accent et l'écriture de la fin."
+    explication: "C'est un télésiège."
+  - enonce: "Le type d'énergie du charbon, du pétrole et du gaz naturel."
+    tuiles: ["f", "o", "ss", "i", "le"]
+    enTrop: ["s", "au"]
+    indice: "Entre deux voyelles, combien de « s » pour faire le son « s » ?"
+    explication: "C'est une énergie fossile."

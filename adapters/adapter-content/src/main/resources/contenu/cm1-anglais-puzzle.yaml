@@ -1,0 +1,38 @@
+schema: 1
+id: cm1-anglais-puzzle
+type: tuiles
+descripteur:
+  matiere: "Langues vivantes (anglais)"
+  niveau: "CM1"
+  domaine: "Lire et comprendre"
+  competence: "Lire et comprendre des mots et expressions familiers"
+lignesDeReferentiel: ["LVE-CM1-04"]
+# S3-5. Mots et traductions repris de cm1-anglais. Le mot français sert de définition.
+# Catalogue proposé, non ajouté : titre "Les mots anglais", consigne "Écris le mot anglais avec les
+# tuiles.", 5 manches.
+plateaux:
+  - enonce: "En anglais : « maison »."
+    tuiles: ["h", "ou", "se"]
+    enTrop: ["ow"]
+    indice: "Le son du milieu peut s'écrire de deux façons en anglais."
+    explication: "On dit « a house » pour une maison."
+  - enonce: "En anglais : « ami »."
+    tuiles: ["f", "r", "ie", "n", "d"]
+    enTrop: ["ei"]
+    indice: "Deux voyelles se suivent au milieu. Dans quel ordre ?"
+    explication: "On dit « a friend » pour un ami."
+  - enonce: "En anglais : « rue »."
+    tuiles: ["s", "t", "r", "ee", "t"]
+    enTrop: ["ea"]
+    indice: "Le son « i » long a plusieurs écritures en anglais."
+    explication: "On dit « a street » pour une rue."
+  - enonce: "En anglais : « fantôme »."
+    tuiles: ["gh", "o", "s", "t"]
+    enTrop: ["g"]
+    indice: "Au début, une lettre s'écrit mais ne s'entend pas."
+    explication: "On dit « a ghost » pour un fantôme."
+  - enonce: "En anglais : « château »."
+    tuiles: ["c", "a", "s", "t", "le"]
+    enTrop: ["el"]
+    indice: "La fin du mot ne s'écrit pas comme elle se prononce."
+    explication: "On dit « a castle » pour un château."

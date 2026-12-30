@@ -1,0 +1,29 @@
+schema: 1
+id: cm1-sciences-nutrition-puzzle
+type: tuiles
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Le vivant, sa diversité et les fonctions qui le caractérisent"
+  competence: "Nommer les grandes fonctions de nutrition du corps humain (digestion, respiration, circulation) et l'organe principal de chacune."
+lignesDeReferentiel: ["SCI-CM1-09"]
+# S3-5. Fonctions, définitions et organes repris de cm1-sciences-nutrition. La ligne compte trois
+# fonctions : trois plateaux.
+# Catalogue proposé, non ajouté : titre "Les fonctions du corps", consigne "Lis la définition, puis
+# écris le mot avec les tuiles.", 3 manches.
+plateaux:
+  - enonce: "La fonction qui transforme les aliments en éléments utiles au corps."
+    tuiles: ["di", "ge", "s", "tion"]
+    enTrop: ["je"]
+    indice: "Deux lettres différentes peuvent faire le son « j »."
+    explication: "C'est la digestion. L'estomac transforme les aliments."
+  - enonce: "La fonction qui fait entrer l'air dans le corps."
+    tuiles: ["res", "pi", "ra", "tion"]
+    enTrop: ["rés", "sion"]
+    indice: "Vérifie l'accent au début et l'écriture de la fin."
+    explication: "C'est la respiration. Les poumons se remplissent d'air."
+  - enonce: "La fonction qui envoie le sang dans tout le corps."
+    tuiles: ["cir", "cu", "la", "tion"]
+    enTrop: ["sir", "sion"]
+    indice: "Au début et à la fin, le son « s » a plusieurs écritures."
+    explication: "C'est la circulation. Le cœur pompe le sang."

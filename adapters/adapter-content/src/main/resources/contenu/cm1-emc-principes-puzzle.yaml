@@ -1,0 +1,38 @@
+schema: 1
+id: cm1-emc-principes-puzzle
+type: tuiles
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CM1"
+  domaine: "Acquérir et partager les valeurs de la République"
+  competence: "Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations."
+lignesDeReferentiel: ["EMC-CM1-06"]
+# S3-5. Principes et définitions repris de cm1-emc-principes-republique, sources dans ses commentaires.
+# Catalogue proposé, non ajouté : titre "Les principes", consigne "Lis la définition, puis écris le mot
+# avec les tuiles.", 5 manches.
+plateaux:
+  - enonce: "Le principe qui permet à chacun de donner son avis, sans nuire aux autres."
+    tuiles: ["li", "ber", "té"]
+    enTrop: ["bèr", "tée"]
+    indice: "Vérifie s'il faut un accent au milieu et un « e » à la fin."
+    explication: "C'est la liberté."
+  - enonce: "Le principe qui donne à tous les mêmes droits, sans distinction."
+    tuiles: ["é", "ga", "li", "té"]
+    enTrop: ["gua", "tée"]
+    indice: "Vérifie le son « g » et la fin du mot."
+    explication: "C'est l'égalité."
+  - enonce: "Le principe qui invite à se soutenir et à s'entraider les uns les autres."
+    tuiles: ["fra", "ter", "ni", "té"]
+    enTrop: ["tèr", "tée"]
+    indice: "Vérifie s'il faut un accent au milieu et un « e » à la fin."
+    explication: "C'est la fraternité."
+  - enonce: "Avec ce principe, la République respecte toutes les croyances sans en favoriser aucune."
+    tuiles: ["la", "ï", "ci", "té"]
+    enTrop: ["i", "si"]
+    indice: "Deux voyelles se suivent et se prononcent séparément."
+    explication: "C'est la laïcité."
+  - enonce: "Traiter quelqu'un moins bien à cause de son origine : comment appelle-t-on cela ?"
+    tuiles: ["dis", "cri", "mi", "na", "tion"]
+    enTrop: ["dys", "sion"]
+    indice: "Vérifie le début et la fin du mot."
+    explication: "C'est une discrimination."

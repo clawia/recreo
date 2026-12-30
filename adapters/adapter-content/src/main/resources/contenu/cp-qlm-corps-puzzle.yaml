@@ -1,0 +1,39 @@
+schema: 1
+id: cp-qlm-corps-puzzle
+type: tuiles
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Nommer les principales parties du corps humain et les cinq sens."
+lignesDeReferentiel: ["QLM-CP-03"]
+# S3-5. Parties du corps reprises de cp-qlm-corps-sens (main, genou, ventre, tête, jambes, ici au
+# singulier). Orthographe : "m" et non "n" devant "b" (règle du "m" devant m, b, p).
+# Catalogue proposé, non ajouté : titre "Le corps", consigne "Forme le mot avec les tuiles.",
+# consigneAdulte "Dites le mot autant de fois qu'il le demande, sans l'épeler.", 5 manches.
+plateaux:
+  - texteAVoixHaute: "Le mot est main."
+    tuiles: ["m", "ain"]
+    enTrop: ["in"]
+    indice: "À la fin, le son s'écrit avec trois lettres."
+    explication: "On écrit : la main."
+  - texteAVoixHaute: "Le mot est genou."
+    tuiles: ["g", "e", "n", "ou"]
+    enTrop: ["on"]
+    indice: "Écoute la fin du mot : « ou » ou « on » ?"
+    explication: "On écrit : le genou."
+  - texteAVoixHaute: "Le mot est ventre."
+    tuiles: ["v", "en", "tr", "e"]
+    enTrop: ["an"]
+    indice: "Le son du milieu peut s'écrire de deux façons."
+    explication: "On écrit : le ventre."
+  - texteAVoixHaute: "Le mot est tête."
+    tuiles: ["t", "ê", "t", "e"]
+    enTrop: ["é"]
+    indice: "La deuxième lettre porte un accent. Lequel ?"
+    explication: "On écrit : la tête."
+  - texteAVoixHaute: "Le mot est jambe."
+    tuiles: ["j", "am", "be"]
+    enTrop: ["an"]
+    indice: "Devant « b », le son « an » change d'écriture."
+    explication: "On écrit : la jambe."

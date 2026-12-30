@@ -1,0 +1,39 @@
+schema: 1
+id: cp-figures-puzzle
+type: tuiles
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Espace et géométrie"
+  competence: "Reconnaître et nommer quelques figures planes (carré, rectangle, triangle, cercle)"
+lignesDeReferentiel: ["MAT-CP-11"]
+# S3-5. Dessins, texte alternatif et noms repris de cp-figures-planes. Le cercle a la voix de
+# l'adulte (M4a : "rond" est un autre nom possible).
+# Catalogue proposé, non ajouté : titre "Les figures", consigne "Écris le nom de la figure.",
+# consigneAdulte "Pour le cercle, dites le mot sans l'épeler.", 4 manches.
+plateaux:
+  - illustration: "figure-carre-droit"
+    illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
+    tuiles: ["c", "a", "rr", "é"]
+    enTrop: ["r"]
+    indice: "Faut-il un « r » ou deux ?"
+    explication: "On écrit : le carré."
+  - illustration: "figure-rectangle-couche"
+    illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
+    tuiles: ["rec", "t", "an", "gle"]
+    enTrop: ["en"]
+    indice: "Le son « an » peut s'écrire de deux façons."
+    explication: "On écrit : le rectangle."
+  - illustration: "figure-triangle-pose"
+    illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
+    tuiles: ["tr", "i", "an", "gle"]
+    enTrop: ["en"]
+    indice: "Compte les côtés, puis écoute chaque son du nom."
+    explication: "On écrit : le triangle."
+  - illustration: "figure-cercle-grand"
+    illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
+    texteAVoixHaute: "Le mot est cercle."
+    tuiles: ["c", "er", "c", "le"]
+    enTrop: ["s"]
+    indice: "La première lettre fait « s », mais ce n'est pas un « s »."
+    explication: "On écrit : le cercle."

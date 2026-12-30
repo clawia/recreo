@@ -1,0 +1,39 @@
+schema: 1
+id: cp-mot-dicte-puzzle
+type: tuiles
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Écriture"
+  competence: "Écrire de manière autonome un mot simple en respectant les correspondances graphème/phonème connues"
+lignesDeReferentiel: ["FRA-CP-09"]
+# S3-5. Mots et voix de l'adulte repris de cp-mot-dicte. Graphèmes en trop : confusions é/e, ou/u,
+# ch/j, d/b, et "s" seul entre deux voyelles (lu [z], commentaire de cp-mot-dicte).
+# Catalogue proposé, non ajouté : titre "Forme le mot", consigne "Forme le mot avec les tuiles.",
+# consigneAdulte "Dites le mot autant de fois qu'il le demande, sans l'épeler.", 5 manches.
+plateaux:
+  - texteAVoixHaute: "Le mot est vélo."
+    tuiles: ["v", "é", "l", "o"]
+    enTrop: ["e"]
+    indice: "Écoute la première voyelle : « é » ou « e » ?"
+    explication: "On écrit : le vélo."
+  - texteAVoixHaute: "Le mot est lune."
+    tuiles: ["l", "u", "ne"]
+    enTrop: ["ou"]
+    indice: "Écoute la voyelle : « u » ou « ou » ?"
+    explication: "On écrit : la lune."
+  - texteAVoixHaute: "Le mot est jupe."
+    tuiles: ["j", "u", "pe"]
+    enTrop: ["ch"]
+    indice: "Écoute le premier son : « j » ou « ch » ?"
+    explication: "On écrit : la jupe."
+  - texteAVoixHaute: "Le mot est robe."
+    tuiles: ["r", "o", "be"]
+    enTrop: ["de"]
+    indice: "Écoute la fin du mot : « b » ou « d » ?"
+    explication: "On écrit : la robe."
+  - texteAVoixHaute: "Le mot est brosse."
+    tuiles: ["br", "o", "ss", "e"]
+    enTrop: ["s"]
+    indice: "Entre deux voyelles, un seul « s » fait « z »."
+    explication: "On écrit : la brosse."
