@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `lea-dev`, le 2026-12-30, sprint s03 ; écrit par `theo-archi`
-- Propriétaire : `nadia-prof` ; routage par `sofia-sm`, avant S3-5
+- Propriétaire : `theo-archi` pour la décision, puis un développeur ; routage par `sofia-sm`, avant S3-5
 
 ## Symptôme
 
@@ -22,6 +22,8 @@ ni M4a, M4e ou T8 ne parlent d'une seule tuile à placer. Le code suit l'ADR.
 
 ## Correction
 
-À décider par `nadia-prof` : faut-il au moins 2 tuiles à placer au CP ? `theo-archi` le propose, car `DEC-0002` définit
-« composer » comme construire un mot avec des tuiles. Si oui, une nouvelle décision remplace la borne d'`ADR-0011`, avec un
-contrôle dans `Paquet` et le cas « CP, 1, 1 » refusé dans `CatalogueYamlTest`. Si non, `ADR-0011` et le code restent.
+Tranché par `nadia-prof` le 2026-12-30 : **au CP, au moins 2 tuiles à placer**, avec ou sans tuile en trop (M4a et O1 de
+`criteres-prealables.md`). Avec une seule, l'enfant choisit un graphème, il n'encode pas un mot. Le total reste de 2 à 5.
+
+Reste à faire avant S3-5 : `theo-archi` remplace la borne d'`ADR-0011` par une nouvelle décision ; `Paquet` la contrôle ;
+`CatalogueYamlTest` refuse « CP, 1, 0 » et « CP, 1, 1 », et accepte « CP, 2, 0 ».

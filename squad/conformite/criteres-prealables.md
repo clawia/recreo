@@ -213,7 +213,7 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 **Puzzle**
 
 - **M4a** Au CP, une tuile porte un graphème ou une syllabe : "ch" n'est pas séparé en "c" et "h". 2 à 5
-  tuiles. Le mot à écrire est donné par une image sans ambiguïté ou par la voix de l'adulte.
+  tuiles, dont au moins 2 à placer. Le mot à écrire est donné par une image sans ambiguïté ou par la voix de l'adulte.
 - **M4b** Au CM1, une définition donne le mot et au moins une tuile en trop correspond à une erreur
   d'orthographe plausible.
 - **M4c** Les emplacements d'un mot tiennent sur une seule ligne à 640 px. Sinon, le mot sort du paquet.
@@ -364,6 +364,7 @@ Précise N1 à N3 (section 8) pour S3-6. L'enfant marque des objets, en fait des
 | M11j | À la confirmation et à la révélation, l'écran relie les paquets au nombre, par exemple "4 paquets de dix et 7 : 47" | Test et jeu |
 | M11k | Sans défiler, aux trois fenêtres : à l'arrivée, la consigne, toute la collection et le bouton des paquets ; une fois les paquets finis, les paquets, les objets restants et les trois nombres | Test d'écran |
 | M11l | Chaque objet est une cible de D4. Au clavier, le focus reste sur l'objet marqué. Deux appuis rapides sur deux objets sont tous les deux pris en compte | Test et jeu |
+| M11m | "Quitter" puis "Continuer à jouer" rend les paquets déjà formés, aux mêmes emplacements. Les marques d'objets seuls peuvent être perdues. Recharger la page peut tout effacer depuis la dernière réponse | Test et jeu |
 
 Calcul, pas mesure : avec des cibles de 48 px et 8 px d'écart, 79 objets font 5 lignes de 16 en paysage, soit 272 px de
 haut. Si M11k ne tient pas, la plus grande collection descend, sans passer sous 61. Aucun enfant n'a essayé : la durée
@@ -673,7 +674,7 @@ mes arbitrages de `round-two` (`69d13a14`), et vue des 12 œuvres du registre. A
 
 | N° | Réponse |
 |---|---|
-| O1 | Au CP, 2 à 5 tuiles, celle en trop comprise, une au plus. Au CM1, 3 à 8 emplacements, plus 1 ou 2 tuiles en trop (M4e) |
+| O1 | Au CP, 2 à 5 tuiles, celle en trop comprise, une au plus, et au moins 2 à placer (`P0760`). Au CM1, 3 à 8 emplacements, plus 1 ou 2 tuiles en trop (M4e) |
 | O2 | Accepté (M5j). Pas d'image à ordonner au sprint 3 |
 | O3 | Oui : G4 à G7 |
 | O4 | Accepté, dont les rangements de 3 éléments au CP |
