@@ -1,6 +1,6 @@
 # P0642 - La marque d'un élément touche le mot au-dessus
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -23,5 +23,14 @@ hauteurs de ligne, pas l'encre.
 
 ## Correction
 
-Attendu : aucune encre commune entre le mot et sa marque, sans perdre l'écart avec la bordure (`P0612`) ni dépasser 551 px
-en paysage. Le plateau le plus haut, celui des synonymes, finit déjà à 550,6 px.
+`recreo.css`, éléments en mots seulement :
+
+- le mot remonte de 1 px, sans déplacer rien d'autre ;
+- « Choisi », qui n'a pas de jambe, descend de 1 px ;
+- après « Valider », 5 px séparent le mot de sa marque. L'élément, les places de la réserve et les cases prennent alors
+  64 px. Le plateau vide ne change pas : 5 px de plus sur chaque élément le faisaient finir à 560,6 px sur les
+  synonymes.
+
+Test : `AssocierTest.lEncreDUneMarqueNeToucheCelleDeSonMot`, aux trois fenêtres. Avant : 4,5 px d'encre commune sous
+« À replacer » pour un mot à jambe. Mesure par les métriques de police, sans tenir compte des colonnes, sur six mots
+fictifs : les 16 jeux relevés ne sont pas rejoués.

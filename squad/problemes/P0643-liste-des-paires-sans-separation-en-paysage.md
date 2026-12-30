@@ -1,6 +1,6 @@
 # P0643 - En paysage, les paires trouvées du memory se suivent sans séparation
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -20,4 +20,6 @@ et 744 px, chaque paire tient sur une ligne de 27 px.
 
 ## Correction
 
-Attendu : un écart ou un trait entre deux paires, visible en paysage. La liste peut demander de défiler (M3k).
+En paysage, un trait et 8 px de chaque côté entre deux lectures (`.lectures li + li`).
+
+Test : `MemoryTest.enPaysageDeuxPairesTrouveesSontSeparees`, rouge avant la correction.

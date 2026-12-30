@@ -19,6 +19,9 @@ import java.util.function.Function;
 record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
 
     static final Map<String, TypeDePaquet> TYPES = Map.of(
+            "rangement", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::rangement),
+            "phrase", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::phrase),
+            "tuiles", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::tuiles),
             "categories", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::categories),
             "paires", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::paires),
             "memory", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::memory),
@@ -67,7 +70,7 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
                 illustration(item), tableau(item));
     }
 
-    private static Optional<Illustration> illustration(Champs item) {
+    static Optional<Illustration> illustration(Champs item) {
         if (!item.contient("illustration") && !item.contient("illustrationTexteAlternatif")) {
             return Optional.empty();
         }

@@ -143,6 +143,24 @@ class MemoryTest {
         assertEquals(PAIRES, page.locator(".lectures li").count());
     }
 
+    /** P0643 : en paysage, un trait et un écart séparent deux paires trouvées. */
+    @Test
+    void enPaysageDeuxPairesTrouveesSontSeparees() {
+        var textes = apprendre(true);
+        trouver(textes, 0);
+        trouver(textes, 1);
+
+        var separation = (List<?>) page.evaluate("""
+                () => {
+                    const [avant, apres] = document.querySelectorAll('.lectures li');
+                    const style = getComputedStyle(apres);
+                    return [apres.getBoundingClientRect().top - avant.getBoundingClientRect().bottom,
+                        parseFloat(style.borderTopWidth), parseFloat(style.paddingTop)];
+                }""");
+
+        assertTrue(separation.stream().allMatch(n -> ((Number) n).doubleValue() >= 2), separation::toString);
+    }
+
     /** M3b, M3c, M3j : les deux cartes restent jusqu'à l'appui suivant, et aucune ne bouge. */
     @Test
     void lesCartesNeBougentPasEtDeuxDifferentesRestentVisibles() {

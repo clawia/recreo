@@ -2,7 +2,6 @@ package com.recreo.application;
 
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.mechanic.Disposition;
-import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.Optional;
@@ -27,7 +26,7 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
     }
 
     static String unite(Jeu jeu) {
-        return jeu.mecanique() == Mecanique.ASSOCIER ? "Plateau" : "Question";
+        return jeu.mecanique().enPlateaux() ? "Plateau" : "Question";
     }
 
     /** Pour la mécanique associer seulement. */

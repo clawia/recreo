@@ -1,0 +1,14 @@
+schema: 1
+id: cp-trou-fictif
+type: question
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+items:
+  - enonce: "Le chat ___ ici."
+    bonneReponse: "dort"
+    distracteurs: ["dors"]
+    indice: "Un seul chat."
+  - enonce: "___ chats dorment."
+    bonneReponse: "les"
+    distracteurs: ["le", "la"]
+    indice: "Plusieurs chats."

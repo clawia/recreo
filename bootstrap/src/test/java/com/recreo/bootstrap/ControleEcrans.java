@@ -10,6 +10,7 @@ import com.recreo.domain.mechanic.MemoryEnCours;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
+import com.recreo.domain.mechanic.QuestionASuite;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -63,6 +64,11 @@ class ControleEcrans {
         if (question instanceof QuestionAAssocier plateau) {
             // Sous 4 cibles, un plateau ne se révèle pas (P0503).
             return plateau.cibles().size() < 4
+                    ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.CHOISI, Etat.TROUVE)
+                    : List.of(Etat.values());
+        }
+        if (question instanceof QuestionASuite suite) {
+            return JeuxJouablesTest.sansRevelation(suite)
                     ? List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE, Etat.CHOISI, Etat.TROUVE)
                     : List.of(Etat.values());
         }

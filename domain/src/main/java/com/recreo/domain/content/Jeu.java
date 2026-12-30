@@ -1,8 +1,12 @@
 package com.recreo.domain.content;
 
 import com.recreo.domain.mechanic.Mecanique;
+import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.Optional;
+import java.util.List;
 import java.util.Random;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
 
 /** Une entrée du catalogue : un paquet joué avec une mécanique. */
 public record Jeu(
@@ -16,6 +20,7 @@ public record Jeu(
 
     private static final int PLATEAUX_AU_MOINS = 3;
     private static final int PLATEAUX_AU_PLUS = 5;
+    private static final Pattern TROU = Pattern.compile("_+");
 
     public Jeu {
         var manches = paquet.source().toutes(new Random(0));
@@ -26,13 +31,25 @@ public record Jeu(
             }
         }
         // E9 pour les plateaux.
-        if (mecanique == Mecanique.ASSOCIER && (nombreDeManches < PLATEAUX_AU_MOINS
+        if (mecanique.enPlateaux() && (nombreDeManches < PLATEAUX_AU_MOINS
                 || nombreDeManches > Math.min(PLATEAUX_AU_PLUS, manches.size()))) {
-            throw new IllegalArgumentException("une partie à associer compte " + PLATEAUX_AU_MOINS + " à "
+            throw new IllegalArgumentException("une partie à " + mecanique.id() + " compte " + PLATEAUX_AU_MOINS + " à "
                     + PLATEAUX_AU_PLUS + " plateaux, sans dépasser ceux du paquet " + paquet.id());
         }
         if (mecanique == Mecanique.MEMORY && nombreDeManches != 1) {
             throw new IllegalArgumentException("une partie de memory compte un seul plateau");
+        }
+        if (mecanique == Mecanique.TEXTE_A_TROU) {
+            manches.forEach(manche -> verifierLeTrou(paquet, (QuestionAChoix) manche));
+        }
+    }
+
+    /** M6a : un seul trou, et le mot juste peut s'y écrire. */
+    private static void verifierLeTrou(Paquet paquet, QuestionAChoix question) {
+        var trous = TROU.matcher(question.enonce()).results().map(MatchResult::group).toList();
+        if (!trous.equals(List.of("___")) || question.propositionsEnImages()) {
+            throw new IllegalArgumentException("un texte à trou a un seul trou \"___\" et des mots à y mettre : "
+                    + paquet.id() + " " + question.id());
         }
     }
 }

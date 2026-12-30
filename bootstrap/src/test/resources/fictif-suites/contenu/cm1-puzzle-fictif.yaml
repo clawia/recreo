@@ -1,0 +1,18 @@
+schema: 1
+id: cm1-puzzle-fictif
+type: tuiles
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  - enonce: "Une définition."
+    tuiles: ["a", "a", "b", "b", "c", "d"]
+    enTrop: ["e"]
+    indice: "Un indice."
+  - enonce: "Une définition."
+    tuiles: ["a", "a", "a", "b", "b", "b", "c", "d"]
+    enTrop: ["e"]
+    indice: "Un indice."
+  - enonce: "Une définition."
+    tuiles: ["é", "l", "e", "c", "t", "r", "i", "que"]
+    enTrop: ["k", "qu"]
+    indice: "Un indice."

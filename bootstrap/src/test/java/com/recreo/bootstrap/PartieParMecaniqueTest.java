@@ -97,7 +97,8 @@ class PartieParMecaniqueTest {
                                 new Zone("faux-b", "place trois", new Cadre(0, 60, 40, 40)),
                                 new Zone("faux-c", "place quatre", new Cadre(60, 60, 40, 40))),
                         "juste", indice);
-                case ASSOCIER, MEMORY -> throw new AssertionError("sans écran : " + mecanique);
+                case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, TEXTE_A_TROU ->
+                        throw new AssertionError("sans écran : " + mecanique);
             };
         }
     }
@@ -383,7 +384,8 @@ class PartieParMecaniqueTest {
             case CHOIX -> ".proposition--essayee";
             case SAISIE -> ".refus li";
             case DESIGNATION -> ".zone--essayee";
-            case ASSOCIER, MEMORY -> throw new AssertionError("sans écran : " + mecanique);
+            case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, TEXTE_A_TROU ->
+                        throw new AssertionError("sans écran : " + mecanique);
         }).count();
     }
 

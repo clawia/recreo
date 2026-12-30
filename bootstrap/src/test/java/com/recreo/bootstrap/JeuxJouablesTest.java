@@ -15,6 +15,10 @@ import com.recreo.domain.mechanic.MemoryEnCours;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
+import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionAOrdonner;
+import com.recreo.domain.mechanic.QuestionASuite;
+import com.recreo.domain.mechanic.Suite;
 import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionASaisir;
@@ -22,6 +26,7 @@ import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -41,7 +46,8 @@ class JeuxJouablesTest {
 
     static Stream<Jeu> jeux() {
         return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(),
-                        new CatalogueYaml("/fictif-memory").jeux(), new CatalogueYaml("").jeux())
+                        new CatalogueYaml("/fictif-memory").jeux(), new CatalogueYaml("/fictif-suites").jeux(),
+                        new CatalogueYaml("").jeux())
                 .flatMap(List::stream);
     }
 
@@ -122,8 +128,9 @@ class JeuxJouablesTest {
                 enCours = enCours.repondre(reponse);
                 assertEquals(reponse, enCours.erreurs().getLast(), ou);
             }
-            // Sous 4 cibles, un plateau ne se révèle pas : il reste à le finir (P0503).
-            boolean sansRevelation = question instanceof QuestionAAssocier plateau && plateau.cibles().size() < 4;
+            // Sous 4 cibles ou 4 textes, un plateau ne se révèle pas : il reste à le finir (P0503).
+            boolean sansRevelation = question instanceof QuestionAAssocier plateau && plateau.cibles().size() < 4
+                    || question instanceof QuestionASuite suite && sansRevelation(suite);
             assertEquals(sansRevelation ? Etat.A_REPONDRE : Etat.REVELEE, enCours.etat(), ou);
             if (sansRevelation) {
                 assertEquals(Etat.TROUVEE, enCours.repondre(question.bonneReponse()).etat(), ou);
@@ -209,6 +216,8 @@ class JeuxJouablesTest {
                     choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
             case QuestionADesignation designation -> Stream.of(designation.dessin().id());
             case QuestionASaisir saisie -> Stream.empty();
+            case QuestionAComposer puzzle -> puzzle.illustration().stream().map(Illustration::id);
+            case QuestionAOrdonner ordre -> Stream.empty();
             case QuestionAAssocier plateau -> Stream.concat(plateau.illustration().stream(),
                     plateau.elements().stream().flatMap(element -> element.image().stream())).map(Illustration::id);
             default -> throw new AssertionError("dire ici les images de " + question.getClass());
@@ -255,7 +264,60 @@ class JeuxJouablesTest {
                             .map(rang -> String.valueOf((rang + pas) % plateau.cibles().size()))
                             .collect(Collectors.joining(" ")))
                     .toList();
+            case QuestionASuite suite -> seTromper(QuestionEnCours.nouvelle(suite),
+                    (int) Math.min(Question.ERREURS_AU_PLUS, textesDifferents(suite) - 1)).orElseThrow();
             default -> throw new AssertionError("dire ici comment se tromper sur " + question.getClass());
         };
+    }
+
+    static boolean sansRevelation(QuestionASuite suite) {
+        return textesDifferents(suite) <= Question.ERREURS_AU_PLUS;
+    }
+
+    private static long textesDifferents(QuestionASuite suite) {
+        return suite.suite().tuiles().stream().distinct().count();
+    }
+
+    /**
+     * {@code restantes} erreurs de plus, chacune avec le moins de places justes (ADR-0011). Quand la première
+     * trouvée ne laisse plus assez d'erreurs possibles, les suivantes sont essayées.
+     */
+    private static Optional<List<String>> seTromper(QuestionEnCours encours, int restantes) {
+        if (restantes == 0) {
+            return Optional.of(encours.erreurs());
+        }
+        var suite = ((QuestionASuite) encours.question()).suite();
+        return IntStream.range(suite.acquises(encours.erreurs()).size(), suite.attendue().size())
+                .boxed()
+                .flatMap(justes -> reponses(suite, encours.erreurs(), List.of(), justes))
+                .map(reponse -> seTromper(encours.repondre(reponse), restantes - 1))
+                .flatMap(Optional::stream)
+                .findFirst();
+    }
+
+    /** Les réponses recevables qui complètent {@code prises} avec exactement {@code justes} places justes de plus. */
+    private static Stream<String> reponses(Suite suite, List<String> erreurs, List<Integer> prises, int justes) {
+        int place = prises.size();
+        if (place == suite.attendue().size()) {
+            return justes == 0
+                    ? Stream.of(prises.stream().map(String::valueOf).collect(Collectors.joining(" ")))
+                    : Stream.empty();
+        }
+        boolean acquise = suite.acquises(erreurs).contains(place);
+        var essayes = new HashSet<String>();
+        return IntStream.range(0, suite.tuiles().size()).boxed()
+                .filter(rang -> !prises.contains(rang))
+                // Deux tuiles de même texte donnent la même réponse.
+                .filter(rang -> essayes.add(suite.tuiles().get(rang)))
+                .flatMap(rang -> {
+                    boolean juste = suite.tuiles().get(rang).equals(suite.attendue().get(place));
+                    boolean permise = acquise ? juste : !suite.refusees(rang, erreurs).contains(place);
+                    if (!permise || juste && justes == 0) {
+                        return Stream.empty();
+                    }
+                    var suivantes = new ArrayList<>(prises);
+                    suivantes.add(rang);
+                    return reponses(suite, erreurs, suivantes, juste ? justes - 1 : justes);
+                });
     }
 }
