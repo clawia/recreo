@@ -82,13 +82,19 @@ class ControleDesItemsTest {
         }
     }
 
-    /** P0504 : sur 4 colonnes, un mot trop large pour sa carte est refusé. */
+    /**
+     * P0504 : sur 4 colonnes, un mot trop large pour sa carte est refusé. P0640 : seul le second plateau est
+     * fautif.
+     */
     private static Jeu memoryFautif() {
-        var paires = IntStream.range(0, 8)
-                .mapToObj(i -> new Paire("anticonstitutionnel" + i, "b" + i, "lecture " + i)).toList();
         var paquet = new Paquet(MEMORY_FAUTIF, new Descripteur("m", Niveau.CM1, "d", "c"), List.of(),
-                new ItemsEcrits(List.of(PlateauMemory.de("plateau-0", paires))));
+                new ItemsEcrits(List.of(plateau("plateau-0", "a"), plateau("plateau-1", "anticonstitutionnel"))));
         return new Jeu(MEMORY_FAUTIF, "Fautif", "Retrouve.", Optional.empty(), Mecanique.MEMORY, paquet, 1);
+    }
+
+    private static PlateauMemory plateau(String id, String mot) {
+        return PlateauMemory.de(id,
+                IntStream.range(0, 8).mapToObj(i -> new Paire(mot + i, "b" + i, "lecture " + i)).toList());
     }
 
     private record Affichage(String ou, String chemin, Fenetre fenetre) {
@@ -107,7 +113,7 @@ class ControleDesItemsTest {
         int attendu = 0;
         for (var jeu : jeux) {
             if (jeu.mecanique() == Mecanique.MEMORY) {
-                attendu += EtatMemory.values().length * FENETRES.length;
+                attendu += ControleEcrans.plateaux(jeu).size() * EtatMemory.values().length * FENETRES.length;
                 continue;
             }
             var questions = ControleEcrans.questions(jeu);
@@ -134,14 +140,14 @@ class ControleDesItemsTest {
         }
     }
 
-    /** M3a : un memory fautif est nommé par son état, en cartes retournées. */
+    /** M3a : un memory fautif est nommé par son plateau et son état, en cartes retournées. */
     @Test
     void unMotPlusLargeQueSaCarteEstRefuse() throws Exception {
         var fautifs = catalogue.jeux().stream().filter(jeu -> jeu.id().equals(MEMORY_FAUTIF)).toList();
 
         var defauts = controler(affichages(fautifs), new AtomicInteger());
 
-        for (var ou : List.of("memory-fautif 640 UNE_CARTE", "memory-fautif 1024 FIN")) {
+        for (var ou : List.of("memory-fautif plateau-1 640 UNE_CARTE", "memory-fautif plateau-1 1024 FIN")) {
             assertTrue(defauts.stream().anyMatch(d -> d.startsWith(ou)), () -> ou + " absent de " + defauts);
         }
     }
@@ -247,10 +253,15 @@ class ControleDesItemsTest {
         var affichages = new ArrayList<Affichage>();
         for (var jeu : jeux) {
             if (jeu.mecanique() == Mecanique.MEMORY) {
-                for (var etat : EtatMemory.values()) {
-                    for (var fenetre : FENETRES) {
-                        affichages.add(new Affichage(jeu.paquet().id() + " " + fenetre.largeur + " " + etat,
-                                "/controle/" + jeu.id() + "/memory/" + etat, fenetre));
+                var plateaux = ControleEcrans.plateaux(jeu);
+                for (int rang = 0; rang < plateaux.size(); rang++) {
+                    for (var etat : EtatMemory.values()) {
+                        for (var fenetre : FENETRES) {
+                            affichages.add(new Affichage(
+                                    jeu.paquet().id() + " " + plateaux.get(rang).id() + " " + fenetre.largeur + " "
+                                            + etat,
+                                    "/controle/" + jeu.id() + "/memory/" + rang + "/" + etat, fenetre));
+                        }
                     }
                 }
             }

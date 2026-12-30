@@ -54,6 +54,11 @@ class ControleEcrans {
         return jeu.mecanique() == Mecanique.MEMORY ? List.of() : jeu.paquet().source().questions(new Random(1));
     }
 
+    /** Tous les plateaux d'un memory (R13). */
+    static List<PlateauMemory> plateaux(Jeu jeu) {
+        return jeu.paquet().source().toutes(new Random(1)).stream().map(PlateauMemory.class::cast).toList();
+    }
+
     static List<Etat> etats(Question question) {
         if (question instanceof QuestionAAssocier plateau) {
             // Sous 4 cibles, un plateau ne se révèle pas (P0503).
@@ -89,10 +94,10 @@ class ControleEcrans {
         return "jeu/page";
     }
 
-    @GetMapping("/controle/{jeu}/memory/{etat}")
-    String memory(@PathVariable String jeu, @PathVariable EtatMemory etat, Model modele) {
+    @GetMapping("/controle/{jeu}/memory/{rang}/{etat}")
+    String memory(@PathVariable String jeu, @PathVariable int rang, @PathVariable EtatMemory etat, Model modele) {
         var servi = jeux.get(jeu).jeu();
-        var plateau = (PlateauMemory) servi.paquet().source().toutes(new Random(1)).getFirst();
+        var plateau = plateaux(servi).get(rang);
         modele.addAttribute("memory", EcranMemory.de(servi, jouer(plateau, etat)));
         modele.addAttribute("vue", "memory");
         return "jeu/page";
