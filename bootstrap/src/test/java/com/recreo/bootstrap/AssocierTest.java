@@ -27,6 +27,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -260,6 +262,49 @@ class AssocierTest {
         page.keyboard().press("Enter");
 
         page.locator(".verdict--juste").waitFor();
+    }
+
+    /** P0612 : sous le "p" de « À replacer » et de « Réponse », un écart avec la bordure, aux trois fenêtres. */
+    @ParameterizedTest
+    @EnumSource(value = Fenetre.class, names = "CLAVIER", mode = EnumSource.Mode.EXCLUDE)
+    void lesMarquesNeTouchentPasLeBordDUnElement(Fenetre fenetre) {
+        fenetre.appliquer(page);
+        jouer("classer");
+        for (var marque : List.of("À replacer", "Réponse")) {
+            ranger();
+            valider().click();
+            attendre();
+            if (marque.equals("Réponse")) {
+                ranger();
+                valider().click();
+                attendre();
+            }
+            page.locator(".marque--etat:visible").filter(new Locator.FilterOptions().setHasText(marque))
+                    .first().waitFor();
+            var ecarts = (List<?>) page.evaluate("""
+                    () => [...document.querySelectorAll('.element .marque--etat')]
+                        .filter((m) => m.checkVisibility({visibilityProperty: true}))
+                        .map((m) => {
+                            const bouton = m.closest('.element');
+                            // La marque est en flex : la ligne de base se lit dans un span qui entoure le mot.
+                            const noeud = [...m.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE
+                                && n.textContent.trim()).pop();
+                            const texte = noeud.textContent.trim();
+                            const mot = document.createElement('span');
+                            const ligneDeBase = document.createElement('span');
+                            ligneDeBase.style.display = 'inline-block';
+                            mot.append(texte, ligneDeBase);
+                            noeud.replaceWith(mot);
+                            const pinceau = document.createElement('canvas').getContext('2d');
+                            pinceau.font = getComputedStyle(mot).font;
+                            const basDeLEncre = ligneDeBase.getBoundingClientRect().top
+                                + pinceau.measureText(texte).actualBoundingBoxDescent;
+                            return bouton.getBoundingClientRect().bottom
+                                - parseFloat(getComputedStyle(bouton).borderBottomWidth) - basDeLEncre;
+                        })""");
+            assertTrue(!ecarts.isEmpty() && ecarts.stream().allMatch(e -> ((Number) e).doubleValue() >= 2),
+                    () -> marque + " : " + ecarts);
+        }
     }
 
     private void jouer(String jeu) {

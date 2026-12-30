@@ -39,7 +39,7 @@ enum Fenetre {
         return (List<?>) page.evaluate(SCRIPT, basLimite);
     }
 
-    private static final String SCRIPT = lire();
+    static final String SCRIPT = lire();
 
     private static String lire() {
         try (var flux = Fenetre.class.getResourceAsStream("/controle-ecran.js")) {

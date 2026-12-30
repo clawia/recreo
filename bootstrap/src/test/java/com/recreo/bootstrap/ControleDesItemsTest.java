@@ -272,8 +272,136 @@ class ControleDesItemsTest {
             placer(page, 1);
         } else if (affichage.chemin().endsWith("/COMPLET")) {
             placer(page, Integer.MAX_VALUE);
+        } else if (affichage.chemin().endsWith("/CHOISI")) {
+            if (choisirApresUneErreur(page)) {
+                defauts.add(affichage.ou() + " : le plateau bouge au choix d'un élément");
+            }
+            if (page.locator("[data-plateau=relier]").count() > 0) {
+                Ordres.mesurer(page, affichage.fenetre()).defauts()
+                        .forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+                return;
+            }
         }
         affichage.fenetre().defauts(page).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+    }
+
+    /**
+     * P0610 : après une erreur, l'enfant choisit un élément. La croix est ensuite posée sur toutes les cibles, pour
+     * voir chaque nom avec elle, quelle que soit l'erreur jouée. Rend vrai si le choix a déplacé quelque chose.
+     */
+    private static boolean choisirApresUneErreur(Page page) {
+        page.locator("#ecran[data-pret]").waitFor();
+        var places = """
+                () => JSON.stringify([...document.querySelectorAll('.cible-titre, [data-element], [data-valider]')]
+                    .map((e) => e.getBoundingClientRect())
+                    .map((r) => [r.x, r.y, r.width, r.height]))""";
+        var avant = page.evaluate(places);
+        page.locator("[data-place] > [data-element]").first().dispatchEvent("click");
+        assertEquals(1, page.locator(".element--choisi").count(), "élément choisi");
+        var apres = page.evaluate(places);
+        page.evaluate("() => document.querySelectorAll('[data-cible]')"
+                + ".forEach((cible) => cible.classList.add('cible--refusee'))");
+        return !avant.equals(apres);
+    }
+
+    /** Cas fautifs de l'état « élément choisi après une erreur » : une croix sur le nom, un élément qui descend. */
+    @Test
+    void leControleVoitUneCroixSurUnNomEtUnPlateauQuiBougeAuChoix() {
+        var jeu = catalogue.jeux().stream()
+                .filter(j -> ControleEcrans.questions(j).getFirst() instanceof QuestionAAssocier plateau
+                        && plateau.forme() == QuestionAAssocier.Forme.RELIER)
+                .findFirst().orElseThrow();
+        var affichage = new Affichage("fautif", "/controle/" + jeu.id() + "/0/CHOISI", Fenetre.PAYSAGE);
+        var defauts = new ConcurrentLinkedQueue<String>();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .cible-titre > .icone { top: 0; bottom: auto; right: calc(50% - 10px); }
+                    .element--choisi { margin-top: 6px; }""")));
+            controler(page, affichage, defauts);
+        }
+        assertTrue(defauts.stream().anyMatch(d -> d.contains("superposition") && d.contains("cible-nom")),
+                defauts::toString);
+        assertTrue(defauts.contains("fautif : le plateau bouge au choix d'un élément"), defauts::toString);
+    }
+
+    /** P0612 : 8 px au moins entre la consigne d'un plateau et le bloc « Adulte ». */
+    @Test
+    void laConsigneDUnPlateauNeTouchePasLeBlocAdulte() {
+        var ecarts = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.mecanique() != Mecanique.ASSOCIER || jeu.consigneAdulte().isEmpty()) {
+                    continue;
+                }
+                for (var fenetre : FENETRES) {
+                    fenetre.appliquer(page);
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    lus++;
+                    var ecart = ((Number) page.evaluate("""
+                            () => {
+                                const adulte = document.querySelector('.plateau-consigne .adulte');
+                                return adulte.getBoundingClientRect().top
+                                    - adulte.previousElementSibling.getBoundingClientRect().bottom;
+                            }""")).doubleValue();
+                    if (ecart < 7.5) {
+                        ecarts.add(jeu.paquet().id() + " " + fenetre.largeur + " : " + ecart);
+                    }
+                }
+            }
+        }
+        assertTrue(lus > 0, "aucun plateau avec une consigne pour l'adulte");
+        assertEquals(List.of(), ecarts);
+    }
+
+    /** P0614 : à l'écran de fin, un dessin à recompter a la taille qu'il avait dans la réserve. */
+    @Test
+    void lesDessinsDeLaFinOntLaTailleDeLaReserve() {
+        var ecarts = new ArrayList<String>();
+        int lus = 0;
+        var dessine = """
+                (selecteur) => {
+                    const image = document.querySelector(selecteur);
+                    const boite = image.getBoundingClientRect();
+                    const echelle = Math.min(boite.width / image.naturalWidth, boite.height / image.naturalHeight);
+                    return Math.round(image.naturalWidth * echelle);
+                }""";
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                if (jeu.mecanique() != Mecanique.ASSOCIER || !aDesDessins(jeu)) {
+                    continue;
+                }
+                for (var fenetre : FENETRES) {
+                    fenetre.appliquer(page);
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    var source = page.locator(".reserve img").first().getAttribute("src");
+                    var enJeu = page.evaluate(dessine, ".reserve img[src='" + source + "']");
+                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    page.evaluate("document.fonts.ready.then(() => true)");
+                    var aLaFin = page.evaluate(dessine, ".vignette[src='" + source + "']");
+                    lus++;
+                    if (!enJeu.equals(aLaFin)) {
+                        ecarts.add(jeu.paquet().id() + " " + fenetre.largeur + " : " + enJeu + " puis " + aLaFin);
+                    }
+                }
+            }
+        }
+        assertTrue(lus > 0, "aucun plateau dessiné");
+        assertEquals(List.of(), ecarts);
+    }
+
+    private static boolean aDesDessins(Jeu jeu) {
+        return ControleEcrans.questions(jeu).getFirst() instanceof QuestionAAssocier plateau
+                && plateau.elements().stream().anyMatch(e -> e.image()
+                        .map(image -> !image.id().startsWith("oeuvre-")).orElse(false));
     }
 
     /**
@@ -292,7 +420,10 @@ class ControleDesItemsTest {
         assertEquals(aPoser, page.locator("[data-depot] > [data-element]:not(:disabled)").count(), "éléments posés");
     }
 
-    /** M2m : plateau vide, tout se voit sans défiler, sauf phrases, images d'œuvres et support. */
+    /**
+     * M2m : plateau vide, tout se voit sans défiler, sauf phrases, images d'œuvres et support. Un plateau à relier
+     * est mesuré dans tous les ordres de ses cibles (P0611).
+     */
     @Test
     void lesPlateauxVidesTiennentSansDefiler() {
         var trop = new ArrayList<String>();
@@ -311,11 +442,18 @@ class ControleDesItemsTest {
                     lus++;
                     for (var fenetre : FENETRES) {
                         fenetre.appliquer(page);
-                        var bas = (Number) page.evaluate("""
-                                () => Math.max(...[...document.querySelectorAll(
-                                        '.consigne, [data-element], [data-cible], [data-valider], .restants')]
-                                    .map((e) => e.getBoundingClientRect().bottom + window.scrollY))""");
-                        if (bas.doubleValue() > fenetre.basLimite) {
+                        double bas;
+                        if (plateau.forme() == QuestionAAssocier.Forme.RELIER) {
+                            var ordres = Ordres.mesurer(page, fenetre);
+                            assertEquals(factorielle(plateau.cibles().size()), ordres.ordres(), "ordres mesurés");
+                            bas = ordres.bas();
+                        } else {
+                            bas = ((Number) page.evaluate("""
+                                    (plateau) => Math.max(...[...document.querySelectorAll(plateau)]
+                                        .map((e) => e.getBoundingClientRect().bottom + window.scrollY))""",
+                                    Ordres.PLATEAU)).doubleValue();
+                        }
+                        if (bas > fenetre.basLimite) {
                             trop.add(jeu.paquet().id() + " " + plateau.id() + " " + fenetre.largeur + " : " + bas);
                         }
                     }
@@ -324,6 +462,10 @@ class ControleDesItemsTest {
         }
         assertTrue(lus >= 5, "plateaux lus : " + lus);
         assertEquals(List.of(), trop);
+    }
+
+    private static int factorielle(int n) {
+        return n < 2 ? 1 : n * factorielle(n - 1);
     }
 
     private static boolean exempte(QuestionAAssocier plateau) {

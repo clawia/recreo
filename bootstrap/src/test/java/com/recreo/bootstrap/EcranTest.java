@@ -13,6 +13,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -143,6 +144,25 @@ class EcranTest {
         page.setContent("<body style='margin:0;font:20px sans-serif'>" + html);
         var lus = defauts();
         assertTrue(lus.stream().anyMatch(d -> d.startsWith(attendu)), lus::toString);
+    }
+
+    /** P0611 : l'ordre servi tient, un autre ordre dépasse. Les deux cibles hautes sont d'abord sur la même ligne. */
+    @Test
+    void lOrdreLePlusHautDesCiblesEstMesure() {
+        fenetre = Fenetre.PAYSAGE;
+        page = navigateur.newPage(fenetre.options());
+        page.setContent("<body style='margin:0;font:20px sans-serif'><div class='cibles' style='display:grid;"
+                + "grid-template-columns:1fr 1fr;padding-top:200px'>"
+                + "<div data-cible style='height:300px'>a</div><div data-cible style='height:300px'>b</div>"
+                + "<div data-cible>c</div><div data-cible>d</div></div>");
+        double servi = bas(".cibles");
+
+        var ordres = Ordres.mesurer(page, fenetre);
+
+        assertTrue(servi <= fenetre.basLimite, () -> "ordre servi a " + servi);
+        assertEquals(24, ordres.ordres());
+        assertTrue(ordres.bas() > fenetre.basLimite, () -> "ordre le plus haut a " + ordres.bas());
+        assertEquals(servi, bas(".cibles"), "ordre servi remis");
     }
 
     private void ouvrir(String cas, Fenetre taille) {

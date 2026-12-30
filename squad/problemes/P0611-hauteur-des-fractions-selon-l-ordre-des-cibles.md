@@ -1,6 +1,6 @@
 # P0611 - Le troisième plateau des fractions dépasse 551 px selon l'ordre des cibles
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`
 
@@ -25,7 +25,7 @@ px de `P0592` est celle d'un ordre favorable.
 
 ## Correction
 
-À obtenir :
-
-1. Ce plateau finit à 551 px au plus dans tous les ordres, sans réduire un texte sous les tailles d'`ADR-0007`.
-2. Le test mesure l'ordre le plus haut de chaque plateau à relier, pas un ordre quelconque.
+En paysage, à 6 ou 7 cibles à relier, chaque colonne a la largeur de son nom (`repeat(4, auto)`) : toujours 4 cibles
+par ligne (B4), aucun texte réduit, aucun nom sur deux lignes. `Ordres.mesurer` remet la page dans tous les ordres des
+cibles, pour M2m et pour l'état `CHOISI`. Cas fautif : `EcranTest.lOrdreLePlusHautDesCiblesEstMesure`. Le test a aussi
+trouvé 555,6 px sur le plateau fictif à 7 cibles `cm1-relier-charge`, corrigé par la même règle.

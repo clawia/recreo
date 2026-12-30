@@ -1,6 +1,6 @@
 # P0614 - À l'écran de fin, les collections de jetons sont trop petites pour être recomptées
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`
 
@@ -20,6 +20,5 @@ diamètre y fait 4 px. Pendant le jeu, il en fait 8 à 9 dans la réserve, et le
 
 ## Correction
 
-À proposer : à la fin, la même taille de dessin que dans la réserve.
-
-Réserve non bloquante : le plateau révélé, avec ses dessins plus grands, vient d'être montré.
+La limite de 160 px de `.vignette` est retirée : le dessin a la même largeur à la fin que dans la réserve (165 px à la
+hauteur de 96 px). Test : `ControleDesItemsTest.lesDessinsDeLaFinOntLaTailleDeLaReserve`.
