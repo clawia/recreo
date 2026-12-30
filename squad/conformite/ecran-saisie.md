@@ -10,6 +10,12 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Rejeu du sprint 3
+
+2026-12-30, jar construit depuis `9a60ee68`, aux trois fenêtres d'`ADR-0009` : `fin.html` a changé (R14). **Verdicts maintenus.** Les
+11 calculs et les 12 mots, quatre parties au moins par jeu, jusqu'à l'écran de fin. Il compte juste, montre l'égalité complétée ou le mot
+à écrire (M9n), et « Rejouer » et « Les jeux ». `controle-ecran.js` sans défaut.
+
 ## Rejeu du sprint 2 (`P0661`)
 
 2026-12-30, jar construit le même jour depuis `485498bc`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. Chromium 161 sans

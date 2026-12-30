@@ -9,6 +9,12 @@
 |---|---|---|
 | désignation, image | `designation-plan-de-la-classe`, `designation-frise-de-la-journee` | **VALIDE SOUS RESERVE** |
 
+## Rejeu du sprint 3
+
+2026-12-30, jar construit depuis `9a60ee68`, aux trois fenêtres d'`ADR-0009` : `fin.html` a changé (R14). **Verdict maintenu.** Les
+6 items du plan et les 11 de la frise, quatre parties au moins par jeu, jusqu'à l'écran de fin. Il compte juste et montre chaque
+question révélée avec le dessin, la bonne zone marquée et son libellé (M10l). `controle-ecran.js` sans défaut.
+
 ## Rejeu du sprint 2 (`P0661`)
 
 2026-12-30, jar construit le même jour depuis `485498bc`, aux trois fenêtres d'`ADR-0009`. Chromium 161 sans
