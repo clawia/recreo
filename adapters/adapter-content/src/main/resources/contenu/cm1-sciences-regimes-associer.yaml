@@ -11,7 +11,7 @@ lignesDeReferentiel: ["SCI-CM1-07"]
 # S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-regimes-associer.md.
 # Matiere premiere : cm1-sciences-regimes-alimentaires.
 plateaux:
-  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
     explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
     categories:
       - nom: "Herbivore"
@@ -20,7 +20,7 @@ plateaux:
         elements: ["le lion", "le loup"]
       - nom: "Omnivore"
         elements: ["le sanglier", "l'ours brun"]
-  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
     explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
     categories:
       - nom: "Herbivore"
@@ -29,7 +29,7 @@ plateaux:
         elements: ["le tigre", "le lynx"]
       - nom: "Omnivore"
         elements: ["le cochon", "le rat"]
-  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
+  - indice: "Cherche ce que l'animal mange : des plantes, de la viande, ou les deux."
     explication: "L'herbivore mange des plantes, le carnivore des animaux, l'omnivore les deux."
     categories:
       - nom: "Herbivore"

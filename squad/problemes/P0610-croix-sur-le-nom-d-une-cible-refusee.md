@@ -1,6 +1,6 @@
 # P0610 - La croix d'une cible refusée couvre la fin de son nom
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`
 
@@ -34,9 +34,7 @@ erreur ».
 
 ## Correction
 
-À obtenir :
-
-1. La croix ne couvre aucun nom, dans aucun jeu ni aucune fenêtre. Les noms gardent leur taille.
-2. Rien ne bouge quand un élément est choisi, et M2m reste tenu (`P0611`).
-3. Le contrôle d'écran joue l'état « élément choisi après une erreur ». `theo-archi` dit si la liste des états
-   d'`ADR-0007` demande une nouvelle décision.
+La croix, de 20 px, est posée au-dessus du titre de la cible. La cible lui garde 7 px de plus en haut.
+`ControleDesItemsTest` a l'état `CHOISI` : après une erreur, un élément choisi, la croix sur toutes les cibles, rien
+ne bouge au choix (`P0620`), et dans tous les ordres pour un plateau à relier. Cas fautif :
+`leControleVoitUneCroixSurUnNomEtUnPlateauQuiBougeAuChoix`. La liste des états d'`ADR-0007` : `P0621`.

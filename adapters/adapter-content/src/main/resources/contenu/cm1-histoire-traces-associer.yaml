@@ -15,7 +15,7 @@ plateaux:
     explication: "Chêne est un mot gaulois. Bibracte était une ville gauloise. Massalia, c'est Marseille."
     categories:
       - nom: "Les Gaulois"
-        elements: ["le mot « chêne »", "Bibracte, ville sur un mont"]
+        elements: ["le mot « chêne »", "Bibracte, ville sur un mont"]
       - nom: "Les Grecs"
         elements: ["Massalia, ville au bord de la mer", "Nice, ville au bord de la mer"]
       - nom: "Les Romains"
@@ -24,7 +24,7 @@ plateaux:
     explication: "Charrue vient du gaulois. Les Grecs ont fondé Antibes et apporté la vigne."
     categories:
       - nom: "Les Gaulois"
-        elements: ["le mot « charrue »", "Gergovie, ville sur un plateau"]
+        elements: ["le mot « charrue »", "Gergovie, ville sur un plateau"]
       - nom: "Les Grecs"
         elements: ["Antibes, ville au bord de la mer", "les premières vignes, venues par la mer"]
       - nom: "Les Romains"
@@ -33,7 +33,7 @@ plateaux:
     explication: "Mouton vient du gaulois. Le français vient du latin, la langue des Romains."
     categories:
       - nom: "Les Gaulois"
-        elements: ["le mot « mouton »", "des épées en fer d'avant la conquête"]
+        elements: ["le mot « mouton »", "des épées en fer d'avant la conquête"]
       - nom: "Les Grecs"
         elements: ["Agde, ville au bord de la mer"]
       - nom: "Les Romains"

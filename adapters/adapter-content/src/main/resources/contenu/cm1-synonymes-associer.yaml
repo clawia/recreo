@@ -28,7 +28,7 @@ plateaux:
         cible: "immense"
     cibleEnTrop: "peureux"
   - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
-    explication: "Courageux et brave : on n'a pas peur d'agir. Minuscule veut dire très petit."
+    explication: "Courageux et brave : on n'a pas peur d'agir. Minuscule veut dire très petit."
     paires:
       - element: "triste"
         cible: "malheureux"
@@ -40,7 +40,7 @@ plateaux:
         cible: "compliqué"
     cibleEnTrop: "bavard"
   - indice: "Mets chaque mot dans une phrase, puis essaie de le remplacer."
-    explication: "Gai et joyeux, gentil et aimable, facile et simple : le sens est proche."
+    explication: "Gai et joyeux, gentil et aimable, facile et simple : le sens est proche."
     paires:
       - element: "gai"
         cible: "joyeux"

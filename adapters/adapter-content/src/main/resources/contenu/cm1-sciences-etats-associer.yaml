@@ -5,13 +5,13 @@ descripteur:
   matiere: "Sciences et technologie"
   niveau: "CM1"
   domaine: "Matière, mouvement, énergie, information"
-  competence: "Décrire les états de la matière et les changements d'état (solide, liquide, gaz ; fusion, solidification, vaporisation, condensation)."
+  competence: "Décrire les états de la matière et les changements d'état (solide, liquide, gaz ; fusion, solidification, vaporisation, condensation)."
 lignesDeReferentiel: ["SCI-CM1-01"]
 #
 # S2-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-etats-associer.md.
 # Matiere premiere : cm1-sciences-etats-matiere.
 plateaux:
-  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"
@@ -20,7 +20,7 @@ plateaux:
         elements: ["l'huile", "le lait"]
       - nom: "Gaz"
         elements: ["l'air", "la vapeur d'eau"]
-  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"
@@ -29,7 +29,7 @@ plateaux:
         elements: ["le jus de fruit", "l'eau du robinet"]
       - nom: "Gaz"
         elements: ["l'oxygène", "l'hélium d'un ballon"]
-  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
+  - indice: "Peut-on le saisir ? Coule-t-il ? Occupe-t-il toute la place ?"
     explication: "Un solide garde sa forme. Un liquide prend celle du récipient. Un gaz occupe toute la place."
     categories:
       - nom: "Solide"

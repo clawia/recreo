@@ -1,6 +1,6 @@
 # P0612 - Des textes du plateau à associer touchent une bordure
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s02
 - Propriétaire : `lea-dev`
 
@@ -25,7 +25,9 @@ Captures agrandies quatre fois, `d0840079` : `cp-qlm-vivant-associer` après une
 
 ## Correction
 
-À proposer : un écart visible entre ces lettres et la bordure, et 8 px entre la consigne et le bloc « Adulte ». M2m passe
-avant : l'écart ne doit pas faire dépasser 551 px (`P0611`).
+- Élément : 5 px de marge intérieure en bas, interligne 1 sur un texte court, 0,95 sur la marque, image sans marge
+  haute. La hauteur d'un élément vide ne change pas. Un élément « Réponse » grandit de quelques px à la révélation.
+- Paysage : 8 px entre la consigne et le bloc « Adulte ».
 
-Réserve non bloquante.
+Tests : `AssocierTest.lesMarquesNeTouchentPasLeBordDUnElement` (encre à 2 px au moins de la bordure, -2,4 px avant) et
+`ControleDesItemsTest.laConsigneDUnPlateauNeTouchePasLeBlocAdulte`.
