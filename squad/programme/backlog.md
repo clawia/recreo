@@ -291,16 +291,16 @@ corrigé ou remplacé par `camille-po`.
 
 ### Images attendues pour `HDA-CM1-04`
 
-La ligne sort du sprint 2 : H6 demande 5 époques ou civilisations avec au moins deux images chacune, et le
-registre `oeuvres-domaine-public.yaml` en remplit 3 (Japon, Temps modernes, XIXe siècle), plus une seule image
-d'Égypte antique. Il manque au moins 3 images. Demande visée, 5 images, pour qu'un refus au titre de H8 ne
-fasse pas retomber sous le minimum :
+H6 demande au moins 12 œuvres et 5 époques ou civilisations avec au moins deux images chacune. `nadia-prof`
+retient 6 des 12 œuvres du registre `oeuvres-domaine-public.yaml` pour cette ligne (H8, section 9 des critères).
+Il manque 6 images, sans marge : une image refusée se remplace.
 
 | Époque ou civilisation | Images | Ce qu'il faut |
 |---|---|---|
 | Égypte antique | 1 | un objet ou une peinture |
 | Grèce antique | 2 | originaux grecs, par exemple des vases peints ; pas de copie romaine (H9) |
 | Moyen Âge | 2 | par exemple une enluminure et une sculpture ou un vitrail |
+| Époque contemporaine | 1 | un détail visible qui la date, par exemple un train ou une usine |
 
 Chaque image : reproduction CC0-1.0, œuvre anonyme antérieure à 1900 ou auteur mort avant 1900, fiche du
 musée avec identifiant d'objet, attribution et date (`ReproductionsLibresTest`, H9), et un détail qui situe
@@ -310,8 +310,8 @@ l'œuvre, visible à 148 px de large (H8, M2l). Les œuvres précises ne sont pa
 
 **Objectif** :
 
-- 122 lignes sur 138 couvertes (CP 54/59, CM1 68/79), soit 2 de plus : `MAT-CP-01`, `HDA-CM1-04`. 123 (CP 55/59)
-  si `nadia-prof` admet le puzzle pour `FRA-CP-05` ;
+- 122 lignes sur 138 couvertes (CP 54/59, CM1 68/79), soit 2 de plus : `MAT-CP-01`, `HDA-CM1-04`. `FRA-CP-05`
+  n'en fait pas partie : le puzzle est refusé pour cette ligne, la forme A1 à A4 est au sprint 4 ;
 - au moins 24 nouvelles entrées de catalogue validées des familles « composer » et « ordonner », 11 au CP et 13
   au CM1 ;
 - 7 jeux à phrase trouée passés du jeu à choix au texte à trou, 2 au CP et 5 au CM1.
@@ -342,7 +342,7 @@ relève, au sprint 4 compris pour le quiz.
 `lea-dev` tient le domaine, l'application, les gabarits et les gestes. `marc-dev` tient le gabarit commun, le
 style, le contenu et les contrôles.
 
-Si le sprint approche 2 millions de tokens générés, S3-3 passe au sprint 4, puis le paquet de `FRA-CP-05`. S3-4,
+Si le sprint approche 2 millions de tokens générés, S3-3 passe au sprint 4. S3-4,
 S3-5, S3-6 et S3-7 restent : ils portent les lignes et le plafond.
 
 ### S3-0 - Contrat de l'ordre, des tuiles et du trou
@@ -393,7 +393,7 @@ entière.
 - **Lignes** : des lignes déjà couvertes, aucune nouvelle. Les entrées à choix des paquets `cp-mot-manquant`,
   `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`,
   `cm1-homophones` et `cm1-mots-de-liaison` changent de mécanique, sans changer un mot (R4).
-- Des tests côté serveur vérifient M6a, M6b, E1 à E5 et les vies avec deux et trois propositions.
+- Des tests côté serveur vérifient M6a, M6b, M6e, E1 à E5 et les vies avec deux, trois et quatre propositions.
 - Verdict de `nadia-prof` dans `squad/conformite/ecran-texte-a-trou.md`.
 
 ### S3-4 - Contenus à ordonner
@@ -410,10 +410,8 @@ En tant qu'élève, je veux de nouveaux exercices où je range.
 En tant qu'élève, je veux de nouveaux exercices où j'écris un mot avec des tuiles.
 
 - **Mécanique** : puzzle. Contenu neuf (R9).
-- **Lignes** : 5 entrées au CP et 5 au CM1 sur des lignes déjà couvertes, plus `FRA-CP-05` si `nadia-prof`
-  l'admet. `cp-assemblage-syllabique`, sans verdict, sert alors de source de faits (`P0103`), pas de verdict.
+- **Lignes** : 5 entrées au CP et 5 au CM1 sur des lignes déjà couvertes, aucune nouvelle.
 - M4a à M4d sont tenus sur chaque mot.
-- Une ligne nouvelle passe à « couverte » dans la matrice avec son run et son verdict.
 
 ### S3-6 - Dénombrer
 
@@ -436,7 +434,7 @@ En tant qu'élève de CM1, je veux situer une œuvre d'après ce que j'y vois.
 - **Mécanique** : associer, pour classer.
 - **Lignes** : `HDA-CM1-04`.
 - Les images de « Images attendues pour `HDA-CM1-04` » sont au registre, et `ReproductionsLibresTest` passe.
-- H5 à H9 sont tenus, avec M2l : image de 148 px de large au moins, 6 éléments au plus par plateau.
+- H5 à H12 sont tenus, avec M2l : image de 148 px de large au moins, 6 éléments au plus par plateau.
 - Si H6 n'est pas tenu à la fin de l'étape 2, la ligne sort du sprint, l'objectif baisse d'une ligne et une
   entrée CM1 de S3-4 ou S3-5 s'ajoute pour le plafond.
 - Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à « couverte » avec son run et son
@@ -507,7 +505,7 @@ remplir au moins 3 plateaux (E9).
 | `cm1-periodes-glisser` | range les grandes périodes | `HG-CM1-01` | `cm1-histoire-geographie-situer-dans-le-temps` |
 | `cm1-faits-dates-glisser` | range des faits | `HG-CM1-02` | `cm1-histoire-geographie-situer-dans-le-temps` |
 | `cm1-sciences-developpement-glisser` | range les étapes du développement | `SCI-CM1-08` | `cm1-sciences-etapes-developpement` |
-| `cm1-sciences-chaine-glisser` | range une chaîne alimentaire | `SCI-CM1-17` | `cm1-sciences-chaine-alimentaire` |
+| `cm1-sciences-chaine-glisser` | range des chaînes d'au moins 4 maillons (M5a), à écrire : la source s'arrête à 3 | `SCI-CM1-17` | `cm1-sciences-chaine-alimentaire` |
 | `cm1-phrase-ponctuee-glisser` | range les mots et la ponctuation d'une phrase | `FRA-CM1-10` | `cm1-reperes` |
 | `cm1-anglais-puzzle` | écrit un mot anglais | `LVE-CM1-04` | `cm1-anglais` |
 | `cm1-sciences-nutrition-puzzle` | écrit le nom d'une fonction du corps | `SCI-CM1-09` | `cm1-sciences-nutrition` |
@@ -521,7 +519,7 @@ Total : 24 entrées, 11 au CP et 13 au CM1. Un paquet refusé deux fois est remp
 
 | Sprint | Contenu |
 |---|---|
-| 4 | Droite graduée et quiz avec support (M7, M8), mesure du plafond de familles (`DEC-0003`) |
+| 4 | Droite graduée et quiz avec support (M7, M8), `FRA-CP-05` : lire un mot et choisir son image (A1 à A4, famille « choisir »), mesure du plafond de familles (`DEC-0003`) |
 | 5 et suivants | Les lignes restantes, puis `MAT-CM1-12` si elle est faisable |
 
 ## Questions ouvertes

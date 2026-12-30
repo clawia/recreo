@@ -1,6 +1,6 @@
 # P0720 - Écarts entre le backlog du sprint 3 et les critères préalables
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `camille-po`
 
@@ -23,4 +23,6 @@ Points 1, 2 et 4 : les sources n'ont pas été comptées à l'écriture des stor
 
 ## Correction
 
-À faire dans `backlog.md`, avant le premier code (étape 4 de `s03.md`).
+Faite dans `backlog.md` par `camille-po` le 2026-12-30 : S3-3 teste jusqu'à quatre propositions ; 6 images sont
+demandées pour `HDA-CM1-04` ; `FRA-CP-05` sort du sprint 3 et passe au sprint 4 sous la forme A1 à A4, l'objectif
+reste à 122 lignes ; les chaînes de 4 maillons de `cm1-sciences-chaine-glisser` sont à écrire.
