@@ -25,7 +25,7 @@ plateaux:
     enTrop: ["julien"]
     indice: "Pense à la façon d'écrire un prénom."
     explication: "« Julien » est un prénom : il prend une majuscule."
-  - elements: ["Ma", "sœur", "range", "sa", "chambre", "."]
+  - elements: ["Ma", "sœur", "joue", "dehors", "."]
     enTrop: ["ma"]
     indice: "Regarde la première lettre du premier mot."
     explication: "La phrase commence par « Ma » avec une majuscule et finit par un point."

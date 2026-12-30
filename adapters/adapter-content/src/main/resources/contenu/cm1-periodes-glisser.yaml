@@ -11,19 +11,33 @@ lignesDeReferentiel: ["HG-CM1-01"]
 # S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-periodes-glisser.md.
 # Matiere premiere : cm1-histoire-geographie-situer-dans-le-temps.
 # Propose pour le catalogue : titre "Les grandes périodes", consigne "Range du plus ancien au plus récent.".
+# Faits (HIS-3), lus par nadia-prof le 2026-12-30 sur Wikipedia en francais (fait | verifie | page) :
+#   Écriture vers 3300 avant J.-C., fin de la Préhistoire | oui, repère conventionnel | Préhistoire
+#   Fin de l'Antiquité, 476 | oui, repère conventionnel | Antiquité
+#   Fin du Moyen Âge, 1492 | oui, 1453 existe aussi | Époque moderne
+#   Fin des Temps modernes, 1789 | oui | Époque moderne, Époque contemporaine
+#   Versailles voulu par Louis XIV | oui | Château de Versailles
+#   Louis XIV roi, 1643 | oui. Le fait disparaît avec le plateau 3 | Louis XIV
+#   Première locomotive à vapeur, 1804 | oui | Locomotive à vapeur
+#   Avion « vers 1900 » | en partie : Ader, 1890. Le fait disparaît avec le plateau 3 | Clément Ader
+#   Lascaux | oui, datation débattue, autour de 21 000 ans | Grotte de Lascaux
+#   César en Gaule, 58 avant J.-C. | oui | Guerre des Gaules
+#   Croisades, 1095 à 1291 | oui, définition traditionnelle | Croisade
+#   Édit de Nantes, 1598 ; tour Eiffel, 1889 | oui | Édit de Nantes, Tour Eiffel
+#   Silex taillé, arènes romaines, château fort | non sourcé ici | arènes et châteaux : déjà validés dans le paquet source ; silex : accepté sur mes connaissances
 plateaux:
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["la Préhistoire", "l'Antiquité", "le Moyen Âge", "les Temps modernes", "l'époque contemporaine"]
-    indice: "Pense à ce que les hommes savaient faire à chaque période."
-    explication: "La Préhistoire finit vers 3 000 avant Jésus-Christ, l'Antiquité en 476, le Moyen Âge en 1492 et les Temps modernes en 1789."
+    elements: ["Préhistoire", "Antiquité", "Moyen Âge", "Temps modernes", "époque contemporaine"]
+    indice: "Pense à un objet ou à un monument de chaque période."
+    explication: "La Préhistoire finit avec l'écriture, vers 3 300 avant Jésus-Christ, l'Antiquité en 476, le Moyen Âge en 1492 et les Temps modernes en 1789."
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["un silex taillé", "des arènes romaines", "un château fort", "le Roi-Soleil", "une locomotive"]
+    elements: ["un silex taillé", "des arènes romaines", "un château fort", "Versailles", "une locomotive"]
     indice: "Dis à quelle période appartient chaque trace."
-    explication: "Le silex : Préhistoire. Les arènes : Antiquité. Le château fort : Moyen Âge. Le Roi-Soleil : Temps modernes. La locomotive : époque contemporaine."
+    explication: "Le silex : Préhistoire. Les arènes : Antiquité. Le château fort : Moyen Âge. Le château de Versailles : Temps modernes. La locomotive : époque contemporaine."
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["on taille des silex", "on bâtit des arènes", "on bâtit des châteaux forts", "Louis XIV est roi", "on invente l'avion"]
+    elements: ["on peint à Lascaux", "César en Gaule", "les croisades", "l'édit de Nantes", "la tour Eiffel"]
     indice: "Dis à quelle période appartient chaque fait."
-    explication: "Les silex : Préhistoire. Les arènes : Antiquité. Les châteaux forts : Moyen Âge. Louis XIV règne à partir de 1643. L'avion vole vers 1900."
+    explication: "Lascaux : il y a environ 20 000 ans. César en Gaule : à partir de 58 avant Jésus-Christ. Les croisades : de 1095 à 1291. L'édit de Nantes : 1598. La tour Eiffel : 1889."

@@ -20,9 +20,9 @@ plateaux:
     explication: "La chenille mange la feuille, la mésange mange la chenille, l'épervier mange la mésange."
   - debut: "est mangé par le suivant"
     fin: "au bout de la chaîne"
-    elements: ["l'herbe", "la sauterelle", "la grenouille", "la couleuvre"]
+    elements: ["l'herbe", "le criquet", "la grenouille", "la couleuvre"]
     indice: "Pour chaque être vivant, demande-toi qui peut le manger."
-    explication: "La sauterelle mange l'herbe, la grenouille mange la sauterelle, la couleuvre mange la grenouille."
+    explication: "Le criquet mange l'herbe, la grenouille mange le criquet, la couleuvre mange la grenouille."
   - debut: "est mangé par le suivant"
     fin: "au bout de la chaîne"
     elements: ["les algues", "le têtard", "la larve de libellule", "la perche", "le héron"]

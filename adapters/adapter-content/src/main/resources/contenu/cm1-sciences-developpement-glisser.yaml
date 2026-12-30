@@ -17,18 +17,18 @@ plateaux:
     elements: ["la naissance", "la croissance", "la reproduction", "le vieillissement", "la mort"]
     indice: "Pense à ce qu'un être vivant peut faire à chaque âge."
     explication: "Naissance, croissance, reproduction, vieillissement, puis mort."
-  - debut: "au début"
-    fin: "à la fin"
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
     elements: ["l'œuf dans la mare", "le petit têtard", "le têtard à pattes", "la petite grenouille", "la grenouille pond"]
     indice: "Pense aux pattes et à la queue de l'animal."
     explication: "Le têtard sort de l'œuf, des pattes poussent, il devient une grenouille, qui pond à son tour."
-  - debut: "au début"
-    fin: "à la fin"
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
     elements: ["la graine germe", "la tige grandit", "la fleur s'ouvre", "le fruit se forme"]
     indice: "Pense à une plante qu'on sème."
     explication: "La graine germe, la tige grandit, la fleur s'ouvre et devient un fruit."
-  - debut: "au début"
-    fin: "à la fin"
-    elements: ["la poule couve l'œuf", "le poussin éclot", "le poussin grandit", "la poule pond"]
-    indice: "Pense à la taille de l'oiseau à chaque moment."
-    explication: "L'œuf est couvé, le poussin éclot, grandit, puis devient une poule qui pond."
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
+    elements: ["le poussin éclot", "le poussin grandit", "la poule pond", "la poule vieillit"]
+    indice: "Suis la vie d'un seul oiseau."
+    explication: "Le poussin éclot et grandit. Devenu une poule, l'oiseau pond, puis il vieillit."

@@ -26,7 +26,7 @@ plateaux:
     fin: "le plus âgé"
     elements: ["l'œuf", "la chenille", "la chrysalide", "le papillon"]
     indice: "Pense à la façon dont un papillon grandit."
-    explication: "La chenille sort de l'œuf, s'enferme dans la chrysalide et en sort papillon."
+    explication: "La chenille sort de l'œuf. Elle se transforme en chrysalide, puis en papillon."
   - debut: "le plus jeune"
     fin: "le plus âgé"
     elements: ["la graine", "la petite pousse", "le jeune arbre", "le grand arbre"]

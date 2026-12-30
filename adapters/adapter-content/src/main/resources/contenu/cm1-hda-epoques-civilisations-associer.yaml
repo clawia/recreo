@@ -30,7 +30,7 @@ plateaux:
           - {image: "oeuvre-09", texteAlternatif: "Une femme peint, assise, avec une grande collerette blanche et une coiffe."}
           - {image: "oeuvre-11", texteAlternatif: "Une femme à grande coiffe blanche et longue robe ouvre une fenêtre."}
   - indice: "Cherche une machine, des vêtements, une matière ou un objet qui indiquent la période."
-    explication: "La faïence bleue et le vase à figures noires : Antiquité. Le vitrail : Moyen Âge. La grande coiffe : Temps modernes. La locomotive et les chapeaux hauts de forme : époque contemporaine."
+    explication: "L'hippopotame bleu couvert de plantes et le vase à figures noires : Antiquité. Le vitrail : Moyen Âge. La grande coiffe : Temps modernes. La locomotive et les chapeaux hauts de forme : époque contemporaine."
     categories:
       - nom: "Antiquité"
         elements:
@@ -60,4 +60,4 @@ plateaux:
       - nom: "Japon"
         elements:
           - {image: "oeuvre-08", texteAlternatif: "Une grande vague aux contours dessinés, une montagne au loin et des signes d'écriture dans un cadre."}
-          - {image: "oeuvre-10", texteAlternatif: "La pluie tombe en traits fins sur un pont de bois. Des passants portent de larges chapeaux."}
+          - {image: "oeuvre-10", texteAlternatif: "La pluie tombe en traits fins sur un pont de bois. Des passants portent de larges chapeaux. Des signes sont écrits dans des cadres."}

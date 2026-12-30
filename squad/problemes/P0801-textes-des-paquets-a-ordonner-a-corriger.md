@@ -22,3 +22,5 @@ Des faits ajoutés sans source, et des plateaux où un autre ordre est juste, ce
 ## Correction
 
 Recopier les textes acceptés d'avance dans les fiches. `nadia-prof` relit ensuite les seuls plateaux changés (R2, R8).
+
+Textes recopiés par `marc-dev` le 2026-12-30 dans les sept paquets. Relecture à faire.

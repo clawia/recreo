@@ -12,12 +12,28 @@ lignesDeReferentiel: ["HG-CM1-02"]
 # Matiere premiere : cm1-histoire-geographie-situer-dans-le-temps.
 # Propose pour le catalogue : titre "Les faits dans l'ordre", consigne "Range les faits du plus ancien au plus récent.".
 # M5g : les dates ne sont que dans l'explication.
+# Faits (HIS-3), lus par nadia-prof le 2026-12-30 sur Wikipedia en francais (fait | verifie | page) :
+#   Clovis roi, 481 | oui (« 481 ou 482 ») | Clovis Ier
+#   Charlemagne empereur, 800 | oui | Charlemagne
+#   Hugues Capet roi, 987 | oui | Hugues Capet
+#   Saint Louis roi, 1226 | oui | Louis IX
+#   Jeanne d'Arc à Orléans, 1429 | oui | Siège d'Orléans (1428-1429)
+#   François Ier roi, 1515 | oui | François Ier (roi de France)
+#   Édit de Nantes, 1598 | oui | Édit de Nantes
+#   Louis XIV roi, 1643 | oui | Louis XIV
+#   Prise de la Bastille, 1789 | oui | Prise de la Bastille
+#   Napoléon empereur, 1804 | oui | Sacre de Napoléon Ier, Premier Empire
+#   Loi de 1882 | oui, pour l'instruction obligatoire | Lois Jules Ferry
+#   École primaire gratuite, 1881 | oui | Lois Jules Ferry
+#   Grande Guerre, 1914 | oui | Première Guerre mondiale
+#   Droit de vote des femmes, 1944 ; premier vote, 1945 | oui | Droit de vote des femmes
+#   L'homme sur la Lune, 1969 | oui | Apollo 11
 plateaux:
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["Clovis devient roi", "Charlemagne empereur", "Jeanne d'Arc à Orléans", "la prise de la Bastille"]
-    indice: "Pense à la période de chaque fait."
-    explication: "Clovis : 481. Charlemagne : 800. Jeanne d'Arc : 1429. La Bastille : 1789."
+    elements: ["Clovis devient roi", "Charlemagne empereur", "le siège d'Orléans", "prise de la Bastille"]
+    indice: "Pense au siècle de chaque fait."
+    explication: "Clovis : 481. Charlemagne : 800. Jeanne d'Arc délivre Orléans : 1429. La Bastille : 1789."
   - debut: "le plus ancien"
     fin: "le plus récent"
     elements: ["Charlemagne empereur", "Hugues Capet roi", "Saint Louis roi", "François Ier roi"]
@@ -25,11 +41,11 @@ plateaux:
     explication: "Charlemagne : 800. Hugues Capet : 987. Saint Louis : 1226. François Ier : 1515."
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["l'édit de Nantes", "Louis XIV devient roi", "la prise de la Bastille", "Napoléon empereur"]
+    elements: ["l'édit de Nantes", "Louis XIV roi", "prise de la Bastille", "Napoléon empereur"]
     indice: "Pense au siècle de chaque fait."
     explication: "L'édit de Nantes : 1598. Louis XIV : 1643. La Bastille : 1789. Napoléon : 1804."
   - debut: "le plus ancien"
     fin: "le plus récent"
-    elements: ["Napoléon empereur", "l'école obligatoire", "la Grande Guerre", "les femmes votent", "l'homme sur la Lune"]
+    elements: ["Napoléon empereur", "l'école gratuite", "la Grande Guerre", "les femmes votent", "l'homme sur la Lune"]
     indice: "Demande-toi ce qui est le plus proche d'aujourd'hui."
-    explication: "Napoléon : 1804. L'école obligatoire : 1882. La Grande Guerre : 1914. Le droit de vote des femmes : 1944. La Lune : 1969."
+    explication: "Napoléon : 1804. L'école publique gratuite : 1881. La Grande Guerre : 1914. Les femmes votent pour la première fois en France : 1945. La Lune : 1969."
