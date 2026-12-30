@@ -1,6 +1,6 @@
 # P0841 - Un long mot déborde de l'énoncé du puzzle en paysage
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03 (S3-5)
 - Propriétaire : `lea-dev`
 
@@ -16,9 +16,11 @@ du même plateau.
 
 ## Cause
 
-Non vérifiée. Hypothèse : la colonne de l'énoncé est plus étroite que le mot à 24 px.
+En 1024 x 640, la colonne de l'énoncé du puzzle faisait 240 px, soit 216 px de texte. « traditionnellement » mesure
+256 px à 28 px en Andika gras.
 
 ## Correction
 
-La définition de `cm1-geographie-puzzle` ne contient plus ce mot : texte de la fiche de `nadia-prof`. La mise en page n'est pas
-changée.
+La colonne fait 300 px (`recreo.css`, `.suite--mot` en paysage), soit 276 px de texte. Cas fautif :
+`ControleDesItemsTest.leControleVoitUneColonneDEnonceTropEtroite`, avec le mot dans `cm1-mot-long-fictif`. Un mot de plus de
+276 px déborde encore (« anticonstitutionnellement » : 353 px) ; aucun paquet n'en a.

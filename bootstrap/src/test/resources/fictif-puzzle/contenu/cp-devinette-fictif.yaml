@@ -1,0 +1,22 @@
+schema: 1
+id: cp-devinette-fictif
+type: tuiles
+descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+# P0843 : devinette et bloc Adulte empilés dans la colonne de gauche, en paysage.
+plateaux:
+  - enonce: "Elle brille dans le ciel, la nuit. On la voit changer de forme."
+    texteAVoixHaute: "Le mot est lune."
+    tuiles: ["l", "u", "ne"]
+    enTrop: ["ou"]
+    indice: "Écoute le début du mot."
+  - enonce: "C'est un animal qui miaule. Il aime dormir sur les genoux."
+    texteAVoixHaute: "Le mot est chat."
+    tuiles: ["ch", "a", "t"]
+    enTrop: ["j"]
+    indice: "Écoute le début du mot."
+  - enonce: "On le porte sur la tête quand il y a beaucoup de soleil."
+    texteAVoixHaute: "Le mot est chapeau."
+    tuiles: ["ch", "a", "p", "eau"]
+    enTrop: ["o"]
+    indice: "Écoute le début du mot."

@@ -705,6 +705,37 @@ class ControleDesItemsTest {
         }
     }
 
+    /** Cas fautif de P0841 et P0843 : une colonne d'énoncé de 240 px en paysage. */
+    @Test
+    void leControleVoitUneColonneDEnonceTropEtroite() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var cas : List.of(new String[] {"mot-long-fictif", "traditionnellement", "texte sorti de son bloc"},
+                    new String[] {"devinette-fictif", "changer de forme", "plateau a "})) {
+                page.navigate("http://localhost:" + port + "/controle/" + cas[0] + "/" + rang(cas[0], cas[1])
+                        + "/AVANT");
+                page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                        .suite--mot { grid-template-columns: 240px minmax(0, 1fr) 300px !important; }"""));
+                page.evaluate("document.fonts.ready.then(() => true)");
+
+                var defauts = new ArrayList<String>();
+                Fenetre.PAYSAGE.defauts(page).forEach(d -> defauts.add(String.valueOf(d)));
+                defauts.addAll(defautsDUneSuite(page, Fenetre.PAYSAGE));
+
+                assertTrue(defauts.stream().anyMatch(d -> d.startsWith(cas[2])), () -> cas[2] + " : " + defauts);
+            }
+        }
+    }
+
+    /** Le rang, dans le tirage du contrôle, du plateau dont l'énoncé contient ce texte. */
+    private int rang(String id, String texte) {
+        var questions = ControleEcrans.questions(catalogue.jeux().stream()
+                .filter(jeu -> jeu.id().equals(id)).findFirst().orElseThrow());
+        return IntStream.range(0, questions.size()).filter(i -> questions.get(i).enonce().contains(texte))
+                .findFirst().orElseThrow();
+    }
+
     /**
      * P0770 : poser le dernier élément, qui vide le message des restants, ne fait remonter ni les cibles ni
      * « Valider ».
