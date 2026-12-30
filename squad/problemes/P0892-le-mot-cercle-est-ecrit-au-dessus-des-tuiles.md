@@ -1,6 +1,6 @@
 # P0892 - Le mot "cercle" est écrit au-dessus de ses tuiles
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `marc-dev`, routage par `sofia-sm`
 
@@ -23,11 +23,9 @@ Joué à `9a60ee68`, aux trois fenêtres : "cercle" est dans le texte visible de
 
 ## Correction
 
-À faire :
-
 1. Texte accepté d'avance : `consigneAdulte: "Si le bouton « Voir le mot » est là, dites ce mot sans l'épeler."`, avec des
    espaces insécables dans les guillemets. Seul le plateau du cercle a ce bouton.
 2. Une vérification sur tous les jeux de puzzle servis : aucun mot à former dans la consigne ni dans la consigne pour l'adulte.
 
-Appliqué par `marc-dev` : le texte 1, et la vérification 2 dans `Jeu`, au chargement (`JeuTest`). Reste le rejeu de
-`nadia-prof`.
+Appliqué par `marc-dev` : le texte 1, et la vérification 2 dans `Jeu`, au chargement (`JeuTest`). Rejoué par
+`nadia-prof` à `18c52de4`, aux trois fenêtres : aucun mot visible avant la fin de son plateau (`ecran-puzzle.md`).

@@ -24,4 +24,5 @@ Les verdicts sont dans les fiches, pas ici.
   `P0882` et `P0883` les trois couples d'associer à images et les écrans de fin, `P0884` le choix et le texte à trou.
 - Pas rejoués à `9a60ee68` : le memory et les trois couples d'associer sans image. Leur gabarit n'a pas changé, et les règles de
   style modifiées visent les suites et les images.
-- Restent à rejouer après correction : tuiles + image + lecture par l'adulte (`P0892`), puis les réserves `P0881` et `P0893`.
+- Troisième passage à `18c52de4` : tuiles + image + lecture par l'adulte, seul, pour `P0892`.
+- Restent à rejouer après correction : les réserves `P0881` et `P0893`.
