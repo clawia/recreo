@@ -316,15 +316,15 @@ l'œuvre, visible à 148 px de large (H8, M2l). Les œuvres précises ne sont pa
   au CM1 ;
 - 7 jeux à phrase trouée passés du jeu à choix au texte à trou, 2 au CP et 5 au CM1.
 
-**Plafond de `DEC-0003`**, mesuré à la clôture du sprint 4. Au catalogue de `8bab0018` :
+**Plafond de `DEC-0003`**, mesuré à la clôture du sprint 4 (70 %). Au catalogue de `4d4cc7e5`, par famille
+de `DEC-0002` :
 
-| Niveau | « choisir » | Hors « choisir » | Jeux | Part de « choisir » | Entrées hors « choisir » qui manquent pour 70 % |
-|---|---|---|---|---|---|
-| CP | 55 | 14 (8 associer, 2 memory, 2 saisie, 2 désignation) | 69 | 79,7 % | 10 |
-| CM1 | 58 | 12 (9 associer, 3 memory) | 70 | 82,9 % | 13 |
+| Niveau | Jeux | « choisir » | « classer » | « ordonner » | « composer » | « mémoriser » | « écrire » | « désigner » | Part de « choisir » |
+|---|---|---|---|---|---|---|---|---|---|
+| CP | 81 | 56 | 8 | 6 | 5 | 2 | 2 | 2 | 69,1 % |
+| CM1 | 84 | 58 | 10 | 8 | 5 | 3 | 0 | 0 | 69,0 % |
 
-Après le sprint, avec l'objectif tenu : CP 56 « choisir » sur 81 (69,1 %), dont `MAT-CP-01` ; CM1 58 sur 84
-(69,0 %), dont `HDA-CM1-04` à associer. La marge est d'une entrée par niveau.
+Chaque niveau admet 2 entrées « choisir » de plus sans dépasser 70 %.
 
 Le texte à trou et le quiz sont de la famille « choisir » (`DEC-0002`). Un paquet compte une fois par famille :
 passer un jeu à choix en texte à trou ne change pas la part. Un jeu « choisir » sur un paquet qui n'en a pas la
@@ -514,6 +514,30 @@ remplir au moins 3 plateaux (E9).
 | `cm1-emc-principes-puzzle` | écrit un principe de la République | `EMC-CM1-06` | `cm1-emc-principes-republique` |
 
 Total : 24 entrées, 11 au CP et 13 au CM1. Un paquet refusé deux fois est remplacé par `camille-po`.
+
+## Avant le démarrage du sprint 4
+
+### Analyse des sessions : erreurs des agents
+
+Demandée par l'utilisatrice, qui veut que les agents fassent moins d'erreurs, dont les commandes bash. Le sprint 4
+ne démarre pas avant. Propriétaire : `sofia-sm`.
+
+- Les appels d'outil en erreur des sessions des sprints 0 à 3 sont comptés par agent, par outil et par cause, avec
+  la commande qui donne le compte. Un outil versionné suit `squad/outils/README.md`.
+- Chaque cause retenue a une action, un propriétaire et une preuve attendue, écrits dans `s04.md`. Les causes non
+  retenues sont listées avec leur compte.
+- Le compte est tracé dans `squad/problemes/` et sert de base de comparaison à la clôture du sprint 4.
+
+## Sprint 4 : réserves et points à soumettre
+
+Contenu principal : voir « Sprints suivants ».
+
+| Sujet | À faire | Critère | Qui |
+|---|---|---|---|
+| `P0881`, « À replacer » touche une lettre du mot | corriger | au moins 1 px vide entre l'encre du mot et celle de sa marque, puzzle compris ; le contrôle échoue sur « jeudi » et sur « j » ; `nadia-prof` rejoue les couples (R14) | `lea-dev` |
+| `P0893`, tuiles du puzzle contre leur bordure | corriger | 2 px au moins entre le texte et la bordure dans tous les états, sans changer la taille d'une place (T4), places sur une ligne (M4c) ; `nadia-prof` rejoue le puzzle | `lea-dev` |
+| Unités écrites « cL / mL » dans `cm1-mesures-glisser` et « cl / ml » dans `cm1-mesures-associer` (point du relecteur) | soumettre à `nadia-prof` | son avis est écrit dans les deux fiches ; si elle demande une correction, elle juge le texte corrigé (R8) | `nadia-prof`, puis `marc-dev` |
+| Bouts « près du lundi » / « près du dimanche » (`cp-semaine-glisser`) et « près de janvier » / « près de décembre » (`cp-qlm-saisons-glisser`) (point du relecteur) | soumettre à `nadia-prof` | comme ci-dessus | `nadia-prof`, puis `marc-dev` |
 
 ## Sprints suivants
 
