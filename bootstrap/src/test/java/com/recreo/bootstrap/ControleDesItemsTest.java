@@ -22,6 +22,7 @@ import com.recreo.domain.mechanic.PlateauMemory.Paire;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import com.recreo.domain.mechanic.QuestionASuite;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -74,6 +75,10 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif-plateaux").jeux().stream(),
                     new CatalogueYaml("/fictif-associer").jeux().stream(),
                     new CatalogueYaml("/fictif-memory").jeux().stream(),
+                    new CatalogueYaml("/fictif-ordre").jeux().stream(),
+                    // Le puzzle et le texte à trou n'ont pas encore de gabarit (S3-2, S3-3).
+                    new CatalogueYaml("/fictif-suites").jeux().stream()
+                            .filter(jeu -> jeu.mecanique() == Mecanique.GLISSER_DEPOSER),
                     Stream.of(new Jeu(FAUTIF, "Fautif", "Choisis.", Optional.empty(), Mecanique.CHOIX, paquet, 1),
                             memoryFautif()))
                     .flatMap(flux -> flux)
@@ -281,8 +286,8 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
-                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY
-                        || jeu.mecanique() == Mecanique.ASSOCIER) {
+                // Un plateau n'a pas de question : la consigne suffit.
+                if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY || jeu.mecanique().enPlateaux()) {
                     continue;
                 }
                 page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
@@ -529,12 +534,16 @@ class ControleDesItemsTest {
      */
     private static void placer(Page page, int combien) {
         page.locator("#ecran[data-pret]").waitFor();
-        boolean relier = page.locator("[data-plateau=relier]").count() > 0;
+        boolean unParCible = page.locator("[data-plateau=classer]").count() == 0;
+        // Une suite peut laisser des tuiles en trop : ses places bornent alors la pose.
         int aPoser = Math.min(combien, page.locator("[data-place] > [data-element]").count());
+        if (unParCible) {
+            aPoser = Math.min(aPoser, page.locator("[data-placer]").count());
+        }
         for (int i = 0; i < aPoser; i++) {
             // Sans position, deux appuis successifs au même endroit seraient pris pour un seul (B8).
             page.locator("[data-place] > [data-element]").first().dispatchEvent("click");
-            page.locator("[data-placer]").nth(relier ? i : 0).dispatchEvent("click");
+            page.locator("[data-placer]").nth(unParCible ? i : 0).dispatchEvent("click");
         }
         assertEquals(aPoser, page.locator("[data-depot] > [data-element]:not(:disabled)").count(), "éléments posés");
     }
@@ -583,6 +592,95 @@ class ControleDesItemsTest {
         assertEquals(List.of(), trop);
     }
 
+    /** Ce que le contrôle commun ne voit pas d'une suite : le bas limite (G8) et la taille des places (ADR-0011). */
+    private static final String SUITE = """
+            (basLimite) => {
+                const defauts = [];
+                const boites = (selecteur) => [...document.querySelectorAll(selecteur)]
+                    .map((e) => e.getBoundingClientRect());
+                const places = boites('.casier');
+                for (const [mesure, nom] of [['width', 'largeur'], ['height', 'hauteur']]) {
+                    const lues = new Set(places.map((b) => Math.round(b[mesure])));
+                    if (lues.size > 1) {
+                        defauts.push(`places de ${nom} inégale : ${[...lues]}`);
+                    }
+                }
+                const longs = [...document.querySelectorAll('[data-nom]')].some((e) => e.dataset.nom.length > 20);
+                const bas = Math.max(...boites('.suite .consigne, .bout, .casier, [data-element], [data-valider], '
+                    + '.restants').map((b) => b.bottom + window.scrollY));
+                if (!longs && bas > basLimite) {
+                    defauts.push(`plateau a ${Math.round(bas)} px pour ${basLimite}`);
+                }
+                return defauts;
+            }""";
+
+    /** Poser une tuile ne change la taille d'aucune place et ne déplace ni place ni « Valider » (G8). */
+    private static List<String> defautsDUneSuite(Page page, Fenetre fenetre) {
+        var defauts = new ArrayList<String>();
+        ((List<?>) page.evaluate(SUITE, fenetre.basLimite)).forEach(d -> defauts.add((String) d));
+        var positions = """
+                () => JSON.stringify([...document.querySelectorAll('.casier, [data-valider]')]
+                    .map((e) => e.getBoundingClientRect())
+                    .map((r) => [r.x, r.y, r.width, r.height].map(Math.round)))""";
+        var vide = page.evaluate(positions);
+        placer(page, Integer.MAX_VALUE);
+        if (!vide.equals(page.evaluate(positions))) {
+            defauts.add("le plateau bouge a la pose");
+        }
+        return defauts;
+    }
+
+    @Test
+    void lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient() {
+        var defauts = new ArrayList<String>();
+        int lus = 0;
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            for (var jeu : catalogue.jeux()) {
+                var questions = ControleEcrans.questions(jeu);
+                for (int rang = 0; rang < questions.size(); rang++) {
+                    if (!(questions.get(rang) instanceof QuestionASuite)) {
+                        continue;
+                    }
+                    for (var fenetre : FENETRES) {
+                        fenetre.appliquer(page);
+                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                        page.evaluate("document.fonts.ready.then(() => true)");
+                        lus++;
+                        var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
+                        defautsDUneSuite(page, fenetre).forEach(d -> defauts.add(ou + d));
+                    }
+                }
+            }
+        }
+        assertTrue(lus >= 3 * FENETRES.length, "plateaux lus : " + lus);
+        assertEquals(List.of(), defauts);
+    }
+
+    /** Cas fautifs d'une suite : une place plus grande, un plateau trop bas, une place qui grandit à la pose. */
+    @Test
+    void leControleVoitUnePlaceInegaleUnPlateauTropBasEtUnPlateauQuiBouge() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            Fenetre.PAYSAGE.appliquer(page);
+            page.navigate("http://localhost:" + port + "/controle/rang-fictif/0/AVANT");
+            page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
+                    .casier:first-child { padding-top: 20px; }
+                    .casiers { align-items: start; justify-content: start; grid-template-columns: 120px !important;
+                        grid-auto-columns: 96px; }
+                    .suite-places { padding-top: 400px; }
+                    .depot:has(.element) { padding-bottom: 30px; }"""));
+
+            var defauts = defautsDUneSuite(page, Fenetre.PAYSAGE);
+
+            for (var attendu : List.of("places de hauteur inégale", "plateau a ", "le plateau bouge a la pose")) {
+                assertTrue(defauts.stream().anyMatch(d -> d.startsWith(attendu)), () -> attendu + " : " + defauts);
+            }
+        }
+    }
+
     private static int factorielle(int n) {
         return n < 2 ? 1 : n * factorielle(n - 1);
     }
@@ -602,7 +700,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
-                if (jeu.mecanique() != Mecanique.ASSOCIER) {
+                if (!jeu.mecanique().enPlateaux()) {
                     continue;
                 }
                 for (var fenetre : FENETRES) {

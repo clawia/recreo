@@ -1,0 +1,21 @@
+schema: 1
+id: cm1-rang-fictif
+type: rangement
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["1 000", "2 500", "4 000", "6 750", "8 000", "9 999"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["1/10", "3/10", "5/10", "7/10", "9/10"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["8 mm", "80 mm", "8 dm", "8 m"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
