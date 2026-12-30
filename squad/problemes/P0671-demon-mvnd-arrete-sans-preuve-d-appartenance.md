@@ -1,6 +1,6 @@
 # P0671 - Un démon mvnd a été arrêté sans preuve qu'il venait du build de l'agent
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par le fil principal, le 2026-12-29, sprint s02
 - Propriétaire : `sofia-sm`
 
@@ -20,5 +20,5 @@ L'arrêt s'est fait par PID sans établir que le processus 31032 appartenait au 
 
 ## Correction
 
-À faire : la règle « n'arrêter qu'un processus dont la ligne de commande contient son worktree » dans les points de
-vigilance de `s03.md`.
+La règle « n'arrêter qu'un processus dont la ligne de commande contient son worktree » est dans les points de
+vigilance de `s03.md`, et passe dans les consignes de lancement des agents qui exécutent des processus.
