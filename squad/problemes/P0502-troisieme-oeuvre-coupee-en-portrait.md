@@ -21,6 +21,6 @@ fenêtre.
 
 ## Correction
 
-À proposer, par exemple trois œuvres côte à côte en portrait, à 148 px de large au moins (P2 de `design-s01.md`).
+Proposée, à juger par `nadia-prof` avant le code : `design-s03-proposition.md`, section 6.
 
 Réserve non bloquante : D6 ne vise pas les items avec image.
