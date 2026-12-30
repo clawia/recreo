@@ -284,7 +284,7 @@ M2a, « relier » suit M2b. Un jeu à associer a de quoi remplir au moins 3 plat
 | `cp-pluriel-memory` | un groupe au singulier et son pluriel | `FRA-CP-10` | `cp-pluriel` |
 | `cm1-tables-memory` | multiplication et résultat | `MAT-CM1-02` | `cm1-tables-multiplication` |
 | `cm1-anglais-memory` | mot français et mot anglais | `LVE-CM1-04` | `cm1-anglais` |
-| `cm1-emc-symboles-memory` | symbole de la République et ce qui le désigne | `EMC-CM1-05` | `cm1-emc-symboles` |
+| `cm1-antonymes-memory` | un mot et son contraire, sens fixé sans la phrase (R10) | `FRA-CM1-11` | `cm1-antonymes` |
 
 Total : 22 entrées, 10 au CP et 12 au CM1. C'est le minimum de l'objectif, sans marge : un paquet refusé est
 corrigé ou remplacé par `camille-po`.

@@ -1,0 +1,59 @@
+schema: 1
+id: cm1-antonymes-memory
+type: memory
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Vocabulaire"
+  competence: "Utiliser des synonymes et antonymes pour préciser ou nuancer un propos"
+lignesDeReferentiel: ["FRA-CM1-11"]
+#
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cm1-antonymes-memory.md.
+# Matiere premiere : cm1-antonymes. Sur un plateau, chaque mot n'a qu'un contraire sans la phrase (R10) :
+# "sombre" et "joyeux" ne sont pas ensemble, "mou" et "rapide" non plus.
+plateaux:
+  - paires:
+      - cartes: ["chaud", "froid"]
+        lecture: "froid est le contraire de chaud"
+      - cartes: ["lourd", "léger"]
+        lecture: "léger est le contraire de lourd"
+      - cartes: ["ouvrir", "fermer"]
+        lecture: "fermer est le contraire d'ouvrir"
+      - cartes: ["monter", "descendre"]
+        lecture: "descendre est le contraire de monter"
+      - cartes: ["commencer", "finir"]
+        lecture: "finir est le contraire de commencer"
+      - cartes: ["silencieux", "bruyant"]
+        lecture: "bruyant est le contraire de silencieux"
+  - paires:
+      - cartes: ["haut", "bas"]
+        lecture: "bas est le contraire de haut"
+      - cartes: ["plein", "vide"]
+        lecture: "vide est le contraire de plein"
+      - cartes: ["rapide", "lent"]
+        lecture: "lent est le contraire de rapide"
+      - cartes: ["clair", "sombre"]
+        lecture: "sombre est le contraire de clair"
+      - cartes: ["vieux", "jeune"]
+        lecture: "jeune est le contraire de vieux"
+      - cartes: ["premier", "dernier"]
+        lecture: "dernier est le contraire de premier"
+      - cartes: ["gagner", "perdre"]
+        lecture: "perdre est le contraire de gagner"
+  - paires:
+      - cartes: ["dur", "mou"]
+        lecture: "mou est le contraire de dur"
+      - cartes: ["large", "étroit"]
+        lecture: "étroit est le contraire de large"
+      - cartes: ["joyeux", "triste"]
+        lecture: "triste est le contraire de joyeux"
+      - cartes: ["poli", "impoli"]
+        lecture: "impoli est le contraire de poli"
+      - cartes: ["chaud", "froid"]
+        lecture: "froid est le contraire de chaud"
+      - cartes: ["ouvrir", "fermer"]
+        lecture: "fermer est le contraire d'ouvrir"
+      - cartes: ["haut", "bas"]
+        lecture: "bas est le contraire de haut"
+      - cartes: ["plein", "vide"]
+        lecture: "vide est le contraire de plein"

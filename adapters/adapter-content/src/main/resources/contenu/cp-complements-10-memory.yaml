@@ -1,0 +1,46 @@
+schema: 1
+id: cp-complements-10-memory
+type: memory
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Compléments à 10"
+lignesDeReferentiel: ["MAT-CP-05"]
+#
+# S2-5, contenu neuf (R9), Verdict : squad/conformite/cp-complements-10-memory.md.
+# Matiere premiere : cp-complements-10.
+plateaux:
+  - paires:
+      - cartes: ["9", "1"]
+        lecture: "9 + 1 = 10"
+      - cartes: ["2", "8"]
+        lecture: "2 + 8 = 10"
+      - cartes: ["7", "3"]
+        lecture: "7 + 3 = 10"
+      - cartes: ["4", "6"]
+        lecture: "4 + 6 = 10"
+  - paires:
+      - cartes: ["10", "0"]
+        lecture: "10 + 0 = 10"
+      - cartes: ["1", "9"]
+        lecture: "1 + 9 = 10"
+      - cartes: ["8", "2"]
+        lecture: "8 + 2 = 10"
+      - cartes: ["3", "7"]
+        lecture: "3 + 7 = 10"
+      - cartes: ["6", "4"]
+        lecture: "6 + 4 = 10"
+  - paires:
+      - cartes: ["9", "1"]
+        lecture: "9 + 1 = 10"
+      - cartes: ["8", "2"]
+        lecture: "8 + 2 = 10"
+      - cartes: ["7", "3"]
+        lecture: "7 + 3 = 10"
+      - cartes: ["6", "4"]
+        lecture: "6 + 4 = 10"
+      - cartes: ["10", "0"]
+        lecture: "10 + 0 = 10"
+      - cartes: ["3", "7"]
+        lecture: "3 + 7 = 10"
