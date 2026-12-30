@@ -42,6 +42,17 @@ class QuestionEnCoursTest {
     }
 
     @Test
+    void laDerniereReponseSeRetrouveDansChaqueEtat() {
+        var depart = aQuatrePropositions();
+        assertEquals(Optional.empty(), depart.derniereReponse());
+        assertEquals(Optional.of("b"), depart.repondre("b").derniereReponse());
+        assertEquals(Optional.of("a"), depart.repondre("b").repondre("a").derniereReponse());
+        var revelee = depart.repondre("b").repondre("c").repondre("d");
+        assertEquals(REVELEE, revelee.etat());
+        assertEquals(Optional.of("d"), revelee.derniereReponse());
+    }
+
+    @Test
     void lIndiceAttendLaPremiereErreur() {
         assertEquals(Optional.empty(), aQuatrePropositions().indice());
         assertEquals(Optional.of("Un indice"), aQuatrePropositions().repondre("b").indice());

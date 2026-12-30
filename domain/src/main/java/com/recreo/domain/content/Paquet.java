@@ -3,7 +3,9 @@ package com.recreo.domain.content;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionADenombrer;
 import com.recreo.domain.mechanic.QuestionAOrdonner;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -12,6 +14,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
     /** Les bornes d'un plateau changent avec le niveau, que la mécanique ignore (ADR-0008). */
     public Paquet {
         boolean cp = descripteur.niveau() == Niveau.CP;
+        var collections = new ArrayList<QuestionADenombrer>();
         for (var manche : source.toutes(new Random(0))) {
             String ou = id + " " + manche.id() + " : ";
             if (manche instanceof QuestionAAssocier plateau) {
@@ -37,7 +40,30 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
                 }
             } else if (manche instanceof QuestionAComposer puzzle) {
                 verifierLePuzzle(ou, puzzle, cp);
+            } else if (manche instanceof QuestionADenombrer collection) {
+                collections.add(collection);
             }
+        }
+        if (!collections.isEmpty()) {
+            verifierLesCollections(id + " : ", collections, cp);
+        }
+    }
+
+    /** M11a et M11h sur tout le paquet. */
+    private static void verifierLesCollections(String ou, List<QuestionADenombrer> collections, boolean cp) {
+        if (!cp) {
+            throw new IllegalArgumentException(ou + "on ne dénombre qu'au CP");
+        }
+        borner(ou + "collections", collections.size(), 3, 4);
+        borner(ou + "collections au-delà de 60",
+                (int) collections.stream().filter(c -> c.nombre() > 60).count(), 1, 2);
+        borner(ou + "objets en tout", collections.stream().mapToInt(QuestionADenombrer::nombre).sum(), 0, 200);
+        var visees = collections.stream()
+                .flatMap(c -> c.propositions().stream().filter(p -> p != c.nombre())
+                        .map(p -> QuestionADenombrer.erreur(c.nombre(), p)))
+                .distinct().count();
+        if (visees != QuestionADenombrer.Erreur.values().length) {
+            throw new IllegalArgumentException(ou + "chaque erreur de comptage sert au moins une fois");
         }
     }
 

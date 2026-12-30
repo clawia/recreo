@@ -413,6 +413,63 @@ class CatalogueYamlTest {
         return entete("memory", niveau) + plateau;
     }
 
+    /** Des collections {@code nombre:distracteur:distracteur}, au paquet fictif. */
+    private static String collections(String niveau, String... collections) {
+        var lues = new StringBuilder("collections:\n");
+        for (var collection : collections) {
+            var parts = collection.split(":");
+            lues.append("  - nombre: \"").append(parts[0]).append("\"\n    distracteurs: [\"").append(parts[1])
+                    .append("\", \"").append(parts[2]).append("\"]\n    indice: \"Par dix.\"\n");
+        }
+        var entete = "schema: 1\nid: fictif\ntype: collections\ndescripteur: { matiere: \"m\", niveau: \"" + niveau
+                + "\", domaine: \"d\", competence: \"c\" }\nlignesDeReferentiel: [\"XXX-CP-01\"]\n";
+        return entete + lues;
+    }
+
+    private static String catalogueDeCollections(int manches) {
+        return CATALOGUE.replace("mecanique: choix", "mecanique: denombrer")
+                .replace("nombreDeManches: 10", "nombreDeManches: " + manches);
+    }
+
+    /** M11a et M11h, à la valeur limite acceptée et à la suivante refusée. */
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {
+        "CP  | 61:62:51 21:22:12 23:22:13                   | true  | ''",
+        "CP  | 79:78:69 61:62:16 37:36:27 23:32:13          | true  | ''",
+        "CP  | 61:62:51 21:22:12 20:21:10                   | false | 21 à 79",
+        "CP  | 80:81:70 21:22:12 23:22:13                   | false | 21 à 79",
+        "CP  | 61:62:60 21:22:12 23:22:13                   | false | même erreur",
+        "CP  | 61:62:51 21:22:12 23:25:13                   | false | aucune erreur",
+        "CP  | 61:62:51 30:31:3 23:32:13                    | false | aucune erreur",
+        "CP  | 61:62:51 33:23:43 23:32:13                   | false | aucune erreur",
+        "CP  | 61:62:51 21:22:12                            | false | collections : 2",
+        "CP  | 61:62:51 21:22:12 23:22:13 24:25:14 25:26:15 | false | collections : 5",
+        "CP  | 60:61:50 21:22:12 23:22:13                   | false | au-delà de 60",
+        "CP  | 61:62:51 62:63:26 21:22:12                   | true  | ''",
+        "CP  | 61:62:51 62:63:26 63:64:36                   | false | au-delà de 60",
+        "CP  | 79:78:69 70:71:60 30:31:20 21:22:12          | true  | ''",
+        "CP  | 79:78:69 70:71:60 30:31:20 22:23:12          | false | objets en tout",
+        "CP  | 61:62:51 21:22:11 23:22:13                   | false | au moins une fois",
+        "CM1 | 61:62:51 21:22:12 23:22:13                   | false | qu'au CP",
+    })
+    void lesCollectionsSontBornees(String niveau, String lues, boolean acceptees, String message) {
+        var collections = lues.trim().split(" ");
+        juger(catalogueDeCollections(collections.length), collections(niveau, collections), acceptees, message);
+    }
+
+    @Test
+    void uneCollectionFautiveEstRefusee() {
+        var juste = collections("CP", "61:62:51", "21:22:12", "23:22:13");
+        var catalogue = catalogueDeCollections(3);
+        refuse(catalogue, remplacer(juste, "\"Par dix.\"", "\"Compte par 10.\""), "aucun chiffre");
+        refuse(catalogue, remplacer(juste, "    indice: \"Par dix.\"\n", ""), "'indice' est absent");
+        refuse(catalogue, remplacer(juste, "indice:", "explication:"), "clé inconnue 'explication'");
+        refuse(catalogue, remplacer(juste, "\"61\"", "\"61 objets\""), "un nombre est attendu");
+        refuse(catalogue, remplacer(juste, "[\"62\", \"51\"]", "[\"62\"]"), "deux distracteurs");
+        refuse(catalogueDeCollections(2), juste, "toutes les collections");
+        refuse(catalogueDeCollections(4), juste, "toutes les collections");
+    }
+
     private static void juger(String catalogue, String paquet, boolean accepte, String message) {
         if (accepte) {
             lire(catalogue, paquet);

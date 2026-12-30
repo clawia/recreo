@@ -36,6 +36,11 @@ public record Jeu(
             throw new IllegalArgumentException("une partie à " + mecanique.id() + " compte " + PLATEAUX_AU_MOINS + " à "
                     + PLATEAUX_AU_PLUS + " plateaux, sans dépasser ceux du paquet " + paquet.id());
         }
+        // M11a : toutes les collections sont jouées.
+        if (mecanique == Mecanique.DENOMBRER && nombreDeManches != manches.size()) {
+            throw new IllegalArgumentException("une partie à denombrer joue toutes les collections du paquet "
+                    + paquet.id() + " : " + manches.size());
+        }
         if (mecanique == Mecanique.MEMORY && nombreDeManches != 1) {
             throw new IllegalArgumentException("une partie de memory compte un seul plateau");
         }
