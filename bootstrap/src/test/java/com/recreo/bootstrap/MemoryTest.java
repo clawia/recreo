@@ -250,6 +250,32 @@ class MemoryTest {
 
         assertEquals("La partie est finie", page.locator("h1").textContent());
         assertEquals("Tu as trouvé toutes les paires.", page.locator(".fin > p").textContent());
+        assertEquals(1, page.locator(".fin").getByText("Les jeux").count());
+        page.getByText("Rejouer").click();
+        page.locator("[data-carte]").first().waitFor();
+        assertEquals(PAIRES * 2, page.locator("[data-carte]:not([aria-disabled])").count());
+    }
+
+    /** E11 au memory : quitter se confirme, et une session perdue mène aux jeux. */
+    @Test
+    void quitterSeConfirmeEtUneSessionPerdueMeneAuxJeux() {
+        retourner(2);
+        var texte = carte(2).innerText().strip();
+
+        page.getByText("Quitter").click();
+        page.getByText("Continuer à jouer").click();
+        assertEquals(texte, carte(2).innerText().strip());
+
+        page.getByText("Quitter").click();
+        page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
+        assertEquals("Les jeux", page.locator("h1").textContent());
+        page.navigate(adresse("/partie"));
+        page.getByText("La partie s'est arrêtée.").waitFor();
+
+        nouvellePartie();
+        page.context().clearCookies();
+        carte(0).click();
+        page.getByText("La partie s'est arrêtée.").waitFor();
     }
 
     /** Les textes des cartes par rang, lus en les retournant deux par deux : une paire peut être trouvée au passage. */

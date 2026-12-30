@@ -41,6 +41,19 @@ class PartieAssocierTest {
                 new Random(1));
     }
 
+    /** Cinq plateaux à relier, 4 paires et une cible en trop : la troisième erreur est possible au CP (M2f). */
+    private static Partie aRelier(Niveau niveau) {
+        var plateaux = IntStream.range(0, 5)
+                .mapToObj(i -> new QuestionAAssocier("plateau-" + i, Forme.RELIER, List.of(), Optional.empty(),
+                        IntStream.range(0, 4).mapToObj(e -> Element.ecrit("e" + e)).toList(),
+                        IntStream.range(0, 5).mapToObj(c -> "c" + c).toList(), List.of(0, 1, 2, 3),
+                        Optional.of("Un indice."), Optional.empty()))
+                .toList();
+        var paquet = new Paquet("p", new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(plateaux));
+        return Partie.nouvelle(new Jeu("j", "J", "Relie.", Optional.empty(), Mecanique.ASSOCIER, paquet, 5),
+                new Random(1));
+    }
+
     private static QuestionAAssocier plateau(Partie partie) {
         return (QuestionAAssocier) partie.question().question();
     }
@@ -112,6 +125,30 @@ class PartieAssocierTest {
 
         assertEquals(Partie.COEURS_AU_PLUS, trouve.coeurs());
         assertEquals(1, trouve.trouveesDuPremierCoup());
+    }
+
+    /** V3 sur un plateau : au CP seulement, un plateau réussi du premier coup rend le cœur perdu. */
+    @ParameterizedTest
+    @EnumSource(Niveau.class)
+    void unCoeurPerduSurUnPlateauNeRevientQuAuCp(Niveau niveau) {
+        var partie = reveler(aRelier(niveau)).continuer();
+        assertEquals(2, partie.coeurs());
+
+        var trouve = partie.repondre(plateau(partie).bonneReponse());
+
+        assertEquals(niveau == Niveau.CP ? 3 : 2, trouve.coeurs());
+    }
+
+    /** V4 sur un plateau : à 0 cœur, la partie continue au CP et s'arrête au CM1. */
+    @ParameterizedTest
+    @EnumSource(Niveau.class)
+    void aZeroCoeurSeulLeCpContinue(Niveau niveau) {
+        var partie = aRelier(niveau);
+        for (int i = 0; i < 3; i++) {
+            partie = reveler(partie).continuer();
+        }
+        assertEquals(0, partie.coeurs());
+        assertEquals(niveau == Niveau.CM1, partie.finie());
     }
 
     @Test

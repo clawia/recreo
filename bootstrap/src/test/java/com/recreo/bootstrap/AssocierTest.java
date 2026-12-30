@@ -3,7 +3,10 @@ package com.recreo.bootstrap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.CDPSession;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
@@ -305,6 +308,121 @@ class AssocierTest {
             assertTrue(!ecarts.isEmpty() && ecarts.stream().allMatch(e -> ((Number) e).doubleValue() >= 2),
                     () -> marque + " : " + ecarts);
         }
+    }
+
+    /** G1 et G2 au doigt : deux appuis placent, un appui reprend, un défilement sur un élément ne fait rien. */
+    @Test
+    void auDoigtDeuxAppuisPlacentEtUnDefilementNeChangeRien() {
+        page.close();
+        var contexte = navigateur.newContext(new Browser.NewContextOptions()
+                .setViewportSize(640, 360).setHasTouch(true).setReducedMotion(ReducedMotion.REDUCE));
+        page = contexte.newPage();
+        jouer("classer");
+
+        element("chat").evaluate("e => e.scrollIntoView({block: 'center'})");
+        double depart = defilement();
+        var boite = element("chat").boundingBox();
+        var cdp = contexte.newCDPSession(page);
+        double x = boite.x + boite.width / 2;
+        double y = boite.y + boite.height / 2;
+        toucher(cdp, "touchStart", x, y);
+        for (int i = 1; i <= 10; i++) {
+            toucher(cdp, "touchMove", x, y + 15 * i);
+        }
+        toucher(cdp, "touchEnd", x, y);
+        page.waitForCondition(() -> defilement() < depart - 50);
+        assertEquals(0, page.locator("[aria-pressed]").count());
+        assertEquals(1, reserve("chat").count());
+
+        attendre();
+        element("chat").tap();
+        attendre();
+        cible("Plumes").locator("[data-placer]").tap();
+        assertEquals(1, cible("Plumes").locator("[data-element]").count());
+
+        attendre();
+        element("chat").tap();
+        assertEquals(1, reserve("chat").count());
+        assertEquals("Il reste 6 éléments à placer.", page.locator(".restants").textContent());
+    }
+
+    /** E5 et M2k : le plateau juste est confirmé sur place, et une catégorie n'annonce que son nom. */
+    @Test
+    void unPlateauJusteEstConfirmeSurPlaceAvantLeSuivant() {
+        jouer("classer");
+        assertEquals(CLASSES, page.locator("[data-cible] [data-placer]").allInnerTexts().stream()
+                .map(String::strip).toList());
+        RANGEMENT.forEach(this::placer);
+        valider().click();
+        page.locator(".verdict--juste").waitFor();
+
+        assertEquals("Une explication.", page.locator(".explication").textContent());
+        assertEquals("Plateau 1 sur 3", page.locator(".avancement").textContent());
+        assertEquals("chat, dans Poils, juste", element("chat").getAttribute("aria-label"));
+        attendre();
+        page.locator(".verdict button").click();
+        page.getByText("Plateau 2 sur 3").waitFor();
+        assertEquals(6, page.locator("[data-place] > [data-element]").count());
+    }
+
+    /** M2i : à la révélation, seuls les éléments non trouvés portent « Réponse ». */
+    @Test
+    void aLaRevelationUnElementTrouveNePortePasLaMarqueDeReponse() {
+        jouer("classer");
+        placer("chat", "Poils");
+        for (int essai = 0; essai < 3; essai++) {
+            ranger();
+            valider().click();
+            attendre();
+        }
+        page.locator(".verdict--revele").waitFor();
+
+        assertEquals("chat, dans Poils, juste", element("chat").getAttribute("aria-label"));
+        assertTrue(!element("chat").innerText().contains("Réponse"), () -> element("chat").innerText());
+        assertEquals("merle, dans Plumes, réponse", element("merle").getAttribute("aria-label"));
+    }
+
+    /** E11 sur un plateau : quitter se confirme, et une session perdue mène aux jeux. */
+    @Test
+    void quitterSeConfirmeEtUneSessionPerdueMeneAuxJeux() {
+        jouer("classer");
+        ANIMAUX.forEach(animal -> placer(animal, "Poils"));
+        valider().click();
+        page.locator(".verdict--faux").waitFor();
+
+        page.getByText("Quitter").click();
+        page.getByText("Continuer à jouer").click();
+        assertEquals("chat, dans Poils, juste", element("chat").getAttribute("aria-label"));
+
+        page.getByText("Quitter").click();
+        page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
+        assertEquals("Les jeux", page.locator("h1").textContent());
+        page.navigate("http://localhost:" + port + "/partie");
+        page.getByText("La partie s'est arrêtée.").waitFor();
+
+        jouer("classer");
+        page.context().clearCookies();
+        RANGEMENT.forEach(this::placer);
+        valider().click();
+        page.getByText("La partie s'est arrêtée.").waitFor();
+    }
+
+    private double defilement() {
+        return ((Number) page.evaluate("window.scrollY")).doubleValue();
+    }
+
+    private static void toucher(CDPSession cdp, String type, double x, double y) {
+        var points = new JsonArray();
+        if (!type.equals("touchEnd")) {
+            var point = new JsonObject();
+            point.addProperty("x", x);
+            point.addProperty("y", y);
+            points.add(point);
+        }
+        var evenement = new JsonObject();
+        evenement.addProperty("type", type);
+        evenement.add("touchPoints", points);
+        cdp.send("Input.dispatchTouchEvent", evenement);
     }
 
     private void jouer(String jeu) {

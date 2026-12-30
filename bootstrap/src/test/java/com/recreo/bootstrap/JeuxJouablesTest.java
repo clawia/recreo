@@ -31,6 +31,7 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /** Joue tous les jeux servis, et des jeux fictifs qui emploient chaque clé affichée du schéma. */
@@ -67,6 +68,35 @@ class JeuxJouablesTest {
                 }
             }
             assertTrue(memory.toutTrouve(), jeu.paquet().id());
+        }
+    }
+
+    /** S2-4 et S2-5 : entrées servies et matières, par mécanique et par niveau. */
+    @ParameterizedTest
+    @CsvSource({"ASSOCIER, CP, 8, 3", "ASSOCIER, CM1, 9, 3", "MEMORY, CP, 2, 2", "MEMORY, CM1, 3, 2"})
+    void leCatalogueServiTientLesNombresDuSprint2(Mecanique mecanique, Niveau niveau, int entrees, int matieres) {
+        var servis = new CatalogueYaml("").jeux().stream()
+                .filter(jeu -> jeu.mecanique() == mecanique && jeu.paquet().descripteur().niveau() == niveau)
+                .toList();
+        assertTrue(servis.size() >= entrees, () -> "entrées : " + servis.size());
+        var lues = servis.stream().map(jeu -> jeu.paquet().descripteur().matiere()).distinct().toList();
+        assertTrue(lues.size() >= matieres, () -> "matières : " + lues);
+    }
+
+    /** C4, sur les consignes neuves : une phrase, 12 mots au plus au CP, 20 au CM1. */
+    @Test
+    void chaqueConsigneDePlateauEstUnePhraseCourte() {
+        var neufs = new CatalogueYaml("").jeux().stream()
+                .filter(jeu -> jeu.mecanique() == Mecanique.ASSOCIER || jeu.mecanique() == Mecanique.MEMORY)
+                .toList();
+        assertFalse(neufs.isEmpty());
+        for (var jeu : neufs) {
+            var consigne = jeu.consigne();
+            long mots = Stream.of(consigne.split("[\\s\\u00a0]+"))
+                    .filter(mot -> mot.matches(".*[\\p{L}\\p{N}].*")).count();
+            int maximum = jeu.paquet().descripteur().niveau() == Niveau.CP ? 12 : 20;
+            assertTrue(mots <= maximum, jeu.id() + " : " + mots + " mots");
+            assertEquals(1, consigne.split("[.!?]+").length, jeu.id() + " : " + consigne);
         }
     }
 
