@@ -51,8 +51,10 @@ public final class CatalogueYaml implements Catalogue {
             champs.seulement(Set.of("id", "titre", "consigne", "consigneAdulte", "mecanique", "paquet",
                     "nombreDeManches"));
             try {
-                var jeu = new Jeu(champs.texte("id"), champs.texte("titre"), champs.texte("consigne"),
-                        champs.texteFacultatif("consigneAdulte"), Mecanique.de(champs.texte("mecanique")),
+                var jeu = new Jeu(champs.texte("id"), champs.texte("titre"),
+                        TypeDePaquet.insecable(champs.texte("consigne")),
+                        champs.texteFacultatif("consigneAdulte").map(TypeDePaquet::insecable),
+                        Mecanique.de(champs.texte("mecanique")),
                         paquet(champs.texte("paquet")), champs.entier("nombreDeManches"));
                 if (!ids.add(jeu.id())) {
                     throw new IllegalArgumentException("deux jeux portent l'identifiant " + jeu.id());

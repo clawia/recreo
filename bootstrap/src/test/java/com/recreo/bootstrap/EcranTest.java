@@ -139,6 +139,8 @@ class EcranTest {
                 Arguments.of("oeuvre de 99 px de large", "<span data-element='0'><img src=\"data:image/svg+xml,"
                         + "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='300'><!--/oeuvres/--></svg>\""
                         + " style='width:148px;height:148px;object-fit:contain'></span>"),
+                Arguments.of("signe seul en debut de ligne", "<p style='width:70px'>abcdef ?</p>"),
+                Arguments.of("signe seul en debut de ligne", "<p style='width:70px'>abcd « efgh</p>"),
                 Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
                         + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
                         + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),

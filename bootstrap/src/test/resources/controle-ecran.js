@@ -71,6 +71,17 @@
                 defauts.push(`texte sorti de son bloc : ${nom(bloc)}`);
             }
         }
+        // P0884 : un signe double ou un guillemet ne passe pas seul à la ligne.
+        for (const signe of texte.textContent.matchAll(/[^\s] (?=[:;!?»])|« (?=[^\s])/g)) {
+            const hauts = [signe.index, signe.index + signe[0].length].map((rang) => {
+                plage.setStart(texte, rang);
+                plage.setEnd(texte, rang + 1);
+                return plage.getBoundingClientRect().top;
+            });
+            if (Math.abs(hauts[1] - hauts[0]) > 5) {
+                defauts.push(`signe seul en debut de ligne : ${nom(parent)}`);
+            }
+        }
         if (!parent.closest('[data-coupure-permise]')) {
             for (const mot of texte.textContent.matchAll(/[^\s-]+/g)) {
                 plage.setStart(texte, mot.index);

@@ -64,13 +64,23 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
         var bonneReponse = item.texte("bonneReponse");
         var propositions = new ArrayList<>(List.of(bonneReponse));
         propositions.addAll(item.textes("distracteurs"));
-        var indice = item.texteFacultatif("indice");
+        var indice = item.texteFacultatif("indice").map(TypeDePaquet::insecable);
         boolean enImages = propositions.stream().allMatch(texte -> texte.startsWith(PREFIXE_D_UNE_OEUVRE));
-        return new QuestionAChoix(id, item.texte("enonce"), propositions, enImages, bonneReponse,
+        return new QuestionAChoix(id, insecable(item.texte("enonce")), propositions, enImages, bonneReponse,
                 indicesUtilisables ? indice : Optional.empty(),
-                item.texteFacultatif("explication"), item.texteFacultatif("texteAVoixHaute"),
-                item.texteFacultatif("texteSupport"), item.texteFacultatif("partDesignee"),
+                item.texteFacultatif("explication").map(TypeDePaquet::insecable),
+                item.texteFacultatif("texteAVoixHaute"),
+                item.texteFacultatif("texteSupport").map(TypeDePaquet::insecable),
+                item.texteFacultatif("partDesignee").map(TypeDePaquet::insecable),
                 illustration(item), tableau(item));
+    }
+
+    /**
+     * P0884 : l'espace avant un signe double et celles des guillemets ne coupent pas la ligne. C'est une règle de mise
+     * en page : le fichier de contenu et ses mots ne changent pas.
+     */
+    static String insecable(String texte) {
+        return texte.replaceAll(" (?=[:;!?»])|(?<=«) ", "\u00a0");
     }
 
     static Optional<Illustration> illustration(Champs item) {
