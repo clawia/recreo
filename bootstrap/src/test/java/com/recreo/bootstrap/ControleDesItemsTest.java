@@ -24,9 +24,14 @@ import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionASuite;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -161,22 +166,22 @@ class ControleDesItemsTest {
 
     /** D6 sur le contenu servi et fictif : sans support ni image, tout tient au-dessus du bas limite. */
     @Test
-    void lesQuestionsSansSupportTiennentSansDefiler() {
-        var trop = new ArrayList<String>();
-        int lus = 0;
-        try (var playwright = Playwright.create()) {
-            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
-                    .setReducedMotion(ReducedMotion.REDUCE));
-            for (var jeu : catalogue.jeux()) {
-                var questions = ControleEcrans.questions(jeu);
-                for (int rang = 0; rang < questions.size(); rang++) {
-                    if (jeu.id().equals(FAUTIF) || !(questions.get(rang) instanceof QuestionAChoix choix)
-                            || !sansSupport(choix)) {
-                        continue;
-                    }
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+    void lesQuestionsSansSupportTiennentSansDefiler() throws Exception {
+        var trop = new ConcurrentLinkedQueue<String>();
+        var lus = new AtomicInteger();
+        var ecrans = new ArrayList<Consumer<Page>>();
+        for (var jeu : catalogue.jeux()) {
+            var questions = ControleEcrans.questions(jeu);
+            for (int rang = 0; rang < questions.size(); rang++) {
+                if (jeu.id().equals(FAUTIF) || !(questions.get(rang) instanceof QuestionAChoix choix)
+                        || !sansSupport(choix)) {
+                    continue;
+                }
+                var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
+                ecrans.add(page -> {
+                    page.navigate("http://localhost:" + port + chemin);
                     page.evaluate("document.fonts.ready.then(() => true)");
-                    lus++;
+                    lus.incrementAndGet();
                     for (var fenetre : FENETRES) {
                         fenetre.appliquer(page);
                         var question = page.locator(".enonce-carte").boundingBox();
@@ -186,11 +191,12 @@ class ControleDesItemsTest {
                             trop.add(jeu.paquet().id() + " " + choix.id() + " " + fenetre.largeur + " : " + bas);
                         }
                     }
-                }
+                });
             }
         }
-        assertTrue(lus > 500, "items lus : " + lus);
-        assertEquals(List.of(), trop);
+        enParallele(ecrans, (page, ecran) -> ecran.accept(page));
+        assertTrue(lus.get() > 500, "items lus : " + lus);
+        assertEquals(List.of(), trop.stream().sorted().toList());
     }
 
     /**
@@ -356,40 +362,53 @@ class ControleDesItemsTest {
         return affichages;
     }
 
-    /** Playwright n'est pas partageable entre fils : chacun a le sien. */
+    /**
+     * Un écran est chargé et joué une fois, puis mesuré aux trois fenêtres : recreo.js ne place rien selon la taille
+     * au chargement. CHOISI compare avant et après un geste dans chaque fenêtre : il est rejoué à chacune.
+     */
     private List<String> controler(List<Affichage> affichages, AtomicInteger controles) throws Exception {
-        var file = new ConcurrentLinkedQueue<>(affichages);
+        var ecrans = affichages.stream()
+                .collect(Collectors.groupingBy(
+                        a -> a.chemin().endsWith("/CHOISI") ? a.chemin() + a.fenetre() : a.chemin(),
+                        LinkedHashMap::new, Collectors.toList()))
+                .values();
         var defauts = new ConcurrentLinkedQueue<String>();
-        try (var fils = Executors.newFixedThreadPool(NAVIGATEURS)) {
-            var travaux = new ArrayList<Future<?>>();
-            for (int i = 0; i < NAVIGATEURS; i++) {
-                travaux.add(fils.submit(() -> {
-                    visiter(file, defauts, controles);
-                    return null;
-                }));
-            }
-            for (var travail : travaux) {
-                travail.get();
-            }
-        }
+        enParallele(ecrans, (page, ecran) -> controler(page, ecran, defauts, controles));
         return defauts.stream().sorted().toList();
     }
 
-    private void visiter(Queue<Affichage> file, Queue<String> defauts, AtomicInteger controles) {
-        try (var playwright = Playwright.create()) {
-            var navigateur = playwright.chromium().launch();
-            var page = navigateur.newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE));
-            for (var affichage = file.poll(); affichage != null; affichage = file.poll()) {
-                controler(page, affichage, defauts);
-                controles.incrementAndGet();
+    /**
+     * Répartit les travaux sur les navigateurs. Playwright n'est pas partageable entre fils : chacun a le sien. La
+     * minuterie d'A2 est ramenée à 0 (P0404) : aucun contrôle d'ici ne la mesure.
+     */
+    private static <T> void enParallele(Collection<T> travaux, BiConsumer<Page, T> travail) throws Exception {
+        var file = new ConcurrentLinkedQueue<>(travaux);
+        try (var fils = Executors.newFixedThreadPool(NAVIGATEURS)) {
+            var lances = new ArrayList<Future<?>>();
+            for (int i = 0; i < NAVIGATEURS; i++) {
+                lances.add(fils.submit(() -> {
+                    try (var playwright = Playwright.create()) {
+                        var page = playwright.chromium().launch()
+                                .newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE));
+                        page.addInitScript(PartieTest.SANS_DELAI_A2);
+                        for (var suivant = file.poll(); suivant != null; suivant = file.poll()) {
+                            travail.accept(page, suivant);
+                        }
+                    }
+                }));
+            }
+            for (var lance : lances) {
+                lance.get();
             }
         }
     }
 
-    private void controler(Page page, Affichage affichage, Queue<String> defauts) {
+    private void controler(Page page, List<Affichage> ecran, Queue<String> defauts, AtomicInteger controles) {
+        var affichage = ecran.getFirst();
         affichage.fenetre().appliquer(page);
         var reponse = page.navigate("http://localhost:" + port + affichage.chemin());
         if (reponse.status() != 200) {
+            controles.addAndGet(ecran.size());
             defauts.add(affichage.ou() + " : réponse " + reponse.status());
             return;
         }
@@ -418,10 +437,15 @@ class ControleDesItemsTest {
             if (page.locator("[data-plateau=relier]").count() > 0) {
                 Ordres.mesurer(page, affichage.fenetre()).defauts()
                         .forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+                controles.incrementAndGet();
                 return;
             }
         }
-        affichage.fenetre().defauts(page).forEach(defaut -> defauts.add(affichage.ou() + " : " + defaut));
+        for (var mesure : ecran) {
+            mesure.fenetre().appliquer(page);
+            mesure.fenetre().defauts(page).forEach(defaut -> defauts.add(mesure.ou() + " : " + defaut));
+            controles.incrementAndGet();
+        }
     }
 
     /** Marque les {@code combien} premiers objets seuls. */
@@ -612,7 +636,7 @@ class ControleDesItemsTest {
                     .setReducedMotion(ReducedMotion.REDUCE));
             page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions()
                     .setContent(".suite .gabarit::after { display: none; }")));
-            controler(page, affichage, defauts);
+            controler(page, List.of(affichage), defauts, new AtomicInteger());
         }
         assertTrue(defauts.contains("fautif : le plateau bouge à la pose d'un élément"), defauts::toString);
     }
@@ -632,7 +656,7 @@ class ControleDesItemsTest {
             page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .cible-titre > .icone { top: 0; bottom: auto; right: calc(50% - 10px); }
                     .element--choisi { margin-top: 6px; }""")));
-            controler(page, affichage, defauts);
+            controler(page, List.of(affichage), defauts, new AtomicInteger());
         }
         assertTrue(defauts.stream().anyMatch(d -> d.contains("superposition") && d.contains("cible-nom")),
                 defauts::toString);
@@ -742,21 +766,21 @@ class ControleDesItemsTest {
      * est mesuré dans tous les ordres de ses cibles (P0611).
      */
     @Test
-    void lesPlateauxVidesTiennentSansDefiler() {
-        var trop = new ArrayList<String>();
-        int lus = 0;
-        try (var playwright = Playwright.create()) {
-            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
-                    .setReducedMotion(ReducedMotion.REDUCE));
-            for (var jeu : catalogue.jeux()) {
-                var questions = ControleEcrans.questions(jeu);
-                for (int rang = 0; rang < questions.size(); rang++) {
-                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau) || exempte(plateau)) {
-                        continue;
-                    }
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+    void lesPlateauxVidesTiennentSansDefiler() throws Exception {
+        var trop = new ConcurrentLinkedQueue<String>();
+        var lus = new AtomicInteger();
+        var ecrans = new ArrayList<Consumer<Page>>();
+        for (var jeu : catalogue.jeux()) {
+            var questions = ControleEcrans.questions(jeu);
+            for (int rang = 0; rang < questions.size(); rang++) {
+                if (!(questions.get(rang) instanceof QuestionAAssocier plateau) || exempte(plateau)) {
+                    continue;
+                }
+                var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
+                ecrans.add(page -> {
+                    page.navigate("http://localhost:" + port + chemin);
                     page.evaluate("document.fonts.ready.then(() => true)");
-                    lus++;
+                    lus.incrementAndGet();
                     for (var fenetre : FENETRES) {
                         fenetre.appliquer(page);
                         double bas;
@@ -774,11 +798,12 @@ class ControleDesItemsTest {
                             trop.add(jeu.paquet().id() + " " + plateau.id() + " " + fenetre.largeur + " : " + bas);
                         }
                     }
-                }
+                });
             }
         }
-        assertTrue(lus >= 5, "plateaux lus : " + lus);
-        assertEquals(List.of(), trop);
+        enParallele(ecrans, (page, ecran) -> ecran.accept(page));
+        assertTrue(lus.get() >= 5, "plateaux lus : " + lus);
+        assertEquals(List.of(), trop.stream().sorted().toList());
     }
 
     /** Ce que le contrôle commun ne voit pas d'une suite : bas limite (G8), taille des places, ligne d'un mot (M4c). */
@@ -823,31 +848,32 @@ class ControleDesItemsTest {
     }
 
     @Test
-    void lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient() {
-        var defauts = new ArrayList<String>();
-        int lus = 0;
-        try (var playwright = Playwright.create()) {
-            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
-                    .setReducedMotion(ReducedMotion.REDUCE));
-            for (var jeu : catalogue.jeux()) {
-                var questions = ControleEcrans.questions(jeu);
-                for (int rang = 0; rang < questions.size(); rang++) {
-                    if (!(questions.get(rang) instanceof QuestionASuite)) {
-                        continue;
-                    }
-                    for (var fenetre : FENETRES) {
+    void lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient() throws Exception {
+        var defauts = new ConcurrentLinkedQueue<String>();
+        var lus = new AtomicInteger();
+        var ecrans = new ArrayList<Consumer<Page>>();
+        for (var jeu : catalogue.jeux()) {
+            var questions = ControleEcrans.questions(jeu);
+            for (int rang = 0; rang < questions.size(); rang++) {
+                if (!(questions.get(rang) instanceof QuestionASuite)) {
+                    continue;
+                }
+                for (var fenetre : FENETRES) {
+                    var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
+                    var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
+                    ecrans.add(page -> {
                         fenetre.appliquer(page);
-                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                        page.navigate("http://localhost:" + port + chemin);
                         page.evaluate("document.fonts.ready.then(() => true)");
-                        lus++;
-                        var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
+                        lus.incrementAndGet();
                         defautsDUneSuite(page, fenetre).forEach(d -> defauts.add(ou + d));
-                    }
+                    });
                 }
             }
         }
-        assertTrue(lus >= 3 * FENETRES.length, "plateaux lus : " + lus);
-        assertEquals(List.of(), defauts);
+        enParallele(ecrans, (page, ecran) -> ecran.accept(page));
+        assertTrue(lus.get() >= 3 * FENETRES.length, "plateaux lus : " + lus);
+        assertEquals(List.of(), defauts.stream().sorted().toList());
     }
 
     /** Cas fautifs d'une suite : une place plus grande, un plateau trop bas, une place qui grandit à la pose. */
@@ -938,29 +964,31 @@ class ControleDesItemsTest {
     }
 
     @Test
-    void lesCiblesNeRemontentPasALaDernierePose() {
-        var bougent = new ArrayList<String>();
-        int lus = 0;
-        try (var playwright = Playwright.create()) {
-            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
-                    .setReducedMotion(ReducedMotion.REDUCE));
-            for (var jeu : catalogue.jeux()) {
-                var questions = ControleEcrans.questions(jeu);
-                for (int rang = 0; rang < questions.size(); rang++) {
-                    if (!(questions.get(rang) instanceof QuestionAAssocier plateau)) {
-                        continue;
-                    }
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
-                    page.evaluate("document.fonts.ready.then(() => true)");
-                    lus++;
-                    if (lesCiblesBougentALaPose(page)) {
-                        bougent.add(jeu.paquet().id() + " " + plateau.id());
-                    }
+    void lesCiblesNeRemontentPasALaDernierePose() throws Exception {
+        var bougent = new ConcurrentLinkedQueue<String>();
+        var lus = new AtomicInteger();
+        var ecrans = new ArrayList<Consumer<Page>>();
+        for (var jeu : catalogue.jeux()) {
+            var questions = ControleEcrans.questions(jeu);
+            for (int rang = 0; rang < questions.size(); rang++) {
+                if (!(questions.get(rang) instanceof QuestionAAssocier plateau)) {
+                    continue;
                 }
+                var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
+                ecrans.add(page -> {
+                        Fenetre.PAYSAGE.appliquer(page);
+                        page.navigate("http://localhost:" + port + chemin);
+                        page.evaluate("document.fonts.ready.then(() => true)");
+                        lus.incrementAndGet();
+                        if (lesCiblesBougentALaPose(page)) {
+                            bougent.add(jeu.paquet().id() + " " + plateau.id());
+                        }
+                });
             }
         }
-        assertTrue(lus >= 5, "plateaux lus : " + lus);
-        assertEquals(List.of(), bougent);
+        enParallele(ecrans, (page, ecran) -> ecran.accept(page));
+        assertTrue(lus.get() >= 5, "plateaux lus : " + lus);
+        assertEquals(List.of(), bougent.stream().sorted().toList());
     }
 
     /** Cas fautif : sans hauteur gardée au message, la ligne du haut rétrécit. */
