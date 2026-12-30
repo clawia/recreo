@@ -841,3 +841,93 @@ jeux:
     mecanique: memory
     paquet: cm1-antonymes-memory
     nombreDeManches: 1
+  - id: glisser-ranger-nombres-cp
+    titre: "Range les nombres"
+    consigne: "Range les nombres du plus petit au plus grand."
+    mecanique: glisser-deposer
+    paquet: cp-ranger-nombres-glisser
+    nombreDeManches: 3
+  - id: glisser-semaine-cp
+    titre: "Les jours de la semaine"
+    consigne: "Range les jours de la semaine."
+    mecanique: glisser-deposer
+    paquet: cp-semaine-glisser
+    nombreDeManches: 3
+  - id: glisser-qlm-saisons-cp
+    titre: "Les mois et les saisons"
+    consigne: "Range les mois ou les saisons."
+    mecanique: glisser-deposer
+    paquet: cp-qlm-saisons-glisser
+    nombreDeManches: 3
+  - id: glisser-frise-cp
+    titre: "Avant et après"
+    consigne: "Range les moments, du plus tôt au plus tard."
+    mecanique: glisser-deposer
+    paquet: cp-frise-glisser
+    nombreDeManches: 3
+  - id: glisser-qlm-cycle-de-vie-cp
+    titre: "Grandir"
+    consigne: "Range du plus jeune au plus âgé."
+    mecanique: glisser-deposer
+    paquet: cp-qlm-cycle-de-vie-glisser
+    nombreDeManches: 3
+  - id: glisser-qlm-hygiene-cp
+    titre: "Les gestes propres"
+    consigne: "Range les gestes dans l'ordre."
+    mecanique: glisser-deposer
+    paquet: cp-qlm-hygiene-glisser
+    nombreDeManches: 3
+  - id: glisser-grands-nombres-cm1
+    titre: "Range les grands nombres"
+    consigne: "Range les nombres du plus petit au plus grand."
+    mecanique: glisser-deposer
+    paquet: cm1-grands-nombres-glisser
+    nombreDeManches: 3
+  - id: glisser-fractions-cm1
+    titre: "Range les fractions"
+    consigne: "Range les fractions de la plus petite à la plus grande."
+    mecanique: glisser-deposer
+    paquet: cm1-fractions-glisser
+    nombreDeManches: 3
+  - id: glisser-mesures-cm1
+    titre: "Range les mesures"
+    consigne: "Range les mesures de la plus petite à la plus grande."
+    mecanique: glisser-deposer
+    paquet: cm1-mesures-glisser
+    nombreDeManches: 3
+  - id: glisser-periodes-cm1
+    titre: "Les grandes périodes"
+    consigne: "Range du plus ancien au plus récent."
+    mecanique: glisser-deposer
+    paquet: cm1-periodes-glisser
+    nombreDeManches: 3
+  - id: glisser-faits-dates-cm1
+    titre: "Les faits dans l'ordre"
+    consigne: "Range les faits du plus ancien au plus récent."
+    mecanique: glisser-deposer
+    paquet: cm1-faits-dates-glisser
+    nombreDeManches: 3
+  - id: glisser-sciences-developpement-cm1
+    titre: "Les étapes de la vie"
+    consigne: "Range les étapes de la vie dans l'ordre."
+    mecanique: glisser-deposer
+    paquet: cm1-sciences-developpement-glisser
+    nombreDeManches: 3
+  - id: glisser-sciences-chaine-cm1
+    titre: "Qui est mangé par qui ?"
+    consigne: "Range la chaîne : chacun est mangé par le suivant."
+    mecanique: glisser-deposer
+    paquet: cm1-sciences-chaine-glisser
+    nombreDeManches: 3
+  - id: glisser-phrase-ponctuee-cm1
+    titre: "La phrase et ses signes"
+    consigne: "Remets la phrase dans l'ordre, avec sa majuscule et son signe."
+    mecanique: glisser-deposer
+    paquet: cm1-phrase-ponctuee-glisser
+    nombreDeManches: 3
+  - id: associer-hda-epoques-civilisations-cm1
+    titre: "D'où vient cette œuvre ?"
+    consigne: "Regarde bien chaque image, puis range-la."
+    mecanique: associer
+    paquet: cm1-hda-epoques-civilisations-associer
+    nombreDeManches: 3

@@ -1,0 +1,34 @@
+schema: 1
+id: cm1-sciences-developpement-glisser
+type: rangement
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Le vivant, sa diversité et les fonctions qui le caractérisent"
+  competence: "Ordonner les étapes du développement d'un être vivant (naissance, croissance, reproduction, vieillissement, mort)."
+lignesDeReferentiel: ["SCI-CM1-08"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-developpement-glisser.md.
+# Matiere premiere : cm1-sciences-etapes-developpement.
+# Propose pour le catalogue : titre "Les étapes de la vie", consigne "Range les étapes de la vie dans l'ordre.".
+plateaux:
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["la naissance", "la croissance", "la reproduction", "le vieillissement", "la mort"]
+    indice: "Pense à ce qu'un être vivant peut faire à chaque âge."
+    explication: "Naissance, croissance, reproduction, vieillissement, puis mort."
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
+    elements: ["l'œuf dans la mare", "le petit têtard", "le têtard à pattes", "la petite grenouille", "la grenouille pond"]
+    indice: "Pense aux pattes et à la queue de l'animal."
+    explication: "Le têtard sort de l'œuf, des pattes poussent, il devient une grenouille, qui pond à son tour."
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
+    elements: ["la graine germe", "la tige grandit", "la fleur s'ouvre", "le fruit se forme"]
+    indice: "Pense à une plante qu'on sème."
+    explication: "La graine germe, la tige grandit, la fleur s'ouvre et devient un fruit."
+  - debut: "au début de sa vie"
+    fin: "plus tard dans sa vie"
+    elements: ["le poussin éclot", "le poussin grandit", "la poule pond", "la poule vieillit"]
+    indice: "Suis la vie d'un seul oiseau."
+    explication: "Le poussin éclot et grandit. Devenu une poule, l'oiseau pond, puis il vieillit."

@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-grands-nombres-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million"
+lignesDeReferentiel: ["MAT-CM1-01"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-grands-nombres-glisser.md.
+# Matiere premiere : cm1-grands-nombres.
+# Propose pour le catalogue : titre "Range les grands nombres", consigne "Range les nombres du plus petit au plus grand.".
+# Espace insecable entre les classes.
+plateaux:
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["9 999", "10 001", "99 000", "100 000"]
+    indice: "Compte les chiffres, puis compare classe par classe."
+    explication: "Le nombre qui a le plus de chiffres est le plus grand."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["45 098", "45 809", "45 890", "405 089", "450 908"]
+    indice: "Compte les chiffres, puis compare classe par classe."
+    explication: "Les nombres à cinq chiffres viennent avant ceux à six chiffres."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["207 340", "207 403", "270 034", "270 304"]
+    indice: "Compare d'abord les milliers, puis les unités simples."
+    explication: "207 mille est plus petit que 270 mille."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["99 999", "999 000", "999 090", "999 900", "1 000 000"]
+    indice: "Compte les chiffres, puis compare classe par classe."
+    explication: "1 000 000 a sept chiffres : il vient juste après 999 999."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["60 060", "60 600", "66 000", "600 006", "606 000", "660 000"]
+    indice: "Compte les chiffres, puis compare classe par classe."
+    explication: "La place de chaque 6 change sa valeur."

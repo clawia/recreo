@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-mesures-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Grandeurs et mesures"
+  competence: "Convertir des unités de longueur, masse, contenance dans le système métrique"
+lignesDeReferentiel: ["MAT-CM1-08"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-mesures-glisser.md.
+# Matiere premiere : cm1-mesures.
+# Propose pour le catalogue : titre "Range les mesures", consigne "Range les mesures de la plus petite à la plus grande.".
+# Deux unites au moins par plateau, aucune paire de mesures egales.
+plateaux:
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["90 cm", "1 m", "1 200 mm", "2 m"]
+    indice: "Écris toutes les longueurs avec la même unité."
+    explication: "90 cm = 900 mm, 1 m = 1 000 mm et 2 m = 2 000 mm."
+  - debut: "la plus légère"
+    fin: "la plus lourde"
+    elements: ["750 g", "1 kg", "1 200 g", "3 kg", "3 500 g"]
+    indice: "1 kg, c'est 1 000 g."
+    explication: "1 kg = 1 000 g et 3 kg = 3 000 g."
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["90 cL", "1 L", "150 cL", "2 L", "2 500 mL"]
+    indice: "Écris toutes les contenances en mL."
+    explication: "90 cL = 900 mL, 1 L = 1 000 mL, 150 cL = 1 500 mL et 2 L = 2 000 mL."
+  - debut: "la plus courte"
+    fin: "la plus longue"
+    elements: ["700 m", "1 km", "1 200 m", "2 km"]
+    indice: "1 km, c'est 1 000 m."
+    explication: "1 km = 1 000 m et 2 km = 2 000 m."
+  - debut: "la plus courte"
+    fin: "la plus longue"
+    elements: ["5 mm", "4 cm", "50 mm", "1 m", "120 cm"]
+    indice: "1 cm, c'est 10 mm."
+    explication: "4 cm = 40 mm, et 1 m = 100 cm."

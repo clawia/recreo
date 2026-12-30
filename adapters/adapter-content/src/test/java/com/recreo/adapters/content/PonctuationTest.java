@@ -14,12 +14,12 @@ import org.yaml.snakeyaml.Yaml;
 
 /**
  * Un signe double ou un guillemet ne doit pas se retrouver seul en bout de ligne (P0613, P0644) : l'espace qui le
- * joint a son mot est insecable. La regle porte sur les jeux a associer et de memory. Les textes repris de
- * round-two pour les autres mecaniques sont compares mot pour mot a leur source.
+ * joint a son mot est insecable. La regle porte sur les jeux a associer, de memory et a ordonner. Les textes repris
+ * de round-two pour les autres mecaniques sont compares mot pour mot a leur source.
  */
 class PonctuationTest {
 
-    private static final Set<String> MECANIQUES = Set.of("associer", "memory");
+    private static final Set<String> MECANIQUES = Set.of("associer", "memory", "glisser-deposer");
     private static final Pattern ESPACE_SECABLE = Pattern.compile(" [:;!?»]|« ");
 
     @Test
@@ -29,6 +29,7 @@ class PonctuationTest {
         var controles = jeux.stream().filter(jeu -> MECANIQUES.contains(String.valueOf(jeu.get("mecanique")))).toList();
         assertFalse(controles.isEmpty());
         for (var jeu : controles) {
+            relever(jeu.get("id") + ".titre", jeu.get("titre"), defauts);
             relever(jeu.get("id") + ".consigne", jeu.get("consigne"), defauts);
             var paquet = String.valueOf(jeu.get("paquet"));
             var contenu = lire("/contenu/" + paquet + ".yaml");

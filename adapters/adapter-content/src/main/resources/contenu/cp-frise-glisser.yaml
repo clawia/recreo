@@ -1,0 +1,35 @@
+schema: 1
+id: cp-frise-glisser
+type: rangement
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans le temps"
+  competence: "Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps)"
+lignesDeReferentiel: ["QLM-CP-14"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cp-frise-glisser.md.
+# Matiere premiere : cp-frise-de-la-journee.
+# Propose pour le catalogue : titre "Avant et après", consigne "Range les moments, du plus tôt au plus tard.".
+# M5h : aucun repas ni geste qui change d'une maison a l'autre.
+plateaux:
+  - debut: "quand le jour se lève"
+    fin: "à la fin du jour"
+    elements: ["le matin", "le midi", "le soir"]
+    indice: "Pense à la place du soleil dans le ciel."
+    explication: "Le matin vient avant le midi, et le midi avant le soir."
+  - debut: "quand le jour se lève"
+    fin: "à la fin du jour"
+    elements: ["le matin", "le midi", "l'après-midi", "le soir"]
+    indice: "Pense à la place du soleil dans le ciel."
+    explication: "L'après-midi vient après le midi et avant le soir."
+  - debut: "le plus tôt"
+    fin: "le plus tard"
+    elements: ["avant-hier", "hier", "aujourd'hui", "demain", "après-demain"]
+    indice: "Demande-toi ce qui est déjà passé."
+    explication: "Hier est passé, demain n'est pas encore arrivé."
+  - debut: "le plus tôt"
+    fin: "le plus tard"
+    elements: ["hier matin", "hier soir", "ce matin", "ce soir", "demain matin"]
+    indice: "Pour chaque moment, demande-toi quel jour c'est."
+    explication: "D'abord les moments d'hier, puis ceux d'aujourd'hui, puis demain."

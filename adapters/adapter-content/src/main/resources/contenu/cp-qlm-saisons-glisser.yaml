@@ -1,0 +1,40 @@
+schema: 1
+id: cp-qlm-saisons-glisser
+type: rangement
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans le temps"
+  competence: "Nommer et ordonner les mois de l'année et les saisons."
+lignesDeReferentiel: ["QLM-CP-13"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cp-qlm-saisons-glisser.md.
+# Matiere premiere : cp-qlm-saisons.
+# Propose pour le catalogue : titre "Les mois et les saisons", consigne "Range les mois ou les saisons.".
+# M5f : depart ecrit ; aucune suite de mois ne passe de decembre a janvier.
+plateaux:
+  - debut: "près de janvier"
+    fin: "près de décembre"
+    elements: ["janvier", "février", "mars"]
+    indice: "Récite les mois à partir de janvier."
+    explication: "L'année commence par janvier, février, mars."
+  - debut: "près de janvier"
+    fin: "près de décembre"
+    elements: ["mars", "avril", "mai", "juin"]
+    indice: "Récite les mois à partir de janvier."
+    explication: "Après mars viennent avril, mai puis juin."
+  - debut: "juste après le printemps"
+    fin: "juste avant le printemps"
+    elements: ["l'été", "l'automne", "l'hiver"]
+    indice: "Pense au temps qu'il fait à chaque saison."
+    explication: "Après le printemps viennent l'été, l'automne puis l'hiver."
+  - debut: "près de janvier"
+    fin: "près de décembre"
+    elements: ["août", "septembre", "octobre", "novembre"]
+    indice: "Récite les mois à partir de janvier."
+    explication: "Août, septembre, octobre et novembre se suivent."
+  - debut: "juste après l'été"
+    fin: "juste avant l'été"
+    elements: ["l'automne", "l'hiver", "le printemps"]
+    indice: "Pense au temps qu'il fait à chaque saison."
+    explication: "Après l'été viennent l'automne, l'hiver puis le printemps."

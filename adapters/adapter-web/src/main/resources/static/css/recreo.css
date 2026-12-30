@@ -360,6 +360,11 @@ summary { list-style: none; cursor: pointer; }
 .gabarit::before { content: attr(data-texte); }
 .gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
 .gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
+/* P0802 : en colonne, la tuile de la réserve passe à la ligne. Le gabarit aussi, sinon la rangée perd une ligne quand
+   la tuile la quitte. */
+.suite--colonne .reserve .gabarit { white-space: normal; text-align: center; }
+/* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
+.suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
 .suite .element .element-texte + .marques { margin-top: 2px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }

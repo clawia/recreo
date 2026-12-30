@@ -762,6 +762,32 @@ class ControleDesItemsTest {
         }
     }
 
+    /**
+     * Cas fautif de P0802 : un gabarit sur une ligne ne mesure pas l'élément de 20 caractères qui passe à la ligne
+     * dans la réserve, et « Valider » monte quand il la quitte.
+     */
+    @Test
+    void leControleVoitUnGabaritDeReserveQuiNePassePasALaLigne() {
+        var jeu = catalogue.jeux().stream().filter(j -> j.id().equals("colonne-fictive")).findFirst().orElseThrow();
+        var questions = ControleEcrans.questions(jeu);
+        int rang = IntStream.range(0, questions.size())
+                .filter(i -> ((QuestionASuite) questions.get(i)).suite().attendue().contains("Maman amène un melon"))
+                .findFirst().orElseThrow();
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            Fenetre.PORTRAIT_ETROIT.appliquer(page);
+            page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+            page.addStyleTag(new Page.AddStyleTagOptions()
+                    .setContent(".suite--colonne .reserve .gabarit { white-space: nowrap; }"));
+            page.evaluate("document.fonts.ready.then(() => true)");
+
+            var defauts = defautsDUneSuite(page, Fenetre.PORTRAIT_ETROIT);
+
+            assertTrue(defauts.contains("le plateau bouge a la pose"), defauts::toString);
+        }
+    }
+
     private static int factorielle(int n) {
         return n < 2 ? 1 : n * factorielle(n - 1);
     }

@@ -1,0 +1,40 @@
+schema: 1
+id: cm1-fractions-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique"
+lignesDeReferentiel: ["MAT-CM1-06"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-fractions-glisser.md.
+# Matiere premiere : cm1-fractions.
+# Propose pour le catalogue : titre "Range les fractions", consigne "Range les fractions de la plus petite à la plus grande.".
+# Fractions inferieures ou egales a 1, aucune paire de valeurs egales.
+plateaux:
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["1/8", "3/8", "5/8", "7/8"]
+    indice: "Les parts ont la même taille. Compte les parts prises."
+    explication: "Avec le même dénominateur, plus on prend de parts, plus la fraction est grande."
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["1/10", "1/6", "1/4", "1/3", "1/2"]
+    indice: "Plus on partage en de parts, plus chaque part est petite."
+    explication: "Un dixième d'une bande est plus court qu'une moitié de la même bande."
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["3/10", "3/8", "3/5", "3/4"]
+    indice: "On prend 3 parts à chaque fois. Compare la taille d'une part."
+    explication: "Les quarts sont plus grands que les cinquièmes, les huitièmes et les dixièmes."
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["1/4", "1/2", "3/4", "1"]
+    indice: "Dessine une bande partagée en 4."
+    explication: "1/2 vaut 2 quarts, et 1 vaut 4 quarts."
+  - debut: "la plus petite"
+    fin: "la plus grande"
+    elements: ["1/10", "3/10", "4/10", "7/10", "9/10"]
+    indice: "Ce sont tous des dixièmes."
+    explication: "1, 3, 4, 7 puis 9 dixièmes."

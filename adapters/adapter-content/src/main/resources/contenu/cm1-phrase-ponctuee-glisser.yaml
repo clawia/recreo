@@ -1,0 +1,35 @@
+schema: 1
+id: cm1-phrase-ponctuee-glisser
+type: phrase
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer et corriger la majuscule et la ponctuation dans une phrase donnée (majuscule initiale, point final, majuscule au nom propre, point d'interrogation d'une question)"
+lignesDeReferentiel: ["FRA-CM1-10"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-phrase-ponctuee-glisser.md.
+# Matiere premiere : cm1-reperes.
+# Propose pour le catalogue : titre "La phrase et ses signes", consigne "Remets la phrase dans l'ordre, avec sa majuscule et son signe.".
+# Chaque plateau a un element en trop.
+plateaux:
+  - elements: ["Le", "chien", "court", "vite", "."]
+    enTrop: ["le"]
+    indice: "Regarde la première lettre du premier mot."
+    explication: "La phrase commence par « Le » avec une majuscule et finit par un point."
+  - elements: ["Où", "vas-tu", "ce", "soir", "?"]
+    enTrop: ["."]
+    indice: "Demande-toi si la phrase raconte ou pose une question."
+    explication: "Une question finit par un point d'interrogation."
+  - elements: ["Nous", "jouons", "avec", "Julien", "."]
+    enTrop: ["julien"]
+    indice: "Pense à la façon d'écrire un prénom."
+    explication: "« Julien » est un prénom : il prend une majuscule."
+  - elements: ["Ma", "sœur", "joue", "dehors", "."]
+    enTrop: ["ma"]
+    indice: "Regarde la première lettre du premier mot."
+    explication: "La phrase commence par « Ma » avec une majuscule et finit par un point."
+  - elements: ["Pourquoi", "pleures-tu", "?"]
+    enTrop: ["."]
+    indice: "Demande-toi si la phrase raconte ou pose une question."
+    explication: "Une question finit par un point d'interrogation."

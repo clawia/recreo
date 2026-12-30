@@ -1,0 +1,39 @@
+schema: 1
+id: cp-ranger-nombres-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Ranger des nombres entiers jusqu'à 100 dans l'ordre croissant"
+lignesDeReferentiel: ["MAT-CP-02"]
+#
+# S3-4, contenu neuf (R9). Verdict : squad/conformite/cp-ranger-nombres-glisser.md.
+# Matiere premiere : cp-ranger-nombres.
+# Propose pour le catalogue : titre "Range les nombres", consigne "Range les nombres du plus petit au plus grand.".
+plateaux:
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["8", "19", "34"]
+    indice: "Compte les dizaines de chaque nombre."
+    explication: "8 n'a pas de dizaine. 19 a 1 dizaine et 34 en a 3."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["27", "45", "72", "81"]
+    indice: "Regarde d'abord les dizaines."
+    explication: "27, 45, 72, 81 : 2, 4, 7 puis 8 dizaines."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["16", "61", "66", "70"]
+    indice: "Compare les dizaines, puis les unités."
+    explication: "61 et 66 ont 6 dizaines : 1 unité, c'est moins que 6 unités."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["9", "12", "21", "90", "100"]
+    indice: "Compte les chiffres de chaque nombre."
+    explication: "9 a un chiffre, 100 en a trois."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["39", "43", "48", "84", "93"]
+    indice: "Regarde d'abord les dizaines."
+    explication: "43 et 48 ont 4 dizaines : 3 unités, c'est moins que 8 unités."
