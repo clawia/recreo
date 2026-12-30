@@ -1,0 +1,21 @@
+schema: 1
+id: cm1-colonne-fictive
+type: rangement
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["Mamie ramasse les mûres", "Mamie ramasse des mûres", "Mamie ramasse ses mûres", "Mamie ramasse six mûres", "Mamie ramasse dix mûres", "Mamie ramasse nos mûres"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["cinq cent mille", "six cent mille", "sept cent mille", "huit cent mille"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."

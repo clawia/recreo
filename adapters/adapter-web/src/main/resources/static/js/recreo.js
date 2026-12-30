@@ -19,7 +19,8 @@
         }
     }, true);
 
-    // Associer (ADR-0008) : deux appuis, sans glisser (G1). Le script déplace et compte, le serveur juge.
+    // Plateaux (ADR-0008, ADR-0011) : deux appuis suffisent (G1). Le script déplace et compte, le serveur juge.
+    // "classer" met plusieurs éléments par cible, "relier" et "ranger" un seul.
     let choisi = null;
     let appui = {x: 0, y: 0, a: 0};
 
@@ -28,9 +29,9 @@
     const refuse = (element, cible) => (element.dataset.refusees ?? '').split(' ').includes(cible.dataset.cible);
 
     const marquerLesCibles = (plateau) => {
-        const relier = plateau.dataset.plateau === 'relier';
+        const unSeul = plateau.dataset.plateau !== 'classer';
         for (const cible of plateau.querySelectorAll('[data-cible]')) {
-            const prise = relier && cible.querySelector('[data-element]:disabled') !== null;
+            const prise = unSeul && cible.querySelector('[data-element]:disabled') !== null;
             const refusee = choisi !== null && refuse(choisi, cible);
             cible.classList.toggle('cible--refusee', refusee);
             cible.querySelector('[data-placer]').disabled = refusee || prise;
@@ -46,23 +47,41 @@
         marquerLesCibles(plateau);
     };
 
-    // Le nom accessible d'un élément posé porte sa cible (M2n).
+    const ranger = (plateau) => plateau.dataset.plateau === 'ranger';
+
+    // Le nom accessible d'un élément posé porte sa cible (M2n) ou son rang (G9).
     const nommer = (element) => {
         const cible = element.closest('[data-cible]');
         const nom = element.dataset.nom;
+        const plateau = element.closest('[data-plateau]');
+        const ou = () => ranger(plateau)
+            ? `place ${Number(cible.dataset.cible) + 1} sur ${plateau.querySelectorAll('[data-cible]').length}`
+            : `dans ${cible.querySelector('[data-placer] span').textContent}`;
         element.setAttribute('aria-label', cible
-            ? `${nom}, dans ${cible.querySelector('[data-placer] span').textContent}`
+            ? `${nom}, ${ou()}`
             : nom + (element.classList.contains('element--A_REPLACER') ? ', à replacer' : ''));
     };
 
+    // Une suite compte ses places vides : des tuiles en trop restent dans la réserve.
+    const restants = (plateau) => ranger(plateau)
+        ? [...plateau.querySelectorAll('[data-depot]')].filter((depot) => !depot.querySelector('[data-element]')).length
+        : plateau.querySelectorAll('[data-place] > [data-element]').length;
+
+    // La réponse d'une suite donne la tuile de chaque place, celle d'un tri la cible de chaque élément.
+    const reponse = (plateau) => ranger(plateau)
+        ? [...plateau.querySelectorAll('[data-cible]')]
+            .map((place) => place.querySelector('[data-element]')?.dataset.element ?? '').join(' ')
+        : [...plateau.querySelectorAll('[data-element]')].sort((a, b) => rang(a) - rang(b))
+            .map((element) => element.closest('[data-cible]')?.dataset.cible ?? '').join(' ');
+
     const compter = (plateau) => {
-        const restants = plateau.querySelectorAll('[data-place] > [data-element]').length;
-        plateau.querySelector('[data-valider]').disabled = restants > 0;
-        plateau.querySelector('.restants').textContent = restants === 0 ? ''
-            : `Il reste ${restants} ${restants > 1 ? 'éléments' : 'élément'} à placer.`;
-        const elements = [...plateau.querySelectorAll('[data-element]')].sort((a, b) => rang(a) - rang(b));
-        plateau.querySelector('input[name=reponse]').value =
-            elements.map((element) => element.closest('[data-cible]')?.dataset.cible ?? '').join(' ');
+        const reste = restants(plateau);
+        const [un, plusieurs, verbe] = ranger(plateau)
+            ? ['place', 'places', 'remplir'] : ['élément', 'éléments', 'placer'];
+        plateau.querySelector('[data-valider]').disabled = reste > 0;
+        plateau.querySelector('.restants').textContent = reste === 0 ? ''
+            : `Il reste ${reste} ${reste > 1 ? plusieurs : un} à ${verbe}.`;
+        plateau.querySelector('input[name=reponse]').value = reponse(plateau);
     };
 
     const rendre = (plateau, element) => {
@@ -72,21 +91,104 @@
 
     const placer = (plateau, cible) => {
         const element = choisi;
-        const occupant = plateau.dataset.plateau === 'relier'
+        const occupant = plateau.dataset.plateau !== 'classer'
             ? cible.querySelector('[data-depot] [data-element]') : null;
         if (refuse(element, cible) || occupant?.disabled) {
             return;
         }
-        if (occupant) {
-            rendre(plateau, occupant);
+        const depart = element.closest('[data-cible]');
+        if (occupant && occupant !== element) {
+            // T2 : deux places s'échangent, sauf si celle de départ est refusée à l'élément délogé.
+            if (depart && !refuse(occupant, depart)) {
+                depart.querySelector('[data-depot]').append(occupant);
+                nommer(occupant);
+            } else {
+                rendre(plateau, occupant);
+            }
         }
         cible.querySelector('[data-depot]').append(element);
         nommer(element);
         choisir(plateau, null);
         compter(plateau);
-        (plateau.querySelector('[data-place] > [data-element]') ?? plateau.querySelector('[data-valider]'))
+        ((restants(plateau) > 0 ? plateau.querySelector('[data-place] > [data-element]') : null)
+            ?? plateau.querySelector('[data-valider]'))
             .focus({preventScroll: true});
     };
+
+    // T1 : le glisser s'ajoute aux deux appuis. Sous 8 px de mouvement, c'est un appui. Lâché hors d'une place,
+    // sur une place prise ou refusée, l'élément revient d'où il vient (G2).
+    const SEUIL = 8;
+    let glisse = null;
+    let glisseFini = false;
+
+    const lacher = () => {
+        glisse.element.classList.remove('element--glisse');
+        glisse.element.style.translate = '';
+        glisse = null;
+    };
+
+    document.addEventListener('pointerdown', (evenement) => {
+        const element = evenement.target.closest('[data-glisser] [data-element]:not(:disabled)');
+        if (element && !glisse && evenement.button === 0 && ecran().hasAttribute('data-pret')) {
+            glisse = {element, pointeur: evenement.pointerId, x: evenement.clientX, y: evenement.clientY, parti: false};
+        }
+    });
+
+    document.addEventListener('pointermove', (evenement) => {
+        if (evenement.pointerId !== glisse?.pointeur) {
+            return;
+        }
+        const x = evenement.clientX - glisse.x;
+        const y = evenement.clientY - glisse.y;
+        if (!glisse.parti) {
+            if (Math.hypot(x, y) < SEUIL) {
+                return;
+            }
+            glisse.parti = true;
+            glisse.element.classList.add('element--glisse');
+            choisir(glisse.element.closest('[data-plateau]'), glisse.element);
+        }
+        evenement.preventDefault();
+        glisse.element.style.translate = `${x}px ${y}px`;
+    });
+
+    document.addEventListener('pointerup', (evenement) => {
+        if (evenement.pointerId !== glisse?.pointeur) {
+            return;
+        }
+        const {element, parti} = glisse;
+        if (!parti) {
+            glisse = null;
+            return;
+        }
+        const plateau = element.closest('[data-plateau]');
+        const cible = document.elementFromPoint(evenement.clientX, evenement.clientY)?.closest('[data-cible]');
+        lacher();
+        if (cible && plateau.contains(cible)) {
+            placer(plateau, cible);
+        }
+        if (choisi) {
+            choisir(plateau, null);
+        }
+        // Le clic qui suit un glisser n'est pas un appui.
+        glisseFini = true;
+        setTimeout(() => { glisseFini = false; });
+    });
+
+    document.addEventListener('pointercancel', (evenement) => {
+        if (evenement.pointerId === glisse?.pointeur) {
+            const plateau = glisse.element.closest('[data-plateau]');
+            lacher();
+            choisir(plateau, null);
+        }
+    });
+
+    document.addEventListener('click', (evenement) => {
+        if (glisseFini && evenement.detail !== 0) {
+            evenement.preventDefault();
+            evenement.stopImmediatePropagation();
+        }
+    }, true);
 
     // B8 : un second appui au même endroit dans les 500 ms est ignoré. Le clavier n'a pas d'endroit.
     document.addEventListener('click', (evenement) => {
@@ -172,6 +274,7 @@
 
     document.addEventListener('htmx:afterSettle', () => {
         choisi = null;
+        glisse = null;
         envoi = false;
         armer();
         // M3m : le focus reste sur la carte touchée, et la page ne bouge pas.
