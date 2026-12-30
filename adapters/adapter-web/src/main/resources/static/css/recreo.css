@@ -404,6 +404,10 @@ summary { list-style: none; cursor: pointer; }
 /* T4 : dans une place, l'icône et la bordure, sans mot. */
 .suite--mot .casier .marque--etat .icone { display: block; }
 .suite--mot .casier .marque-mot { display: none; }
+/* P0891 : « À replacer » tient sur deux lignes, comme dans le gabarit. Sur une tuile posée qu'on peut reprendre, elle
+   n'est jamais montrée : elle n'élargit pas la place. */
+.suite--mot .reserve .marque--etat { width: min-content; }
+.suite--mot .casier .element:not(:disabled) .marque--etat { display: none; }
 .suite--mot .casier .gabarit::after { content: ""; height: 20px; }
 .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .legende .icone { width: 20px; height: 20px; }
