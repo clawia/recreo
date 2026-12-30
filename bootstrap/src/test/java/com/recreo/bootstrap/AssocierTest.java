@@ -310,6 +310,69 @@ class AssocierTest {
         }
     }
 
+    /**
+     * P0642 : l'encre du mot et celle de sa marque ne se rejoignent pas. Le bas le plus bas du mot, jambes comprises,
+     * reste au-dessus du haut le plus haut de la marque, accent compris. Le mot reste à 2 px de la bordure du haut.
+     */
+    @ParameterizedTest
+    @EnumSource(value = Fenetre.class, names = "CLAVIER", mode = EnumSource.Mode.EXCLUDE)
+    void lEncreDUneMarqueNeToucheCelleDeSonMot(Fenetre fenetre) {
+        fenetre.appliquer(page);
+        jouer("classer");
+        for (var mot : ANIMAUX) {
+            element(mot).click();
+            verifierLEncre(".marque--choisi", 1);
+            attendre();
+            element(mot).click();
+            attendre();
+        }
+        ranger();
+        valider().click();
+        attendre();
+        verifierLEncre(".marque--etat", ANIMAUX.size());
+    }
+
+    private void verifierLEncre(String marques, int attendues) {
+        var ecarts = (List<?>) page.evaluate("""
+                (marques) => [...document.querySelectorAll('.element ' + marques)]
+                    .filter((m) => m.checkVisibility({visibilityProperty: true}))
+                    .map((m) => {
+                        const encre = (conteneur) => {
+                            const noeud = [...conteneur.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE
+                                && n.textContent.trim()).pop();
+                            const texte = noeud.textContent.trim();
+                            const mot = document.createElement('span');
+                            const base = document.createElement('span');
+                            base.style.display = 'inline-block';
+                            mot.append(texte, base);
+                            noeud.replaceWith(mot);
+                            const pinceau = document.createElement('canvas').getContext('2d');
+                            pinceau.font = getComputedStyle(mot).font;
+                            const mesure = pinceau.measureText(texte);
+                            const y = base.getBoundingClientRect().top;
+                            const lu = {haut: y - mesure.actualBoundingBoxAscent,
+                                bas: y + mesure.actualBoundingBoxDescent};
+                            mot.replaceWith(noeud);
+                            return lu;
+                        };
+                        const bouton = m.closest('.element');
+                        const marque = encre(m);
+                        const mot = encre(bouton.querySelector('.element-texte'));
+                        const style = getComputedStyle(bouton);
+                        const boite = bouton.getBoundingClientRect();
+                        return [marque.haut - mot.bas,
+                            mot.haut - boite.top - parseFloat(style.borderTopWidth),
+                            boite.bottom - parseFloat(style.borderBottomWidth) - marque.bas];
+                    })""", marques);
+
+        assertEquals(attendues, ecarts.size());
+        for (var lus : ecarts) {
+            var mesures = ((List<?>) lus).stream().map(n -> ((Number) n).doubleValue()).toList();
+            assertTrue(mesures.get(0) > 0 && mesures.get(1) >= 2 && mesures.get(2) >= 2,
+                    () -> marques + " mot-marque, haut, bas : " + mesures);
+        }
+    }
+
     /** G1 et G2 au doigt : deux appuis placent, un appui reprend, un défilement sur un élément ne fait rien. */
     @Test
     void auDoigtDeuxAppuisPlacentEtUnDefilementNeChangeRien() {

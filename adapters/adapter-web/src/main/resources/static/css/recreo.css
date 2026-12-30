@@ -278,6 +278,15 @@ summary { list-style: none; cursor: pointer; }
 /* P0612 : sous le "p" de la marque, un écart avec la bordure, sans agrandir l'élément vide. */
 .element:not(.longue) .element-texte { line-height: 1; }
 .element .marque { line-height: 0.95; }
+/* P0642 : ni l'accent ni les lettres hautes de la marque ne rejoignent les jambes du mot. Le mot remonte de 1 px sans
+   toucher la bordure du haut. */
+.element:not(.longue) .element-texte { position: relative; top: -1px; }
+/* Après « Valider » seulement : le plateau vide garde sa hauteur (M2m). Les places et les cases prennent alors la
+   hauteur d'un élément marqué, pour que la pose ne déplace rien. */
+/* « Choisi » n'a pas de jambe : 1 px plus bas, sans rien déplacer. */
+.element .marque--choisi { position: relative; top: 1px; }
+.element:not(.element--AUCUNE) .element-texte + .marques { margin-top: 5px; }
+.plateau:has(.element:not(.element--AUCUNE) .element-texte) :is(.place, .depot) { min-height: 64px; }
 .marques > * { grid-area: 1 / 1; visibility: hidden; }
 .element--choisi .marque--choisi, .element:disabled .marque--etat,
 .place .element:not(.element--choisi) .marque--etat { visibility: visible; }
