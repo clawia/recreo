@@ -327,7 +327,6 @@ nombre à ajouter : 7 entrées hors « choisir » pour 3 jeux « choisir » de p
 | `P0642`, marque qui touche le mot | correction, puis `nadia-prof` rejoue les couples à associer (R14) | `lea-dev` |
 | `P0643`, paires non séparées en paysage | correction, puis `nadia-prof` rejoue le memory (R14) | `lea-dev` |
 | `P0644`, espace avant « : » | correction | `marc-dev` |
-| `FOA-R1`, `FRX-R1`, `SYN-A1`, `SYA-R1`, réserves non exigées des paquets à associer | texte accepté d'avance dans chaque fiche | `marc-dev` |
 | `P0502`, troisième œuvre coupée en portrait | proposition | `ines-design` |
 | `P0415`, image trop sombre | décision : autre question ou autre œuvre | `camille-po` |
 | `P0406`, ordre des jeux de saisie | décision | `camille-po` |

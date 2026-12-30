@@ -31,6 +31,5 @@ Je ne sais pas.
    Mesures corrigées dans `ecran-choix.md`.
 2. Fait par `nadia-prof` le 2026-12-30 : `NMA-R1`, `MOA-R1`, `VIA-R1`, `VIA-R2`, `ETA-R1`, `MEA-R1` et `MEA-R2` relues (R8) et
    levées, les cinq paquets passent à VALIDE dans leurs fiches et dans `paquets.md`. De même pour `FOA-R1`, `FRX-R1`,
-   `SYN-A1` et `SYA-R1`, non exigées, et leurs quatre paquets. Reste à faire : `backlog.md` les donne encore à appliquer
-   (`camille-po`).
+   `SYN-A1` et `SYA-R1`, non exigées, et leurs quatre paquets. Retirées de `backlog.md` par `camille-po`.
 3. et 4. À faire par les propriétaires cités.
