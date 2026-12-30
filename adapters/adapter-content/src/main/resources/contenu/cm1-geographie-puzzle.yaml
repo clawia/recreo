@@ -1,0 +1,37 @@
+schema: 1
+id: cm1-geographie-puzzle
+type: tuiles
+descripteur:
+  matiere: "Histoire-géographie"
+  niveau: "CM1"
+  domaine: "Repères historiques et géographiques"
+  competence: "Nommer ce que l'énoncé décrit, en géographie : un type d'espace et ses activités, une ressource (eau, énergie, aliment) et son acheminement"
+lignesDeReferentiel: ["HG-CM1-11", "HG-CM1-12", "HG-CM1-13"]
+# S3-5. Mots et définitions repris de cm1-histoire-geographie-nommer-en-geographie : HG-CM1-11
+# (périurbain, agriculture), HG-CM1-12 (télésiège), HG-CM1-13 (éolienne, énergie fossile).
+plateaux:
+  - enonce: "Cet espace s'étend tout autour d'une grande ville, avec des pavillons et des commerces."
+    tuiles: ["pé", "ri", "ur", "bain"]
+    enTrop: ["pè", "bin"]
+    indice: "Vérifie l'accent du début et le son de la fin."
+    explication: "C'est l'espace périurbain."
+  - enonce: "Dans les espaces ruraux, cette activité produit des céréales, des légumes, du lait et de la viande."
+    tuiles: ["a", "gri", "c", "ul", "ture"]
+    enTrop: ["k"]
+    indice: "Pense aux champs. Le son « k » a plusieurs écritures."
+    explication: "C'est l'agriculture."
+  - enonce: "Cette installation produit de l'électricité quand le vent fait tourner ses grandes pales."
+    tuiles: ["é", "o", "li", "enne"]
+    enTrop: ["au", "ène"]
+    indice: "Vérifie la deuxième lettre et la fin du mot."
+    explication: "C'est une éolienne."
+  - enonce: "Dans une station de ski, cet appareil suspendu à un câble monte les skieurs assis."
+    tuiles: ["té", "lé", "siè", "ge"]
+    enTrop: ["sié", "je"]
+    indice: "Vérifie le sens de l'accent et l'écriture de la fin."
+    explication: "C'est un télésiège."
+  - enonce: "Le type d'énergie du charbon, du pétrole et du gaz naturel."
+    tuiles: ["f", "o", "ss", "i", "le"]
+    enTrop: ["s", "au"]
+    indice: "Entre deux voyelles, combien de « s » pour faire le son « s » ?"
+    explication: "C'est une énergie fossile."

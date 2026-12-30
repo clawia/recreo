@@ -223,3 +223,20 @@ Mêmes règles que les paquets à associer.
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
 | cp-nombres-collections-denombrer | MAT-CP-01 | validé | cp-nombres-collections-denombrer.md:7 | oui |
+
+## Paquets neufs de round-three, au puzzle (S3-5)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-mot-dicte-puzzle | FRA-CP-09 | validé | cp-mot-dicte-puzzle.md:7 | oui |
+| cp-digraphes-puzzle | FRA-CP-04 | validé | cp-digraphes-puzzle.md:7 | oui |
+| cp-qlm-corps-puzzle | QLM-CP-03 | validé | cp-qlm-corps-puzzle.md:7 | oui |
+| cp-figures-puzzle | MAT-CP-11 | validé | cp-figures-puzzle.md:7 | oui |
+| cp-musique-instruments-puzzle | MUS-CP-05 | validé | cp-musique-instruments-puzzle.md:7 | oui |
+| cm1-anglais-puzzle | LVE-CM1-04 | validé | cm1-anglais-puzzle.md:7 | oui |
+| cm1-sciences-nutrition-puzzle | SCI-CM1-09 | validé | cm1-sciences-nutrition-puzzle.md:7 | oui |
+| cm1-sciences-phenomenes-puzzle | SCI-CM1-16 | validé | cm1-sciences-phenomenes-puzzle.md:7 | oui |
+| cm1-geographie-puzzle | HG-CM1-11, HG-CM1-12, HG-CM1-13 | validé | cm1-geographie-puzzle.md:8 | oui |
+| cm1-emc-principes-puzzle | EMC-CM1-06 | validé | cm1-emc-principes-puzzle.md:7 | oui |

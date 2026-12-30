@@ -1,0 +1,42 @@
+schema: 1
+id: cp-qlm-corps-puzzle
+type: tuiles
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Nommer les principales parties du corps humain et les cinq sens."
+lignesDeReferentiel: ["QLM-CP-03"]
+# S3-5. Parties du corps reprises de cp-qlm-corps-sens (main, genou, ventre, tête, jambes, ici au
+# singulier). Orthographe : "m" et non "n" devant "b" (règle du "m" devant m, b, p).
+plateaux:
+  - enonce: "Elle est au bout du bras. Elle a cinq doigts."
+    texteAVoixHaute: "Le mot est main."
+    tuiles: ["m", "ain"]
+    enTrop: ["in"]
+    indice: "À la fin, le son s'écrit avec trois lettres."
+    explication: "On écrit : la main."
+  - enonce: "Il est entre la cuisse et le mollet. Il se plie."
+    texteAVoixHaute: "Le mot est genou."
+    tuiles: ["g", "e", "n", "ou"]
+    enTrop: ["on"]
+    indice: "Écoute la fin du mot : « ou » ou « on » ?"
+    explication: "On écrit : le genou."
+  - enonce: "Il est devant, sous la poitrine. Il gargouille quand on a faim."
+    texteAVoixHaute: "Le mot est ventre."
+    tuiles: ["v", "en", "tre"]
+    enTrop: ["an"]
+    indice: "Deux tuiles font le même son : choisis celle de « dent »."
+    explication: "On écrit : le ventre."
+  - enonce: "Elle est tout en haut du corps."
+    texteAVoixHaute: "Le mot est tête."
+    tuiles: ["t", "ê", "t", "e"]
+    enTrop: ["é"]
+    indice: "La deuxième lettre porte un accent. Lequel ?"
+    explication: "On écrit : la tête."
+  - enonce: "Elle sert à marcher. Le pied est au bout."
+    texteAVoixHaute: "Le mot est jambe."
+    tuiles: ["j", "am", "be"]
+    enTrop: ["an"]
+    indice: "Devant « b », le son « an » change d'écriture."
+    explication: "On écrit : la jambe."

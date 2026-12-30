@@ -1,0 +1,37 @@
+schema: 1
+id: cp-digraphes-puzzle
+type: tuiles
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Lecture et compréhension de l'écrit"
+  competence: "Associer les graphèmes aux phonèmes (voyelles, consonnes simples, puis digraphes ch, ou, on...)"
+lignesDeReferentiel: ["FRA-CP-04"]
+# S3-5. Mots et voix de l'adulte repris de cp-digraphe-du-son. Chaque plateau a un graphème
+# concurrent en trop (M4g), sans quoi le digraphe serait donné.
+plateaux:
+  - texteAVoixHaute: "Le mot est loup."
+    tuiles: ["l", "ou", "p"]
+    enTrop: ["on"]
+    indice: "Écoute la fin du mot : « ou » ou « on » ?"
+    explication: "On écrit : le loup."
+  - texteAVoixHaute: "Le mot est roi."
+    tuiles: ["r", "oi"]
+    enTrop: ["ou"]
+    indice: "Écoute la fin du mot : « oi » ou « ou » ?"
+    explication: "On écrit : le roi."
+  - texteAVoixHaute: "Le mot est poisson."
+    tuiles: ["p", "oi", "ss", "on"]
+    enTrop: ["ou"]
+    indice: "Écoute la première syllabe du mot."
+    explication: "On écrit : le poisson."
+  - texteAVoixHaute: "Le mot est chat."
+    tuiles: ["ch", "a", "t"]
+    enTrop: ["j"]
+    indice: "Écoute le premier son : « ch » ou « j » ?"
+    explication: "On écrit : le chat."
+  - texteAVoixHaute: "Le mot est vache."
+    tuiles: ["v", "a", "ch", "e"]
+    enTrop: ["j"]
+    indice: "Écoute le son après le « a »."
+    explication: "On écrit : la vache."

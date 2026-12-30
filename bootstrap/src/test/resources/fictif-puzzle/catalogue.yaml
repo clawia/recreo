@@ -13,3 +13,10 @@ jeux:
     mecanique: puzzle
     paquet: cp-mot-image-fictif
     nombreDeManches: 3
+  - id: devinette-fictif
+    titre: "Un titre"
+    consigne: "Trouve le mot de la devinette, puis écris-le avec les tuiles."
+    consigneAdulte: "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler."
+    mecanique: puzzle
+    paquet: cp-devinette-fictif
+    nombreDeManches: 3

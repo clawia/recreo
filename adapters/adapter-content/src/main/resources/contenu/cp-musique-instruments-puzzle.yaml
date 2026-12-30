@@ -1,0 +1,42 @@
+schema: 1
+id: cp-musique-instruments-puzzle
+type: tuiles
+descripteur:
+  matiere: "Éducation musicale"
+  niveau: "CP"
+  domaine: "Écouter, comparer et commenter"
+  competence: "Identifier quelques instruments de musique et les familles auxquelles ils appartiennent (cordes, vents, percussions)."
+lignesDeReferentiel: ["MUS-CP-05"]
+# S3-5. Instruments repris de cp-musique-instruments. Une devinette précède le mot, que l'adulte peut
+# dire (P0840). MUS-1 : aucun texte ne suppose que l'enfant a entendu l'instrument.
+plateaux:
+  - enonce: "C'est un instrument à cordes. On les pince ou on les gratte."
+    texteAVoixHaute: "Le mot est guitare."
+    tuiles: ["gu", "i", "ta", "re"]
+    enTrop: ["g"]
+    indice: "Devant « i », le son « g » s'écrit avec deux lettres."
+    explication: "On écrit : la guitare."
+  - enonce: "C'est un instrument à cordes. On en joue avec un archet."
+    texteAVoixHaute: "Le mot est violon."
+    tuiles: ["vi", "o", "l", "on"]
+    enTrop: ["an"]
+    indice: "À la fin du mot : « on » ou « an » ?"
+    explication: "On écrit : le violon."
+  - enonce: "C'est un instrument à vent. C'est un tube percé de trous."
+    texteAVoixHaute: "Le mot est flûte."
+    tuiles: ["f", "l", "û", "te"]
+    enTrop: ["ou"]
+    indice: "Dis le mot lentement : « u » ou « ou » ?"
+    explication: "On écrit : la flûte."
+  - enonce: "C'est une percussion. On frappe sur sa peau tendue."
+    texteAVoixHaute: "Le mot est tambour."
+    tuiles: ["t", "am", "bour"]
+    enTrop: ["an"]
+    indice: "Devant « b », le son « an » change d'écriture."
+    explication: "On écrit : le tambour."
+  - enonce: "C'est un instrument à vent en métal, avec des pistons."
+    texteAVoixHaute: "Le mot est trompette."
+    tuiles: ["trom", "p", "e", "tte"]
+    enTrop: ["tron"]
+    indice: "Devant « p », le son « on » change d'écriture."
+    explication: "On écrit : la trompette."

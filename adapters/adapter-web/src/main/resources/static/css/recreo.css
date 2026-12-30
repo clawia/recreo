@@ -422,7 +422,9 @@ summary { list-style: none; cursor: pointer; }
     .suite .reserve { grid-area: reserve; }
     .suite .envoi { grid-area: envoi; }
     /* Puzzle : l'énoncé à gauche, les places et la réserve en face. */
-    .suite--mot { grid-template-columns: 240px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
+    /* P0841, P0843 : à 240 px, « traditionnellement » débordait et une devinette avec le bloc « Adulte » passait sous le
+       bas limite. Il reste 620 px aux places : 8 places de 70 px en prennent 616 (M4c). */
+    .suite--mot { grid-template-columns: 300px minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
         grid-template-areas: "consigne consigne envoi" "enonce places places" "enonce reserve reserve"; }
     .suite-enonce { grid-area: enonce; }
     /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. */

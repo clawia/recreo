@@ -10,7 +10,8 @@ plateaux:
     enTrop: ["mm", "en"]
     indice: "Compte les consonnes doubles avant de placer les tuiles."
     explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
-  - enonce: "Une définition."
+  # P0841 : un mot long dans l'énoncé.
+  - enonce: "On le prépare traditionnellement."
     tuiles: ["at", "ten", "tion"]
     enTrop: ["sion"]
     indice: "Écoute la fin du mot."

@@ -938,3 +938,68 @@ jeux:
     mecanique: denombrer
     paquet: cp-nombres-collections-denombrer
     nombreDeManches: 4
+  - id: puzzle-mot-dicte-cp
+    titre: "Forme le mot"
+    consigne: "Forme avec les tuiles le mot que l'adulte te dit."
+    consigneAdulte: "Dites le mot autant de fois qu'il le demande, sans l'épeler."
+    mecanique: puzzle
+    paquet: cp-mot-dicte-puzzle
+    nombreDeManches: 5
+  - id: puzzle-digraphes-cp
+    titre: "Les sons"
+    consigne: "Forme avec les tuiles le mot que l'adulte te dit."
+    consigneAdulte: "Dites le mot en entier, autant de fois qu'il le demande."
+    mecanique: puzzle
+    paquet: cp-digraphes-puzzle
+    nombreDeManches: 5
+  - id: puzzle-corps-cp
+    titre: "Devine la partie du corps"
+    consigne: "Trouve le mot de la devinette, puis écris-le avec les tuiles."
+    consigneAdulte: "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler."
+    mecanique: puzzle
+    paquet: cp-qlm-corps-puzzle
+    nombreDeManches: 5
+  - id: puzzle-figures-cp
+    titre: "Le nom des figures"
+    consigne: "Écris le nom de la figure."
+    consigneAdulte: "Pour le cercle, dites le mot sans l'épeler."
+    mecanique: puzzle
+    paquet: cp-figures-puzzle
+    nombreDeManches: 4
+  - id: puzzle-anglais-cm1
+    titre: "Les mots anglais"
+    consigne: "Écris le mot anglais avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-anglais-puzzle
+    nombreDeManches: 5
+  - id: puzzle-nutrition-cm1
+    titre: "Les fonctions du corps"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-sciences-nutrition-puzzle
+    nombreDeManches: 3
+  - id: puzzle-phenomenes-cm1
+    titre: "La Terre et le ciel"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-sciences-phenomenes-puzzle
+    nombreDeManches: 4
+  - id: puzzle-geographie-cm1
+    titre: "Les mots de géographie"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-geographie-puzzle
+    nombreDeManches: 5
+  - id: puzzle-emc-principes-cm1
+    titre: "Les mots de la République"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-emc-principes-puzzle
+    nombreDeManches: 5
+  - id: puzzle-instruments-cp
+    titre: "Devine l'instrument"
+    consigne: "Trouve le mot de la devinette, puis écris-le avec les tuiles."
+    consigneAdulte: "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler."
+    mecanique: puzzle
+    paquet: cp-musique-instruments-puzzle
+    nombreDeManches: 5
