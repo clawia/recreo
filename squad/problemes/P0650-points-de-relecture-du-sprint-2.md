@@ -35,5 +35,6 @@ Je ne sais pas.
 3. Fait par `sofia-sm` le 2026-12-30 : les deux tableaux de statuts de `s02.md` sont remplacés par la review.
 4. Routé au sprint 3 : `marc-dev` corrige les milliers de `cm1-mesures-associer`, `nadia-prof` dit si la phrase de
    `cp-nature-mot-associer` change et juge le texte corrigé (R8). L'espace de `memory-pluriel-cp` suit `P0644`.
-   Milliers écrits avec une espace insécable par `marc-dev` le 2026-12-30. Restent à `nadia-prof` : le jugement du texte
-   corrigé (R8) et la phrase « Il « dort » bien fort. », inchangée faute de texte donné.
+   Milliers écrits avec une espace insécable par `marc-dev` le 2026-12-30. Jugé par `nadia-prof`
+   le même jour : milliers acceptés (R8). La phrase devient "Le bébé « dort » dans son lit.", à appliquer par
+   `marc-dev` (`conformite/cp-nature-mot-associer.md`).
