@@ -3,7 +3,8 @@
 Écrits le 2026-12-27, avant tout code. Un refus de ma part cite un numéro de ce fichier. Ce que je
 découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M10 (désignation) sont ajoutés le
 2026-12-28, avant leur code. Les fenêtres de tablette, M2d à M2n, M3f à M3m et la section 8 sont ajoutés le
-2026-12-29, avant le code du sprint 2.
+2026-12-29, avant le code du sprint 2. G3 à G9, M4e à M4j, M5e à M5j, M6d à M6h, M11 et la section 9 sont ajoutés le
+2026-12-30, avant le code du sprint 3.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
@@ -138,12 +139,25 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 | M8 | Quiz aventure | CP, CM1 | question en phrase, texte support, document, image |
 | M9 | Saisie | CP | écrire un mot dicté, écrire le résultat d'un calcul |
 | M10 | Désignation | CP | situer un objet sur un plan, un moment sur une frise |
+| M11 | Dénombrer | CP | compter une collection en formant des paquets de dix |
 
 **Gestes (M2, M4, M5)**. `main` n'offre que le glisser natif du navigateur.
 
 - **G1** Tout déplacement se fait aussi en deux appuis : l'élément, puis sa place. Un élément posé se
   reprend.
 - **G2** Un geste manqué remet l'élément à sa place et ne compte pas comme une erreur.
+
+**Plateaux à emplacements (M4, M5)**. « Élément » désigne une tuile ou un élément à ranger. E8 s'applique.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| G3 | Au départ, tous les emplacements sont vides et les éléments sont dans la réserve, tirés au sort, jamais dans l'ordre juste | Test |
+| G4 | Une erreur est un appui sur "Valider" avec au moins un élément mal placé. Un plateau coûte au plus un cœur (V2). Révélation à la troisième validation fausse. Avec 2 ou 3 emplacements, G6 peut la rendre impossible : accepté (`P0503`) | Test |
+| G5 | Un élément est juste quand il est à son rang. Les justes restent, marqués par une forme, et ne bougent plus. Les autres reviennent dans la réserve. Le message dit combien il en reste à replacer | Test et jeu |
+| G6 | Quand un élément est choisi, les emplacements déjà refusés pour lui sont marqués par une forme et inactifs (M2g). Un appui dessus ne compte pas | Test et jeu |
+| G7 | À la révélation, chaque élément est à sa place. Ceux que l'enfant n'avait pas trouvés portent une marque différente, et l'explication du plateau s'affiche. L'écran de fin montre chaque plateau révélé, rangé | Test et jeu |
+| G8 | Plateau vide, aux trois fenêtres : l'énoncé ou l'image, la réserve, tous les emplacements et "Valider" sont visibles sans défiler. Seule exception : un plateau dont un élément dépasse 20 caractères, ou qui a un texte support. Choisir ou poser un élément ne déplace rien d'autre | Test d'écran |
+| G9 | Un élément posé annonce son rang ("place 2 sur 4") au lecteur d'écran. Tout se joue au clavier, et le focus reste sur le plateau après une pose | Test et jeu |
 
 **Bandit manchot**
 
@@ -205,6 +219,18 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 - **M4c** Les emplacements d'un mot tiennent sur une seule ligne à 640 px. Sinon, le mot sort du paquet.
 - **M4d** L'image ou la définition est l'énoncé. L'indice de E1 est un autre texte.
 
+| N° | Critère | Vérification |
+|---|---|---|
+| M4e | Tuiles en trop : 0 ou 1 au CP, 1 ou 2 au CM1. Au CM1, 3 à 8 emplacements. S'il doit rester des tuiles, l'écran dit combien, sans dire lesquelles. "Valider" est actif quand tous les emplacements sont remplis | Test |
+| M4f | Deux tuiles qui portent le même texte sont interchangeables, pour le juste comme pour G6 | Test |
+| M4g | Une tuile en trop vise l'erreur que le mot fait faire : au CP un graphème concurrent ("on" pour "ou"), au CM1 une graphie de même son ("sion" pour "tion") ou un accent. Aucun autre mot juste pour l'énoncé ne se forme avec les tuiles | Lecture |
+| M4h | Tuiles et mot en minuscules, avec leurs accents. Majuscule aux seuls noms propres. Une tuile mesure au moins 48 x 48 px, à 28 px (D4, M4c) | Test d'écran |
+| M4i | Avant la fin du plateau, le mot entier n'est ni dans l'énoncé, ni dans l'indice, ni dans le texte alternatif, ni dans un nom de fichier, ni ailleurs dans le HTML. Seule exception : le bloc "Adulte", replié (M9h). Ni la définition ni l'indice n'emploie un mot de la même famille | Test pour le mot, lecture pour la famille |
+| M4j | À la confirmation et à la révélation, le mot se lit aussi d'un seul tenant, sans séparation entre les tuiles, avec son article s'il en a un | Test et jeu |
+
+Une image que l'enfant peut nommer autrement ("rond" pour "cercle") est accompagnée de la voix de l'adulte. Pour un mot
+anglais, le mot français peut servir de définition.
+
 **Glisser-déposer**
 
 - **M5a** 3 à 5 éléments au CP, 4 à 6 au CM1. Une phrase peut avoir une tuile de plus.
@@ -214,12 +240,32 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
   chevauchent ne sont pas dans le même plateau.
 - **M5d** La disposition de départ n'est jamais l'ordre juste.
 
+« Une tuile de plus » en M5a : une phrase va jusqu'à 6 éléments au CP et 7 au CM1.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M5e | Au sprint 3, chaque plateau a un seul ordre juste. Deux éléments égaux (1/2 et 2/4, 1 m et 100 cm) ou simultanés ne sont pas dans le même plateau | Test pour les doublons de texte, lecture pour le reste |
+| M5f | Une suite qui recommence (jours, mois, saisons) a son point de départ écrit. Une suite de jours ne passe pas de dimanche à lundi, une suite de mois ne passe pas de décembre à janvier | Lecture |
+| M5g | Aucun élément ne porte son rang : ni date, ni "d'abord", ni numéro. L'explication donne les dates | Lecture |
+| M5h | L'ordre vient des faits, pas des habitudes d'une famille (C5). Un ordre qui peut changer d'une maison à l'autre est donné par un texte support, affiché pendant tout le plateau | Lecture et jeu |
+| M5i | Les emplacements sont sur une seule ligne ou une seule colonne, jamais repliés sur deux lignes. Les deux bouts de M5b restent écrits pendant tout le plateau, aussi pour des étapes ("au début", "à la fin") | Test d'écran et jeu |
+| M5j | Un élément suit M2l : 20 caractères au plus à 28 px, ou 60 au plus à 20 px | Test |
+
 **Texte à trou**
 
 - **M6a** Un seul trou par question. Le mot juste s'affiche dans la phrase, à la confirmation et à la
   révélation.
 - **M6b** La phrase reste entière à l'écran pendant tous les essais.
-- **M6c** Un distracteur est exclu par la compétence visée, pas par un mot voisin comme "l'" ou "une".
+- **M6c** Un distracteur est exclu par la compétence visée, pas par un mot voisin comme "l'" ou "une". Pour les 7 paquets
+  repris avec leur texte (R4), M6c n'est pas un motif de refus.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M6d | Un mot faux ne reste jamais dans la phrase : après une erreur, le trou est vide et le mot essayé est marqué dans la liste (E2). Si le mot se pose avant "Valider", en changer est libre | Test et jeu |
+| M6e | 2, 3 ou 4 propositions, avec E3 : révélation à la première, deuxième ou troisième erreur | Test |
+| M6f | En tête de phrase, le mot posé prend sa majuscule ("Donc, elle est arrivée"). La liste garde le texte du YAML | Test |
+| M6g | Le trou est un emplacement visible (contraste 3), de même largeur quel que soit le mot juste, et s'annonce "mot à trouver" au lecteur d'écran. Le mot posé est marqué par une forme | Test et jeu |
+| M6h | La phrase entière et toutes les propositions sont visibles ensemble sans défiler aux trois fenêtres, à l'arrivée et après une erreur | Test d'écran |
 
 **Droite graduée**
 
@@ -300,6 +346,29 @@ Restent ouvertes selon R5 : `PCL-R1` (les indices du plan disent à quoi sert l'
 plan) et `FRI-R3` (le bol du dîner évoque mal le repas du soir). `PCL-R3` à `PCL-R6`, `FRI-R4` et `FRI-R5`
 portent sur l'écran de `round-two` et s'éteignent (R7) : M10e, M10g, M10h et M10i les remplacent.
 
+**Dénombrer**
+
+Précise N1 à N3 (section 8) pour S3-6. L'enfant marque des objets, en fait des paquets de dix, puis choisit le nombre.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M11a | Un paquet de contenu a 3 ou 4 collections, toutes jouées dans une partie : 21 à 79 objets chacune, une ou deux au-delà de 60, 200 objets au plus en tout. L'avancement et la fin comptent des collections | Test |
+| M11b | Un appui marque un objet, un second le démarque. La marque est une forme. Marquer, démarquer ou défaire un paquet ne coûte rien | Test et jeu |
+| M11c | L'enfant décide quand son paquet est prêt, par un bouton. S'il n'y a pas dix objets marqués, le paquet ne se forme pas, les marques restent, et une phrase dit de recompter, sans donner le nombre d'objets marqués. Ce n'est pas une erreur | Test et jeu |
+| M11d | Avant la réponse, rien ne compte à la place de l'enfant : ni compteur, ni nombre de paquets écrit, ni numéro d'objet, ni total, à l'écran comme au lecteur d'écran. Un objet s'annonce par sa ligne et sa position dans la ligne | Test sur le HTML servi |
+| M11e | Au départ, rien ne montre les dizaines : les objets sont identiques, et aucune ligne n'en a 5 ou 10, à aucune des trois fenêtres | Test d'écran |
+| M11f | Un objet ne change pas de place tant qu'il n'est pas dans un paquet. Un paquet formé montre ses dix objets et n'est jamais coupé. Les objets restants ne bougent pas | Test et jeu |
+| M11g | Les nombres proposés deviennent actifs quand il reste moins de dix objets hors des paquets. Avant, une phrase dit de finir les paquets | Test |
+| M11h | Trois nombres sont proposés. Les deux faux visent deux erreurs différentes de N3, et chaque erreur de N3 sert au moins une fois dans le paquet de contenu. Pas d'inversion si elle redonne le nombre ou commence par 0 | Test et lecture |
+| M11i | Seul un nombre faux est une erreur (E3 : révélation à la deuxième). Les paquets restent. L'indice dit de compter les paquets par dix, puis les objets seuls, sans donner combien il y en a | Test et lecture |
+| M11j | À la confirmation et à la révélation, l'écran relie les paquets au nombre, par exemple "4 paquets de dix et 7 : 47" | Test et jeu |
+| M11k | Sans défiler, aux trois fenêtres : à l'arrivée, la consigne, toute la collection et le bouton des paquets ; une fois les paquets finis, les paquets, les objets restants et les trois nombres | Test d'écran |
+| M11l | Chaque objet est une cible de D4. Au clavier, le focus reste sur l'objet marqué. Deux appuis rapides sur deux objets sont tous les deux pris en compte | Test et jeu |
+
+Calcul, pas mesure : avec des cibles de 48 px et 8 px d'écart, 79 objets font 5 lignes de 16 en paysage, soit 272 px de
+haut. Si M11k ne tient pas, la plus grande collection descend, sans passer sous 61. Aucun enfant n'a essayé : la durée
+de 200 appuis est une réserve ouverte.
+
 ## 6. Reprise des verdicts de round-two
 
 **Texte**
@@ -345,7 +414,9 @@ portent sur l'écran de `round-two` et s'éteignent (R7) : M10e, M10g, M10h et M
   réponse, avec l'indice et à la révélation, et vérifie D5. Sans ce contrôle, je rejoue paquet par paquet.
   États d'un plateau à associer : vide, en partie rempli, complet, après une erreur, élément choisi après
   une erreur, trouvé, révélé (`ADR-0009`). États du memory, sur chaque plateau : caché, une carte
-  retournée, deux cartes différentes, paire trouvée, aide proposée, fin.
+  retournée, deux cartes différentes, paire trouvée, aide proposée, fin. États du puzzle et du glisser-déposer :
+  ceux d'associer. États du texte à trou : ceux du choix. États du dénombrement : collection entière, dix objets
+  marqués, paquet refusé, paquets finis, après une erreur, trouvé, révélé.
 - **R14** Un paquet ajouté à un couple validé n'est pas rejoué. Un changement du gabarit, du style ou des
   règles d'une mécanique fait rejouer les couples touchés.
 - **R15** Le Done d'un paquet repris est acquis quand son texte est repris (R1) et son couple validé (R12).
@@ -580,3 +651,69 @@ portraits d'enfants, puis 4 à 6 faits à classer en trois catégories : "Les de
   un style repris à une autre époque.
 
 Si H6 n'est pas tenu à temps, la ligne sort du sprint.
+
+## 9. Lignes visées au sprint 3
+
+Avis du 2026-12-30 sur `backlog.md` (`7c5ef3e2`), avant le code. Base : lecture du référentiel, des paquets sources et de
+mes arbitrages de `round-two` (`69d13a14`), et vue des 12 œuvres du registre. Aucun contenu futur n'est validé ici.
+
+| Ligne | Forme proposée | Avis |
+|---|---|---|
+| `MAT-CP-01` | grouper par dix, puis choisir le nombre | **VALIDE SOUS RESERVE** de N1 à N3 et M11. La ligne peut alors être couverte en entier : lire, écrire et décomposer sont servis par `cp-nombres-jusqu-a-100` |
+| `HDA-CM1-04` | classer des images d'œuvres | **VALIDE SOUS RESERVE** de H5 à H12 |
+| `FRA-CP-05` | puzzle de syllabes | **REFUSE pour couvrir la ligne** |
+| `MAT-CP-10` | glisser-déposer (sprint 5) | **REFUSE** avec M5. Autre forme acceptée sous conditions |
+
+**`HDA-CM1-04`**. H5 à H9 restent. S'y ajoutent :
+
+- **H10** Au moins 3 plateaux de 6 images (M2a, M2l), dont au moins un par civilisation et un par époque. Deux plateaux
+  qui posent la même question ont au plus deux images communes.
+- **H11** Les époques sont celles de `HG-CM1-01`. Elles découpent l'histoire vue d'Europe : une œuvre du Japon ne va que
+  dans un plateau par civilisation.
+- **H12** J'accepte chaque image à 148 px de large, avant l'écriture des plateaux.
+
+H8 sur les 12 œuvres du registre, vues à 300 px au plus :
+
+| Avis | Œuvres |
+|---|---|
+| Un détail situe l'œuvre | `oeuvre-hippopotame`, `oeuvre-grande-vague`, `oeuvre-averse-sur-le-pont`, `oeuvre-autoportrait-leyster`, `oeuvre-jeune-femme-aiguiere`, `oeuvre-rue-sous-la-pluie` |
+| Refusée pour cette ligne : seul le style la situe, ou elle est trop sombre | `oeuvre-moissonneurs`, `oeuvre-quatre-saisons`, `oeuvre-marche-aux-chevaux`, `oeuvre-femme-au-luth`, `oeuvre-chambre`, `oeuvre-champ-de-ble` |
+
+Six œuvres et les 5 images demandées en font 11, et l'époque contemporaine n'en a qu'une. H6 en demande 12. **Il manque
+donc 6 images et non 5** : la sixième est de l'époque contemporaine, avec un détail qui la date (un train, une usine). Une
+image refusée se remplace.
+
+**`FRA-CP-05`**. Décoder, c'est partir d'un mot écrit inconnu et trouver ce qu'il dit. Au puzzle, l'image ou la voix donne
+le mot d'abord (M4a) et l'enfant l'écrit : c'est encoder, donc `FRA-CP-09`, déjà couverte. Sans image ni voix, rien ne
+dit quel mot former. `cp-assemblage-syllabique` ne couvre pas la ligne non plus : "TO - MA - TE" et "TOMATE" se
+rapprochent à l'œil, sans lire. Ses mots peuvent servir au puzzle de `FRA-CP-09`.
+
+Forme acceptée à la place, pour un autre sprint : l'enfant lit un mot écrit et choisit son image.
+
+- **A1** Le mot est régulier, en minuscules, et n'est écrit dans aucun autre jeu de CP. L'adulte ne le lit pas avant la fin.
+- **A2** Trois ou quatre images. Les noms des images fausses partagent une syllabe ou presque toutes les lettres avec le
+  mot, comme "lapin" et "sapin" : la première lettre seule ne suffit pas.
+- **A3** Chaque image ne peut recevoir qu'un nom. Son texte alternatif la décrit sans la nommer.
+- **A4** L'indice découpe le mot en syllabes. L'explication le relit.
+
+**`MAT-CP-10`**. Reste à servir « se repérer et se déplacer ». Ranger des éléments (M5) ne fait ni l'un ni l'autre. Accepté
+sous conditions :
+
+- **K1** L'enfant pose un objet sur la case demandée, et déplace un pion case par case en suivant des consignes. Les deux
+  tâches sont dans le paquet.
+- **K2** Le départ et l'orientation sont dessinés. "Avancer" n'est pas employé sans dire vers où.
+- **K3** Quadrillage de 6 x 6 cases au plus, avec D4, D5, G1 et G2. Un pas repris avant "Valider" ne coûte rien.
+
+`theo-archi` peut étudier ce geste avec celui de `MAT-CM1-12` (L1, L4).
+
+**Paquets de S3-4 et S3-5 à surveiller**, d'après leur seule ligne dans le backlog :
+
+| Paquet | Condition |
+|---|---|
+| `cm1-sciences-chaine-glisser` | M5a demande 4 maillons. La source n'en enchaîne que 3 (gland, écureuil, renard). Chaque chaîne a un seul ordre, et le sens est écrit : "est mangé par" |
+| `cm1-periodes-glisser` | Il n'y a que 5 périodes, donc une seule suite. Au moins 2 plateaux rangent des traces ou des faits, un par période |
+| `cm1-phrase-ponctuee-glisser` | La ligne porte sur la majuscule et la ponctuation : chaque plateau a un élément en trop, un mot sans sa majuscule ou un autre signe, dans la limite de 7. M4e s'y applique |
+| `cp-frise-glisser`, `cp-qlm-hygiene-glisser` | M5h : pas de "se brosser les dents" avant ou après le petit-déjeuner sans texte support |
+| `cp-qlm-saisons-glisser` | M5f : la saison de départ est écrite |
+| `cp-figures-puzzle` | "cercle" demande la voix de l'adulte (M4a) |
+| `cp-digraphes-puzzle` | La tuile en trop de M4g est obligatoire, sinon le digraphe est donné |
