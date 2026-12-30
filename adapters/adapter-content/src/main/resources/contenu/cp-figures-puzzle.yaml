@@ -9,7 +9,7 @@ descripteur:
 lignesDeReferentiel: ["MAT-CP-11"]
 # S3-5. Dessins, texte alternatif et noms repris de cp-figures-planes. Le cercle a la voix de
 # l'adulte (M4a : "rond" est un autre nom possible).
-# Catalogue proposé, non ajouté : titre "Les figures", consigne "Écris le nom de la figure.",
+# Catalogue proposé, non ajouté : titre "Le nom des figures", consigne "Écris le nom de la figure.",
 # consigneAdulte "Pour le cercle, dites le mot sans l'épeler.", 4 manches.
 plateaux:
   - illustration: "figure-carre-droit"
@@ -22,18 +22,18 @@ plateaux:
     illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
     tuiles: ["rec", "t", "an", "gle"]
     enTrop: ["en"]
-    indice: "Le son « an » peut s'écrire de deux façons."
+    indice: "Deux tuiles font le même son : choisis celle de « maman »."
     explication: "On écrit : le rectangle."
   - illustration: "figure-triangle-pose"
     illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
-    tuiles: ["tr", "i", "an", "gle"]
+    tuiles: ["tri", "an", "gle"]
     enTrop: ["en"]
-    indice: "Compte les côtés, puis écoute chaque son du nom."
+    indice: "Deux tuiles font le même son : choisis celle de « maman »."
     explication: "On écrit : le triangle."
   - illustration: "figure-cercle-grand"
     illustrationTexteAlternatif: "Une figure géométrique à reconnaître."
     texteAVoixHaute: "Le mot est cercle."
     tuiles: ["c", "er", "c", "le"]
     enTrop: ["s"]
-    indice: "La première lettre fait « s », mais ce n'est pas un « s »."
+    indice: "Devant « e », deux lettres peuvent faire le son « s »."
     explication: "On écrit : le cercle."

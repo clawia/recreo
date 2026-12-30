@@ -8,8 +8,8 @@ descripteur:
   competence: "Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations."
 lignesDeReferentiel: ["EMC-CM1-06"]
 # S3-5. Principes et définitions repris de cm1-emc-principes-republique, sources dans ses commentaires.
-# Catalogue proposé, non ajouté : titre "Les principes", consigne "Lis la définition, puis écris le mot
-# avec les tuiles.", 5 manches.
+# Catalogue proposé, non ajouté : titre "Les mots de la République", consigne "Lis la définition, puis
+# écris le mot avec les tuiles.", 5 manches.
 plateaux:
   - enonce: "Le principe qui permet à chacun de donner son avis, sans nuire aux autres."
     tuiles: ["li", "ber", "té"]
@@ -31,8 +31,8 @@ plateaux:
     enTrop: ["i", "si"]
     indice: "Deux voyelles se suivent et se prononcent séparément."
     explication: "C'est la laïcité."
-  - enonce: "Traiter quelqu'un moins bien à cause de son origine : comment appelle-t-on cela ?"
+  - enonce: "Traiter quelqu'un moins bien à cause de ce qu'il est ou de ce qu'il croit. La République le refuse."
     tuiles: ["dis", "cri", "mi", "na", "tion"]
     enTrop: ["dys", "sion"]
     indice: "Vérifie le début et la fin du mot."
-    explication: "C'est une discrimination."
+    explication: "C'est une discrimination. La loi l'interdit."

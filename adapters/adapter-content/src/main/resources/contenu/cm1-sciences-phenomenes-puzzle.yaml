@@ -24,7 +24,7 @@ plateaux:
   - enonce: "Des vents violents soufflent, souvent avec de fortes pluies."
     tuiles: ["tem", "pê", "te"]
     enTrop: ["tam", "pé"]
-    indice: "Le son « an » a deux écritures. Attention à l'accent."
+    indice: "Le son « an » a plusieurs écritures. Attention à l'accent."
     explication: "C'est une tempête."
   - enonce: "L'eau monte et recouvre des terrains habituellement secs."
     tuiles: ["i", "non", "da", "tion"]

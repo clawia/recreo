@@ -20,4 +20,5 @@ Non vérifiée. Hypothèse : la colonne de l'énoncé est plus étroite que le m
 
 ## Correction
 
-La définition de `cm1-geographie-puzzle` est réécrite avec « depuis longtemps ». La mise en page n'est pas changée.
+La définition de `cm1-geographie-puzzle` ne contient plus ce mot : texte de la fiche de `nadia-prof`. La mise en page n'est pas
+changée.

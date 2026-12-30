@@ -9,30 +9,35 @@ descripteur:
 lignesDeReferentiel: ["QLM-CP-03"]
 # S3-5. Parties du corps reprises de cp-qlm-corps-sens (main, genou, ventre, tête, jambes, ici au
 # singulier). Orthographe : "m" et non "n" devant "b" (règle du "m" devant m, b, p).
-# Catalogue proposé, non ajouté : titre "Le corps", consigne "Forme le mot avec les tuiles.",
-# consigneAdulte "Dites le mot autant de fois qu'il le demande, sans l'épeler.", 5 manches.
+# Catalogue proposé, non ajouté : titre "Devine la partie du corps", consigne "Trouve le mot de la devinette, puis écris-le avec les tuiles.",
+# consigneAdulte "Lisez la devinette. S'il ne trouve pas, dites le mot sans l'épeler.", 5 manches.
 plateaux:
-  - texteAVoixHaute: "Le mot est main."
+  - enonce: "Elle est au bout du bras. Elle a cinq doigts."
+    texteAVoixHaute: "Le mot est main."
     tuiles: ["m", "ain"]
     enTrop: ["in"]
     indice: "À la fin, le son s'écrit avec trois lettres."
     explication: "On écrit : la main."
-  - texteAVoixHaute: "Le mot est genou."
+  - enonce: "Il est entre la cuisse et le mollet. Il se plie."
+    texteAVoixHaute: "Le mot est genou."
     tuiles: ["g", "e", "n", "ou"]
     enTrop: ["on"]
     indice: "Écoute la fin du mot : « ou » ou « on » ?"
     explication: "On écrit : le genou."
-  - texteAVoixHaute: "Le mot est ventre."
-    tuiles: ["v", "en", "tr", "e"]
+  - enonce: "Il est devant, sous la poitrine. Il gargouille quand on a faim."
+    texteAVoixHaute: "Le mot est ventre."
+    tuiles: ["v", "en", "tre"]
     enTrop: ["an"]
-    indice: "Le son du milieu peut s'écrire de deux façons."
+    indice: "Deux tuiles font le même son : choisis celle de « dent »."
     explication: "On écrit : le ventre."
-  - texteAVoixHaute: "Le mot est tête."
+  - enonce: "Elle est tout en haut du corps."
+    texteAVoixHaute: "Le mot est tête."
     tuiles: ["t", "ê", "t", "e"]
     enTrop: ["é"]
     indice: "La deuxième lettre porte un accent. Lequel ?"
     explication: "On écrit : la tête."
-  - texteAVoixHaute: "Le mot est jambe."
+  - enonce: "Elle sert à marcher. Le pied est au bout."
+    texteAVoixHaute: "Le mot est jambe."
     tuiles: ["j", "am", "be"]
     enTrop: ["an"]
     indice: "Devant « b », le son « an » change d'écriture."

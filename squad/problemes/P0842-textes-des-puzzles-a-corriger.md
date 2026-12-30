@@ -22,3 +22,6 @@ le puzzle : indices, découpage des tuiles, définitions réécrites, titres et 
 ## Correction
 
 Recopier les textes acceptés d'avance dans les fiches. `nadia-prof` relit ensuite les seuls plateaux changés (R2, R8).
+
+Textes recopiés par `marc-dev` le 2026-12-30, avec des espaces insécables. Titres et consignes sont dans l'en-tête des
+paquets jusqu'à leur entrée au catalogue. Relecture à faire.

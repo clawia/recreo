@@ -9,7 +9,7 @@ descripteur:
 lignesDeReferentiel: ["FRA-CP-09"]
 # S3-5. Mots et voix de l'adulte repris de cp-mot-dicte. Graphèmes en trop : confusions é/e, ou/u,
 # ch/j, d/b, et "s" seul entre deux voyelles (lu [z], commentaire de cp-mot-dicte).
-# Catalogue proposé, non ajouté : titre "Forme le mot", consigne "Forme le mot avec les tuiles.",
+# Catalogue proposé, non ajouté : titre "Forme le mot", consigne "Forme avec les tuiles le mot que l'adulte te dit.",
 # consigneAdulte "Dites le mot autant de fois qu'il le demande, sans l'épeler.", 5 manches.
 plateaux:
   - texteAVoixHaute: "Le mot est vélo."
@@ -33,7 +33,7 @@ plateaux:
     indice: "Écoute la fin du mot : « b » ou « d » ?"
     explication: "On écrit : la robe."
   - texteAVoixHaute: "Le mot est brosse."
-    tuiles: ["br", "o", "ss", "e"]
-    enTrop: ["s"]
+    tuiles: ["b", "r", "o", "sse"]
+    enTrop: ["se"]
     indice: "Entre deux voyelles, un seul « s » fait « z »."
     explication: "On écrit : la brosse."
