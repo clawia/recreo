@@ -9,7 +9,7 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
 `round-two`. Les largeurs citées pour `main` sont calculées depuis `app.css`.
 
-**Fenêtres d'audit** : les trois d'`ADR-0007`, **acceptées** le 2026-12-29 : 640 x 1024, 744 x 1133 et 1024 x 640.
+**Fenêtres d'audit** : les trois d'`ADR-0009`, **acceptées** le 2026-12-29 : 640 x 1024, 744 x 1133 et 1024 x 640.
 « Les trois fenêtres » désigne celles-là dans tout ce fichier. Une taille « à 360 px » de `design-s01.md` se lit
 désormais à 640 px. Deux conditions :
 
@@ -343,8 +343,9 @@ portent sur l'écran de `round-two` et s'éteignent (R7) : M10e, M10g, M10h et M
   écrit dans `squad/conformite/ecran-<mecanique>.md`.
 - **R13** Un contrôle automatique affiche tous les items de tous les paquets servis aux trois fenêtres, avant
   réponse, avec l'indice et à la révélation, et vérifie D5. Sans ce contrôle, je rejoue paquet par paquet.
-  États d'un plateau à associer : vide, en partie rempli, complet, après une erreur, trouvé, révélé. États du
-  memory : caché, une carte retournée, deux cartes différentes, paire trouvée, aide proposée, fin.
+  États d'un plateau à associer : vide, en partie rempli, complet, après une erreur, élément choisi après
+  une erreur, trouvé, révélé (`ADR-0009`). États du memory, sur chaque plateau : caché, une carte
+  retournée, deux cartes différentes, paire trouvée, aide proposée, fin.
 - **R14** Un paquet ajouté à un couple validé n'est pas rejoué. Un changement du gabarit, du style ou des
   règles d'une mécanique fait rejouer les couples touchés.
 - **R15** Le Done d'un paquet repris est acquis quand son texte est repris (R1) et son couple validé (R12).

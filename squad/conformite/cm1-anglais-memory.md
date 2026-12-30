@@ -4,7 +4,7 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-anglais-memory.yaml`, `48879e53`
 - **Source** : `cm1-anglais`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (section 3, M3)
-- **Verdict** : **VALIDE SOUS RESERVE**
+- **Verdict** : **VALIDE**, réserve levée le 2026-12-30
 - **Couverture** : aucune ligne à lui seul (M3). Révision de `LVE-CM1-04`, déjà couverte.
 
 ## Relu
@@ -17,8 +17,7 @@
 - Titre proposé : accepté. Lectures : acceptées.
 - La réserve ouverte de la source, `ANG-R8`, porte sur des gloses absentes de ce paquet.
 
-## Réserve, exigée avant l'entrée au catalogue
+## Réserve levée (R8)
 
-- **ANM-1** (M3h) : "Retrouve chaque mot français et le mot anglais." ne dit pas que les deux mots ont le même sens.
-  Consigne acceptée d'avance : "Retrouve chaque mot français et sa traduction en anglais." La réserve est levée quand le
-  catalogue porte ce texte.
+- **ANM-1** (M3h) : la consigne ne disait pas que les deux mots ont le même sens. `catalogue.yaml` porte depuis `db4a0c67`
+  le texte accepté d'avance : "Retrouve chaque mot français et sa traduction en anglais." Les paires n'ont pas changé.

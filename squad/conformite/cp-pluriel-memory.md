@@ -4,7 +4,7 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-pluriel-memory.yaml`, `48879e53`
 - **Source** : `cp-pluriel`. Contenu neuf (R9), relu plateau par plateau. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (section 3, M3)
-- **Verdict** : **VALIDE SOUS RESERVE**
+- **Verdict** : **VALIDE**, réserve levée le 2026-12-30
 - **Couverture** : aucune ligne à lui seul (M3). Révision de `FRA-CP-10`, déjà couverte.
 
 ## Relu
@@ -21,9 +21,7 @@
 memory revoit des couples déjà appris (M3) ; `cp-pluriel` et `cp-pluriel-associer` font lire la marque. Mettre deux
 paires du même nom sur un plateau ne convient pas : "une fleur" et "les fleurs" iraient ensemble et seraient refusées.
 
-## Réserve, non exigée avant de servir
+## Réserve levée (R8)
 
-- **PLM-A1** (C2) : rien ne fait remarquer le s, et le memory n'a ni indice ni explication. La lecture de la paire est
-  le seul endroit pour le dire. Texte accepté d'avance : ajouter " avec un s" à la fin des 15 lectures, sans autre
-  changement. Exemple : "une fleur, des fleurs avec un s". La plus longue, "une branche, des branches avec un s", fait
-  35 caractères pour 60 admis.
+- **PLM-A1** (C2) : rien ne faisait remarquer le s. `db4a0c67` ajoute " avec un s" à la fin des 15 lectures, le texte
+  accepté d'avance. Comparé à `48879e53` : aucun autre changement. Lu à l'écran, dans le bandeau et dans la liste.
