@@ -347,6 +347,8 @@ summary { list-style: none; cursor: pointer; }
     .bandeau { grid-area: bandeau; height: 200px; }
     .memory-grille { grid-area: grille; }
     .lectures { grid-area: liste; }
+    /* P0643 : une lecture passe sur deux lignes, un trait dit où elle finit. */
+    .lectures li + li { margin-top: 8px; padding-top: 8px; border-top: 2px solid var(--gris); }
 }
 
 /* ---- Désignation : contour identique pour toutes les zones ---- */
