@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* M6 : la phrase, les propositions sous elle, un appui répond. */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--trou"
+       th:with="encours=${ecran.question()}, q=${ecran.question().question()},
+                etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
+                indice=${ecran.question().indice().orElse(null)}">
+    <th:block th:replace="~{jeu/choix :: posee}"/>
+
+    <form class="jeu-reponses" th:attr="hx-post=@{/partie/reponse}">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+      <div th:class="|choix choix--trou choix--${q.propositions().size()}|">
+        <th:block th:each="p : ${q.propositions()}">
+          <button th:replace="~{commun/blocs :: proposition(${p}, ${etat != 'A_REPONDRE' and q.juste(p) ? 'juste' : (erreurs.contains(p) ? 'essayee' : (etat != 'A_REPONDRE' ? 'fermee' : 'ouverte'))})}"></button>
+        </th:block>
+      </div>
+    </form>
+  </div>
+
+  <!--/* M6g : les propositions, empilées et invisibles, donnent au trou la largeur de la plus longue. Elles sont
+         écrites par le style, pour que la phrase ne les contienne pas. */-->
+  <span th:fragment="trou(mots, suite)" class="trou-lie"><span class="trou" role="img" aria-label="mot à trouver"><span th:each="mot : ${mots}" th:attr="data-mot=${mot}"></span></span><th:block th:text="${suite}"/></span>
+</body>
+</html>

@@ -7,7 +7,8 @@
                 etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
                 indice=${ecran.question().indice().orElse(null)},
                 disposition=${ecran.disposition().name()}, images=${ecran.question().question().propositionsEnImages()}">
-    <div class="jeu-question">
+    <!--/* Commun avec le texte à trou. */-->
+    <div class="jeu-question" th:fragment="posee">
       <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
                 th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
                          phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|)">
@@ -39,7 +40,7 @@
       <div class="question" tabindex="-1" data-enonce>
         <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
         <div class="enonce-carte">
-          <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 ? 'enonce--court' : (#strings.length(q.enonce()) > 80 ? 'enonce--longue' : '')}"><th:block th:replace="~{jeu/supports :: enonce(${encours.segments()})}"/></p>
+          <p class="enonce" th:classappend="${#strings.length(q.enonce()) <= 12 and ecran.jeu().mecanique().name() != 'TEXTE_A_TROU' ? 'enonce--court' : (#strings.length(q.enonce()) > 80 ? 'enonce--longue' : '')}"><th:block th:replace="~{jeu/supports :: enonce(${ecran.phrase()})}"/></p>
         </div>
       </div>
     </div>

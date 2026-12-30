@@ -37,8 +37,29 @@ class SegmentTest {
                     case AUCUNE -> s.texte();
                     case REPONSE -> "[" + s.texte() + "]";
                     case DESIGNEE -> "{" + s.texte() + "}";
+                    case TROU -> "_" + s.texte() + "_";
                 })
                 .collect(Collectors.joining());
         assertEquals(attendu.replace("\\u00a0", "\u00a0"), lu);
+    }
+
+    /** M6g : le trou est isolé avec la ponctuation qui le touche. */
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', textBlock = """
+            Le chat ___.   | .
+            ___, il dort.  | ,
+            Elle ___ ici.  |
+            Le chat dort.  |
+            """)
+    void leTrouEstIsole(String enonce, String suite) {
+        var segments = Segment.isolerTrou(Segment.decouper(enonce, Optional.empty(), Optional.empty()));
+        var trous = segments.stream().filter(s -> s.marque() == Segment.Marque.TROU).toList();
+        assertEquals(enonce.contains("___") ? 1 : 0, trous.size());
+        assertEquals(enonce, segments.stream()
+                .map(s -> s.marque() == Segment.Marque.TROU ? "___" + s.texte() : s.texte())
+                .collect(Collectors.joining()));
+        if (!trous.isEmpty()) {
+            assertEquals(suite == null ? "" : suite, trous.getFirst().texte());
+        }
     }
 }

@@ -10,9 +10,12 @@ import java.util.regex.Pattern;
 /** Un morceau d'énoncé et la façon de le mettre en évidence. */
 public record Segment(String texte, Marque marque) {
 
-    public enum Marque { AUCUNE, DESIGNEE, REPONSE }
+    /** TROU : l'emplacement du mot à trouver. Son texte est ce qui le suit sans espace, à ne pas en séparer. */
+    public enum Marque { AUCUNE, DESIGNEE, REPONSE, TROU }
 
     private static final Pattern TROU = Pattern.compile("___");
+
+    private static final Pattern TROU_ET_SUITE = Pattern.compile("___([^ \u00a0]*)");
 
     /**
      * Un "?" isolé par des espaces ou par les bords du texte, ou précédé d'un signe d'opération et d'une espace,
@@ -53,6 +56,26 @@ public record Segment(String texte, Marque marque) {
             segments.add(new Segment(enonce.substring(lu), Marque.AUCUNE));
         }
         return segments;
+    }
+
+    /** M6g : le "___" encore vide devient un emplacement. Sans "___", les segments sont rendus tels quels. */
+    public static List<Segment> isolerTrou(List<Segment> segments) {
+        var isoles = new ArrayList<Segment>();
+        for (var segment : segments) {
+            var trou = TROU_ET_SUITE.matcher(segment.texte);
+            if (segment.marque != Marque.AUCUNE || !trou.find()) {
+                isoles.add(segment);
+                continue;
+            }
+            if (trou.start() > 0) {
+                isoles.add(new Segment(segment.texte.substring(0, trou.start()), Marque.AUCUNE));
+            }
+            isoles.add(new Segment(trou.group(1), Marque.TROU));
+            if (trou.end() < segment.texte.length()) {
+                isoles.add(new Segment(segment.texte.substring(trou.end()), Marque.AUCUNE));
+            }
+        }
+        return isoles;
     }
 
     private static Optional<Passage> place(String enonce, String reponse) {

@@ -9,13 +9,13 @@ jeux:
   - id: bandit-manchot-homophones-cm1
     titre: "Le bon petit mot"
     consigne: "Quel mot complète la phrase ?"
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cm1-homophones
     nombreDeManches: 10
   - id: bandit-manchot-conjugaison-present-cm1
     titre: "Le bon verbe"
     consigne: "Quel verbe complète la phrase ?"
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cm1-conjugaison-present
     nombreDeManches: 10
   - id: bandit-manchot-synonymes-cm1
@@ -33,7 +33,7 @@ jeux:
   - id: bandit-manchot-accord-sujet-verbe-cm1
     titre: "L'accord du verbe"
     consigne: "Quelle est la bonne forme du verbe ?"
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cm1-accord-sujet-verbe
     nombreDeManches: 10
   - id: bandit-manchot-le-bon-son-cp
@@ -93,7 +93,7 @@ jeux:
   - id: bandit-manchot-accords-groupe-nominal-cm1
     titre: "Le bon accord"
     consigne: "Quel mot complète la phrase ?"
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cm1-accords-groupe-nominal
     nombreDeManches: 10
   - id: bandit-manchot-nature-mot-cp
@@ -117,7 +117,7 @@ jeux:
   - id: bandit-manchot-mot-manquant-cp
     titre: "Le mot qui manque"
     consigne: "Trouve le mot qui complète la phrase."
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cp-mot-manquant
     nombreDeManches: 10
   - id: bandit-manchot-comparer-cp
@@ -147,7 +147,7 @@ jeux:
   - id: bandit-manchot-mots-de-liaison-cm1
     titre: "Le bon mot de liaison"
     consigne: "Quel mot complète le texte ?"
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cm1-mots-de-liaison
     nombreDeManches: 10
   - id: bandit-manchot-ranger-nombres-cp
@@ -171,7 +171,7 @@ jeux:
   - id: bandit-manchot-pluriel-cp
     titre: "Un ou plusieurs ?"
     consigne: "Choisis la bonne écriture pour compléter la phrase."
-    mecanique: choix
+    mecanique: texte-a-trou
     paquet: cp-pluriel
     nombreDeManches: 10
   - id: bandit-manchot-fractions-cm1

@@ -20,6 +20,7 @@ import com.recreo.domain.content.ItemsEcrits;
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
 import com.recreo.domain.content.Paquet;
+import com.recreo.domain.mechanic.Famille;
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.Question;
@@ -59,7 +60,8 @@ import org.springframework.context.annotation.Primary;
 class PartieParMecaniqueTest {
 
     /** Les mécaniques à vies (V8 exclut le memory, voir MemoryTest). */
-    static final List<Mecanique> AVEC_ECRAN = List.of(Mecanique.CHOIX, Mecanique.SAISIE, Mecanique.DESIGNATION);
+    static final List<Mecanique> AVEC_ECRAN = List.of(Mecanique.CHOIX, Mecanique.SAISIE, Mecanique.DESIGNATION,
+            Mecanique.TEXTE_A_TROU);
 
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
@@ -82,10 +84,10 @@ class PartieParMecaniqueTest {
 
         private static Question question(Mecanique mecanique, int rang) {
             var id = "item-" + rang;
-            var enonce = "Énoncé " + rang;
+            var enonce = "Énoncé " + rang + (mecanique == Mecanique.TEXTE_A_TROU ? " ___" : "");
             var indice = Optional.of("Un indice.");
             return switch (mecanique) {
-                case CHOIX -> new QuestionAChoix(id, enonce, List.of("juste", "faux-a", "faux-b"), false, "juste",
+                case CHOIX, TEXTE_A_TROU -> new QuestionAChoix(id, enonce, List.of("juste", "faux-a", "faux-b"), false, "juste",
                         indice, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                         Optional.empty(), Optional.empty());
                 case SAISIE -> new QuestionASaisir(id, enonce, "juste", List.of(), indice, Optional.empty(),
@@ -97,7 +99,7 @@ class PartieParMecaniqueTest {
                                 new Zone("faux-b", "place trois", new Cadre(0, 60, 40, 40)),
                                 new Zone("faux-c", "place quatre", new Cadre(60, 60, 40, 40))),
                         "juste", indice);
-                case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, TEXTE_A_TROU ->
+                case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE ->
                         throw new AssertionError("sans écran : " + mecanique);
             };
         }
@@ -356,7 +358,7 @@ class PartieParMecaniqueTest {
 
     /** Les erreurs qui restent jusqu'à la révélation : deux à trois propositions, trois autrement. */
     private void reveler(int dejaFaites) {
-        var fausses = mecanique == Mecanique.CHOIX
+        var fausses = mecanique.famille() == Famille.CHOISIR
                 ? List.of("faux-a", "faux-b")
                 : List.of("faux-a", "faux-b", "faux-c");
         fausses.subList(dejaFaites, fausses.size()).forEach(this::repondre);
@@ -381,10 +383,10 @@ class PartieParMecaniqueTest {
 
     private int essayees() {
         return page.locator(switch (mecanique) {
-            case CHOIX -> ".proposition--essayee";
+            case CHOIX, TEXTE_A_TROU -> ".proposition--essayee";
             case SAISIE -> ".refus li";
             case DESIGNATION -> ".zone--essayee";
-            case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, TEXTE_A_TROU ->
+            case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE ->
                         throw new AssertionError("sans écran : " + mecanique);
         }).count();
     }

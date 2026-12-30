@@ -2,8 +2,11 @@ package com.recreo.application;
 
 import com.recreo.domain.content.Jeu;
 import com.recreo.domain.mechanic.Disposition;
+import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionEnCours;
+import com.recreo.domain.mechanic.Segment;
+import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
@@ -27,6 +30,12 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
 
     static String unite(Jeu jeu) {
         return jeu.mecanique().enPlateaux() ? "Plateau" : "Question";
+    }
+
+    /** L'énoncé à afficher. En texte à trou, le trou encore vide est un emplacement (M6g). */
+    public List<Segment> phrase() {
+        var segments = question.segments();
+        return jeu.mecanique() == Mecanique.TEXTE_A_TROU ? Segment.isolerTrou(segments) : segments;
     }
 
     /** Pour la mécanique associer seulement. */

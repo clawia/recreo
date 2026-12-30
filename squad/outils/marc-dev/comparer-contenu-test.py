@@ -134,6 +134,22 @@ class Catalogue(unittest.TestCase):
     def test_le_catalogue_attendu(self):
         self.assertEqual([], self.ecarts([{"id": "j", "mecanique": "choix", "paquet": "cp-a"}]))
 
+    def test_les_sept_paquets_et_eux_seuls_passent_au_texte_a_trou(self):
+        noms = [*sorted(outil.A_TROU), "cm1-synonymes"]
+        self.assertEqual(8, len(noms))
+        valides = dict.fromkeys(noms, True)
+        reference = [{"id": nom, "mecanique": "bandit-manchot", "paquet": nom} for nom in noms]
+        lu = [{**jeu, "mecanique": "texte-a-trou" if jeu["paquet"] in outil.A_TROU else "choix"} for jeu in reference]
+
+        def ecarts(servi):
+            return list(outil.ecarts_catalogue(reference, servi, set(noms), valides))
+
+        self.assertEqual([], ecarts(lu))
+        for rang, mecanique in [(7, "texte-a-trou"), (0, "choix")]:
+            faux = [dict(jeu) for jeu in lu]
+            faux[rang]["mecanique"] = mecanique
+            self.assertEqual(1, len(ecarts(faux)), noms[rang])
+
     def test_une_autre_mecanique_reste_celle_de_la_reference(self):
         reference = [{"id": "d", "mecanique": "designation", "paquet": "cp-a"}]
         self.assertEqual([], list(outil.ecarts_catalogue(reference, reference, set(), self.VALIDES, {"cp-a"})))

@@ -215,6 +215,19 @@ summary { list-style: none; cursor: pointer; }
 @keyframes masquer { from, to { visibility: visible; } }
 @keyframes defiler { from { transform: translateY(-100px); } to { transform: translateY(0); } }
 
+/* ---- Texte à trou : une seule colonne, les propositions sur une ligne sous la phrase ---- */
+#ecran .jeu--trou { display: flex; align-items: stretch; }
+.choix--trou { flex-direction: row; }
+.choix--trou > .proposition { flex: 1 1 0; min-height: 72px; }
+/* T10 */
+@media (max-width: 699px) {
+    .choix--trou.choix--4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.trou-lie { white-space: nowrap; }
+.trou { display: inline-grid; min-width: 64px; padding: 0 4px; border: 3px dashed var(--gris); border-radius: 8px; background: var(--carte); }
+.trou > span { grid-area: 1 / 1; visibility: hidden; }
+.trou > span::before { content: attr(data-mot); }
+
 /* ---- Saisie : une seule colonne ---- */
 /* La marge basse laisse monter l'énoncé en haut de la fenêtre (M9l). */
 .jeu--saisie { max-width: 480px; width: 100%; margin: 0 auto; padding-bottom: 50vh; }
