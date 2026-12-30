@@ -1,6 +1,6 @@
 # P0622 - Le code et des documents citent ADR-0007, remplacée
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, le 2026-12-30, sprint s02
 - Propriétaire : `sofia-sm`, pour le routage
 
@@ -21,5 +21,5 @@ Documents : `ADR-0008`, tableau des règles exécutables (ligne M2m).
 
 ## Correction
 
-Citer `ADR-0009` dans le code : un développeur. `ADR-0008` ne s'amende pas : sa citation reste jusqu'à la décision qui
-la remplacera.
+Le code cite `ADR-0009` (`P0660`). `ADR-0008` n'est pas amendée : sa ligne M2m cite toujours `ADR-0007`, jusqu'à la décision
+qui la remplacera.
