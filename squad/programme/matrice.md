@@ -24,8 +24,7 @@ Sprint 1, pour toutes les lignes « couverte » :
   [`ecran-designation.md`](../conformite/ecran-designation.md) pour `QLM-CP-11` et `QLM-CP-14`.
 - **Paquets repris** (R15) : les 117 paquets « validé » ou « validé sous réserve », 59 au CP et 58 au CM1.
 
-`MAT-CP-01` et `MAT-CP-10` sont « en cours » : leur paquet est repris, la part non servie en round-two reste à
-faire.
+`MAT-CP-10` est « en cours » : son paquet est repris, la part non servie en round-two reste à faire.
 
 Sprint 2, pour `QLM-CP-16` et `HDA-CM1-01`, et pour les exercices à associer et au memory ajoutés à des lignes
 déjà « couverte » :
@@ -35,6 +34,17 @@ déjà « couverte » :
 - **Couples** (R12), verdicts de `nadia-prof` du 2026-12-30 (`a1d4ea83`), sur `8bab0018` :
   [`ecran-associer.md`](../conformite/ecran-associer.md), VALIDE ou VALIDE SOUS RESERVE ;
   [`ecran-memory.md`](../conformite/ecran-memory.md), VALIDE SOUS RESERVE.
+
+Sprint 3, pour `MAT-CP-01` et `HDA-CM1-04`, et pour les exercices à ordonner et au puzzle ajoutés à des lignes
+déjà « couverte » :
+
+- **CI** : [run 52857233993](https://github.com/clawia/recreo/actions/runs/52857233993), vert sur `4d4cc7e5`.
+- **Texte** : un verdict de `nadia-prof` par paquet neuf, cité dans [`paquets.md`](paquets.md).
+- **Couples** (R12), verdicts de `nadia-prof` du 2026-12-30, VALIDE ou VALIDE SOUS RESERVE :
+  [`ecran-denombrer.md`](../conformite/ecran-denombrer.md) pour `MAT-CP-01`, sur `9a60ee68` ;
+  [`ecran-associer.md`](../conformite/ecran-associer.md) pour `HDA-CM1-04`, sur `9a60ee68` ;
+  [`ecran-glisser-deposer.md`](../conformite/ecran-glisser-deposer.md), sur `9a60ee68` ;
+  [`ecran-puzzle.md`](../conformite/ecran-puzzle.md), sur `9a60ee68` et `18c52de4`.
 
 ## Couvertures partielles
 
@@ -109,17 +119,17 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| MAT-CP-01 | Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100. | en cours | cp-nombres-jusqu-a-100, cp-nombres-collections-associer | en cours |
-| MAT-CP-02 | Comparer et ranger des nombres jusqu'à 100 (`<`, `>`, `=`). | validé sous réserve | cp-comparer-nombres, cp-ranger-nombres | couverte |
+| MAT-CP-01 | Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100. | en cours | cp-nombres-jusqu-a-100, cp-nombres-collections-associer, cp-nombres-collections-denombrer | couverte |
+| MAT-CP-02 | Comparer et ranger des nombres jusqu'à 100 (`<`, `>`, `=`). | validé sous réserve | cp-comparer-nombres, cp-ranger-nombres, cp-ranger-nombres-glisser | couverte |
 | MAT-CP-03 | Calcul mental - additions dans la limite de 10 (puis 20). | validé | cp-additions-jusqu-a-10 | couverte |
 | MAT-CP-04 | Calcul mental - soustractions dans la limite de 10. | validé sous réserve | cp-soustractions | couverte |
 | MAT-CP-05 | Compléments à 10. | validé | cp-complements-10-saisie, cp-complements-10, cp-complements-10-associer, cp-complements-10-memory | couverte |
 | MAT-CP-06 | Résoudre des problèmes simples d'addition/soustraction en situation (1 étape). | validé sous réserve | cp-problemes-additifs | couverte |
 | MAT-CP-07 | Reconnaître et utiliser la monnaie (pièces/billets simples) dans des problèmes concrets. | validé | cp-monnaie | couverte |
 | MAT-CP-08 | Comparer des longueurs, des masses, des contenances (sans instrument gradué). | validé sous réserve | cp-comparer | couverte |
-| MAT-CP-09 | Se repérer dans la journée, la semaine ; lire l'heure pleine sur une horloge. | validé sous réserve | cp-semaine | couverte |
+| MAT-CP-09 | Se repérer dans la journée, la semaine ; lire l'heure pleine sur une horloge. | validé sous réserve | cp-semaine, cp-semaine-glisser | couverte |
 | MAT-CP-10 | Se repérer et décrire des déplacements sur un quadrillage simple. | en cours | cp-deplacements-quadrillage | en cours |
-| MAT-CP-11 | Reconnaître et nommer quelques figures planes (carré, rectangle, triangle, cercle). | validé sous réserve | cp-figures-planes | couverte |
+| MAT-CP-11 | Reconnaître et nommer quelques figures planes (carré, rectangle, triangle, cercle). | validé sous réserve | cp-figures-planes, cp-figures-puzzle | couverte |
 
 ## Français CP
 
@@ -128,12 +138,12 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | FRA-CP-01 | Dénombrer les syllabes orales d'un mot (segmentation syllabique). | validé sous réserve | cp-syllabes, cp-syllabes-associer | couverte |
 | FRA-CP-02 | Localiser une syllabe dans un mot (début / milieu / fin). | validé | cp-position-syllabe | couverte |
 | FRA-CP-03 | Identifier un son (phonème) dans un mot. | validé | cp-son-dans-mot | couverte |
-| FRA-CP-04 | Associer les graphèmes aux phonèmes (voyelles, consonnes simples, puis digraphes `ch`, `ou`, `on`...). | validé sous réserve | cp-digraphe-du-son, cp-le-bon-son, cp-lettre-du-son, cp-voyelle-du-son | couverte |
+| FRA-CP-04 | Associer les graphèmes aux phonèmes (voyelles, consonnes simples, puis digraphes `ch`, `ou`, `on`...). | validé sous réserve | cp-digraphe-du-son, cp-le-bon-son, cp-lettre-du-son, cp-voyelle-du-son, cp-digraphes-puzzle | couverte |
 | FRA-CP-05 | Décoder un mot régulier inconnu par assemblage syllabique. | non couvert | cp-assemblage-syllabique | non couverte |
 | FRA-CP-06 | Lire à voix haute un texte court et simple avec fluidité croissante. | non couvrable | - | non couverte |
 | FRA-CP-07 | Comprendre un texte narratif très court (questions explicites : qui, où, quoi). | validé | cp-texte-narratif | couverte |
 | FRA-CP-08 | Copier un mot, une phrase courte sans erreur, en respectant l'espacement. | non couvrable | - | non couverte |
-| FRA-CP-09 | Écrire de manière autonome un mot simple en respectant les correspondances graphème/phonème connues. | validé | cp-mot-dicte | couverte |
+| FRA-CP-09 | Écrire de manière autonome un mot simple en respectant les correspondances graphème/phonème connues. | validé | cp-mot-dicte, cp-mot-dicte-puzzle | couverte |
 | FRA-CP-10 | Reconnaître et utiliser les marques du pluriel les plus fréquentes (`-s`). | validé | cp-pluriel, cp-pluriel-associer, cp-pluriel-memory | couverte |
 | FRA-CP-11 | Distinguer les principaux types de mots (nom, verbe) dans une phrase très simple. | validé | cp-nature-mot, cp-nature-mot-associer | couverte |
 | FRA-CP-12 | Utiliser des mots précis pour désigner des objets, actions, sensations du quotidien. | validé sous réserve | cp-mot-manquant | couverte |
@@ -143,9 +153,9 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
 | QLM-CP-01 | Distinguer les êtres vivants des objets et de la matière inerte sur des exemples du quotidien. | validé sous réserve | cp-qlm-vivant-non-vivant, cp-qlm-vivant-associer | couverte |
-| QLM-CP-02 | Identifier ce qui caractérise un être vivant : il naît, se nourrit, grandit, a des petits, meurt. | validé sous réserve | cp-qlm-cycle-de-vie | couverte |
-| QLM-CP-03 | Nommer les principales parties du corps humain et les cinq sens. | validé sous réserve | cp-qlm-corps-sens | couverte |
-| QLM-CP-04 | Connaître quelques règles d'hygiène de vie (sommeil, alimentation, hygiène du corps) et leur effet sur la santé. | validé | cp-qlm-hygiene | couverte |
+| QLM-CP-02 | Identifier ce qui caractérise un être vivant : il naît, se nourrit, grandit, a des petits, meurt. | validé sous réserve | cp-qlm-cycle-de-vie, cp-qlm-cycle-de-vie-glisser | couverte |
+| QLM-CP-03 | Nommer les principales parties du corps humain et les cinq sens. | validé sous réserve | cp-qlm-corps-sens, cp-qlm-corps-puzzle | couverte |
+| QLM-CP-04 | Connaître quelques règles d'hygiène de vie (sommeil, alimentation, hygiène du corps) et leur effet sur la santé. | validé | cp-qlm-hygiene, cp-qlm-hygiene-glisser | couverte |
 | QLM-CP-05 | Reconnaître les états de l'eau (solide, liquide) et les changements d'état observables. | validé sous réserve | cp-qlm-etats-eau | couverte |
 | QLM-CP-06 | Identifier de quelle matière un objet est fait et trier des matériaux selon une propriété simple. | validé sous réserve | cp-qlm-matiere, cp-qlm-matiere-associer | couverte |
 | QLM-CP-07 | Identifier la fonction d'un objet technique du quotidien et nommer ses parties. | validé | cp-qlm-objet-technique | couverte |
@@ -154,8 +164,8 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | QLM-CP-10 | Utiliser le vocabulaire de position pour décrire l'espace proche (devant/derrière, gauche/droite, au-dessus/au-dessous, près/loin). | non couvert | cp-qlm-vocabulaire-de-position | non couverte |
 | QLM-CP-11 | Situer un lieu ou un objet sur un plan simple de la classe, de l'école ou du quartier. | validé sous réserve | cp-plan-de-la-classe | couverte |
 | QLM-CP-12 | Situer la France et quelques espaces étudiés sur une carte ou sur un globe. | non couvert | cp-qlm-situer-la-france | non couverte |
-| QLM-CP-13 | Nommer et ordonner les mois de l'année et les saisons. | validé | cp-qlm-saisons | couverte |
-| QLM-CP-14 | Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps). | validé sous réserve | cp-frise-de-la-journee | couverte |
+| QLM-CP-13 | Nommer et ordonner les mois de l'année et les saisons. | validé | cp-qlm-saisons, cp-qlm-saisons-glisser | couverte |
+| QLM-CP-14 | Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps). | validé sous réserve | cp-frise-de-la-journee, cp-frise-glisser | couverte |
 | QLM-CP-15 | Comparer des modes de vie d'autrefois et d'aujourd'hui à partir d'objets et d'images du quotidien. | validé | cp-qlm-autrefois-aujourdhui | couverte |
 | QLM-CP-16 | Comparer des modes de vie ici et ailleurs (habitat, alimentation, école, déplacements). | non couvert | cp-qlm-modes-de-vie, cp-qlm-modes-de-vie-associer | couverte |
 
@@ -194,7 +204,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | MUS-CP-02 | Interpréter un chant avec d'autres en tenant sa place dans le groupe. | non couvrable | - | non couverte |
 | MUS-CP-03 | Mobiliser son corps pour interpréter : frapper une pulsation, marquer un rythme simple. | non couvrable | - | non couverte |
 | MUS-CP-04 | Repérer et nommer quelques caractéristiques d'un son entendu (fort/doux, aigu/grave, court/long, lent/rapide). | non couvrable | - | non couverte |
-| MUS-CP-05 | Identifier quelques instruments de musique et les familles auxquelles ils appartiennent (cordes, vents, percussions). | validé sous réserve | cp-musique-instruments | couverte |
+| MUS-CP-05 | Identifier quelques instruments de musique et les familles auxquelles ils appartiennent (cordes, vents, percussions). | validé sous réserve | cp-musique-instruments, cp-musique-instruments-puzzle | couverte |
 | MUS-CP-06 | Comparer deux extraits musicaux et dire ce qui les distingue. | non couvrable | - | non couverte |
 | MUS-CP-07 | Dire ce que l'on ressent en écoutant une musique et écouter ce que d'autres en disent. | non couvrable | - | non couverte |
 | MUS-CP-08 | Explorer des sons avec sa voix, son corps ou des objets et les organiser en une production sonore courte. | non couvrable | - | non couverte |
@@ -241,14 +251,14 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| MAT-CM1-01 | Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million. | validé sous réserve | cm1-grands-nombres | couverte |
+| MAT-CM1-01 | Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million. | validé sous réserve | cm1-grands-nombres, cm1-grands-nombres-glisser | couverte |
 | MAT-CM1-02 | Calcul mental - tables de multiplication (jusqu'à ×10), rappel automatisé. | validé | cm1-tables-multiplication, cm1-tables-memory | couverte |
 | MAT-CM1-03 | Calcul mental - multiplications et divisions simples (multiples de 10, 100). | validé | cm1-multiplications-divisions-10-100 | couverte |
 | MAT-CM1-04 | Effectuer une multiplication posée d'un nombre à 2-3 chiffres par un nombre à 1-2 chiffres. | validé | cm1-multiplication-posee | couverte |
 | MAT-CM1-05 | Effectuer une division euclidienne simple (quotient et reste) par un diviseur à 1 chiffre. | validé sous réserve | cm1-division-posee | couverte |
-| MAT-CM1-06 | Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique. | validé | cm1-fractions, cm1-fractions-associer | couverte |
+| MAT-CM1-06 | Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique. | validé | cm1-fractions, cm1-fractions-associer, cm1-fractions-glisser | couverte |
 | MAT-CM1-07 | Résoudre des problèmes à plusieurs étapes mobilisant les 4 opérations. | validé | cm1-problemes-etapes | couverte |
-| MAT-CM1-08 | Convertir des unités de longueur, masse, contenance dans le système métrique. | validé sous réserve | cm1-mesures, cm1-mesures-associer | couverte |
+| MAT-CM1-08 | Convertir des unités de longueur, masse, contenance dans le système métrique. | validé sous réserve | cm1-mesures, cm1-mesures-associer, cm1-mesures-glisser | couverte |
 | MAT-CM1-09 | Calculer un périmètre de figures usuelles (carré, rectangle). | validé sous réserve | cm1-perimetre | couverte |
 | MAT-CM1-10 | Résoudre des problèmes de durées (calcul d'une durée, d'un horaire d'arrivée). | validé sous réserve | cm1-problemes-durees | couverte |
 | MAT-CM1-11 | Reconnaître, nommer et tracer des figures planes (carré, rectangle, triangle, cercle) avec outils (règle, équerre, compas). | non couvrable | - | non couverte |
@@ -267,7 +277,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | FRA-CM1-07 | Accorder en genre et en nombre dans le groupe nominal (déterminant/nom/adjectif). | validé sous réserve | cm1-accords-groupe-nominal | couverte |
 | FRA-CM1-08 | Distinguer et utiliser correctement les principaux homophones grammaticaux (`et/est`, `son/sont`, `a/à`...). | validé sous réserve | cm1-homophones | couverte |
 | FRA-CM1-09 | Conjuguer les verbes fréquents au présent, futur et imparfait de l'indicatif. | validé sous réserve | cm1-conjugaison-present | couverte |
-| FRA-CM1-10 | Repérer et corriger la majuscule et la ponctuation dans une phrase donnée (majuscule initiale, point final, majuscule au nom propre, point d'interrogation d'une question). | validé sous réserve | cm1-reperes | couverte |
+| FRA-CM1-10 | Repérer et corriger la majuscule et la ponctuation dans une phrase donnée (majuscule initiale, point final, majuscule au nom propre, point d'interrogation d'une question). | validé sous réserve | cm1-reperes, cm1-phrase-ponctuee-glisser | couverte |
 | FRA-CM1-11 | Utiliser des synonymes et antonymes pour préciser ou nuancer un propos. | validé sous réserve | cm1-antonymes, cm1-synonymes, cm1-synonymes-associer, cm1-antonymes-memory | couverte |
 | FRA-CM1-12 | Utiliser à bon escient des mots de liaison simples pour structurer un texte court. | validé | cm1-mots-de-liaison | couverte |
 
@@ -275,8 +285,8 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| HG-CM1-01 | Situer et ordonner les grandes périodes historiques sur une frise (Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine). | validé | cm1-histoire-geographie-situer-dans-le-temps | couverte |
-| HG-CM1-02 | Situer un fait dans un siècle ou un millénaire et ordonner des faits les uns par rapport aux autres. | validé | cm1-histoire-geographie-situer-dans-le-temps | couverte |
+| HG-CM1-01 | Situer et ordonner les grandes périodes historiques sur une frise (Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine). | validé | cm1-histoire-geographie-situer-dans-le-temps, cm1-periodes-glisser | couverte |
+| HG-CM1-02 | Situer un fait dans un siècle ou un millénaire et ordonner des faits les uns par rapport aux autres. | validé | cm1-histoire-geographie-situer-dans-le-temps, cm1-faits-dates-glisser | couverte |
 | HG-CM1-03 | Identifier les traces d'une occupation ancienne du territoire et ce que les Gaulois, les Grecs et les Romains y ont laissé. | validé | cm1-histoire-geographie-nommer-en-histoire, cm1-histoire-traces-associer | couverte |
 | HG-CM1-04 | Identifier les grands mouvements et déplacements de populations du IVe au Xe siècle et leurs effets sur le territoire. | validé | cm1-histoire-geographie-nommer-en-histoire | couverte |
 | HG-CM1-05 | Nommer et situer dans le temps quelques rois qui ont marqué la construction du royaume (Louis IX, François Ier, Henri IV, Louis XIV). | validé | cm1-histoire-geographie-nommer-en-histoire, cm1-histoire-geographie-situer-dans-le-temps | couverte |
@@ -285,9 +295,9 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | HG-CM1-08 | Identifier le passage de la Révolution à l'Empire et ce que Napoléon Bonaparte y change. | validé | cm1-histoire-geographie-nommer-en-histoire | couverte |
 | HG-CM1-09 | Se repérer sur une carte de France et sur un planisphère (océans, continents, quelques repères physiques, quelques grandes villes). | non couvert | cm1-histoire-geographie-carte-et-planisphere | non couverte |
 | HG-CM1-10 | Situer son lieu de vie à différentes échelles (commune, département, région, France, Europe, monde). | non couvert | cm1-histoire-geographie-echelles-du-lieu-de-vie | non couverte |
-| HG-CM1-11 | Identifier les caractéristiques d'un lieu de vie et le distinguer d'un autre (espace urbain, espace périurbain, espace rural). | validé | cm1-histoire-geographie-nommer-en-geographie | couverte |
-| HG-CM1-12 | Décrire comment on se loge, on travaille, on se cultive et on se déplace dans un espace urbain et dans un espace touristique. | validé | cm1-histoire-geographie-nommer-en-geographie | couverte |
-| HG-CM1-13 | Identifier d'où viennent l'eau, l'énergie et les aliments consommés, et les étapes de leur acheminement. | validé | cm1-histoire-geographie-nommer-en-geographie | couverte |
+| HG-CM1-11 | Identifier les caractéristiques d'un lieu de vie et le distinguer d'un autre (espace urbain, espace périurbain, espace rural). | validé | cm1-histoire-geographie-nommer-en-geographie, cm1-geographie-puzzle | couverte |
+| HG-CM1-12 | Décrire comment on se loge, on travaille, on se cultive et on se déplace dans un espace urbain et dans un espace touristique. | validé | cm1-histoire-geographie-nommer-en-geographie, cm1-geographie-puzzle | couverte |
+| HG-CM1-13 | Identifier d'où viennent l'eau, l'énergie et les aliments consommés, et les étapes de leur acheminement. | validé | cm1-histoire-geographie-nommer-en-geographie, cm1-geographie-puzzle | couverte |
 | HG-CM1-14 | Comprendre un document (texte, carte, image) : identifier sa nature, sa date et son auteur, et en extraire une information. | validé | cm1-histoire-geographie-lire-un-document | couverte |
 
 ## Langues vivantes CM1
@@ -297,7 +307,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | LVE-CM1-01 | Écouter et comprendre un message oral simple ou un court récit. | non couvrable | - | non couverte |
 | LVE-CM1-02 | Prendre part à une conversation simple : saluer, se présenter, demander et donner une information. | non couvrable | - | non couverte |
 | LVE-CM1-03 | Parler en continu : décrire, raconter ou présenter en quelques phrases. | non couvrable | - | non couverte |
-| LVE-CM1-04 | Lire et comprendre des mots et des expressions familiers dans les champs lexicaux du cycle 3. | validé sous réserve | cm1-anglais, cm1-anglais-memory | couverte |
+| LVE-CM1-04 | Lire et comprendre des mots et des expressions familiers dans les champs lexicaux du cycle 3. | validé sous réserve | cm1-anglais, cm1-anglais-memory, cm1-anglais-puzzle | couverte |
 | LVE-CM1-05 | Lire et comprendre un texte court et simple (consigne, message, courte description). | non couvert | cm1-anglais-lire-texte | non couverte |
 | LVE-CM1-06 | Écrire des mots et des expressions mémorisés (légender une image, renseigner une fiche). | non couvert | cm1-anglais-ecrire-mots | non couverte |
 | LVE-CM1-07 | Découvrir quelques aspects culturels des pays de la langue étudiée. | validé sous réserve | cm1-anglais | couverte |
@@ -356,7 +366,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | EMC-CM1-03 | Identifier ce qu'interdit le respect d'autrui dans ses différences (apparence, origine, convictions, situation de handicap). | validé | cm1-emc-respect-differences | couverte |
 | EMC-CM1-04 | Connaître les règles de la vie collective à l'école et dire à quoi elles servent. | validé | cm1-emc-regles-vie-collective | couverte |
 | EMC-CM1-05 | Reconnaître les symboles de la République française et dire ce qu'ils représentent (drapeau, devise, Marianne, hymne, fête nationale). | validé sous réserve | cm1-emc-symboles | couverte |
-| EMC-CM1-06 | Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations. | validé | cm1-emc-principes-republique | couverte |
+| EMC-CM1-06 | Comprendre le sens des principes de la République : liberté, égalité, fraternité, laïcité, refus des discriminations. | validé | cm1-emc-principes-republique, cm1-emc-principes-puzzle | couverte |
 | EMC-CM1-07 | Distinguer un droit d'un devoir, et connaître quelques droits et devoirs de l'élève et de l'enfant. | validé sous réserve | cm1-emc-droit-devoir | couverte |
 | EMC-CM1-08 | Distinguer une règle d'une loi, et identifier ce que la loi autorise, interdit et protège. | validé | cm1-emc-regle-loi | couverte |
 | EMC-CM1-09 | Identifier le rôle de quelques institutions proches (mairie, conseil municipal, école) et à qui s'adresser selon la situation. | validé sous réserve | cm1-emc-institutions | couverte |
@@ -371,7 +381,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | HDA-CM1-01 | Décrire une œuvre d'art en employant un lexique simple et adapté (support, format, matière, couleur, sujet). | non couvert | cm1-hda-decrire-lexique, cm1-hda-decrire-associer | couverte |
 | HDA-CM1-02 | Dégager d'une œuvre observée ses principales caractéristiques techniques et formelles. | non couvert | cm1-hda-caracteristiques-techniques | non couverte |
 | HDA-CM1-03 | Identifier les matériaux d'une œuvre et la manière dont l'artiste leur a donné forme. | non couvert | cm1-hda-materiaux-mise-en-forme | non couverte |
-| HDA-CM1-04 | Associer une œuvre à une époque et à une civilisation à partir d'éléments observés. | non couvert | cm1-hda-epoque-civilisation | non couverte |
+| HDA-CM1-04 | Associer une œuvre à une époque et à une civilisation à partir d'éléments observés. | non couvert | cm1-hda-epoque-civilisation, cm1-hda-epoques-civilisations-associer | couverte |
 | HDA-CM1-05 | Relier les caractéristiques d'une œuvre d'art à des usages et au contexte historique et culturel de sa création. | validé | cm1-histoire-des-arts-relier-contexte | couverte |
 | HDA-CM1-06 | Identifier quelques œuvres et quelques repères majeurs du patrimoine, et les situer sur une frise. | non couvert | cm1-hda-reperes-patrimoine | non couverte |
 | HDA-CM1-07 | Donner un avis argumenté sur ce qu'une œuvre représente ou exprime. | non couvrable | - | non couverte |
@@ -390,16 +400,16 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | SCI-CM1-05 | Identifier un signal et une information dans quelques objets du quotidien (feu tricolore, panneau, alarme, écran). | validé sous réserve | cm1-sciences-signal-information | couverte |
 | SCI-CM1-06 | Classer des êtres vivants d'après un caractère commun observable, et repérer la diversité des espèces d'un milieu. | validé | cm1-sciences-classer-etres-vivants | couverte |
 | SCI-CM1-07 | Identifier les besoins des êtres vivants pour se nourrir et distinguer les régimes alimentaires (herbivore, carnivore, omnivore). | validé sous réserve | cm1-sciences-regimes-alimentaires, cm1-sciences-regimes-associer | couverte |
-| SCI-CM1-08 | Ordonner les étapes du développement d'un être vivant (naissance, croissance, reproduction, vieillissement, mort). | validé sous réserve | cm1-sciences-etapes-developpement | couverte |
-| SCI-CM1-09 | Nommer les grandes fonctions de nutrition du corps humain (digestion, respiration, circulation) et l'organe principal de chacune. | validé | cm1-sciences-nutrition | couverte |
+| SCI-CM1-08 | Ordonner les étapes du développement d'un être vivant (naissance, croissance, reproduction, vieillissement, mort). | validé sous réserve | cm1-sciences-etapes-developpement, cm1-sciences-developpement-glisser | couverte |
+| SCI-CM1-09 | Nommer les grandes fonctions de nutrition du corps humain (digestion, respiration, circulation) et l'organe principal de chacune. | validé | cm1-sciences-nutrition, cm1-sciences-nutrition-puzzle | couverte |
 | SCI-CM1-10 | Relier l'alimentation, l'activité physique, le sommeil et l'hygiène au bon fonctionnement du corps. | validé | cm1-sciences-corps | couverte |
 | SCI-CM1-11 | Identifier les principales familles de matériaux et choisir un matériau d'après une propriété (résistance, isolation, souplesse, imperméabilité). | validé sous réserve | cm1-sciences-familles-materiaux | couverte |
 | SCI-CM1-12 | Identifier la fonction d'un objet technique, nommer ses composants et décrire son fonctionnement. | validé sous réserve | cm1-sciences-objet-technique | couverte |
 | SCI-CM1-13 | Repérer l'évolution d'un objet technique au cours du temps et ce qui a changé dans sa fabrication ou dans son usage. | validé sous réserve | cm1-sciences-evolution-objet-technique | couverte |
 | SCI-CM1-14 | Connaître quelques règles d'usage d'un environnement numérique (identification, courriel, recherche d'une information, protection de ses données). | validé sous réserve | cm1-sciences-usages-numeriques | couverte |
 | SCI-CM1-15 | Situer la Terre dans le système solaire et relier les mouvements de la Terre au jour, à la nuit et aux saisons. | validé | cm1-sciences-terre-jour-nuit-saisons, cm1-sciences-terre | couverte |
-| SCI-CM1-16 | Identifier quelques phénomènes géologiques et météorologiques (séisme, éruption, tempête, inondation) et les risques associés. | validé | cm1-sciences-phenomenes | couverte |
-| SCI-CM1-17 | Décrire un milieu proche : les êtres vivants qui le peuplent et les relations alimentaires qui les relient (chaîne alimentaire). | validé sous réserve | cm1-sciences-chaine-alimentaire | couverte |
+| SCI-CM1-16 | Identifier quelques phénomènes géologiques et météorologiques (séisme, éruption, tempête, inondation) et les risques associés. | validé | cm1-sciences-phenomenes, cm1-sciences-phenomenes-puzzle | couverte |
+| SCI-CM1-17 | Décrire un milieu proche : les êtres vivants qui le peuplent et les relations alimentaires qui les relient (chaîne alimentaire). | validé sous réserve | cm1-sciences-chaine-alimentaire, cm1-sciences-chaine-glisser | couverte |
 | SCI-CM1-18 | Identifier un effet de l'activité humaine sur l'environnement et un geste de préservation des ressources. | validé | cm1-sciences-activite-humaine, cm1-sciences-environnement-activite-humaine | couverte |
 | SCI-CM1-19 | Mener une démarche d'investigation : formuler une hypothèse, proposer une expérience pour la tester, interpréter le résultat et communiquer sa démarche. | non couvrable | - | non couverte |
 | SCI-CM1-20 | Extraire une information d'un document scientifique (texte, tableau, schéma, graphique) et la restituer. | validé | cm1-sciences-extraire-information | couverte |
