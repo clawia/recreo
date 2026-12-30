@@ -337,6 +337,73 @@ summary { list-style: none; cursor: pointer; }
     .plateau--support.plateau--relier .cibles, .plateau--support.plateau--classer .cibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ---- Glisser-déposer : empilé en portrait. Toutes les places ont la taille de la plus grande tuile. ---- */
+.suite { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.suite-places { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bout { display: flex; align-items: center; gap: 4px; }
+.bout--fin { justify-content: flex-end; }
+.casiers { display: flex; gap: 8px; }
+.casier, .suite .place { display: grid; min-width: 0; min-height: 0; }
+.casier > *, .suite .place > * { grid-area: 1 / 1; min-width: 0; }
+.trou { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 3px dashed var(--gris); border-radius: 14px; background: var(--carte); cursor: pointer; }
+.trou > .icone { visibility: hidden; }
+.cible--refusee > .trou { background: var(--essaye-fond); }
+.cible--refusee > .trou > .icone { visibility: visible; }
+.casier:has([data-element]) > .trou, .casier:has([data-element]) > .trou > .icone { visibility: hidden; }
+/* G6 : prise par une autre tuile, la place refusée ne montre plus sa croix. Un cadre autour la marque. */
+.casier.cible--refusee:has([data-element]) { border-radius: 14px; outline: 3px dashed var(--gris); outline-offset: 2px; }
+.casier button:disabled { pointer-events: none; cursor: default; }
+.suite .depot { flex-direction: row; min-height: 0; border: 0; }
+.casier > .depot:not(:has(*)) { pointer-events: none; }
+.gabarit { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 4px 5px; border: 5px solid; font-style: normal; font-size: 28px; line-height: 1.1; white-space: nowrap; visibility: hidden; }
+.gabarit::before { content: attr(data-texte); }
+.gabarit::after { content: "À replacer"; font-size: 20px; line-height: 0.95; margin-top: 2px; }
+.gabarit.longue { font-size: 20px; white-space: normal; text-align: center; }
+/* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
+.suite .restants { min-height: 1.1em; }
+.suite .element { height: 100%; }
+.suite .element .element-texte + .marques { margin-top: 2px; }
+.suite[data-glisser] .element:not(:disabled) { touch-action: none; }
+.element--glisse { position: relative; z-index: 1; pointer-events: none; }
+
+.suite--rang .casiers, .suite--rang .reserve { display: grid; grid-template-columns: repeat(var(--places), minmax(0, 96px)); justify-content: center; }
+.suite--rang .suite-places { width: min(100%, calc(var(--places) * 104px - 8px)); margin: 0 auto; }
+.suite--rang :is(.element, .gabarit) { padding-inline: 0; }
+/* T4 : le mot sous le nombre, sans icône. « À replacer » mesure la largeur de la place : il passe sur deux lignes
+   pour ne pas toucher la bordure. */
+.suite--rang .marque { justify-content: center; text-align: center; }
+.suite--rang .marque--etat { max-width: 84px; }
+.suite--rang .marque .icone { display: none; }
+.suite--rang .gabarit::after { content: "À\A replacer"; white-space: pre; text-align: center; }
+
+.suite--phrase .casiers, .suite--phrase .reserve { display: flex; flex-wrap: wrap; justify-content: center; }
+
+/* T5 et T6 : des rangées de 52 px, la marque à côté du texte dans les places. */
+.suite--colonne .casiers { flex-direction: column; }
+.suite--colonne .casier :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 52px; padding-bottom: 0; }
+.suite--colonne .casier .element .element-texte + .marques { margin-top: 0; }
+.suite--colonne .casier .marques { flex: none; }
+.suite--colonne .casier .gabarit::after { margin-top: 0; }
+
+.rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
+.rangement--suite li { padding: 0 8px; border: 2px solid var(--gris); border-radius: 8px; font-size: 28px; }
+
+@media (orientation: landscape) and (min-width: 700px) {
+    .suite { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 16px; align-items: start;
+        grid-template-areas: "consigne envoi" "places places" "reserve reserve"; }
+    .suite--colonne { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "consigne envoi" "reserve places"; }
+    .suite-consigne { grid-area: consigne; align-self: center; }
+    .suite-places { grid-area: places; }
+    .suite .reserve { grid-area: reserve; }
+    .suite .envoi { grid-area: envoi; }
+    /* T5 : rangées de 48 px, et la réserve en une colonne en face des places. */
+    .suite--colonne .reserve { grid-template-columns: minmax(0, 1fr); margin-top: 31px; }
+    .suite--colonne :is(.casier, .place) :is(.element, .gabarit) { flex-direction: row; gap: 12px; min-height: 48px; padding-bottom: 0; }
+    .suite--colonne .element .element-texte + .marques { margin-top: 0; }
+    .suite--colonne .marques { flex: none; }
+    .suite--colonne .gabarit::after { margin-top: 0; }
+}
+
 /* ---- Memory : empilé en portrait. Une carte ne change ni de place ni de taille (M3j). ---- */
 .memory-consigne { min-width: 0; }
 .bandeau { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 136px; text-align: center; }

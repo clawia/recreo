@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -94,5 +95,17 @@ class SuiteTest {
         var question = puzzle(List.of("é", "c", "o", "le"), List.of()).repondre("1 2 3 0").repondre("2 3 0 1");
         assertEquals(A_REPONDRE, question.etat());
         assertEquals(REVELEE, question.repondre("3 0 1 2").etat());
+    }
+
+    /** E8 : la tuile posée par l'enfant reste, et deux places de même texte n'ont pas la même. */
+    @Test
+    void unePlaceAcquiseGardeLaTuileQueLEnfantYAMise() {
+        var suite = new Suite(List.of("Il", "a", "a", "bu"), List.of("Il", "a", "a", "bu"));
+        var erreurs = List.of("3 2 0 1", "1 0 2 3");
+
+        // La tuile 2 a été juste aux places 1 et 2 : la place 2 prend l'autre « a ».
+        assertEquals(Map.of(1, 2, 2, 1, 3, 3), suite.disposees(erreurs, false));
+        assertEquals(Map.of(0, 0, 1, 2, 2, 1, 3, 3), suite.disposees(erreurs, true));
+        assertEquals(Map.of(), suite.disposees(List.of(), false));
     }
 }

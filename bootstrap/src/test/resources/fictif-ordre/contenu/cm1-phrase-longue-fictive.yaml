@@ -1,0 +1,14 @@
+schema: 1
+id: cm1-phrase-longue-fictive
+type: phrase
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-02"]
+plateaux:
+  - elements: ["Malheureusement", ",", "les", "enfants", "sont", "partis"]
+    enTrop: ["est"]
+    indice: "Cherche la majuscule et le point."
+  - elements: ["Demain", "nous", "irons", "voir", "la", "mer", "."]
+    indice: "Cherche la majuscule et le point."
+  - elements: ["Le", "chat", "dort", "."]
+    enTrop: ["le"]
+    indice: "Cherche la majuscule et le point."

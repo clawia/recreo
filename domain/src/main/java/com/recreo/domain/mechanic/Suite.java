@@ -2,11 +2,15 @@ package com.recreo.domain.mechanic;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 /**
  * Des tuiles à poser à leur place. Une réponse donne, pour chaque place dans l'ordre, le rang de sa tuile :
@@ -44,6 +48,27 @@ public record Suite(List<String> tuiles, List<String> attendue) {
                         .anyMatch(rangs -> tuiles.get(rangs.get(place)).equals(attendue.get(place))))
                 .boxed()
                 .collect(Collectors.toUnmodifiableSet());
+    }
+
+    /**
+     * La tuile de chaque place acquise, celle que l'enfant y a mise. Deux places n'ont jamais la même.
+     *
+     * @param finie toutes les places sont alors remplies, avec une tuile du texte attendu
+     */
+    public Map<Integer, Integer> disposees(List<String> erreurs, boolean finie) {
+        var lues = erreurs.stream().map(erreur -> lire(erreur).orElseThrow()).toList();
+        var acquises = acquises(erreurs);
+        var posees = new LinkedHashMap<Integer, Integer>();
+        IntStream.range(0, attendue.size())
+                .filter(place -> finie || acquises.contains(place))
+                .boxed()
+                // Les places acquises d'abord : une autre place ne prend pas leur tuile.
+                .sorted(Comparator.comparing((Integer place) -> !acquises.contains(place)))
+                .forEach(place -> posees.put(place, Stream
+                        .concat(lues.stream().map(rangs -> rangs.get(place)), IntStream.range(0, tuiles.size()).boxed())
+                        .filter(rang -> tuiles.get(rang).equals(attendue.get(place)) && !posees.containsValue(rang))
+                        .findFirst().orElseThrow()));
+        return posees;
     }
 
     /** Les places où le texte de cette tuile a déjà été mis à tort (G6). */

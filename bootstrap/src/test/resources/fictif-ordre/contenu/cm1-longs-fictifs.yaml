@@ -1,0 +1,21 @@
+schema: 1
+id: cm1-longs-fictifs
+type: rangement
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+plateaux:
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["Étape un : on mélange doucement toute la préparation au foue", "Étape six : on mélange doucement toute la préparation au fou", "Étape dix : on mélange doucement toute la préparation au fou", "Étape cent : on mélange doucement toute la préparation au fo", "Étape neuf : on mélange doucement toute la préparation au fo", "Étape zéro : on mélange doucement toute la préparation au fo"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["La graine germe", "La tige sort de terre et grandit vers la lumière", "La fleur s’ouvre", "Le fruit se forme à la place de la fleur"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."
+  - debut: "au début"
+    fin: "à la fin"
+    elements: ["un", "deux", "trois", "Le quatrième élément dépasse vingt caractères"]
+    indice: "Compare les éléments deux par deux avant de les placer."
+    explication: "Voici une explication assez longue pour occuper deux lignes à l'écran."

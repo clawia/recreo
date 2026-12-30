@@ -1,0 +1,26 @@
+schema: 1
+jeux:
+  - id: rang-fictif
+    titre: "Un titre"
+    consigne: "Range du début à la fin, puis appuie sur le bouton Valider."
+    mecanique: glisser-deposer
+    paquet: cm1-rang-fictif
+    nombreDeManches: 3
+  - id: colonne-fictive
+    titre: "Un titre"
+    consigne: "Range du début à la fin, puis appuie sur le bouton Valider."
+    mecanique: glisser-deposer
+    paquet: cm1-colonne-fictive
+    nombreDeManches: 3
+  - id: longs-fictifs
+    titre: "Un titre"
+    consigne: "Range du début à la fin, puis appuie sur le bouton Valider."
+    mecanique: glisser-deposer
+    paquet: cm1-longs-fictifs
+    nombreDeManches: 3
+  - id: phrase-longue-fictive
+    titre: "Un titre"
+    consigne: "Range du début à la fin, puis appuie sur le bouton Valider."
+    mecanique: glisser-deposer
+    paquet: cm1-phrase-longue-fictive
+    nombreDeManches: 3

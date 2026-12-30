@@ -43,6 +43,11 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
         return Plateau.de(question);
     }
 
+    /** Pour la mécanique glisser-déposer. */
+    public Rangee rangee() {
+        return Rangee.de(question);
+    }
+
     /** Le même écran après un envoi qui n'a rien coûté (V7). */
     public Ecran sansEffet(String reponse) {
         return new Ecran(jeu, numero, total, coeurs, question, Optional.of(reponse));

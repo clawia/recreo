@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Ordre du document : verdict, consigne, places, réserve, « Valider » (ADR-0011). Le paysage ne change que
+         les positions (B4). */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--plateau"
+       th:with="rangee=${ecran.rangee()}, q=${ecran.question().question()}, etat=${ecran.question().etat().name()},
+                erreurs=${ecran.question().erreurs()}, indice=${ecran.question().indice().orElse(null)}">
+    <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
+              th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
+                       phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.|
+                              : |Ce n'est pas ça. Il reste ${rangee.aRemplir()} ${rangee.aRemplir() > 1 ? 'places' : 'place'} à remplir.|)">
+      <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+        <div class="details">
+          <p class="indice" th:if="${indice != null}" th:text="${indice}">indice</p>
+          <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
+             th:text="${q.explication().orElse(null)}">explication</p>
+          <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+            <input type="hidden" name="question" th:value="${ecran.numero()}">
+            <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+          </form>
+        </div>
+      </div>
+    </th:block>
+
+    <form th:attr="hx-post=@{/partie/reponse}, data-plateau='ranger', data-glisser=${rangee.glisser()} ? 'oui' : null"
+          th:style="|--places: ${rangee.places().size()}|"
+          th:class="|suite suite--${#strings.toLowerCase(rangee.forme().name())}|">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+      <input type="hidden" name="reponse" value="">
+
+      <div class="question suite-consigne" tabindex="-1" data-enonce>
+        <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+        <!--/* T3, M4e : le nombre, sans dire lesquelles. */-->
+        <p class="case-vide" th:if="${rangee.enTrop() > 0 and !rangee.fini()}"
+           th:text="|Il restera ${rangee.enTrop()} ${rangee.enTrop() > 1 ? 'étiquettes' : 'étiquette'}.|"></p>
+        <th:block th:if="${ecran.jeu().consigneAdulte().isPresent()}">
+          <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, null, true)}"></div>
+        </th:block>
+      </div>
+
+      <div class="suite-places">
+        <!--/* M5b : les deux bouts restent écrits dans tous les états. */-->
+        <p class="bout bout--debut" th:if="${q.debut().isPresent()}">
+          <svg th:replace="~{commun/icones :: icone('consigne')}"></svg><span th:text="${q.debut().get()}"></span>
+        </p>
+        <div class="casiers">
+          <div class="casier" th:each="place : ${rangee.places()}" th:attr="data-cible=${place.rang()}" data-garde>
+            <th:block th:replace="~{:: gabarits(${rangee.textes()})}"></th:block>
+            <button type="button" class="trou" data-placer data-garde
+                    th:attr="aria-label=|Place ${place.rang() + 1} sur ${rangee.places().size()}|"
+                    th:disabled="${rangee.fini() or place.pion().isPresent()}">
+              <svg th:replace="~{commun/icones :: icone('faux')}"></svg>
+            </button>
+            <div class="depot" data-depot>
+              <th:block th:if="${place.pion().isPresent()}">
+                <button th:replace="~{:: pion(${place.pion().get()}, |place ${place.rang() + 1} sur ${rangee.places().size()}|, true)}"></button>
+              </th:block>
+            </div>
+          </div>
+        </div>
+        <p class="bout bout--fin" th:if="${q.fin().isPresent()}">
+          <span th:text="${q.fin().get()}"></span><svg th:replace="~{commun/icones :: icone('consigne')}"></svg>
+        </p>
+      </div>
+
+      <div class="reserve" data-reserve th:unless="${rangee.reserve().isEmpty()}">
+        <div class="place" th:each="pion : ${rangee.reserve()}" th:attr="data-place=${pion.rang()}">
+          <th:block th:replace="~{:: gabarits(${rangee.textes()})}"></th:block>
+          <button th:replace="~{:: pion(${pion}, null, false)}"></button>
+        </div>
+      </div>
+
+      <div class="envoi" th:unless="${rangee.fini()}">
+        <button type="submit" class="bouton bouton--vert bouton--large" data-valider data-garde disabled>Valider</button>
+        <p class="restants" role="status"
+           th:text="|Il reste ${rangee.aRemplir()} ${rangee.aRemplir() > 1 ? 'places' : 'place'} à remplir.|"></p>
+      </div>
+    </form>
+  </div>
+
+  <!--/* Des boîtes invisibles, une par tuile du plateau : la plus grande donne la taille. Leur texte est dessiné par
+         le style, il n'est ni lu ni sélectionné. */-->
+  <th:block th:fragment="gabarits(textes)">
+    <i class="gabarit" aria-hidden="true" th:each="texte : ${textes}" th:attr="data-texte=${texte}"
+       th:classappend="${#strings.length(texte) > 20 ? 'longue' : ''}"></i>
+  </th:block>
+
+  <button th:fragment="pion(pion, place, verrouille)" type="button" data-garde
+          th:attr="data-element=${pion.rang()}, data-refusees=${pion.refusees()}, data-nom=${pion.texte()},
+                   aria-label=|${pion.texte()}${place != null ? ', ' + place : ''}${pion.marque().name() == 'JUSTE' ? ', juste' : (pion.marque().name() == 'REPONSE' ? ', réponse' : (pion.marque().name() == 'A_REPLACER' ? ', à replacer' : ''))}|"
+          th:class="|element element--${pion.marque().name()} ${#strings.length(pion.texte()) > 20 ? 'longue' : ''}|"
+          th:disabled="${verrouille}">
+    <span class="element-texte" th:text="${pion.texte()}"></span>
+    <span class="marques">
+      <span class="marque marque--choisi">Choisi</span>
+      <span class="marque marque--etat" th:switch="${pion.marque().name()}">
+        <th:block th:case="'JUSTE'"><svg th:replace="~{commun/icones :: icone('juste')}"></svg>Juste</th:block>
+        <th:block th:case="'REPONSE'"><svg th:replace="~{commun/icones :: icone('revele')}"></svg>Réponse</th:block>
+        <th:block th:case="'A_REPLACER'"><svg th:replace="~{commun/icones :: icone('faux')}"></svg>À replacer</th:block>
+      </span>
+    </span>
+  </button>
+
+  <li th:fragment="revision(q)" class="carte">
+    <p th:if="${q.debut().isPresent()}" th:text="|De «&#160;${q.debut().get()}&#160;» à «&#160;${q.fin().get()}&#160;»&#160;:|"></p>
+    <ol class="rangement rangement--suite">
+      <li th:each="element : ${q.suite().attendue()}" th:text="${element}"></li>
+    </ol>
+  </li>
+</body>
+</html>
