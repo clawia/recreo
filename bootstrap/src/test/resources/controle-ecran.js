@@ -111,6 +111,15 @@
             }
         }
     }
+    // P0883 : deux images d'une liste à revoir ne sont pas collées.
+    const revues = [...document.querySelectorAll('.rangement img')].filter(visible)
+        .map((image) => image.getBoundingClientRect());
+    revues.forEach((a, i) => {
+        if (revues.slice(i + 1).some((b) => Math.min(a.right, b.right) > Math.max(a.left, b.left)
+                && Math.max(b.top - a.bottom, a.top - b.bottom) < 4)) {
+            defauts.push('images collees');
+        }
+    });
     // M3m : le texte d'une carte tient sur deux lignes.
     for (const texte of document.querySelectorAll('.carte-texte')) {
         const plage = document.createRange();

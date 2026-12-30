@@ -214,6 +214,9 @@ class GlisserDeposerTest {
         assertEquals("Tu as joué 3 plateaux.", page.locator(".jouees").textContent());
         assertEquals(3, page.locator(".rangement").count());
         assertEquals(NOMBRES, page.locator(".rangement").first().locator("li").allTextContents());
+        // P0883 : les deux bouts sont écrits comme sur le plateau, sans mot qui les relie.
+        assertEquals(List.of("le plus petit", "le plus grand"), page.locator(".revisions > li").first()
+                .locator(".bout").allInnerTexts().stream().map(String::strip).toList());
     }
 
     /** V2, V3, V4 au CP, et E5 : à 0 cœur la partie continue, et un plateau trouvé d'emblée en rend un. */

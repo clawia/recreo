@@ -32,10 +32,16 @@
   </div>
 
   <li th:fragment="revision(q)" class="carte">
-    <p th:if="${q.debut().isPresent()}" th:text="|De «&#160;${q.debut().get()}&#160;» à «&#160;${q.fin().get()}&#160;»&#160;:|"></p>
+    <!--/* P0883 : les deux bouts comme sur le plateau, sans phrase qui les relie. */-->
+    <p class="bout bout--debut" th:if="${q.debut().isPresent()}">
+      <svg th:replace="~{commun/icones :: icone('consigne')}"></svg><span th:text="${q.debut().get()}"></span>
+    </p>
     <ol class="rangement rangement--suite">
       <li th:each="element : ${q.suite().attendue()}" th:text="${element}"></li>
     </ol>
+    <p class="bout bout--fin" th:if="${q.fin().isPresent()}">
+      <span th:text="${q.fin().get()}"></span><svg th:replace="~{commun/icones :: icone('consigne')}"></svg>
+    </p>
   </li>
 </body>
 </html>

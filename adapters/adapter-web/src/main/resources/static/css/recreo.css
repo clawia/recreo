@@ -425,6 +425,8 @@ summary { list-style: none; cursor: pointer; }
 .verdict .mot { text-align: center; font-weight: 700; }
 
 .rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
+/* P0883 : deux œuvres à revoir ne sont pas collées. */
+.rangement li:has(img) + li:has(img) { margin-top: 8px; }
 .rangement--suite li { padding: 0 8px; border: 2px solid var(--gris); border-radius: 8px; font-size: 28px; }
 
 @media (orientation: landscape) and (min-width: 700px) {

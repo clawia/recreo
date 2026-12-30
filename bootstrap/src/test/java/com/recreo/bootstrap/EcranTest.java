@@ -97,6 +97,9 @@ class EcranTest {
         assertTrue(bas(".verdict") <= taille.basLimite, () -> "bas du verdict a " + bas(".verdict"));
     }
 
+    private static final String NEUF_PIXELS =
+            "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>";
+
     static Stream<Arguments> fautes() {
         return Stream.of(
                 Arguments.of("cible de", "<button style='width:40px;height:48px'></button>"),
@@ -139,6 +142,9 @@ class EcranTest {
                 Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
                         + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
                         + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),
+                Arguments.of("images collees", "<ul class='rangement' style='list-style:none'><li><img src=\"" + NEUF_PIXELS
+                        + "\" style='display:block'></li><li><img src=\"" + NEUF_PIXELS
+                        + "\" style='display:block'></li></ul>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='carte-texte' style='font-size:24px'>loup</span>"),
                 Arguments.of("carte sur 3 lignes",
