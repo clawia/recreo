@@ -3,8 +3,7 @@
 <rect width="300" height="240" fill="#ffffff" stroke="none"/>
 <path d="M62 190 L100 92 L138 190 Z" fill="#4f9a3a"/>
 <path d="M84 190 L100 132 L116 190 Z" fill="#1c2733"/>
-<path d="M100 92 L92 80 M100 92 L108 80" fill="none"/>
-<path d="M2 192 H200 M224 100 H298 M224 210 H298" fill="none"/>
+<path d="M2 192 H200 M224 105 H298 M224 205 H298" fill="none"/>
 <g transform="translate(6 139) scale(0.54)" stroke-width="3.70"><circle cx="50" cy="50" r="42" fill="#ffffff"/>
 <path d="M50 34 L65 45 L59 62 L41 62 L35 45 Z" fill="#1c2733"/>
 <path d="M50 34 V9 M65 45 L89 37 M59 62 L74 84 M41 62 L26 84 M35 45 L11 37" fill="none"/>

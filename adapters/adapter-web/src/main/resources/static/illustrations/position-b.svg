@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" fill="none" stroke="#1c2733" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <rect width="300" height="240" fill="#ffffff" stroke="none"/>
-<g transform="translate(184 0) scale(1.14)" stroke-width="1.75"><path d="M42 98 L45 60 H55 L58 98 Z" fill="#8a5a34"/>
+<path d="M2 160 H298" fill="none"/>
+<g transform="translate(150 0) scale(1.14)" stroke-width="1.75"><path d="M42 98 L45 60 H55 L58 98 Z" fill="#8a5a34"/>
 <path d="M30 68 C6 70 2 44 20 38 C14 14 40 2 52 12 C68 0 90 16 80 36 C98 44 92 70 70 68 C60 76 40 76 30 68 Z" fill="#8cc63f"/>
-</g><g transform="translate(8 110) scale(1.0)" stroke-width="2.00"><path d="M6 72 V54 L20 50 L32 30 H68 L82 50 L94 54 V72 Z" fill="#6bb3e0"/>
+</g><g transform="translate(8 75) scale(1.0)" stroke-width="2.00"><path d="M6 72 V54 L20 50 L32 30 H68 L82 50 L94 54 V72 Z" fill="#6bb3e0"/>
 <path d="M36 36 H48 V49 H28 Z M54 36 H65 L74 49 H54 Z" fill="#ffffff"/>
 <circle cx="26" cy="73" r="12" fill="#7d8894"/>
 <circle cx="74" cy="73" r="12" fill="#7d8894"/>

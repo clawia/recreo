@@ -1,6 +1,6 @@
 # P1046 - Trois scènes de QLM-CP-10 montrent une position discutable
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `marc-dev`
 
@@ -19,4 +19,4 @@ Les objets sont placés sans ligne de sol commune, ou à quelques unités de la 
 
 ## Correction
 
-Valeurs données dans `conformite/dessins-s04.md`, essayées par `nadia-prof`. À appliquer avant le YAML.
+Valeurs données dans `conformite/dessins-s04.md`, essayées par `nadia-prof`. Appliquées.

@@ -20,4 +20,4 @@ ce qui distingue l'objet d'un objet voisin.
 
 ## Correction
 
-Celle de `conformite/dessins-s04.md`, avant le YAML. `nadia-prof` revoit le savon et le bouchon.
+Celle de `conformite/dessins-s04.md`, appliquée aux cinq dessins. Reste ouvert jusqu'au nouveau passage de `nadia-prof` sur le savon et le bouchon.
