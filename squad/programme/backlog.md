@@ -663,7 +663,7 @@ En tant qu'élève, je veux que les défauts d'affichage de mes jeux soient corr
 - **Lignes** : aucune nouvelle.
 - `P0881` et `P0893` : critères dans « Sprint 4 : réserves et points à soumettre ».
 - `P0502` : les trois œuvres tiennent sur une ligne sous 700 px (`conformite/design-s03.md`, section 6). Les images
-  finissent à 713 px au plus à 640 x 1024, et le contrôle d'écran échoue sur la disposition à deux colonnes.
+  finissent à 753 px au plus à 640 x 1024, et le contrôle d'écran échoue sur la disposition à deux colonnes.
 - `nadia-prof` rejoue les couples touchés (R14).
 
 ### S4-6 - Réserves de texte

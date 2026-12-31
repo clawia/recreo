@@ -1,6 +1,6 @@
 # P1120 - La matrice ne cite pas les paquets neufs du sprint 4
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2026-12-31, sprint s04
 - Propriétaire : `camille-po`, à l'étape 11
 
@@ -19,4 +19,4 @@ La matrice est mise à jour à l'étape 11 du sprint, comme dans `P0900`.
 
 ## Correction
 
-À faire.
+Sources et statuts des 8 lignes mis à jour à l'étape 11 : `totaux-couverture.py` sort sans erreur.

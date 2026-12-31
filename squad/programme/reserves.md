@@ -6,8 +6,8 @@ colonne « Preuve » de [`paquets.md`](paquets.md), sur `round-two` à `69d13a14
 
 ## Périmètre
 
-Les 61 paquets « validé sous réserve » se répartissent ainsi (ils étaient 63, `P0101` en a passé deux à
-« validé ») :
+Les 61 paquets « validé sous réserve » à l'ouverture de S1-4 se répartissaient ainsi (ils étaient 63, `P0101`
+en a passé deux à « validé ») :
 
 - 4 sont listés en section 6 des critères : `cp-comparer-nombres`, `cp-soustractions`,
   `cp-problemes-additifs`, `cp-le-bon-son`. Aucune de leurs réserves ne relève de R6.
@@ -64,6 +64,17 @@ Commit `78717ad7`. Condition de levée (R8) : textes de la désignation (section
 
 Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouverte.
 
+## Levées au sprint 4
+
+Commit `6381f5f3`. Levée et verdict VALIDE de `nadia-prof` : [`ecran-designation.md`](../conformite/ecran-designation.md).
+
+| Paquet | Réserves levées |
+|---|---|
+| cp-frise-de-la-journee | FRI-R3 |
+| cp-plan-de-la-classe | PCL-R1 |
+
+Les deux paquets passent à VALIDE.
+
 ## CP
 
 | Paquet | Réserve | Objet | R6 |
@@ -105,7 +116,6 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cp-eps-corps-effort | EFF-R7 | La consigne n'annonce pas le genre de réponse attendu | |
 | cp-eps-regles-de-securite | SEC-R6 | Item 3 : l'indice n'écarte aucun des deux distracteurs | |
 | cp-eps-regles-jeu-collectif | JEU-R12 | Seul un garçon enfreint les règles | |
-| cp-frise-de-la-journee | FRI-R3 | Image : le pictogramme du dîner ne représente pas le repas du soir | |
 | cp-mot-manquant | PRE-10 | Trois items aux distracteurs faibles | |
 | cp-mot-manquant | PRE-12 | Items 13 et 15 : même triplet | |
 | cp-mot-manquant | PRE-13 | « salé » toujours distracteur | |
@@ -114,7 +124,6 @@ Aucun de ces paquets ne passe à VALIDE : chacun garde une autre réserve ouvert
 | cp-mot-manquant | PRE-16 | L'indice de l'item 4 reformule l'énoncé | |
 | cp-musique-instruments | MUS-CP-R2 | Items 1 et 2 : l'indice contient le mot de la réponse | |
 | cp-musique-vocabulaire | MUS-CP-R1 | Items 1 et 4 : l'énoncé nomme et exclut un distracteur | |
-| cp-plan-de-la-classe | PCL-R1 | Les six indices disent à quoi sert l'objet, pas où le trouver | |
 | cp-qlm-cycle-de-vie | CONS-2 | Consigne de 16 mots | |
 | cp-qlm-etats-eau | CONS-2 | Consigne de 15 mots, terme absent des items | |
 | cp-qlm-matiere | MOB-R1 | « propriétés » dans la consigne | |

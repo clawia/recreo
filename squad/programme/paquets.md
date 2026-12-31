@@ -45,7 +45,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cp-eps-regles-de-securite | EPS-CP-04 | validé sous réserve | FICHE-bandit-manchot-regles-securite-eps-cp.md:479 | oui |
 | cp-eps-regles-jeu-collectif | EPS-CP-08 | validé sous réserve | FICHE-bandit-manchot-regles-jeu-collectif-eps-cp.md:560 | oui |
 | cp-figures-planes | MAT-CP-11 | validé sous réserve | FICHE-bandit-manchot-figures-planes-cp.md:15 | oui |
-| cp-frise-de-la-journee | QLM-CP-14 | validé sous réserve | FICHE-designation-frise-de-la-journee.md:5 | oui |
+| cp-frise-de-la-journee | QLM-CP-14 | validé | ecran-designation.md:15 | oui |
 | cp-le-bon-son | FRA-CP-04 | validé sous réserve | FICHE-bandit-manchot-le-bon-son-cp.md:9 | oui |
 | cp-lettre-du-son | FRA-CP-04 | validé | FICHE-bandit-manchot-lettre-du-son-cp.md:13 | oui |
 | cp-monnaie | MAT-CP-07 | validé | FICHE-bandit-manchot-monnaie-cp.md:320 | oui |
@@ -55,7 +55,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cp-musique-vocabulaire | MUS-CP-11 | validé sous réserve | FICHE-bandit-manchot-vocabulaire-musical-cp.md:14 | oui |
 | cp-nature-mot | FRA-CP-11 | validé | FICHE-bandit-manchot-nature-mot-cp.md:12 | oui |
 | cp-nombres-jusqu-a-100 | MAT-CP-01 | validé | FICHE-bandit-manchot-nombres-jusqu-a-100-cp.md:10 | oui |
-| cp-plan-de-la-classe | QLM-CP-11 | validé sous réserve | FICHE-designation-plan-de-la-classe.md:5 | oui |
+| cp-plan-de-la-classe | QLM-CP-11 | validé | ecran-designation.md:15 | oui |
 | cp-pluriel | FRA-CP-10 | validé | FICHE-bandit-manchot-pluriel-cp.md:25 | oui |
 | cp-position-syllabe | FRA-CP-02 | validé | FICHE-bandit-manchot-position-syllabe-cp.md:11 | oui |
 | cp-problemes-additifs | MAT-CP-06 | validé sous réserve | FICHE-bandit-manchot-problemes-additifs-cp.md:146 | oui |

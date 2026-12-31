@@ -1,6 +1,6 @@
 # P0103 - 19 paquets CP et CM1 de round-two sans validation
 
-- Statut : ouvert
+- Statut : abandonné
 - Trouvé par `camille-po`, le 2026-12-27, sprint s00
 - Propriétaire : `camille-po`
 
@@ -21,5 +21,6 @@ Inconnue pour les 17 paquets sans fiche.
 
 ## Correction
 
-Ils ne sont pas importés au sprint 1. Les 17 sans fiche sont à présenter à `nadia-prof` comme des
-paquets neufs.
+Les 19 paquets ne sont ni importés ni présentés à `nadia-prof` tels quels. Une ligne qu'ils visaient est couverte par un
+paquet neuf (R9), qui peut en reprendre les faits mais pas la forme, comme en S4-4. La [matrice](../programme/matrice.md)
+suit les lignes encore non couvertes. Décision de `camille-po`, sprint s04.

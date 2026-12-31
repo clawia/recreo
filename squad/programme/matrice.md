@@ -46,6 +46,16 @@ déjà « couverte » :
   [`ecran-glisser-deposer.md`](../conformite/ecran-glisser-deposer.md), sur `9a60ee68` ;
   [`ecran-puzzle.md`](../conformite/ecran-puzzle.md), sur `9a60ee68` et `18c52de4`.
 
+Sprint 4, pour `FRA-CP-05`, `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01` et `LVE-CM1-05`, et pour les exercices à la
+droite graduée de `MAT-CP-02`, `MAT-CM1-01` et `MAT-CM1-06` :
+
+- **CI** : [run 53034482086](https://github.com/clawia/recreo/actions/runs/53034482086), vert sur `bd84c02c`.
+- **Texte** : un verdict de `nadia-prof` par paquet neuf, cité dans [`paquets.md`](paquets.md).
+- **Couples** (R12), verdicts de `nadia-prof` du 2026-12-31, VALIDE, sur `01bd2df1` (support en anglais : `bd84c02c`) :
+  [`ecran-choix.md`](../conformite/ecran-choix.md) pour `FRA-CP-05`, `EMC-CP-04`, `FRA-CM1-01` et `LVE-CM1-05` ;
+  [`ecran-associer.md`](../conformite/ecran-associer.md) pour `QLM-CP-10` ;
+  [`ecran-droite-graduee.md`](../conformite/ecran-droite-graduee.md) pour la droite.
+
 ## Couvertures partielles
 
 Lignes « couverte » dont une part n'est pas servie (R7). Mention reprise de la ligne correspondante de la
@@ -64,7 +74,7 @@ matrice de `round-two`, accents rétablis.
 | `EMC-CP-06` | connaissance de la règle et de ce à quoi elle sert seule ; sa mise en œuvre en situation n'est pas servie. Ce produit vérifie ce qu'un enfant sait, jamais ce qu'il fait. |
 | `MAT-CM1-04` | le résultat atteste le calcul ; la technique posée elle-même - disposition, retenues, produits partiels - n'est ni montrée ni vérifiée par le produit. |
 | `MAT-CM1-05` | le résultat atteste le calcul ; la technique posée elle-même - disposition, retenues, produits partiels - n'est ni montrée ni vérifiée par le produit. |
-| `MAT-CM1-06` | moitié « notion de fraction simple » seule ; la moitié « repérage sur une droite numérique » reste non couverte |
+| `FRA-CM1-01` | restituer l'essentiel seul ; la longueur croissante n'est pas servie. |
 | `HG-CM1-01` | ordre et identification des cinq grandes périodes par la lecture seule ; le placement sur une frise reste non couvert. |
 | `HG-CM1-14` | document textuel seul ; carte et image restent non couvertes |
 | `LVE-CM1-07` | découverte culturelle seule, en français ; aucune compétence linguistique n'est servie |
@@ -120,7 +130,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
 | MAT-CP-01 | Dénombrer, lire, écrire et décomposer les nombres jusqu'à 100. | en cours | cp-nombres-jusqu-a-100, cp-nombres-collections-associer, cp-nombres-collections-denombrer | couverte |
-| MAT-CP-02 | Comparer et ranger des nombres jusqu'à 100 (`<`, `>`, `=`). | validé sous réserve | cp-comparer-nombres, cp-ranger-nombres, cp-ranger-nombres-glisser | couverte |
+| MAT-CP-02 | Comparer et ranger des nombres jusqu'à 100 (`<`, `>`, `=`). | validé sous réserve | cp-comparer-nombres, cp-ranger-nombres, cp-ranger-nombres-glisser, cp-droite-jusqu-a-20, cp-droite-dizaines | couverte |
 | MAT-CP-03 | Calcul mental - additions dans la limite de 10 (puis 20). | validé | cp-additions-jusqu-a-10 | couverte |
 | MAT-CP-04 | Calcul mental - soustractions dans la limite de 10. | validé sous réserve | cp-soustractions | couverte |
 | MAT-CP-05 | Compléments à 10. | validé | cp-complements-10-saisie, cp-complements-10, cp-complements-10-associer, cp-complements-10-memory | couverte |
@@ -139,7 +149,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | FRA-CP-02 | Localiser une syllabe dans un mot (début / milieu / fin). | validé | cp-position-syllabe | couverte |
 | FRA-CP-03 | Identifier un son (phonème) dans un mot. | validé | cp-son-dans-mot | couverte |
 | FRA-CP-04 | Associer les graphèmes aux phonèmes (voyelles, consonnes simples, puis digraphes `ch`, `ou`, `on`...). | validé sous réserve | cp-digraphe-du-son, cp-le-bon-son, cp-lettre-du-son, cp-voyelle-du-son, cp-digraphes-puzzle | couverte |
-| FRA-CP-05 | Décoder un mot régulier inconnu par assemblage syllabique. | non couvert | cp-assemblage-syllabique | non couverte |
+| FRA-CP-05 | Décoder un mot régulier inconnu par assemblage syllabique. | non couvert | cp-assemblage-syllabique, cp-mot-image-choix | couverte |
 | FRA-CP-06 | Lire à voix haute un texte court et simple avec fluidité croissante. | non couvrable | - | non couverte |
 | FRA-CP-07 | Comprendre un texte narratif très court (questions explicites : qui, où, quoi). | validé | cp-texte-narratif | couverte |
 | FRA-CP-08 | Copier un mot, une phrase courte sans erreur, en respectant l'espacement. | non couvrable | - | non couverte |
@@ -161,7 +171,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | QLM-CP-07 | Identifier la fonction d'un objet technique du quotidien et nommer ses parties. | validé | cp-qlm-objet-technique | couverte |
 | QLM-CP-08 | Reconnaître les objets numériques du quotidien et quelques règles simples de leur usage. | validé sous réserve | cp-qlm-objets-numeriques | couverte |
 | QLM-CP-09 | Mener une démarche d'investigation simple : observer, questionner, expérimenter, dire ce qu'on a trouvé. | non couvrable | - | non couverte |
-| QLM-CP-10 | Utiliser le vocabulaire de position pour décrire l'espace proche (devant/derrière, gauche/droite, au-dessus/au-dessous, près/loin). | non couvert | cp-qlm-vocabulaire-de-position | non couverte |
+| QLM-CP-10 | Utiliser le vocabulaire de position pour décrire l'espace proche (devant/derrière, gauche/droite, au-dessus/au-dessous, près/loin). | non couvert | cp-qlm-vocabulaire-de-position, cp-qlm-position-associer | couverte |
 | QLM-CP-11 | Situer un lieu ou un objet sur un plan simple de la classe, de l'école ou du quartier. | validé sous réserve | cp-plan-de-la-classe | couverte |
 | QLM-CP-12 | Situer la France et quelques espaces étudiés sur une carte ou sur un globe. | non couvert | cp-qlm-situer-la-france | non couverte |
 | QLM-CP-13 | Nommer et ordonner les mois de l'année et les saisons. | validé | cp-qlm-saisons, cp-qlm-saisons-glisser | couverte |
@@ -235,7 +245,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | EMC-CP-01 | Identifier et nommer les émotions d'autrui dans une situation simple (joie, tristesse, colère, peur). | validé sous réserve | cp-emc-emotions-autrui | couverte |
 | EMC-CP-02 | Distinguer ce qui est permis de ce qui est interdit dans les relations entre élèves (moquerie, insulte, violence). | validé sous réserve | cp-emc-permis-interdit | couverte |
 | EMC-CP-03 | Reconnaître une situation de moquerie répétée ou d'exclusion et savoir à quel adulte en parler. | validé sous réserve | cp-emc-exclusion | couverte |
-| EMC-CP-04 | Reconnaître que les personnes sont différentes et qu'aucune différence ne justifie de traiter quelqu'un moins bien. | non couvert | cp-emc-personnes-differentes | non couverte |
+| EMC-CP-04 | Reconnaître que les personnes sont différentes et qu'aucune différence ne justifie de traiter quelqu'un moins bien. | non couvert | cp-emc-personnes-differentes, cp-emc-differences-choix | couverte |
 | EMC-CP-05 | Employer les formules de politesse et de respect dans les échanges (saluer, remercier, demander, écouter sans couper). | validé sous réserve | cp-emc-formules-de-politesse | couverte |
 | EMC-CP-06 | Connaître les règles de vie de la classe et de l'école et dire à quoi elles servent. | validé sous réserve | cp-emc-regles-de-vie | couverte |
 | EMC-CP-07 | Distinguer une règle qui vaut pour tous d'un simple souhait, et reconnaître qu'une loi s'impose à tous. | validé sous réserve | cp-emc-regle-souhait-loi | couverte |
@@ -251,12 +261,12 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| MAT-CM1-01 | Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million. | validé sous réserve | cm1-grands-nombres, cm1-grands-nombres-glisser | couverte |
+| MAT-CM1-01 | Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million. | validé sous réserve | cm1-grands-nombres, cm1-grands-nombres-glisser, cm1-droite-entiers | couverte |
 | MAT-CM1-02 | Calcul mental - tables de multiplication (jusqu'à ×10), rappel automatisé. | validé | cm1-tables-multiplication, cm1-tables-memory | couverte |
 | MAT-CM1-03 | Calcul mental - multiplications et divisions simples (multiples de 10, 100). | validé | cm1-multiplications-divisions-10-100 | couverte |
 | MAT-CM1-04 | Effectuer une multiplication posée d'un nombre à 2-3 chiffres par un nombre à 1-2 chiffres. | validé | cm1-multiplication-posee | couverte |
 | MAT-CM1-05 | Effectuer une division euclidienne simple (quotient et reste) par un diviseur à 1 chiffre. | validé sous réserve | cm1-division-posee | couverte |
-| MAT-CM1-06 | Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique. | validé | cm1-fractions, cm1-fractions-associer, cm1-fractions-glisser | couverte |
+| MAT-CM1-06 | Notion de fraction simple (unités fractionnaires, fractions inférieures à 1) et repérage sur une droite numérique. | validé | cm1-fractions, cm1-fractions-associer, cm1-fractions-glisser, cm1-droite-fractions | couverte |
 | MAT-CM1-07 | Résoudre des problèmes à plusieurs étapes mobilisant les 4 opérations. | validé | cm1-problemes-etapes | couverte |
 | MAT-CM1-08 | Convertir des unités de longueur, masse, contenance dans le système métrique. | validé sous réserve | cm1-mesures, cm1-mesures-associer, cm1-mesures-glisser | couverte |
 | MAT-CM1-09 | Calculer un périmètre de figures usuelles (carré, rectangle). | validé sous réserve | cm1-perimetre | couverte |
@@ -268,7 +278,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| FRA-CM1-01 | Lire silencieusement un texte de longueur croissante et en restituer l'essentiel. | non couvert | cm1-lire-et-restituer | non couverte |
+| FRA-CM1-01 | Lire silencieusement un texte de longueur croissante et en restituer l'essentiel. | non couvert | cm1-lire-et-restituer, cm1-lire-texte-choix | couverte |
 | FRA-CM1-02 | Comprendre un texte narratif ou documentaire (questions explicites et implicites, inférences simples). | validé | cm1-comprehension | couverte |
 | FRA-CM1-03 | Repérer les substituts d'un personnage (pronoms, groupes nominaux) dans un texte. | validé | cm1-substituts | couverte |
 | FRA-CM1-04 | Rédiger un texte narratif court et cohérent (quelques phrases, temps du récit respecté). | non couvrable | - | non couverte |
@@ -308,7 +318,7 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | LVE-CM1-02 | Prendre part à une conversation simple : saluer, se présenter, demander et donner une information. | non couvrable | - | non couverte |
 | LVE-CM1-03 | Parler en continu : décrire, raconter ou présenter en quelques phrases. | non couvrable | - | non couverte |
 | LVE-CM1-04 | Lire et comprendre des mots et des expressions familiers dans les champs lexicaux du cycle 3. | validé sous réserve | cm1-anglais, cm1-anglais-memory, cm1-anglais-puzzle | couverte |
-| LVE-CM1-05 | Lire et comprendre un texte court et simple (consigne, message, courte description). | non couvert | cm1-anglais-lire-texte | non couverte |
+| LVE-CM1-05 | Lire et comprendre un texte court et simple (consigne, message, courte description). | non couvert | cm1-anglais-lire-texte, cm1-anglais-message-choix | couverte |
 | LVE-CM1-06 | Écrire des mots et des expressions mémorisés (légender une image, renseigner une fiche). | non couvert | cm1-anglais-ecrire-mots | non couverte |
 | LVE-CM1-07 | Découvrir quelques aspects culturels des pays de la langue étudiée. | validé sous réserve | cm1-anglais | couverte |
 

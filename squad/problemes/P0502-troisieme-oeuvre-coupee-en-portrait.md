@@ -25,7 +25,7 @@ Codée au sprint s04 (`marc-dev`) : sous 700 px, les trois images sont sur une l
 lignes. Au jar local, à 640 x 1024, à l'arrivée, sur les 6 items : images de 186 px de large, qui finissent entre 627 et
 753 px. Un item, avec `oeuvre-10` (271 px de haut), dépasse les 713 px de S4-5 ; les cinq autres tiennent sous 696 px.
 
-Rejoué par `nadia-prof` à `01bd2df1` : levé, 753 px acceptés, motif dans `ecran-choix.md`. `camille-po` aligne le critère de S4-5.
+Rejoué par `nadia-prof` à `01bd2df1` : levé, 753 px acceptés, motif dans `ecran-choix.md`. Le critère de S4-5 porte 753 px.
 En paysage : `P1080`.
 
 Réserve non bloquante : D6 ne vise pas les items avec image.
