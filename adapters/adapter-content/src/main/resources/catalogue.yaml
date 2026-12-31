@@ -1033,3 +1033,27 @@ jeux:
     mecanique: choix
     paquet: cm1-anglais-message-choix
     nombreDeManches: 10
+  - id: droite-jusqu-a-20-cp
+    titre: "Les nombres sur la ligne"
+    consigne: "Place le nombre sur la ligne."
+    mecanique: droite-graduee
+    paquet: cp-droite-jusqu-a-20
+    nombreDeManches: 10
+  - id: droite-dizaines-cp
+    titre: "Les dizaines sur la ligne"
+    consigne: "Place le nombre sur la ligne."
+    mecanique: droite-graduee
+    paquet: cp-droite-dizaines
+    nombreDeManches: 9
+  - id: droite-entiers-cm1
+    titre: "Les grands nombres sur la droite"
+    consigne: "Place le nombre sur la droite graduée."
+    mecanique: droite-graduee
+    paquet: cm1-droite-entiers
+    nombreDeManches: 10
+  - id: droite-fractions-cm1
+    titre: "Les fractions sur la droite"
+    consigne: "Place la fraction sur la droite graduée."
+    mecanique: droite-graduee
+    paquet: cm1-droite-fractions
+    nombreDeManches: 10

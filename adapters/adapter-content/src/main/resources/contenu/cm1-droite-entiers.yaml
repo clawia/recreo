@@ -1,0 +1,43 @@
+schema: 1
+id: cm1-droite-entiers
+type: droite
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million"
+lignesDeReferentiel: ["MAT-CM1-01"]
+# S4-2, contenu neuf (R9). M7p : quatre pas, trois droites sur quatre ne partent pas de 0 ; repères de 9 caractères au plus (P1062).
+droites:
+  - reperes: ["0", "500 000", "1 000 000"]
+    pas: "100 000"
+    nombres:
+      - nombre: "200 000"
+        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 200 000."
+      - nombre: "700 000"
+        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 700 000."
+      - nombre: "900 000"
+        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 900 000."
+  - reperes: ["30 000", "40 000"]
+    pas: "1 000"
+    nombres:
+      - nombre: "32 000"
+        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 32 000."
+      - nombre: "37 000"
+        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 37 000."
+      - nombre: "39 000"
+        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 39 000."
+  - reperes: ["400", "450", "500"]
+    pas: "10"
+    nombres:
+      - nombre: "420"
+        explication: "Sur cette droite, on avance de 10 en 10 : voici 420."
+      - nombre: "480"
+        explication: "Sur cette droite, on avance de 10 en 10 : voici 480."
+  - reperes: ["6 000", "7 000"]
+    pas: "100"
+    nombres:
+      - nombre: "6 300"
+        explication: "Sur cette droite, on avance de 100 en 100 : voici 6 300."
+      - nombre: "6 800"
+        explication: "Sur cette droite, on avance de 100 en 100 : voici 6 800."

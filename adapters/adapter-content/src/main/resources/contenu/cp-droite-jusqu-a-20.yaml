@@ -1,0 +1,37 @@
+schema: 1
+id: cp-droite-jusqu-a-20
+type: droite
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Comparer et ranger des nombres jusqu'à 100 (<, >, =)"
+lignesDeReferentiel: ["MAT-CP-02"]
+# S4-2, contenu neuf (R9). M7a : de 1 en 1.
+droites:
+  - reperes: ["0", "10"]
+    pas: "1"
+    nombres:
+      - nombre: "2"
+        explication: "2 vient juste après 1."
+      - nombre: "4"
+        explication: "4 vient juste après 3."
+      - nombre: "6"
+        explication: "6 vient juste après 5."
+      - nombre: "7"
+        explication: "7 vient juste après 6."
+      - nombre: "9"
+        explication: "9 vient juste après 8."
+  - reperes: ["10", "20"]
+    pas: "1"
+    nombres:
+      - nombre: "11"
+        explication: "11 vient juste après 10."
+      - nombre: "13"
+        explication: "13 vient juste après 12."
+      - nombre: "15"
+        explication: "15 vient juste après 14."
+      - nombre: "16"
+        explication: "16 vient juste après 15."
+      - nombre: "18"
+        explication: "18 vient juste après 17."
