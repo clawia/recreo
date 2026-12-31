@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * @param propositions toutes les réponses offertes, dans l'ordre d'affichage
@@ -27,7 +28,8 @@ public record QuestionAChoix(
         Optional<String> texteSupport,
         Optional<String> partDesignee,
         Optional<Illustration> illustration,
-        Optional<Tableau> tableau) implements Question {
+        Optional<Tableau> tableau,
+        Optional<SupportAnglais> supportAnglais) implements Question {
 
     public QuestionAChoix {
         propositions = List.copyOf(propositions);
@@ -42,6 +44,11 @@ public record QuestionAChoix(
             throw new IllegalArgumentException(
                     "la part désignée '" + partDesignee.get() + "' n'est pas dans l'énoncé");
         }
+        if (supportAnglais.stream().flatMap(support -> support.traductions().stream())
+                .flatMap(t -> Stream.of(t.mot(), t.traduction()))
+                .anyMatch(texte -> Mots.simplifier(texte).equals(Mots.simplifier(bonneReponse)))) {
+            throw new IllegalArgumentException("AN2 : une traduction donne la bonne réponse '" + bonneReponse + "'");
+        }
         var parIdentifiant = images.stream().collect(Collectors.toMap(Illustration::id, Function.identity()));
         if (!images.isEmpty() && !parIdentifiant.keySet().equals(new HashSet<>(propositions))) {
             throw new IllegalArgumentException("il faut une image par proposition : " + propositions);
@@ -49,16 +56,13 @@ public record QuestionAChoix(
         images = images.isEmpty() ? List.of() : propositions.stream().map(parIdentifiant::get).toList();
     }
 
-    /** Des propositions écrites. P1060 : {@code sansImages} ne vaut que {@code false}. */
-    public QuestionAChoix(String id, String enonce, List<String> propositions, boolean sansImages,
+    /** Une question sans support en anglais, le cas courant. */
+    public QuestionAChoix(String id, String enonce, List<String> propositions, List<Illustration> images,
             String bonneReponse, Optional<String> indice, Optional<String> explication,
             Optional<String> texteAVoixHaute, Optional<String> texteSupport, Optional<String> partDesignee,
             Optional<Illustration> illustration, Optional<Tableau> tableau) {
-        this(id, enonce, propositions, List.of(), bonneReponse, indice, explication, texteAVoixHaute, texteSupport,
-                partDesignee, illustration, tableau);
-        if (sansImages) {
-            throw new IllegalArgumentException("des propositions en images donnent leurs images");
-        }
+        this(id, enonce, propositions, images, bonneReponse, indice, explication, texteAVoixHaute, texteSupport,
+                partDesignee, illustration, tableau, Optional.empty());
     }
 
     @Override
@@ -91,6 +95,6 @@ public record QuestionAChoix(
         var melange = new ArrayList<>(propositions);
         Collections.shuffle(melange, hasard);
         return new QuestionAChoix(id, enonce, melange, images, bonneReponse, indice, explication,
-                texteAVoixHaute, texteSupport, partDesignee, illustration, tableau);
+                texteAVoixHaute, texteSupport, partDesignee, illustration, tableau, supportAnglais);
     }
 }

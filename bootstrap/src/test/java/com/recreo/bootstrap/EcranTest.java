@@ -155,7 +155,17 @@ class EcranTest {
                 Arguments.of("carte a ", "<button data-carte='0' style='margin-top:520px;width:60px;height:60px'>"
                         + "</button>"),
                 // Entre le bas limite du paysage (551) et la hauteur de sa fenêtre (640).
-                Arguments.of("verdict a ", "<div data-verdict style='margin-top:560px'>bas</div>"));
+                Arguments.of("verdict a ", "<div data-verdict style='margin-top:560px'>bas</div>"),
+                // U7 et P1080 : en paysage, la seconde ligne d'images passe sous le bas limite.
+                Arguments.of("image au choix a ", "<div class='choix oeuvres'><div style='margin-top:400px'>"
+                        + "<img src=\"" + NEUF_PIXELS + "\" style='height:180px'></div></div>"),
+                // A6 : la boîte fait 200 px, le dessin carré dedans 120.
+                Arguments.of("dessin au choix de 120 px de large", "<div class='choix oeuvres'><div><img src=\""
+                        + "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'>"
+                        + "<!--/illustrations/--></svg>\" style='width:200px;height:120px;object-fit:contain'></div></div>"),
+                // U11 : la question sous un texte support.
+                Arguments.of("question a ", "<div class='jeu'><div class='jeu-question'><p class='support' "
+                        + "style='height:520px'>Un texte.</p><div class='enonce-carte'>Question</div></div></div>"));
     }
 
     @ParameterizedTest

@@ -1,12 +1,11 @@
 package com.recreo.domain.content;
 
 import com.recreo.domain.mechanic.Illustration;
+import com.recreo.domain.mechanic.Mots;
 import com.recreo.domain.mechanic.QuestionAChoix;
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
@@ -26,11 +25,11 @@ public record MotEnImage(String mot, Illustration image, List<Distracteur> distr
         refuserSi(!MINUSCULES.matcher(mot).matches(), "A1 : le mot s'écrit tout en lettres minuscules : " + mot);
         refuserSi(distracteurs.size() < 2 || distracteurs.size() > 3, "A2 : il faut 3 ou 4 images");
 
-        var simple = simplifier(mot);
+        var simple = Mots.simplifier(mot);
         var noms = new ArrayList<>(List.of(simple));
         var images = new ArrayList<>(List.of(image));
         for (var distracteur : distracteurs) {
-            var nom = simplifier(distracteur.nom());
+            var nom = Mots.simplifier(distracteur.nom());
             refuserSi(noms.contains(nom), "A2 : deux noms identiques : " + distracteur.nom());
             refuserSi(!proche(simple, nom), "A2 : '" + distracteur.nom() + "' n'est pas proche de '" + mot + "'");
             noms.add(nom);
@@ -38,20 +37,20 @@ public record MotEnImage(String mot, Illustration image, List<Distracteur> distr
         }
         refuserSi(noms.stream().skip(1).noneMatch(nom -> nom.charAt(0) == simple.charAt(0)),
                 "A5 : aucune image fausse n'a un nom qui commence comme " + mot);
-        refuserSi(distracteurs.stream().anyMatch(d -> motEntier(indice, d.nom())), "A8 : l'indice écrit un nom");
+        refuserSi(distracteurs.stream().anyMatch(d -> Mots.contient(indice, d.nom())), "A8 : l'indice écrit un nom");
 
         var identifiants = new HashSet<String>();
         var textes = new HashSet<String>();
         for (var dessin : images) {
             refuserSi(!identifiants.add(dessin.id()), "A3 : deux images identiques : " + dessin.id());
-            refuserSi(!textes.add(simplifier(dessin.texteAlternatif())),
+            refuserSi(!textes.add(Mots.simplifier(dessin.texteAlternatif())),
                     "A3 : deux textes alternatifs identiques : " + dessin.texteAlternatif());
             refuserSi(dessin.id().startsWith(PREFIXE_D_UNE_OEUVRE),
                     "Droits : " + dessin.id() + " est une reproduction du registre");
             for (var nom : noms) {
-                refuserSi(motEntier(dessin.texteAlternatif(), nom),
+                refuserSi(Mots.contient(dessin.texteAlternatif(), nom),
                         "A3 : le texte alternatif nomme '" + nom + "' : " + dessin.texteAlternatif());
-                refuserSi(simplifier(dessin.id()).contains(nom),
+                refuserSi(Mots.simplifier(dessin.id()).contains(nom),
                         "A3 : l'identifiant " + dessin.id() + " contient le nom '" + nom + "'");
             }
         }
@@ -80,14 +79,6 @@ public record MotEnImage(String mot, Illustration image, List<Distracteur> distr
             differences += mot.charAt(i) == nom.charAt(i) ? 0 : 1;
         }
         return differences == 1;
-    }
-
-    private static boolean motEntier(String texte, String mot) {
-        return List.of(simplifier(texte).split("[^\\p{L}]+")).contains(simplifier(mot));
-    }
-
-    private static String simplifier(String texte) {
-        return Normalizer.normalize(texte, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.FRENCH);
     }
 
     private static void refuserSi(boolean faute, String message) {

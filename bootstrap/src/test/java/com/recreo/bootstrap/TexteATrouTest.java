@@ -84,7 +84,7 @@ class TexteATrouTest {
 
         private static Question item(String id, String enonce, String bonne, String... autres) {
             var propositions = Stream.concat(Stream.of(bonne), Stream.of(autres)).toList();
-            return new QuestionAChoix(id, enonce, propositions, false, bonne, Optional.of("Un indice."),
+            return new QuestionAChoix(id, enonce, propositions, List.of(), bonne, Optional.of("Un indice."),
                     Optional.of("Une explication."), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty());
         }

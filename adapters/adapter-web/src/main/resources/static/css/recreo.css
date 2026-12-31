@@ -200,6 +200,29 @@ summary { list-style: none; cursor: pointer; }
     .choix.oeuvres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* U7 et P1080 : en paysage, deux lignes d'images finissent au-dessus du bas limite. Un dessin garde 170 px de large. */
+@media (orientation: landscape) and (min-width: 700px) {
+    .choix.oeuvres img { height: 170px; object-fit: contain; }
+}
+
+/* ---- Texte support de la carte-question (ADR-0016) ---- */
+.jeu:not(.jeu--trou) .jeu-question > .support { font-size: 24px; line-height: 1.4; text-align: left; white-space: pre-line; }
+.jeu-question > div.support { white-space: normal; }
+.traductions { margin-top: 8px; font-size: 20px; }
+/* U11 : à partir de 700 px, le texte seul à gauche ; la question reste à côté des réponses (P1043). */
+@media (min-width: 700px) {
+    #ecran .jeu--texte:not(.jeu--trou) { gap: 0 8px; grid-template-areas: "verdict verdict" "texte adulte" "texte tableau" "texte image" "texte question" "texte reponses"; grid-template-rows: repeat(5, auto) 1fr; }
+    .jeu--texte:not(.jeu--trou) > .jeu-question { display: contents; }
+    .jeu--texte:not(.jeu--trou) > .jeu-question > *, .jeu--texte:not(.jeu--trou) > .jeu-reponses { margin-bottom: 8px; }
+    .jeu--texte:not(.jeu--trou) .verdict { grid-area: verdict; }
+    .jeu--texte:not(.jeu--trou) .support { grid-area: texte; }
+    .jeu--texte:not(.jeu--trou) .adulte { grid-area: adulte; }
+    .jeu--texte:not(.jeu--trou) .tableau { grid-area: tableau; }
+    .jeu--texte:not(.jeu--trou) .illustration { grid-area: image; }
+    .jeu--texte:not(.jeu--trou) .question { grid-area: question; }
+    .jeu--texte:not(.jeu--trou) > .jeu-reponses { grid-area: reponses; }
+}
+
 /* Rotation à l'arrivée seulement (M1b) : au repos la bande est invisible. */
 .bande {
     position: absolute;
@@ -323,6 +346,8 @@ summary { list-style: none; cursor: pointer; }
     .plateau--support { grid-template-areas: "consigne consigne envoi" "support plateau plateau" "support reserve reserve"; }
     .plateau-consigne { grid-area: consigne; align-self: center; }
     .plateau-support { grid-area: support; }
+    /* U9, PO6 : une scène dessinée reste en haut de la fenêtre pendant la pose. */
+    .plateau-support:has(.oeuvre-du-plateau[src*="/illustrations/"]) { position: sticky; top: 0; }
     .cibles { grid-area: plateau; }
     .reserve { grid-area: reserve; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .envoi { grid-area: envoi; }

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ReducedMotion;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.application.Catalogue;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
@@ -53,7 +55,10 @@ class ChoixTest {
         @Bean
         @Primary
         Catalogue catalogueDuChoix() {
-            var jeux = Stream.concat(new CatalogueYaml("/fictif").jeux().stream(), Stream.of(longueurs()))
+            var jeux = Stream.of(new CatalogueYaml("/fictif").jeux().stream(), Stream.of(longueurs()),
+                            new CatalogueYaml("/fictif-images").jeux().stream()
+                                    .filter(jeu -> jeu.mecanique() == Mecanique.CHOIX))
+                    .flatMap(flux -> flux)
                     .toList();
             return () -> jeux;
         }
@@ -61,7 +66,7 @@ class ChoixTest {
         /** Deux énoncés de part et d'autre du seuil d'enonce--longue (B2). */
         private static Jeu longueurs() {
             var items = IntStream.of(80, 81).<Question>mapToObj(longueur -> new QuestionAChoix("item-" + longueur,
-                    "mot ".repeat(21).substring(0, longueur - 1) + "?", List.of("oui", "non"), false, "oui",
+                    "mot ".repeat(21).substring(0, longueur - 1) + "?", List.of("oui", "non"), List.of(), "oui",
                     Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty())).toList();
             var paquet = new Paquet("fictif-longueurs", new Descripteur("m", Niveau.CP, "d", "c"), List.of(),
@@ -105,7 +110,7 @@ class ChoixTest {
         aller("/");
         page.getByText("Les jeux").click();
         assertEquals("Les jeux", page.locator("h1").textContent());
-        assertEquals(4, page.locator(".jeux button").count());
+        assertEquals(6, page.locator(".jeux button").count());
     }
 
     @Test
@@ -237,7 +242,7 @@ class ChoixTest {
     }
 
     static Stream<Arguments> fins() {
-        return Stream.of("fictif-cp", "fictif-cm1", "fictif-additions")
+        return Stream.of("fictif-cp", "fictif-cm1", "fictif-additions", "lecture-fictive", "support-fictif")
                 .flatMap(jeu -> Stream.of(Fenetre.PORTRAIT_ETROIT, Fenetre.PORTRAIT, Fenetre.PAYSAGE)
                         .map(f -> Arguments.of(jeu, f)));
     }
@@ -311,6 +316,64 @@ class ChoixTest {
         ecarts.forEach(ecart -> assertTrue(((Number) ecart).doubleValue() >= 6, ecarts::toString));
         var boite = page.locator(".jeu-reponses").boundingBox();
         assertTrue(boite.y + boite.height <= basLimite, () -> "bas a " + (boite.y + boite.height));
+    }
+
+    /** A3, A8 et U8 : une image s'annonce par sa description, jamais par son nom, avec son état. */
+    @Test
+    void uneImageAuChoixSAnnonceParSaDescription() {
+        for (var etat : List.of("AVANT", "INDICE")) {
+            aller("/controle/lecture-fictive/0/" + etat);
+            for (var nom : List.of("banane", "canard", "salade", "sandale", "sapin")) {
+                assertTrue(!page.content().contains(nom), etat + " : " + nom);
+            }
+            assertEquals(3, page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                    .setName(Pattern.compile("^Image [123] : (Des planches|Un long fruit|Un oiseau)"))).count(), etat);
+        }
+        assertTrue(page.locator(".proposition--essayee").getAttribute("aria-label")
+                .matches("Image [123] : [^.]+, déjà essayée"));
+
+        aller("/controle/lecture-fictive/0/REVELATION");
+        assertEquals("Image " + rangDeLaBonne() + " : Des planches dans les branches d'un arbre, la bonne réponse",
+                page.locator(".proposition--juste").getAttribute("aria-label"));
+
+        aller("/controle/fictif-cp/3/AVANT");
+        assertEquals("Image 1", page.locator(".oeuvres .proposition").first().getAttribute("aria-label"));
+    }
+
+    /** M8f et U12 : l'anglais est marqué sur le texte et les mots, pas sur les traductions, en jeu et à la fin. */
+    @Test
+    void unSupportAnglaisEstMarqueAnglais() {
+        for (var chemin : List.of("/controle/support-fictif/1/AVANT", "/controle/support-fictif/fin")) {
+            aller(chemin);
+            assertEquals(List.of("The dog is in the house. The cat is in the street.", "in", "street"),
+                    page.locator("[lang=en]").allTextContents(), chemin);
+            assertEquals(List.of("in\u00a0: dans", "street\u00a0: rue"),
+                    page.locator(".traductions li").allTextContents(), chemin);
+        }
+    }
+
+    /** U11 et P1043 : à partir de 700 px, le texte est seul à gauche de la question et des réponses. */
+    @ParameterizedTest
+    @EnumSource(mode = EnumSource.Mode.EXCLUDE, names = "CLAVIER")
+    void unTexteSupportLaisseLaQuestionAvecSesReponses(Fenetre fenetre) {
+        fenetre.appliquer(page);
+        for (var rang : List.of(0, 1)) {
+            for (var etat : List.of("AVANT", "INDICE")) {
+                aller("/controle/support-fictif/" + rang + "/" + etat);
+                var texte = page.locator(".jeu-question > .support").boundingBox();
+                var question = page.locator(".enonce-carte").boundingBox();
+                var reponses = page.locator(".jeu-reponses").boundingBox();
+                if (fenetre.largeur >= 700) {
+                    assertTrue(texte.x + texte.width <= question.x, "question sous le texte");
+                    assertTrue(texte.x + texte.width <= reponses.x, "réponses sur le texte");
+                } else {
+                    assertTrue(texte.y + texte.height <= question.y, "question avant le texte");
+                }
+                assertTrue(reponses.y + reponses.height <= fenetre.basLimite,
+                        () -> etat + " : " + (reponses.y + reponses.height));
+                assertEquals(List.of(), fenetre.defauts(page), etat);
+            }
+        }
     }
 
     private int rangDeLaBonne() {

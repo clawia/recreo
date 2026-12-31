@@ -8,6 +8,14 @@
   <img th:fragment="image(id, texte, classe)" th:class="${classe}" th:alt="${texte}"
        th:src="${#strings.startsWith(id, 'oeuvre-')} ? @{/oeuvres/{i}.jpg(i=${id})} : @{/illustrations/{i}.svg(i=${id})}">
 
+  <!--/* M8f, AN2 : seuls le texte et les mots anglais sont marqués, pas leur bloc ni les traductions. */-->
+  <th:block th:fragment="anglais(support)">
+    <p lang="en" th:text="${support.texte()}"></p>
+    <ul class="traductions" th:unless="${support.traductions().isEmpty()}">
+      <li th:each="t : ${support.traductions()}"><span lang="en" th:text="${t.mot()}"></span>&#160;: <span th:text="${t.traduction()}"></span></li>
+    </ul>
+  </th:block>
+
   <table th:fragment="tableau(t)" class="tableau">
     <tr><th scope="col" th:each="titre : ${t.enTete()}" th:text="${titre}"></th></tr>
     <tr th:each="ligne : ${t.lignes()}"><td th:each="cellule : ${ligne}" th:text="${cellule}"></td></tr>

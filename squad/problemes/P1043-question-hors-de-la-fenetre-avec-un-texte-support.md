@@ -1,6 +1,6 @@
 # P1043 - Avec un long texte support, la question sort de la fenêtre et les réponses restent
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `lea-dev`, en S4-3, avant les contenus de S4-4
 
@@ -18,4 +18,4 @@ La question est sous le texte, dans la colonne de gauche. Les réponses sont en 
 
 ## Correction
 
-`conformite/design-s04.md`, U11. Pas encore codée.
+`conformite/design-s04.md`, U11, codée en S4-3 : classe `jeu--texte` et grille à partir de 700 px (`recreo.css`). `ChoixTest` mesure un texte de 60 à 70 mots aux trois fenêtres, `controle-ecran.js` refuse la question sous le bas limite en paysage. `nadia-prof` rejoue les jeux à texte support déjà servis (R14).

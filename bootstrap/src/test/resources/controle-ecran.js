@@ -36,6 +36,37 @@
         defauts.push(`images au choix sur ${lignesDImages} lignes`);
     }
 
+    // A6, U7, P1080 : à l'arrivée et après une erreur, chaque image au choix finit au-dessus du bas limite.
+    const fini = document.querySelector('.verdict--juste, .verdict--revele');
+    for (const choix of fini ? [] : choisir) {
+        const bas = choix.getBoundingClientRect().bottom + window.scrollY;
+        if (bas > basLimite + 1) {
+            defauts.push(`image au choix a ${Math.round(bas)} px pour ${basLimite}`);
+        }
+    }
+    // A6 : un dessin au choix est dessiné sur 148 px de large au moins.
+    for (const image of document.querySelectorAll('.choix.oeuvres img[src*="/illustrations/"]')) {
+        const boite = image.getBoundingClientRect();
+        const large = getComputedStyle(image).objectFit === 'contain' && image.naturalWidth > 0
+            ? image.naturalWidth * Math.min(boite.width / image.naturalWidth, boite.height / image.naturalHeight)
+            : boite.width;
+        if (visible(image) && large < 147.5) {
+            defauts.push(`dessin au choix de ${Math.round(large)} px de large`);
+        }
+    }
+
+    // U11 : en paysage, la question d'un texte support de 70 mots au plus finit au-dessus du bas limite.
+    const texteSupport = document.querySelector('.jeu:not(.jeu--trou) .jeu-question > .support');
+    // Un support en image ou en tableau garde l'ancienne disposition.
+    if (texteSupport && !fini && window.innerWidth > window.innerHeight
+            && !texteSupport.parentElement.querySelector(':scope > img, :scope > table')
+            && texteSupport.textContent.trim().split(/\s+/).length <= 70) {
+        const bas = document.querySelector('.jeu .enonce-carte').getBoundingClientRect().bottom + window.scrollY;
+        if (bas > basLimite + 1) {
+            defauts.push(`question a ${Math.round(bas)} px pour ${basLimite}`);
+        }
+    }
+
     // Textes : hors de l'écran, sortis de leur bloc, mot sur deux lignes, trop petits (D3, D5).
     const boites = [];
     const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

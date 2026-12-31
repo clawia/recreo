@@ -87,7 +87,7 @@ class PartieParMecaniqueTest {
             var enonce = "Énoncé " + rang + (mecanique == Mecanique.TEXTE_A_TROU ? " ___" : "");
             var indice = Optional.of("Un indice.");
             return switch (mecanique) {
-                case CHOIX, TEXTE_A_TROU -> new QuestionAChoix(id, enonce, List.of("juste", "faux-a", "faux-b"), false, "juste",
+                case CHOIX, TEXTE_A_TROU -> new QuestionAChoix(id, enonce, List.of("juste", "faux-a", "faux-b"), List.of(), "juste",
                         indice, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                         Optional.empty(), Optional.empty());
                 case SAISIE -> new QuestionASaisir(id, enonce, "juste", List.of(), indice, Optional.empty(),

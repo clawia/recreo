@@ -48,7 +48,7 @@ class ReponsePlaceeTest {
         }
 
         private static Jeu jeu(String id, String bonne) {
-            var item = new QuestionAChoix("item-0", "8 ___ 15", List.of(bonne, "a", "b"), false, bonne,
+            var item = new QuestionAChoix("item-0", "8 ___ 15", List.of(bonne, "a", "b"), List.of(), bonne,
                     Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty());
             var paquet = new Paquet(id, new Descripteur("m", Niveau.CP, "d", "c"), List.of(),

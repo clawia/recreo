@@ -30,7 +30,7 @@ class PartieTest {
     static Partie partie(Niveau niveau, int questions, int propositions, int manches) {
         var choix = List.of("juste", "faux-a", "faux-b").subList(0, propositions);
         var items = IntStream.range(0, questions).<Question>mapToObj(i -> new QuestionAChoix("item-" + i,
-                "Question " + i, choix, false, "juste", Optional.of("Un indice"), Optional.empty(),
+                "Question " + i, choix, List.of(), "juste", Optional.of("Un indice"), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty())).toList();
         var paquet = new Paquet("fictif", new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(items));
         var jeu = new Jeu("fictif", "Titre", "Consigne", Optional.empty(), Mecanique.CHOIX, paquet, manches);

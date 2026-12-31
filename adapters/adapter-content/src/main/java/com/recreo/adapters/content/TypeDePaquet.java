@@ -7,6 +7,7 @@ import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionASaisir;
+import com.recreo.domain.mechanic.SupportAnglais;
 import com.recreo.domain.mechanic.Tableau;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,7 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
 
     private static final Set<String> CLES_D_UNE_QUESTION = Set.of("enonce", "bonneReponse", "distracteurs", "indice",
             "explication", "partDesignee", "texteSupport", "illustration", "illustrationTexteAlternatif",
-            "texteAVoixHaute", "tableauSupport",
+            "texteAVoixHaute", "tableauSupport", "supportAnglais",
             // Notes de l'auteur pour la relecture, jamais affichées.
             "famillesDistracteurs", "forme", "fraction", "graphie", "ligneDeReferentiel", "relationBonneReponse",
             "relationsDistracteurs");
@@ -77,7 +78,7 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
                 item.texteFacultatif("texteAVoixHaute"),
                 item.texteFacultatif("texteSupport").map(TypeDePaquet::insecable),
                 item.texteFacultatif("partDesignee").map(TypeDePaquet::insecable),
-                illustration(item), tableau(item));
+                illustration(item), tableau(item), supportAnglais(item));
     }
 
     /**
@@ -101,6 +102,23 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
         }
         var tableau = item.champs("tableauSupport").seulement(Set.of("enTete", "lignes"));
         return Optional.of(new Tableau(tableau.textes("enTete"), tableau.lignes("lignes")));
+    }
+
+    private static Optional<SupportAnglais> supportAnglais(Champs item) {
+        if (!item.contient("supportAnglais")) {
+            return Optional.empty();
+        }
+        if (item.contient("texteSupport")) {
+            throw new IllegalArgumentException("M8f : supportAnglais remplace texteSupport");
+        }
+        var support = item.champs("supportAnglais").seulement(Set.of("texte", "traductions"));
+        var traductions = !support.contient("traductions")
+                ? List.<SupportAnglais.Traduction>of()
+                : support.liste("traductions").stream().map(champs -> {
+                    champs.seulement(Set.of("mot", "traduction"));
+                    return new SupportAnglais.Traduction(champs.texte("mot"), champs.texte("traduction"));
+                }).toList();
+        return Optional.of(new SupportAnglais(support.texte("texte"), traductions));
     }
 
     private static Source saisies(Champs paquet) {

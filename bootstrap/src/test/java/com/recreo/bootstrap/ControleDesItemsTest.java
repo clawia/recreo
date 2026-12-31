@@ -69,7 +69,7 @@ class ControleDesItemsTest {
         @Bean
         @Primary
         Catalogue catalogueControle() {
-            var item = new QuestionAChoix("item-0", "Énoncé", List.of("m".repeat(90), "non"), false, "non",
+            var item = new QuestionAChoix("item-0", "Énoncé", List.of("m".repeat(90), "non"), List.of(), "non",
                     Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty());
             var paquet = new Paquet(FAUTIF, new Descripteur("m", Niveau.CP, "d", "c"), List.of(),
@@ -83,6 +83,7 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif-ordre").jeux().stream(),
                     new CatalogueYaml("/fictif-puzzle").jeux().stream(),
                     new CatalogueYaml("/fictif-denombrer").jeux().stream(),
+                    new CatalogueYaml("/fictif-images").jeux().stream(),
                     // Le texte à trou de ces fixtures n'est pas contrôlé ici.
                     new CatalogueYaml("/fictif-suites").jeux().stream()
                             .filter(jeu -> jeu.mecanique() != Mecanique.TEXTE_A_TROU),
@@ -325,7 +326,8 @@ class ControleDesItemsTest {
     }
 
     private static boolean sansSupport(QuestionAChoix question) {
-        return question.texteSupport().isEmpty() && question.tableau().isEmpty() && question.illustration().isEmpty()
+        return question.texteSupport().isEmpty() && question.supportAnglais().isEmpty()
+                && question.tableau().isEmpty() && question.illustration().isEmpty()
                 && !question.propositionsEnImages() && question.enonce().length() <= 80
                 && question.propositions().size() == 3
                 && question.propositions().stream().allMatch(p -> p.length() <= 12);
@@ -762,7 +764,8 @@ class ControleDesItemsTest {
     }
 
     /**
-     * M2m : plateau vide, tout se voit sans défiler, sauf phrases, images d'œuvres et support. Un plateau à relier
+     * M2m : plateau vide, tout se voit sans défiler, sauf phrases, images d'œuvres et support. Une scène dessinée
+     * n'est pas exemptée (PO6). Un plateau à relier
      * est mesuré dans tous les ordres de ses cibles (P0611).
      */
     @Test
@@ -1064,10 +1067,69 @@ class ControleDesItemsTest {
     }
 
     private static boolean exempte(QuestionAAssocier plateau) {
-        return !plateau.support().isEmpty() || plateau.illustration().isPresent()
-                || plateau.elements().stream().anyMatch(e -> e.image()
+        if (plateau.illustration().isPresent()) {
+            return plateau.illustration().get().id().startsWith("oeuvre-");
+        }
+        return !plateau.support().isEmpty() || plateau.elements().stream().anyMatch(e -> e.image()
                         .map(image -> image.id().startsWith("oeuvre-"))
                         .orElse(e.texte().length() > 20));
+    }
+
+    /** PO6 : une scène dessinée est mesurée, une œuvre reste exemptée. Une scène trop haute dépasse. */
+    @Test
+    void uneSceneDessineeNEstPasExemptee() {
+        var jeu = catalogue.jeux().stream().filter(j -> j.id().equals("scene-fictive")).findFirst().orElseThrow();
+        var dessinee = (QuestionAAssocier) ControleEcrans.questions(jeu).getFirst();
+        assertFalse(exempte(dessinee), "scène dessinée exemptée");
+        var oeuvre = catalogue.jeux().stream()
+                .flatMap(j -> ControleEcrans.questions(j).stream())
+                .filter(q -> q instanceof QuestionAAssocier p && p.illustration()
+                        .map(image -> image.id().startsWith("oeuvre-")).orElse(false))
+                .map(QuestionAAssocier.class::cast).findFirst().orElseThrow();
+        assertTrue(exempte(oeuvre), "œuvre non exemptée");
+
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.navigate("http://localhost:" + port + "/controle/scene-fictive/0/AVANT");
+            page.evaluate("document.fonts.ready.then(() => true)");
+            assertTrue(basDuPlateau(page) <= Fenetre.PAYSAGE.basLimite, () -> "bas a " + basDuPlateau(page));
+            page.addStyleTag(new Page.AddStyleTagOptions()
+                    .setContent(".oeuvre-du-plateau { height: 600px !important; }"));
+            assertTrue(basDuPlateau(page) > Fenetre.PAYSAGE.basLimite, () -> "bas a " + basDuPlateau(page));
+        }
+    }
+
+    /** PO6 et U9 : en paysage, la scène reste entière dans la fenêtre quand l'enfant descend pour poser. */
+    @Test
+    void uneSceneDessineeResteVisiblePendantLaPose() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
+                    .setReducedMotion(ReducedMotion.REDUCE));
+            page.navigate("http://localhost:" + port + "/controle/scene-fictive/0/AVANT");
+            page.evaluate("document.fonts.ready.then(() => true)");
+            placer(page, Integer.MAX_VALUE);
+
+            assertTrue(sceneEntiereApresDefilement(page), "scène sortie de la fenêtre");
+            page.addStyleTag(new Page.AddStyleTagOptions()
+                    .setContent(".plateau-support { position: static !important; }"));
+            assertFalse(sceneEntiereApresDefilement(page), "le cas fautif n'est pas vu");
+        }
+    }
+
+    private static boolean sceneEntiereApresDefilement(Page page) {
+        return (Boolean) page.evaluate("""
+                () => {
+                    window.scrollTo(0, document.documentElement.scrollHeight);
+                    const boite = document.querySelector('.oeuvre-du-plateau').getBoundingClientRect();
+                    return window.scrollY > 0 && boite.top >= 0 && boite.bottom <= window.innerHeight;
+                }""");
+    }
+
+    private static double basDuPlateau(Page page) {
+        return ((Number) page.evaluate("""
+                (plateau) => Math.max(...[...document.querySelectorAll(plateau)]
+                    .map((e) => e.getBoundingClientRect().bottom + window.scrollY))""", Ordres.PLATEAU)).doubleValue();
     }
 
     /** E10 et M2n : l'écran de fin, avec tous les plateaux à revoir. */

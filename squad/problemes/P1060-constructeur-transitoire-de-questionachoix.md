@@ -1,5 +1,5 @@
 # P1060 - QuestionAChoix garde un constructeur a booleen le temps de P0502
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-31, sprint 4
 - Propriétaire : `lea-dev`
 ## Symptôme
@@ -11,4 +11,4 @@ constructeur à booléen, qui ne vaut que `false`.
 ## Cause
 S4-0 et `P0502` sont menées en parallèle.
 ## Correction
-En S4-3, après la fusion de `P0502` : `false` devient `List.of()` dans les tests et le constructeur à booléen disparaît.
+En S4-3 : le constructeur à booléen est retiré, `List.of()` à sa place.

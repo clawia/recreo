@@ -73,6 +73,10 @@ public interface Question extends Manche {
         return Optional.empty();
     }
 
+    default Optional<SupportAnglais> supportAnglais() {
+        return Optional.empty();
+    }
+
     /** Faux pour une réponse qui ne coûte rien (V7) : ce n'en est pas une, ou elle est déjà dans {@code erreurs}. */
     boolean recevable(String reponse, List<String> erreurs);
 
