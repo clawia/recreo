@@ -62,7 +62,7 @@ class PartieTest {
 
         private static Jeu jeu(String id, Niveau niveau, int questions, String... propositions) {
             var items = IntStream.range(0, questions).<Question>mapToObj(i -> new QuestionAChoix("item-" + i,
-                    "Énoncé " + i, List.of(propositions), false, "juste", Optional.of("Un indice."),
+                    "Énoncé " + i, List.of(propositions), List.of(), "juste", Optional.of("Un indice."),
                     Optional.of("Une explication."), Optional.empty(), Optional.empty(), Optional.empty(),
                     Optional.empty(), Optional.empty())).toList();
             var paquet = new Paquet(id, new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(items));

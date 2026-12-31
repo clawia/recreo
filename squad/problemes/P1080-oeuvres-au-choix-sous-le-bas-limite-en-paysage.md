@@ -1,6 +1,6 @@
 # P1080 - Œuvres au choix : en paysage, des images passent sous le bas limite
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-31, au sprint s04, en traitant `P0502`
 - Propriétaire : `lea-dev`, à l'étape 6 avec S4-3 (routage par `sofia-sm` au sprint s04)
 
@@ -21,4 +21,4 @@ passe sur une seconde ligne. La correction de `P0502` ne vise que les largeurs s
 
 ## Correction
 
-Aucune. La réserve de `P0502` notait déjà que D6 ne vise pas les items avec image.
+En paysage à partir de 700 px, les images au choix ont une boîte de 170 px de haut (`object-fit: contain`), la disposition U7 étendue aux œuvres. `controle-ecran.js` refuse une image sous le bas limite, à l'arrivée et après une erreur. Une œuvre en hauteur est alors dessinée sur moins de 148 px de large (`oeuvre-10`, rapport 0,69 : environ 117 px) : aucun critère ne le vise, `nadia-prof` le juge au rejeu (R14). À la révélation, deux lignes marquées peuvent encore passer sous 551 px : non mesuré par le contrôle.

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
@@ -643,6 +644,54 @@ class CatalogueYamlTest {
                 .replace("sandale", "rat").replace("balai", "rui");
         refuse(CATALOGUE, paquet, "'rat' n'est pas proche");
         lire(CATALOGUE, paquet.replace("nom: \"rat\"", "nom: \"rai\""));
+    }
+
+    private static final String ANGLAIS = """
+            supportAnglais:
+                  texte: "The dog is in the house."
+                  traductions:
+                    - { mot: "in", traduction: "dans" }
+                indice:""";
+
+    @Test
+    void unSupportAnglaisArriveJusquALaQuestion() {
+        var question = (QuestionAChoix) lire(CATALOGUE, remplacer(PAQUET, "indice:", ANGLAIS)).jeux().getFirst()
+                .paquet().source().questions(new Random(1)).getFirst();
+
+        var support = question.supportAnglais().orElseThrow();
+        assertEquals("The dog is in the house.", support.texte());
+        assertEquals("dans", support.traductions().getFirst().traduction());
+    }
+
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '`', delimiter = '|', value = {
+        "indice:             | texteSupport: \"x\"\\n    indice: | M8f",
+        "mot: \"in\"         | mot: \"cat\"                    | le mot 'cat' n'est pas dans le texte",
+        "mot: \"in\"         | mot: \"hous\"                   | le mot 'hous' n'est pas dans le texte",
+        "traduction: \"dans\" | traduction: \"Á\"              | donne la bonne réponse",
+        "mot: \"in\"         | mot: \"A\"                      | le mot 'A' n'est pas dans le texte",
+        "traductions:        | traduction:                     | clé inconnue 'traduction'",
+    })
+    void unSupportAnglaisFautifEstRefuse(String juste, String fautif, String message) {
+        var paquet = remplacer(PAQUET, "indice:", ANGLAIS);
+        refuse(CATALOGUE, remplacer(paquet, juste, fautif.replace("\\n", "\n")), message);
+    }
+
+    /** AN2 : 5 mots traduits au plus, et aucun deux fois. */
+    @Test
+    void lesTraductionsSontBorneesEtSansDoublon() {
+        var texte = remplacer(remplacer(PAQUET, "indice:", ANGLAIS), "The dog is in the house.",
+                "The dog is in the house now.");
+        var ligne = "- { mot: \"in\", traduction: \"dans\" }";
+        var cinq = ligne;
+        for (var mot : List.of("The", "dog", "is", "house")) {
+            cinq += "\n        - { mot: \"" + mot + "\", traduction: \"x\" }";
+        }
+        lire(CATALOGUE, remplacer(texte, ligne, cinq));
+        refuse(CATALOGUE, remplacer(texte, ligne, cinq + "\n        - { mot: \"now\", traduction: \"x\" }"),
+                "5 mots traduits au plus");
+        refuse(CATALOGUE, remplacer(texte, ligne, ligne + "\n        - { mot: \"IN\", traduction: \"x\" }"),
+                "traduit deux fois");
     }
 
     private static void juger(String catalogue, String paquet, boolean accepte, String message) {

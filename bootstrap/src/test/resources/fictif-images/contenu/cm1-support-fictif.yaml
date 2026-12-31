@@ -1,0 +1,20 @@
+schema: 1
+id: cm1-support-fictif
+type: question
+descripteur: { matiere: "Français", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+items:
+  - enonce: "Quel titre convient le mieux à ce texte ?"
+    bonneReponse: "Une visite à la ferme"
+    distracteurs: ["Le cheval gris", "La tartine de Nora"]
+    indice: "Relis la première et la dernière phrase."
+    texteSupport: "Ce matin, la classe de Nora part visiter la vieille ferme du village. Le fermier montre d'abord les vaches, puis il explique comment on fabrique le fromage avec leur lait. Ensuite, les élèves observent les poules, les lapins et un grand cheval gris. Avant de rentrer, chacun goûte une tartine et remercie le fermier pour cette belle journée passée au milieu des animaux de la ferme."
+  - enonce: "Où est le chien ?"
+    bonneReponse: "dans la maison"
+    distracteurs: ["dans la rue", "sur le toit"]
+    indice: "Relis la première phrase."
+    supportAnglais:
+      texte: "The dog is in the house. The cat is in the street."
+      traductions:
+        - { mot: "in", traduction: "dans" }
+        - { mot: "street", traduction: "rue" }

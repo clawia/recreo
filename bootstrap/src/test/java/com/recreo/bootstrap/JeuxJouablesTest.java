@@ -12,6 +12,7 @@ import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.Manche;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.MemoryEnCours;
+import com.recreo.domain.mechanic.Mots;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
@@ -26,6 +27,9 @@ import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionASituer;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -49,7 +53,8 @@ class JeuxJouablesTest {
     static Stream<Jeu> jeux() {
         return Stream.of(FICTIFS, new CatalogueYaml("/fictif-plateaux").jeux(),
                         new CatalogueYaml("/fictif-memory").jeux(), new CatalogueYaml("/fictif-suites").jeux(),
-                        new CatalogueYaml("/fictif-denombrer").jeux(), new CatalogueYaml("").jeux())
+                        new CatalogueYaml("/fictif-denombrer").jeux(), new CatalogueYaml("/fictif-images").jeux(),
+                        new CatalogueYaml("").jeux())
                 .flatMap(List::stream);
     }
 
@@ -242,6 +247,64 @@ class JeuxJouablesTest {
     private static List<QuestionAChoix> questions(String paquet) {
         return FICTIFS.stream().map(Jeu::paquet).filter(p -> p.id().equals(paquet)).findFirst().orElseThrow()
                 .source().questions(new Random(1)).stream().map(QuestionAChoix.class::cast).toList();
+    }
+
+    /**
+     * A1 et A9 : un mot à lire d'un paquet {@code mot-image} n'est écrit, au singulier ou au pluriel, dans aucun autre
+     * paquet de CP ni dans les textes de son jeu ou d'un autre au catalogue. Ses distracteurs ne comptent pas.
+     */
+    @Test
+    void aucunMotALireNEstEcritAilleursAuCp() {
+        assertEquals(List.of(), motsEcritsAilleurs("", new CatalogueYaml("").jeux()));
+    }
+
+    /** Cas fautif : le mot d'un paquet est au pluriel dans la consigne d'un autre jeu. */
+    @Test
+    void unMotALireEcritAilleursEstVu() {
+        var jeux = new ArrayList<>(new CatalogueYaml("/fictif-images").jeux());
+        var autre = jeux.stream().filter(jeu -> jeu.id().equals("scene-fictive")).findFirst().orElseThrow();
+        jeux.add(new Jeu("autre", "Autre", "Range les cabanes.", Optional.empty(), autre.mecanique(),
+                autre.paquet(), 3));
+        assertEquals(List.of("cabane dans le jeu autre"), motsEcritsAilleurs("/fictif-images", jeux));
+    }
+
+    private static List<String> motsEcritsAilleurs(String racine, List<Jeu> jeux) {
+        var duCp = jeux.stream().filter(jeu -> jeu.paquet().descripteur().niveau() == Niveau.CP).toList();
+        var fautes = new ArrayList<String>();
+        for (var jeu : duCp) {
+            for (var question : jeu.mecanique() == Mecanique.CHOIX
+                    ? jeu.paquet().source().questions(new Random(1)) : List.<Question>of()) {
+                // Seul un mot en images a des propositions dessinées qui ne sont pas des reproductions.
+                if (!(question instanceof QuestionAChoix choix) || !choix.propositionsEnImages()
+                        || choix.bonneReponse().startsWith("oeuvre-")) {
+                    continue;
+                }
+                var mot = choix.enonce();
+                for (var autre : duCp) {
+                    var textes = autre.titre() + " " + autre.consigne() + " " + autre.consigneAdulte().orElse("");
+                    if (ecrit(textes, mot)) {
+                        fautes.add(mot + " dans le jeu " + autre.id());
+                    }
+                    if (!autre.paquet().id().equals(jeu.paquet().id())
+                            && ecrit(paquetSansCommentaires(racine, autre.paquet().id()), mot)) {
+                        fautes.add(mot + " dans le paquet " + autre.paquet().id());
+                    }
+                }
+            }
+        }
+        return fautes.stream().distinct().toList();
+    }
+
+    private static boolean ecrit(String texte, String mot) {
+        return Stream.of(mot, mot + "s", mot + "x").anyMatch(forme -> Mots.contient(texte, forme));
+    }
+
+    private static String paquetSansCommentaires(String racine, String id) {
+        try (var flux = JeuxJouablesTest.class.getResourceAsStream(racine + "/contenu/" + id + ".yaml")) {
+            return new String(flux.readAllBytes(), StandardCharsets.UTF_8).replaceAll("(?m)^\\s*#.*$", "");
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Juste assez de réponses fausses pour atteindre la révélation. */

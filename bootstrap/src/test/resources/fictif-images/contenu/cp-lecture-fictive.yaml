@@ -1,0 +1,22 @@
+schema: 1
+id: cp-lecture-fictive
+type: mot-image
+descripteur: { matiere: "Français", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-01"]
+items:
+  - mot: "cabane"
+    image: "dessin-a"
+    texteAlternatif: "Des planches dans les branches d'un arbre."
+    distracteurs:
+      - { nom: "banane", image: "dessin-b", texteAlternatif: "Un long fruit jaune et courbé." }
+      - { nom: "canard", image: "dessin-c", texteAlternatif: "Un oiseau au bec plat." }
+    indice: "ca - ba - ne"
+    explication: "Le mot est cabane."
+  - mot: "salade"
+    image: "dessin-d"
+    texteAlternatif: "De grandes feuilles vertes."
+    distracteurs:
+      - { nom: "sandale", image: "dessin-a", texteAlternatif: "Une chaussure ouverte." }
+      - { nom: "sapin", image: "dessin-b", texteAlternatif: "Un arbre pointu." }
+    indice: "sa - la - de"
+    explication: "Le mot est salade."

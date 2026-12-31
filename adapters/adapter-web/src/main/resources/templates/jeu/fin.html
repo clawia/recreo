@@ -44,6 +44,10 @@
             <summary class="bouton bouton--bleu">Revoir le texte</summary>
             <p th:text="${q.texteSupport().orElse(null)}"></p>
           </details>
+          <details th:if="${q.supportAnglais().isPresent()}">
+            <summary class="bouton bouton--bleu">Revoir le texte</summary>
+            <th:block th:replace="~{jeu/supports :: anglais(${q.supportAnglais().get()})}"/>
+          </details>
           <details th:if="${q.tableau().isPresent()}">
             <summary class="bouton bouton--bleu">Revoir le tableau</summary>
             <table th:replace="~{jeu/supports :: tableau(${q.tableau().get()})}"></table>

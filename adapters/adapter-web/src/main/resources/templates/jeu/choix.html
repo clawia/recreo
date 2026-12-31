@@ -6,7 +6,8 @@
        th:with="encours=${ecran.question()}, q=${ecran.question().question()},
                 etat=${ecran.question().etat().name()}, erreurs=${ecran.question().erreurs()},
                 indice=${ecran.question().indice().orElse(null)},
-                disposition=${ecran.disposition().name()}, images=${ecran.question().question().propositionsEnImages()}">
+                disposition=${ecran.disposition().name()}, images=${ecran.question().question().propositionsEnImages()}"
+       th:classappend="${q.texteSupport().isPresent() or q.supportAnglais().isPresent()} ? 'jeu--texte'">
     <!--/* Commun avec le texte à trou. */-->
     <div class="jeu-question" th:fragment="posee">
       <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
@@ -30,6 +31,9 @@
         <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, ${q.texteAVoixHaute().orElse(null)}, true)}"></div>
       </th:block>
       <p class="support" th:if="${q.texteSupport().isPresent()}" th:text="${q.texteSupport().orElse(null)}"></p>
+      <div class="support" th:if="${q.supportAnglais().isPresent()}">
+        <th:block th:replace="~{jeu/supports :: anglais(${q.supportAnglais().get()})}"/>
+      </div>
       <th:block th:if="${q.tableau().isPresent()}">
         <table th:replace="~{jeu/supports :: tableau(${q.tableau().get()})}"></table>
       </th:block>
@@ -55,10 +59,13 @@
             <th:block th:unless="${images}">
               <button th:replace="~{commun/blocs :: proposition(${p}, ${pEtat})}"></button>
             </th:block>
-            <!--/* Une œuvre proposée se désigne par son rang, jamais par son identifiant, qui la nomme. */-->
+            <!--/* Une image se désigne par son rang, jamais par son identifiant. Un dessin ajoute sa description (A3,
+                   U8) ; le texte alternatif d'une œuvre est vide. */-->
             <button th:if="${images}" type="submit" name="reponse" th:value="${p}" data-garde
                     th:class="|proposition proposition--${pEtat}|" th:disabled="${pEtat != 'ouverte'}"
-                    th:attr="aria-label=${pEtat == 'essayee'} ? |Image ${it.count}, déjà essayée| : (${pEtat == 'juste'} ? |Image ${it.count}, la bonne réponse| : |Image ${it.count}|)">
+                    th:with="description=${#strings.replace(q.images()[it.index].texteAlternatif(), '.', '')},
+                             nom=${description.isEmpty()} ? |Image ${it.count}| : |Image ${it.count} : ${description}|"
+                    th:attr="aria-label=${pEtat == 'essayee'} ? |${nom}, déjà essayée| : (${pEtat == 'juste'} ? |${nom}, la bonne réponse| : ${nom})">
               <img th:replace="~{jeu/supports :: image(${p}, '', null)}">
               <span th:text="${it.count}"></span>
               <span th:if="${pEtat == 'essayee'}" class="marque"><svg th:replace="~{commun/icones :: icone('faux')}"></svg>Essayé</span>

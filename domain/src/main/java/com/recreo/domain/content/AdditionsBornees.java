@@ -56,7 +56,7 @@ public record AdditionsBornees(int sommeMaximale, int nombreDePropositions, Stri
         var propositions = IntStream.range(plusPetit, plusPetit + nombreDePropositions)
                 .mapToObj(String::valueOf).toList();
         return new QuestionAChoix("addition-" + addition.a + "-" + addition.b, addition.a + " + " + addition.b,
-                propositions, false, String.valueOf(somme), Optional.of(indice), Optional.empty(), Optional.empty(),
+                propositions, List.of(), String.valueOf(somme), Optional.of(indice), Optional.empty(), Optional.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()).melangee(hasard);
     }
 }

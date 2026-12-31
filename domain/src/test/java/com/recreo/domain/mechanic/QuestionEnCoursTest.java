@@ -18,7 +18,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 class QuestionEnCoursTest {
 
     static QuestionAChoix question(String partDesignee, String bonne, List<String> propositions) {
-        return new QuestionAChoix("item-0", "Un énoncé", propositions, false, bonne, Optional.of("Un indice"),
+        return new QuestionAChoix("item-0", "Un énoncé", propositions, List.of(), bonne, Optional.of("Un indice"),
                 Optional.empty(), Optional.empty(), Optional.empty(), Optional.ofNullable(partDesignee),
                 Optional.empty(), Optional.empty());
     }

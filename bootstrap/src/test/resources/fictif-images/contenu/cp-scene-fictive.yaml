@@ -1,0 +1,33 @@
+schema: 1
+id: cp-scene-fictive
+type: categories
+descripteur: { matiere: "Questionner le monde", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CP-03"]
+plateaux:
+  - illustration: "dessin-a"
+    illustrationTexteAlternatif: "Une scène."
+    indice: "Regarde la scène."
+    explication: "Chaque objet a sa place."
+    categories:
+      - nom: "Dessus"
+        elements: ["le ballon", "le livre", "le chat"]
+      - nom: "Dessous"
+        elements: ["la balle", "le sac", "la botte"]
+  - illustration: "dessin-a"
+    illustrationTexteAlternatif: "Une scène."
+    indice: "Regarde la scène."
+    explication: "Chaque objet a sa place."
+    categories:
+      - nom: "Dessus"
+        elements: ["le ballon", "le livre", "le chat"]
+      - nom: "Dessous"
+        elements: ["la balle", "le sac", "la botte"]
+  - illustration: "dessin-a"
+    illustrationTexteAlternatif: "Une scène."
+    indice: "Regarde la scène."
+    explication: "Chaque objet a sa place."
+    categories:
+      - nom: "Dessus"
+        elements: ["le ballon", "le livre", "le chat"]
+      - nom: "Dessous"
+        elements: ["la balle", "le sac", "la botte"]

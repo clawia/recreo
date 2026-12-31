@@ -1,0 +1,20 @@
+schema: 1
+jeux:
+  - id: lecture-fictive
+    titre: "Mots en images"
+    consigne: "Lis le mot et touche son image."
+    mecanique: choix
+    paquet: cp-lecture-fictive
+    nombreDeManches: 2
+  - id: support-fictif
+    titre: "Textes à lire"
+    consigne: "Lis le texte et réponds."
+    mecanique: choix
+    paquet: cm1-support-fictif
+    nombreDeManches: 2
+  - id: scene-fictive
+    titre: "Scène fictive"
+    consigne: "Range chaque objet."
+    mecanique: associer
+    paquet: cp-scene-fictive
+    nombreDeManches: 3

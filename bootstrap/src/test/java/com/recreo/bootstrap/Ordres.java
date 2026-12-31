@@ -14,8 +14,9 @@ import java.util.Map;
  */
 record Ordres(int ordres, double bas, List<?> defauts) {
 
-    /** M2m : ce qui doit se voir sans défiler sur un plateau. */
-    static final String PLATEAU = ".consigne, [data-element], [data-cible], [data-valider], .restants";
+    /** M2m et PO6 : ce qui doit se voir sans défiler sur un plateau, scène dessinée comprise. */
+    static final String PLATEAU = ".consigne, [data-element], [data-cible], [data-valider], .restants, "
+            + ".plateau-support img[src*='/illustrations/']";
 
     static Ordres mesurer(Page page, Fenetre fenetre) {
         var lu = (Map<?, ?>) page.evaluate("""
