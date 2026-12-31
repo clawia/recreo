@@ -203,6 +203,8 @@ summary { list-style: none; cursor: pointer; }
 /* U7 et P1080 : en paysage, deux lignes d'images finissent au-dessus du bas limite. Un dessin garde 170 px de large. */
 @media (orientation: landscape) and (min-width: 700px) {
     .choix.oeuvres img { height: 170px; object-fit: contain; }
+    /* P1101 : le verdict final prend de la hauteur, les deux lignes marquées restent au-dessus du bas limite. */
+    .jeu:has(.verdict--juste, .verdict--revele) .choix.oeuvres img { height: 150px; }
 }
 
 /* ---- Texte support de la carte-question (ADR-0016) ---- */
@@ -400,10 +402,12 @@ summary { list-style: none; cursor: pointer; }
 /* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
 .suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
-.suite .element .element-texte + .marques { margin-top: 2px; }
+/* P0881 : la marque descend encore de 1 px, sans rien déplacer : une rangée de pixels reste vide sous le mot. */
+.suite .element .element-texte + .marques { margin-top: 2px; position: relative; top: 1px; }
+.suite--colonne .casier .element .element-texte + .marques { top: 0; }
 /* P0881 : dans la réserve, le mot monte et sa marque descend, sans déplacer aucun élément (G8). */
 .suite .reserve .element .element-texte { position: relative; top: -2px; }
-.suite .reserve .element .element-texte + .marques { position: relative; top: 2px; }
+.suite .reserve .element .element-texte + .marques { top: 3px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
 .element--glisse { position: relative; z-index: 1; pointer-events: none; }
 
@@ -440,6 +444,9 @@ summary { list-style: none; cursor: pointer; }
 .suite--mot .marque { justify-content: center; text-align: center; }
 .suite--mot .marque .icone { display: none; }
 .suite--mot .gabarit::after { content: "À\A replacer"; white-space: pre; text-align: center; }
+/* P0893 : la bordure de 5 px d'une tuile juste ou révélée déborde de 2 px au lieu de serrer son texte. */
+.suite--mot .element:is(.element--JUSTE, .element--REPONSE) { border-width: 3px; outline: 5px solid var(--vert-fonce); outline-offset: -3px; border-color: transparent; }
+.suite--mot .element--REPONSE { outline: 5px double var(--bleu-fonce); }
 /* T4 : dans une place, l'icône et la bordure, sans mot. */
 .suite--mot .casier .marque--etat .icone { display: block; }
 .suite--mot .casier .marque-mot { display: none; }

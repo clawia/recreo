@@ -101,6 +101,13 @@ class EcranTest {
     private static final String NEUF_PIXELS =
             "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>";
 
+    /** Une marque collée sous son mot : son accent arrive sur la rangée qui suit la jambe du "j". */
+    private static String marqueSous(String mot) {
+        return "<div class='element' style='width:120px'><div class='element-texte' style='font-size:28px;"
+                + "line-height:1'>" + mot + "</div><div class='marque' style='font-size:20px;line-height:1;"
+                + "margin-top:-3px'>À replacer</div></div>";
+    }
+
     static Stream<Arguments> fautes() {
         return Stream.of(
                 Arguments.of("cible de", "<button style='width:40px;height:48px'></button>"),
@@ -145,6 +152,15 @@ class EcranTest {
                 Arguments.of("marque qui touche le mot", "<div class='element'><div class='element-texte' "
                         + "style='font-size:28px;line-height:1'>gp</div><div class='marque' "
                         + "style='font-size:20px;line-height:1;margin-top:-8px'>À replacer</div></div>"),
+                // P0881 : les métriques ne se recouvrent pas, les pixels se touchent.
+                Arguments.of("marque qui touche le mot : jeudi", marqueSous("jeudi")),
+                Arguments.of("marque qui touche le mot : j", marqueSous("j")),
+                // P0893 : bordure de 5 px sur une tuile dimensionnée pour son texte.
+                Arguments.of("tuile serree : trom", "<div class='suite--mot'><div class='element' style='display:inline-block;"
+                        + "border:5px solid;font-size:28px'><span class='element-texte'>trom</span></div></div>"),
+                // P1101 : à la révélation, une image au choix passe sous le bas limite en paysage.
+                Arguments.of("image au choix a ", "<p class='verdict--revele'>r</p><div class='choix oeuvres'><div "
+                        + "style='margin-top:400px'><img src=\"" + NEUF_PIXELS + "\" style='height:180px'></div></div>"),
                 Arguments.of("images collees", "<ul class='rangement' style='list-style:none'><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li></ul>"),

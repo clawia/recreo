@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `sofia-sm`, le 2026-12-31, au sprint 4, sur le run 52974653672 (commit `74e37563`)
-- Propriétaire : à désigner
+- Propriétaire : `lea-dev`
 
 ## Symptôme
 
@@ -24,4 +24,6 @@ Non établie.
 
 ## Correction
 
-À faire.
+La cause n'est pas établie : le journal ne dit pas quelle requête est restée sans fin, et le délai n'a pas été
+reproduit. Aucun réessai n'est ajouté. Au prochain dépassement, `ControleDesItemsTest.naviguer` nomme les requêtes sans
+fin et les réponses reçues (cas fautif : une feuille de style qui ne répond jamais).

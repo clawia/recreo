@@ -36,9 +36,9 @@
         defauts.push(`images au choix sur ${lignesDImages} lignes`);
     }
 
-    // A6, U7, P1080 : à l'arrivée et après une erreur, chaque image au choix finit au-dessus du bas limite.
+    // A6, U7, P1080 : chaque image au choix finit au-dessus du bas limite, à la révélation aussi en paysage (P1101).
     const fini = document.querySelector('.verdict--juste, .verdict--revele');
-    for (const choix of fini ? [] : choisir) {
+    for (const choix of fini && window.innerWidth <= window.innerHeight ? [] : choisir) {
         const bas = choix.getBoundingClientRect().bottom + window.scrollY;
         if (bas > basLimite + 1) {
             defauts.push(`image au choix a ${Math.round(bas)} px pour ${basLimite}`);
@@ -130,34 +130,20 @@
             }
         }
     }
-    // P0881 : l'encre de la marque, accent compris, reste sous celle du mot, jambes comprises.
-    const pinceau = document.createElement('canvas').getContext('2d');
-    const encre = (element, rang) => {
-        const noeud = [...element.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).pop();
-        if (!noeud) {
-            return null;
-        }
-        pinceau.font = getComputedStyle(element).font;
-        const mesure = pinceau.measureText(noeud.textContent.trim());
+    // P0893 : au puzzle, 2 px au moins entre le texte d'une tuile et sa bordure dessinée, dans tous les états.
+    for (const mot of document.querySelectorAll('.suite--mot .element .element-texte')) {
+        const tuile = mot.closest('.element');
+        const style = getComputedStyle(tuile);
+        // Un contour rentré dessine la bordure au même endroit qu'une bordure.
+        const epaisseur = Math.max(parseFloat(style.borderLeftWidth),
+            style.outlineStyle === 'none' ? 0 : -parseFloat(style.outlineOffset));
+        const boite = tuile.getBoundingClientRect();
         const plage = document.createRange();
-        plage.selectNodeContents(noeud);
-        const ligne = [...plage.getClientRects()].at(rang);
-        const base = ligne.top + mesure.fontBoundingBoxAscent;
-        return {left: ligne.left, right: ligne.right, top: ligne.top,
-            haut: base - mesure.actualBoundingBoxAscent, bas: base + mesure.actualBoundingBoxDescent};
-    };
-    for (const mot of document.querySelectorAll('.element .element-texte')) {
-        for (const marque of mot.closest('.element').querySelectorAll('.marque')) {
-            if (!visible(mot) || !visible(marque)) {
-                continue;
-            }
-            const a = encre(mot, -1);
-            const b = encre(marque, 0);
-            // Côte à côte, elles ne se rejoignent pas.
-            if (a && b && b.top > a.top + 5 && Math.min(a.right, b.right) > Math.max(a.left, b.left)
-                    && b.haut <= a.bas) {
-                defauts.push(`marque qui touche le mot : ${mot.textContent.trim()}`);
-            }
+        plage.selectNodeContents(mot);
+        const texte = plage.getBoundingClientRect();
+        const ecart = Math.min(texte.left - boite.left, boite.right - texte.right) - epaisseur;
+        if (visible(mot) && ecart < 1.9) {
+            defauts.push(`tuile serree : ${mot.textContent.trim()}`);
         }
     }
     // P0883 : deux images d'une liste à revoir ne sont pas collées.

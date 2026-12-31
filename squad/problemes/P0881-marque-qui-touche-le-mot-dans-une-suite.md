@@ -1,6 +1,6 @@
 # P0881 - « À replacer » touche une lettre du mot dans les jeux à ordonner
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -36,13 +36,8 @@ correction de `P0642`. `controle-ecran.js` ne comparait pas l'encre.
 
 ## Correction
 
-Dans la réserve, le mot monte de 2 px et sa marque descend de 2 px : 6 px les séparent comme pour `P0642`, et la mise en
-page ne change pas. 2 px de plus par rangée faisaient finir le plateau vide à 562 px pour 551.
+`recreo.css` : dans les jeux à ordonner, la marque descend de 1 px, sans rien déplacer.
 
-Ces 6 px ne sont pas ceux de l'image : voir la preuve à `9a60ee68`.
-
-Attendu : au moins 1 px vide entre l'encre du mot et celle de sa marque, puzzle compris, et un contrôle qui échoue sur
-"jeudi" et sur "j".
-
-Contrôle : `controle-ecran.js` compare l'encre du mot et de sa marque par les métriques de police, pour les associer et les
-suites. Cas fautif dans `EcranTest`. Le calcul ne voit pas les pixels.
+Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les marques, et exige une rangée de pixels vide
+entre les deux encres. Il remplace le calcul par les métriques de police. Cas fautifs « jeudi » et « j » dans
+`EcranTest`. Mesure à l'échelle 1 : `nadia-prof` rejoue les couples (R14), à l'échelle 4.

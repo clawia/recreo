@@ -2,11 +2,16 @@ package com.recreo.bootstrap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.Request;
+import com.microsoft.playwright.Response;
+import com.microsoft.playwright.Route;
+import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.ReducedMotion;
 import com.recreo.adapters.content.CatalogueYaml;
 import com.recreo.application.Catalogue;
@@ -26,6 +31,7 @@ import com.recreo.domain.mechanic.QuestionASuite;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
@@ -181,7 +187,7 @@ class ControleDesItemsTest {
                 }
                 var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
                 ecrans.add(page -> {
-                    page.navigate("http://localhost:" + port + chemin);
+                    naviguer(page, "http://localhost:" + port + chemin, 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     lus.incrementAndGet();
                     for (var fenetre : FENETRES) {
@@ -219,7 +225,7 @@ class ControleDesItemsTest {
                 }
                 for (var affichage : affichages(List.of(jeu))) {
                     affichage.fenetre().appliquer(page);
-                    page.navigate("http://localhost:" + port + affichage.chemin());
+                    naviguer(page, "http://localhost:" + port + affichage.chemin(), 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     var mesure = (String) page.evaluate("""
                             () => {
@@ -271,7 +277,8 @@ class ControleDesItemsTest {
                         continue;
                     }
                     for (var etat : ControleEcrans.etats(plateau)) {
-                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/" + etat);
+                        naviguer(page,
+                                "http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/" + etat, 30_000);
                         var lus = page.locator(".plateau-support .support:visible").allTextContents();
                         boolean dessinee = page.locator(".plateau-support img:visible").count() == 1;
                         if (!lus.equals(plateau.support()) || dessinee != image) {
@@ -301,7 +308,7 @@ class ControleDesItemsTest {
                         || jeu.mecanique() == Mecanique.DENOMBRER) {
                     continue;
                 }
-                page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT", 30_000);
                 lus++;
                 var distinctes = (Boolean) page.evaluate("""
                         () => {
@@ -409,7 +416,7 @@ class ControleDesItemsTest {
     private void controler(Page page, List<Affichage> ecran, Queue<String> defauts, AtomicInteger controles) {
         var affichage = ecran.getFirst();
         affichage.fenetre().appliquer(page);
-        var reponse = page.navigate("http://localhost:" + port + affichage.chemin());
+        var reponse = naviguer(page, "http://localhost:" + port + affichage.chemin(), 30_000);
         if (reponse.status() != 200) {
             controles.addAndGet(ecran.size());
             defauts.add(affichage.ou() + " : réponse " + reponse.status());
@@ -459,6 +466,52 @@ class ControleDesItemsTest {
             mesure.fenetre().appliquer(page);
             mesure.fenetre().defauts(page).forEach(defaut -> defauts.add(mesure.ou() + " : " + defaut));
             controles.incrementAndGet();
+        }
+    }
+
+    /**
+     * P1102 : un délai dépassé nomme les requêtes restées sans fin et les réponses reçues. Rien n'est rejoué.
+     */
+    private static Response naviguer(Page page, String url, double delai) {
+        var sansFin = new LinkedHashSet<Request>();
+        var recues = new ArrayList<String>();
+        Consumer<Request> partie = sansFin::add;
+        Consumer<Request> finie = sansFin::remove;
+        Consumer<Response> recue = reponse -> recues.add(reponse.status() + " " + reponse.url());
+        page.onRequest(partie);
+        page.onRequestFinished(finie);
+        page.onRequestFailed(finie);
+        page.onResponse(recue);
+        try {
+            return page.navigate(url, new Page.NavigateOptions().setTimeout(delai));
+        } catch (TimeoutError e) {
+            throw new AssertionError("navigation vers " + url + " ; requêtes sans fin : "
+                    + sansFin.stream().map(Request::url).toList() + " ; réponses reçues : " + recues, e);
+        } finally {
+            page.offRequest(partie);
+            page.offRequestFinished(finie);
+            page.offRequestFailed(finie);
+            page.offResponse(recue);
+        }
+    }
+
+    /** P1102, cas fautif : une feuille de style qui ne répond jamais est nommée. */
+    @Test
+    void unDelaiDeNavigationDepasseNommeLaRequeteSansFin() {
+        try (var playwright = Playwright.create()) {
+            var page = playwright.chromium().launch().newPage();
+            page.route("**/*", route -> {
+                if (!route.request().url().endsWith("bloquee.css")) {
+                    route.fulfill(new Route.FulfillOptions().setContentType("text/html")
+                            .setBody("<link rel='stylesheet' href='bloquee.css'>"));
+                }
+            });
+
+            var erreur = assertThrows(AssertionError.class, () -> naviguer(page, "http://essai.test/", 1_000));
+
+            assertTrue(erreur.getMessage().contains("requêtes sans fin : [http://essai.test/bloquee.css]"),
+                    erreur::getMessage);
+            assertTrue(erreur.getMessage().contains("200 http://essai.test/"), erreur::getMessage);
         }
     }
 
@@ -533,7 +586,8 @@ class ControleDesItemsTest {
                 for (int rang = 0; rang < questions.size(); rang++) {
                     for (var fenetre : FENETRES) {
                         fenetre.appliquer(page);
-                        page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+                        naviguer(page,
+                                "http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT", 30_000);
                         page.evaluate("document.fonts.ready.then(() => true)");
                         lus++;
                         var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
@@ -553,7 +607,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PAYSAGE.appliquer(page);
-            page.navigate("http://localhost:" + port + "/controle/collections-fictives/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/collections-fictives/0/AVANT", 30_000);
             page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .collection { grid-template-columns: repeat(10, 48px) !important; padding-top: 500px; }
                     .case:has(.objet--groupe) { margin-top: 4px; }"""));
@@ -581,7 +635,7 @@ class ControleDesItemsTest {
                 }
                 for (var fenetre : FENETRES) {
                     fenetre.appliquer(page);
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/fin", 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     lus++;
                     fenetre.defauts(page).forEach(d -> defauts.add(jeu.id() + " " + fenetre.largeur + " : " + d));
@@ -691,7 +745,7 @@ class ControleDesItemsTest {
                 }
                 for (var fenetre : FENETRES) {
                     fenetre.appliquer(page);
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                    naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT", 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     lus++;
                     var ecart = ((Number) page.evaluate("""
@@ -731,11 +785,11 @@ class ControleDesItemsTest {
                 }
                 for (var fenetre : FENETRES) {
                     fenetre.appliquer(page);
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+                    naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT", 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     var source = page.locator(".reserve img").first().getAttribute("src");
                     var enJeu = page.evaluate(dessine, ".reserve img[src='" + source + "']");
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/fin", 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     var aLaFin = page.evaluate(dessine, ".vignette[src='" + source + "']");
                     lus++;
@@ -793,7 +847,7 @@ class ControleDesItemsTest {
                 }
                 var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
                 ecrans.add(page -> {
-                    page.navigate("http://localhost:" + port + chemin);
+                    naviguer(page, "http://localhost:" + port + chemin, 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     lus.incrementAndGet();
                     for (var fenetre : FENETRES) {
@@ -878,7 +932,7 @@ class ControleDesItemsTest {
                     var ou = jeu.paquet().id() + " " + questions.get(rang).id() + " " + fenetre.largeur + " : ";
                     ecrans.add(page -> {
                         fenetre.appliquer(page);
-                        page.navigate("http://localhost:" + port + chemin);
+                        naviguer(page, "http://localhost:" + port + chemin, 30_000);
                         page.evaluate("document.fonts.ready.then(() => true)");
                         lus.incrementAndGet();
                         defautsDUneSuite(page, fenetre).forEach(d -> defauts.add(ou + d));
@@ -898,7 +952,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PAYSAGE.appliquer(page);
-            page.navigate("http://localhost:" + port + "/controle/rang-fictif/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/rang-fictif/0/AVANT", 30_000);
             page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .casier:first-child { padding-top: 20px; }
                     .casiers { align-items: start; justify-content: start; grid-template-columns: 120px !important;
@@ -921,7 +975,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PORTRAIT_ETROIT.appliquer(page);
-            page.navigate("http://localhost:" + port + "/controle/mot-long-fictif/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/mot-long-fictif/0/AVANT", 30_000);
             page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .casiers { max-width: 400px; }
                     .suite-enonce { min-height: 900px; }"""));
@@ -942,8 +996,8 @@ class ControleDesItemsTest {
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var cas : List.of(new String[] {"mot-long-fictif", "traditionnellement", "texte sorti de son bloc"},
                     new String[] {"devinette-fictif", "changer de forme", "plateau a "})) {
-                page.navigate("http://localhost:" + port + "/controle/" + cas[0] + "/" + rang(cas[0], cas[1])
-                        + "/AVANT");
+                naviguer(page, "http://localhost:" + port + "/controle/" + cas[0] + "/" + rang(cas[0], cas[1])
+                        + "/AVANT", 30_000);
                 page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                         .suite--mot { grid-template-columns: 240px minmax(0, 1fr) 300px !important; }"""));
                 page.evaluate("document.fonts.ready.then(() => true)");
@@ -992,7 +1046,7 @@ class ControleDesItemsTest {
                 var chemin = "/controle/" + jeu.id() + "/" + rang + "/AVANT";
                 ecrans.add(page -> {
                         Fenetre.PAYSAGE.appliquer(page);
-                        page.navigate("http://localhost:" + port + chemin);
+                        naviguer(page, "http://localhost:" + port + chemin, 30_000);
                         page.evaluate("document.fonts.ready.then(() => true)");
                         lus.incrementAndGet();
                         if (lesCiblesBougentALaPose(page)) {
@@ -1015,7 +1069,7 @@ class ControleDesItemsTest {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
                     .setReducedMotion(ReducedMotion.REDUCE));
-            page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/0/AVANT", 30_000);
             // Un message assez haut pour fixer la hauteur de la première ligne, quelle que soit la consigne.
             page.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .restants { min-height: 0 !important; line-height: 8; }"""));
@@ -1039,7 +1093,7 @@ class ControleDesItemsTest {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PORTRAIT_ETROIT.appliquer(page);
-            page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT", 30_000);
             page.addStyleTag(new Page.AddStyleTagOptions()
                     .setContent(".suite--colonne .reserve .gabarit { white-space: nowrap; }"));
             page.evaluate("document.fonts.ready.then(() => true)");
@@ -1103,7 +1157,7 @@ class ControleDesItemsTest {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
                     .setReducedMotion(ReducedMotion.REDUCE));
-            page.navigate("http://localhost:" + port + "/controle/scene-fictive/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/scene-fictive/0/AVANT", 30_000);
             page.evaluate("document.fonts.ready.then(() => true)");
             assertTrue(basDuPlateau(page) <= Fenetre.PAYSAGE.basLimite, () -> "bas a " + basDuPlateau(page));
             page.addStyleTag(new Page.AddStyleTagOptions()
@@ -1118,7 +1172,7 @@ class ControleDesItemsTest {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(Fenetre.PAYSAGE.options()
                     .setReducedMotion(ReducedMotion.REDUCE));
-            page.navigate("http://localhost:" + port + "/controle/scene-fictive/0/AVANT");
+            naviguer(page, "http://localhost:" + port + "/controle/scene-fictive/0/AVANT", 30_000);
             page.evaluate("document.fonts.ready.then(() => true)");
             placer(page, Integer.MAX_VALUE);
 
@@ -1157,7 +1211,7 @@ class ControleDesItemsTest {
                 }
                 for (var fenetre : FENETRES) {
                     fenetre.appliquer(page);
-                    page.navigate("http://localhost:" + port + "/controle/" + jeu.id() + "/fin");
+                    naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/fin", 30_000);
                     page.evaluate("document.fonts.ready.then(() => true)");
                     page.locator("summary").all().forEach(repli -> repli.click());
                     fenetre.defauts(page).forEach(d -> defauts.add(jeu.id() + " " + fenetre.largeur + " : " + d));
