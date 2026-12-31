@@ -218,6 +218,16 @@ class ChoixTest {
                 .forEach(image -> assertTrue(image.boundingBox().width >= 148, "oeuvre trop petite"));
     }
 
+    /** P0502 : sous 700 px, les trois images sont sur une ligne. */
+    @Test
+    void sous700PixelsLesTroisImagesSontSurUneLigne() {
+        Fenetre.PORTRAIT_ETROIT.appliquer(page);
+        aller("/controle/fictif-cp/3/AVANT");
+        var boites = page.locator(".oeuvres .proposition").all().stream().map(choix -> choix.boundingBox()).toList();
+        assertEquals(3, boites.size());
+        assertEquals(1, boites.stream().map(boite -> boite.y).distinct().count(), "lignes");
+    }
+
     @Test
     void laReponsePrendLaPlaceDuTrouALaRevelation() {
         aller("/controle/fictif-cm1/2/AVANT");

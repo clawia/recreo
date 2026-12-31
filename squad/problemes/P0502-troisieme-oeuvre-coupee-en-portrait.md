@@ -21,6 +21,10 @@ fenêtre.
 
 ## Correction
 
-Acceptée par `nadia-prof` (`conformite/design-s03.md`, section 6). Pas encore codée.
+Codée au sprint s04 (`marc-dev`) : sous 700 px, les trois images sont sur une ligne, et `controle-ecran.js` refuse deux
+lignes. Au jar local, à 640 x 1024, à l'arrivée, sur les 6 items : images de 186 px de large, qui finissent entre 627 et
+753 px. Un item, avec `oeuvre-10` (271 px de haut), dépasse les 713 px de S4-5 ; les cinq autres tiennent sous 696 px.
+
+Reste : la décision sur les 713 px, et le rejeu du couple par `nadia-prof` (R14). En paysage : `P1080`.
 
 Réserve non bloquante : D6 ne vise pas les items avec image.

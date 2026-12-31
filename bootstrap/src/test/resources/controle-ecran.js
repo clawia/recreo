@@ -29,6 +29,13 @@
         }
     }
 
+    // P0502 : sous 700 px, trois images au choix sont sur une ligne.
+    const choisir = [...document.querySelectorAll('.choix.oeuvres > *')].filter((e) => visible(e) && e.querySelector('img'));
+    const lignesDImages = new Set(choisir.map((e) => Math.round(e.getBoundingClientRect().top))).size;
+    if (vue < 700 && choisir.length === 3 && lignesDImages > 1) {
+        defauts.push(`images au choix sur ${lignesDImages} lignes`);
+    }
+
     // Textes : hors de l'écran, sortis de leur bloc, mot sur deux lignes, trop petits (D3, D5).
     const boites = [];
     const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

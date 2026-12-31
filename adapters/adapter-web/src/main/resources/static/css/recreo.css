@@ -195,6 +195,10 @@ summary { list-style: none; cursor: pointer; }
 .oeuvres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .oeuvres .proposition { padding: 4px; background: var(--carte); }
 .oeuvres img { width: 100%; min-width: 148px; }
+/* P0502 : sous 700 px, les trois images au choix tiennent sur une ligne, sinon la troisième passe sous la fenêtre. */
+@media (max-width: 699px) {
+    .choix.oeuvres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* Rotation à l'arrivée seulement (M1b) : au repos la bande est invisible. */
 .bande {
