@@ -58,6 +58,19 @@ def verifier_tests(textes):
                 yield f"{nom} : test dedie au paquet {paquet}"
 
 
+def verifier_revues(textes):
+    """Revue des sessions aux sprints 6, 9, 12 ; effet des corrections aux sprints 4, 7, 10."""
+    for nom, texte in textes.items():
+        sprint = re.fullmatch(r"squad/sprints/s(\d+)\.md", nom)
+        if not sprint or not re.search(r"(?m)^- \*\*Statut\*\* : clos\b", texte):
+            continue
+        numero = int(sprint[1])
+        for attendu, titre in ((numero >= 6 and numero % 3 == 0, "Revue des sessions"),
+                               (numero >= 4 and numero % 3 == 1, "Effet des corrections")):
+            if attendu and not re.search(rf"(?m)^## {titre}\b", texte):
+                yield f"{nom} : sprint clos sans section « {titre} »"
+
+
 def git(*arguments):
     return subprocess.run(["git", *arguments], check=True, capture_output=True).stdout.decode("utf-8")
 
@@ -75,7 +88,7 @@ def principal(plage):
         if b"\0" not in octets and nom != f"{OUTILS}commun/verifier-depot-test.py":
             textes[nom] = octets.decode("utf-8", "replace")
     erreurs = [*verifier_commits(commits), *verifier_textes(textes),
-               *verifier_tests(textes),
+               *verifier_tests(textes), *verifier_revues(textes),
                *verifier_index(noms, textes.get(f"{OUTILS}README.md", ""))]
     for erreur in erreurs:
         print(f"::error::{erreur}")

@@ -67,5 +67,23 @@ class Tests(unittest.TestCase):
         self.assertEqual([], self.erreurs('charger("cm1-homophones")', paquet="README.md"))
 
 
+class Revues(unittest.TestCase):
+    def erreurs(self, numero, suite="", statut="clos le 2027-01-02"):
+        texte = f"# Sprint\n\n- **Statut** : {statut}\n{suite}"
+        return list(depot.verifier_revues({f"squad/sprints/s{numero:02}.md": texte}))
+
+    def test_fautif(self):
+        for numero in (4, 6, 7, 9):
+            self.assertEqual(1, len(self.erreurs(numero)), numero)
+        self.assertEqual(1, len(self.erreurs(6, "## Effet des corrections\n")))
+
+    def test_conforme(self):
+        self.assertEqual([], self.erreurs(6, "## Revue des sessions\n"))
+        self.assertEqual([], self.erreurs(7, "## Effet des corrections\n"))
+        self.assertEqual([], self.erreurs(6, statut="ouvert"))
+        for numero in (1, 3, 5, 8):
+            self.assertEqual([], self.erreurs(numero), numero)
+
+
 if __name__ == "__main__":
     unittest.main()
