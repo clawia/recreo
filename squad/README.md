@@ -15,6 +15,19 @@
 
 L'utilisatrice fixe la direction. Elle n'intervient pas dans le Done.
 
+## Emplacements
+
+Il n'y a pas de `README.md` dans les sous-dossiers de `squad/`, sauf `outils/`.
+
+| Contenu | Chemin |
+|---|---|
+| Critères préalables, verdicts et audits d'écran | `squad/conformite/` (`criteres-prealables.md`, `<jeu>.md`) |
+| Backlog, matrice, paquets, réserves, référentiels | `squad/programme/` |
+| Sprints | `squad/sprints/sNN.md` |
+| Problèmes (format ci-dessous) | `squad/problemes/` |
+| Décisions | `squad/decisions/adr/`, `squad/decisions/produit/` |
+| Œuvres du domaine public | `squad/corpus/` |
+
 ## Sprint
 
 1. **Planning** : Camille propose les stories, Théo dit si elles sont faisables, Sofia écrit
@@ -28,7 +41,7 @@ L'utilisatrice fixe la direction. Elle n'intervient pas dans le Done.
 
 `sofia-sm` ajoute à la clôture, avec `sofia-sm/analyser-sessions.py` :
 
-- aux sprints 6, 9, 12 et tous les 3 sprints, une section `## Revue des sessions` : les erreurs shell des 3 derniers
+- aux sprints 6, 9, 12 et tous les 3 sprints, une section `## Revue des sessions` : les erreurs d'outils des 3 derniers
   sprints, et une fiche par cause nouvelle. La correction revient à son propriétaire.
 - au sprint suivant une revue, et au sprint 4 pour `P0903` (sprints 4, 7, 10), une section
   `## Effet des corrections` : les mêmes causes avant et après, et la suite donnée aux fiches sans effet.

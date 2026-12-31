@@ -31,6 +31,20 @@ Reconstruction à partir d'une branche vide. `main` et `round-two` se consultent
   **aucune classe de test dédiée à un paquet**.
 - `mvn -pl <module>` s'emploie toujours avec `-am`, sinon Maven mesure une version installée ancienne.
 
+## Shell sous Windows
+
+Pour toute commande, pas seulement pour les outils (`P0903`, `P0904`).
+
+- Au-delà d'une cinquantaine de lignes, pas de heredoc : écrire le script avec l'outil Write, hors de `/tmp` et du
+  dépôt, puis l'exécuter. Le shell refuse les commandes d'environ 6 000 caractères et plus.
+- Python : `python -X utf8`, sinon la sortie accentuée échoue en cp1252.
+- Pour isoler un script Python du contenu de son dossier : `-P`, pas `-I`. `-I` masque aussi `yaml`, `playwright`
+  et `PIL`.
+- `find` avec `-path` : écrire `command /usr/bin/find`. À travers RTK, le motif est développé et la commande échoue.
+- `unzip` est absent : `python -m zipfile -e <archive> <dossier>`.
+- Version de Playwright : `python -m pip show playwright`. Le module n'a pas d'attribut `__version__`.
+- Installer un navigateur Playwright : toujours avec `PLAYWRIGHT_SKIP_BROWSER_GC=1` (`P0001`).
+
 ## Dépôt
 
 - **Le dépôt est la source de vérité.** Tout problème y est tracé dans `squad/problemes/`.
