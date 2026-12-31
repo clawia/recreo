@@ -8,6 +8,18 @@
 - Un outil dont le résultat sert à un Done a un test, `<nom>-test.py` ou `<nom>-test.sh`, lancé par la CI.
 - Aucun script jetable dans les autres dossiers de `squad/`.
 
+## Shell sous Windows
+
+Ces règles valent pour toute commande, pas seulement pour les outils (`P0903`).
+
+- Au-delà d'une cinquantaine de lignes, pas de heredoc : écrire le script avec l'outil Write, hors de `/tmp` et du
+  dépôt, puis l'exécuter. Le shell refuse les commandes d'environ 6 000 caractères et plus.
+- Pour isoler un script Python du contenu de son dossier : `python -P`, pas `-I`. `-I` masque aussi `yaml`,
+  `playwright` et `PIL`.
+- `find` avec `-path` : écrire `command /usr/bin/find`. À travers RTK, le motif est développé et la commande échoue.
+- `unzip` est absent : `python -m zipfile -e <archive> <dossier>`.
+- Version de Playwright : `python -m pip show playwright`. Le module n'a pas d'attribut `__version__`.
+
 | Outil | Usage | Commande | Propriétaire |
 |---|---|---|---|
 | `commun/verifier-depot.py` | Préfixes et adresses des commits, chemins de poste, jetons, décisions amendées, tests dédiés à un paquet, index des outils | `python squad/outils/commun/verifier-depot.py [plage]` | `theo-archi` |
