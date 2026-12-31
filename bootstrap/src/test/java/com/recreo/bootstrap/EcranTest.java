@@ -108,6 +108,25 @@ class EcranTest {
                 + "margin-top:-3px'>À replacer</div></div>";
     }
 
+    /** Deux encres rectangulaires, à un écart connu : la police n'y est pour rien. Le rectangle du mot s'arrête avant
+     * le bas de son dessin de 20 px, la marque est collée dessous. */
+    private static String encresEcartees(String hauteurDuMot) {
+        var encre = "<svg width='40' height='20' style='display:block'><title>%s</title>"
+                + "<rect width='40' height='%s' fill='currentColor'/></svg>";
+        return "<div class='element' style='width:120px'><div class='element-texte'>"
+                + encre.formatted("bloc", hauteurDuMot) + "</div><div class='marque'>" + encre.formatted("", "20")
+                + "</div></div>";
+    }
+
+    /** P0881 : 1 px vide suffit. */
+    @Test
+    void unPixelVideEntreLesEncresSuffit() {
+        fenetre = Fenetre.PAYSAGE;
+        page = navigateur.newPage(fenetre.options());
+        page.setContent("<body style='margin:0'>" + encresEcartees("19"));
+        assertEquals(List.of(), Encre.defauts(page));
+    }
+
     static Stream<Arguments> fautes() {
         return Stream.of(
                 Arguments.of("cible de", "<button style='width:40px;height:48px'></button>"),
@@ -155,6 +174,7 @@ class EcranTest {
                 // P0881 : les métriques ne se recouvrent pas, les pixels se touchent.
                 Arguments.of("marque qui touche le mot : jeudi", marqueSous("jeudi")),
                 Arguments.of("marque qui touche le mot : j", marqueSous("j")),
+                Arguments.of("marque qui touche le mot : bloc", encresEcartees("19.5")),
                 // P0893 : bordure de 5 px sur une tuile dimensionnée pour son texte.
                 Arguments.of("tuile serree : trom", "<div class='suite--mot'><div class='element' style='display:inline-block;"
                         + "border:5px solid;font-size:28px'><span class='element-texte'>trom</span></div></div>"),

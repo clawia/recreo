@@ -338,6 +338,7 @@ class PartieParMecaniqueTest {
         controlee = null;
         contexte = navigateur.newContext(new Browser.NewContextOptions()
                 .setViewportSize(largeur, hauteur)
+                .setDeviceScaleFactor(Fenetre.ECHELLE)
                 .setHasTouch(tactile)
                 .setReducedMotion(ReducedMotion.REDUCE));
         contexte.addInitScript(PartieTest.SANS_DELAI_A2);

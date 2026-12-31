@@ -329,8 +329,11 @@ summary { list-style: none; cursor: pointer; }
    hauteur d'un élément marqué, pour que la pose ne déplace rien. */
 /* « Choisi » n'a pas de jambe : 1 px plus bas, sans rien déplacer. */
 .element .marque--choisi { position: relative; top: 1px; }
-.element:not(.element--AUCUNE) .element-texte + .marques { margin-top: 5px; }
-.plateau:has(.element:not(.element--AUCUNE) .element-texte) :is(.place, .depot) { min-height: 64px; }
+/* P0881 : la marque descend de 1,5 px pour 1 px vide entre les deux encres. L'élément marqué du plateau prend 1 px
+   de plus en bas : la marque reste à 2 px de la bordure (P0612) et rien ne bouge à la pose (G8). */
+.plateau .element:not(.element--AUCUNE) { padding-bottom: 6px; }
+.element:not(.element--AUCUNE) .element-texte + .marques { margin-top: 5px; position: relative; top: 1.5px; }
+.plateau:has(.element:not(.element--AUCUNE) .element-texte) :is(.place, .depot) { min-height: 65px; }
 .marques > * { grid-area: 1 / 1; visibility: hidden; }
 .element--choisi .marque--choisi, .element:disabled .marque--etat,
 .place .element:not(.element--choisi) .marque--etat { visibility: visible; }
@@ -402,12 +405,13 @@ summary { list-style: none; cursor: pointer; }
 /* La ligne garde sa place quand il ne reste rien à remplir : rien ne bouge à la pose (G8). */
 .suite .restants { min-height: 1.1em; }
 .suite .element { height: 100%; }
-/* P0881 : la marque descend encore de 1 px, sans rien déplacer : une rangée de pixels reste vide sous le mot. */
-.suite .element .element-texte + .marques { margin-top: 2px; position: relative; top: 1px; }
+/* P0881 : la marque descend encore de 2 px, sans rien déplacer : 1 px reste vide sous le mot. Le texte se
+   cale au pixel entier, un décalage d'un demi-pixel n'a pas d'effet. */
+.suite .element .element-texte + .marques { margin-top: 2px; position: relative; top: 2px; }
 .suite--colonne .casier .element .element-texte + .marques { top: 0; }
 /* P0881 : dans la réserve, le mot monte et sa marque descend, sans déplacer aucun élément (G8). */
 .suite .reserve .element .element-texte { position: relative; top: -2px; }
-.suite .reserve .element .element-texte + .marques { top: 3px; }
+.suite .reserve .element .element-texte + .marques { top: 4px; }
 .suite[data-glisser] .element:not(:disabled) { touch-action: none; }
 .element--glisse { position: relative; z-index: 1; pointer-events: none; }
 

@@ -17,6 +17,9 @@ enum Fenetre {
     /** F2 : saisie seulement. */
     CLAVIER(1024, 360, 360);
 
+    /** P0881 : à l'échelle 1, l'encre s'arrondit à la rangée entière et cache un écart de 0,5 px. */
+    static final int ECHELLE = 2;
+
     final int largeur;
     final int hauteur;
     final int basLimite;
@@ -28,7 +31,7 @@ enum Fenetre {
     }
 
     Browser.NewPageOptions options() {
-        return new Browser.NewPageOptions().setViewportSize(largeur, hauteur);
+        return new Browser.NewPageOptions().setViewportSize(largeur, hauteur).setDeviceScaleFactor(ECHELLE);
     }
 
     void appliquer(Page page) {

@@ -52,12 +52,13 @@ correction de `P0642`. `controle-ecran.js` ne comparait pas l'encre.
 
 ## Correction
 
-`recreo.css` : dans les jeux à ordonner, la marque descend de 1 px, sans rien déplacer.
+`recreo.css` : dans les jeux à ordonner et au puzzle, la marque descend de 1 px de plus (le texte se cale au pixel entier,
+0,5 px reste sans effet), sans déplacer ni agrandir une tuile. Aux plateaux à associer, que la mesure à l'échelle 2 a aussi
+signalés, la marque descend de 1,5 px et l'élément marqué prend 1 px de plus en bas, pour rester à 2 px de la bordure
+(`P0612`).
 
-Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les marques, et exige une rangée de pixels vide
-entre les deux encres. Il remplace le calcul par les métriques de police. Cas fautifs « jeudi » et « j » dans
-`EcranTest`. Mesure à l'échelle 1 : `lea-dev` y relève 1 rangée vide au moins sur toutes les paires.
+Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les marques, à l'échelle 2, et exige 1 px CSS vide,
+soit 2 rangées, entre les deux encres. Une page à l'échelle 1 est refusée. Cas fautif à 0,5 px et cas admis à 1 px dans
+`EcranTest`. `mvn -B clean verify`, JDK 25 : 1 768 tests, 0 échec.
 
-**Reste à faire** : 0,5 px d'écart de plus, sans déplacer ni agrandir une tuile (G8), et `Encre` à l'échelle 2 ou plus, avec
-2 rangées vides exigées à l'échelle 2. Si `camille-po` ramène le critère à "aucun contact", il est tenu : pour la lecture, je
-ne vois pas de gêne à 0,5 px. La réserve reste jusque-là.
+Reste : rejeu par `nadia-prof`, qui lève la réserve. L'échelle 4 n'est pas mesurée par le contrôle.
