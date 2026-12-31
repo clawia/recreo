@@ -1,6 +1,6 @@
 # P1045 - Cinq dessins de FRA-CP-05 illisibles, ambigus ou mal assemblés
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `marc-dev`
 
@@ -20,4 +20,5 @@ ce qui distingue l'objet d'un objet voisin.
 
 ## Correction
 
-Celle de `conformite/dessins-s04.md`, appliquée aux cinq dessins. Reste ouvert jusqu'au nouveau passage de `nadia-prof` sur le savon et le bouchon.
+Commit `48e4401e` : savon à la place de la sandale, bouchon redessiné, râteau, pantalon et radis retouchés. Les cinq sont
+validés par `nadia-prof` au second passage, dans `conformite/dessins-s04.md`.

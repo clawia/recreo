@@ -1,36 +1,27 @@
 # Dessins du sprint 4 : FRA-CP-05 et QLM-CP-10
 
 - **Juge** : `nadia-prof`, 2026-12-31, avant l'écriture du YAML (A7, PO6)
-- **Objet** : 26 images `lecture-*.svg` et 4 scènes `position-*.svg`, commit `17a8892c`
+- **Objet** : 26 images `lecture-*.svg` et 4 scènes `position-*.svg`, commit `17a8892c`, dont 8 corrigées au commit `48e4401e`
 - **Critères** : `criteres-prealables.md`, section 10 (A3, A5 à A9, PO1 à PO7)
-- **Verdict** : 3 dessins **REFUSES**, 5 **VALIDES SOUS RESERVE**, 22 **VALIDES**
+- **Verdict** : 30 images **VALIDES**, après un second passage sur les 8 corrigées
 - **Base** : planche de `marc-dev` à 170 px, puis rendu des SVG sous Chromium, dont 8 à 148 px, et lecture du code.
+  Second passage : les 8 SVG de `48e4401e` rendus à nouveau, les 5 `lecture-*` à 148 px, les scènes à 375 px.
   Aucun enfant n'a nommé ces images : les noms possibles sont mon jugement.
 
-## Refusés
+## Corrigés au second passage
 
-| Dessin | Motif | À faire |
+Le premier passage avait refusé `lecture-z`, `lecture-y` et `position-b`, et mis les cinq autres sous réserve.
+
+| Dessin | Défaut au premier passage | Constat sur `48e4401e` |
 |---|---|---|
-| `lecture-z` sandale | A3 : les brides ne se rattachent ni à un pied ni à la semelle. Rien ne dit "chaussure" | Prendre l'image de rechange, **savon** : un pain de savon rose aux coins arrondis, vu de trois quarts, avec de la mousse dessus et trois bulles. Aucun mot gravé (A7). A2 et A5 restent tenus : "savon" et "sapin" commencent par "sa", comme "salade" |
-| `lecture-y` bouchon | A3 : se dit aussi "boîte", "pot" ou "rouleau" | Un bouchon de liège brun clair, avec quelques points, à moitié enfoncé dans un goulot. Le goulot est coupé par le bas du cadre et reste sans couleur : on ne voit pas de bouteille entière |
-| `position-b` devant, derrière | PO4 : le tronc de l'arbre dépasse à droite du mur, coupé net au-dessus du sol. La voiture a ses roues au niveau du bas du mur : elle est à côté autant que derrière | Arbre : `translate(150 0) scale(1.14)`. Voiture : `translate(8 75)`. Avant l'arbre, une ligne de sol `M2 160 H298`. Le reste ne change pas |
-
-`position-b` : j'ai rendu la scène avec ces valeurs, elle est acceptée d'avance. Je dois revoir savon et bouchon avant le
-YAML.
-
-## Sous réserve
-
-Chaque correction se fait avant le YAML. Avec les valeurs données, il n'y a pas de nouveau passage.
-
-| Dessin | Réserve | Correction |
-|---|---|---|
-| `lecture-s` râteau | Le manche ne touche pas la tête : l'outil paraît cassé | Bas du manche : `L45.5 72 L36.5 68` à la place de `L48 66 L39 62` |
-| `lecture-k` pantalon | A3 : bleu, avec un bouton et des poches, il se dit aussi "jean" | Remplissage `#8cc63f` à la place de `#6bb3e0` |
-| `lecture-f` radis | A3 : tout rouge, il se dit aussi "betterave" | Le bas de la racine, sur un quart de sa hauteur environ, et sa pointe en blanc |
-| `position-c` près, loin | La ligne de sol traverse les roues du vélo, et le seau flotte au-dessus de la sienne. Les deux perches croisées font un tipi | Lignes de sol : `M224 105 H298 M224 205 H298`. Retirer le tracé `M100 92 L92 80 M100 92 L108 80` |
-| `position-d` au-dessus, au-dessous | PO4 : le cartable couvre un pied de la table, il est donc devant | Chat : `translate(66 157)`. Ballon : `translate(129 171)`. Cartable : `translate(168 158)` |
-
-J'ai rendu ces corrections, sauf celle du radis. Elles conviennent.
+| `lecture-z` savon (remplace la sandale) | A3 : la sandale ne disait pas "chaussure" | Pain rose de trois quarts, mousse et trois bulles : "savon". Ni trous ni grain, donc pas "éponge". Aucun mot gravé (A7). "savon" et "sapin" commencent par "sa", comme "salade" (A2, A5) |
+| `lecture-y` bouchon | A3 : se disait aussi "boîte", "pot" ou "rouleau" | Liège brun à points, enfoncé dans un goulot sans couleur que le bas du cadre coupe : "bouchon", sans bouteille entière |
+| `lecture-s` râteau | Manche séparé de la tête | Le manche touche la tête |
+| `lecture-k` pantalon | A3 : bleu, se disait aussi "jean" | Vert |
+| `lecture-f` radis | A3 : tout rouge, se disait aussi "betterave" | Quart bas et pointe blancs |
+| `position-b` devant, derrière | PO4 : arbre et voiture à côté autant que derrière | Le mur et le toit cachent une partie de la voiture et de l'arbre, une ligne de sol passe derrière la maison |
+| `position-c` près, loin | Sol à travers les roues du vélo, seau flottant, perches en tipi | Vélo et seau posés sur leur ligne, perches retirées |
+| `position-d` au-dessus, au-dessous | PO4 : cartable devant un pied de la table | Chat, ballon et cartable entre les deux pieds |
 
 ## Validés
 
