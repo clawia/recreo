@@ -1,6 +1,6 @@
 # P0893 - Au puzzle, trois tuiles touchent leur bordure une fois justes
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -28,5 +28,8 @@ La place fait 70 à 74 px de large et la bordure passe de 3 à 5 px. Lecture des
 
 ## Correction
 
-À faire : 2 px au moins entre le texte et la bordure dans tous les états, comme le test de `P0612`, sans changer la taille d'une
-place entre deux états (T4) et avec les places sur une ligne (M4c).
+`recreo.css` : au puzzle, une tuile juste ou révélée garde une bordure de 3 px dans la mise en page et un contour de
+5 px rentré de 3 px. La taille des tuiles et des places ne change pas.
+
+Contrôle : `controle-ecran.js` exige 2 px entre le texte et la bordure dessinée. Cas fautif « trom » dans `EcranTest`.
+`nadia-prof` rejoue le puzzle.

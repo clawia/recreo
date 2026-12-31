@@ -155,6 +155,9 @@ class EcranTest {
                 // P0881 : les métriques ne se recouvrent pas, les pixels se touchent.
                 Arguments.of("marque qui touche le mot : jeudi", marqueSous("jeudi")),
                 Arguments.of("marque qui touche le mot : j", marqueSous("j")),
+                // P0893 : bordure de 5 px sur une tuile dimensionnée pour son texte.
+                Arguments.of("tuile serree : trom", "<div class='suite--mot'><div class='element' style='display:inline-block;"
+                        + "border:5px solid;font-size:28px'><span class='element-texte'>trom</span></div></div>"),
                 Arguments.of("images collees", "<ul class='rangement' style='list-style:none'><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li></ul>"),

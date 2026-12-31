@@ -443,6 +443,9 @@ summary { list-style: none; cursor: pointer; }
 .suite--mot .marque { justify-content: center; text-align: center; }
 .suite--mot .marque .icone { display: none; }
 .suite--mot .gabarit::after { content: "À\A replacer"; white-space: pre; text-align: center; }
+/* P0893 : la bordure de 5 px d'une tuile juste ou révélée déborde de 2 px au lieu de serrer son texte. */
+.suite--mot .element:is(.element--JUSTE, .element--REPONSE) { border-width: 3px; outline: 5px solid var(--vert-fonce); outline-offset: -3px; border-color: transparent; }
+.suite--mot .element--REPONSE { outline: 5px double var(--bleu-fonce); }
 /* T4 : dans une place, l'icône et la bordure, sans mot. */
 .suite--mot .casier .marque--etat .icone { display: block; }
 .suite--mot .casier .marque-mot { display: none; }

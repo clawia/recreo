@@ -130,6 +130,22 @@
             }
         }
     }
+    // P0893 : au puzzle, 2 px au moins entre le texte d'une tuile et sa bordure dessinée, dans tous les états.
+    for (const mot of document.querySelectorAll('.suite--mot .element .element-texte')) {
+        const tuile = mot.closest('.element');
+        const style = getComputedStyle(tuile);
+        // Un contour rentré dessine la bordure au même endroit qu'une bordure.
+        const epaisseur = Math.max(parseFloat(style.borderLeftWidth),
+            style.outlineStyle === 'none' ? 0 : -parseFloat(style.outlineOffset));
+        const boite = tuile.getBoundingClientRect();
+        const plage = document.createRange();
+        plage.selectNodeContents(mot);
+        const texte = plage.getBoundingClientRect();
+        const ecart = Math.min(texte.left - boite.left, boite.right - texte.right) - epaisseur;
+        if (visible(mot) && ecart < 1.9) {
+            defauts.push(`tuile serree : ${mot.textContent.trim()}`);
+        }
+    }
     // P0883 : deux images d'une liste à revoir ne sont pas collées.
     const revues = [...document.querySelectorAll('.rangement img')].filter(visible)
         .map((image) => image.getBoundingClientRect());
