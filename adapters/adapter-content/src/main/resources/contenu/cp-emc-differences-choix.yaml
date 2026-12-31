@@ -42,7 +42,7 @@ items:
   - enonce: "Que peut faire Zoé pour Sam ?"
     texteSupport: "Ce matin, Sam arrive avec de nouvelles lunettes rondes. Zoé joue avec lui d'habitude."
     bonneReponse: "jouer avec lui comme avant"
-    distracteurs: ["rire de ses lunettes", "lui dire qu'elles sont bizarres"]
+    distracteurs: ["attendre qu'il enlève ses lunettes", "lui dire qu'elles sont bizarres"]
     indice: "Pense à Sam, qui arrive avec ses lunettes."
   - enonce: "Que peut faire Paul pour Maya ?"
     texteSupport: "Maya écrit de la main gauche. En classe, son coude touche souvent celui de Paul."
