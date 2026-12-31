@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `marc-dev`, le 2026-12-31, au sprint s04, en traitant `P0502`
-- Propriétaire : à router par `sofia-sm`
+- Propriétaire : `lea-dev`, à l'étape 6 avec S4-3 (routage par `sofia-sm` au sprint s04)
 
 ## Symptôme
 
