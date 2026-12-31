@@ -565,13 +565,14 @@ Toute autre entrée « choisir » demande une entrée d'une autre famille au mê
 
 | Étape | `lea-dev` | `marc-dev` |
 |---|---|---|
-| 0 | S4-0 contrat avec `theo-archi` | S4-6 réserves de texte |
-| 1 | S4-3 images au choix | S4-3 images et paquet de `FRA-CP-05` |
+| 0 | S4-0 contrat avec `theo-archi` | `comparer-contenu.py`, puis S4-6 ; S4-5 (`P0502`) |
+| 1 | S4-3 : schéma, `choix.html`, contrôle | S4-3 : dessins et YAML de `FRA-CP-05` |
 | 2 | S4-1 droite graduée | S4-4 contenus avec support |
-| 3 | S4-5 (`P0881`, `P0893`) | S4-2 contenus de la droite ; S4-5 (`P0502`) |
+| 3 | S4-5 (`P0881`, `P0893`) | S4-2 contenus de la droite |
 
-`lea-dev` tient le domaine, l'application, les gabarits et les gestes. `marc-dev` tient le gabarit commun, le
-style, le contenu et les contrôles.
+`lea-dev` tient le domaine, l'application et les gestes. Après la fusion de `P0502`, elle tient seule
+`recreo.css`, `ControleDesItemsTest`, `controle-ecran.js`, `ControleEcrans` et les gabarits. `marc-dev` tient
+`catalogue.yaml`, `contenu/`, les dessins et ses outils.
 
 **Repli** si le sprint approche 2 millions de tokens générés, dans cet ordre :
 
@@ -591,7 +592,8 @@ En tant qu'élève, je veux que la droite et les images au choix se jouent comme
 - `CatalogueYamlTest` refuse un paquet hors schéma, dont ceux qui enfreignent M7a, M7b, M7f ou A2.
 - `theo-archi` dit si un plateau à associer peut porter la scène dessinée de `QLM-CP-10` (S4-4).
 - `comparer-contenu.py` accepte les paquets neufs validés et leurs images, et les seuls écarts de S4-6 : les textes
-  de `PCL-R1` et le dessin `frise-soir-routine` de `FRI-R3` (`P1010`). Un test le vérifie.
+  de `PCL-R1` et le dessin `frise-soir-routine` de `FRI-R3` (`P1010`). Un test le vérifie. L'outil est étendu avant `FRI-R3`.
+- `mvn verify` complet passe (`P0541`).
 
 ### S4-1 - Droite graduée
 
@@ -654,6 +656,7 @@ En tant qu'élève, je veux que les défauts d'affichage de mes jeux soient corr
 - `P0881` et `P0893` : critères dans « Sprint 4 : réserves et points à soumettre ».
 - `P0502` : les trois œuvres tiennent sur une ligne sous 700 px (`conformite/design-s03.md`, section 6). Les images
   finissent à 713 px au plus à 640 x 1024, et le contrôle d'écran échoue sur la disposition à deux colonnes.
+  La disposition à 4 images est livrée avec : `ines-design` la propose, `nadia-prof` l'accepte.
 - `nadia-prof` rejoue les couples touchés (R14).
 
 ### S4-6 - Réserves de texte
@@ -671,13 +674,14 @@ En tant qu'élève, je veux des indices et des images qui m'aident à répondre.
 
 | Sujet | Sprint 4 | Où | Qui |
 |---|---|---|---|
-| `P0502`, `P0881`, `P0893` | oui | S4-5 | `marc-dev`, `lea-dev` |
+| `P0502` | oui, à l'étape 0 | S4-5 | `marc-dev` |
+| `P0881`, `P0893` | oui | S4-5 | `lea-dev` |
 | `PCL-R1`, `FRI-R3` | oui | S4-6 | `marc-dev` |
 | `P0103`, paquets sans validation | en partie : les sources de S4-3 et S4-4 ; les autres au sprint 5 | S4-3, S4-4 | `camille-po` |
-| `P0860`, règle d'`ADR-0014` | oui : nouvelle décision, ou fiche fermée sans | hors développement | `theo-archi` |
+| `P0860`, règle d'`ADR-0014` | oui : fiche à fermer sans nouvel ADR | hors développement | `theo-archi` |
 | `P0902`, tableaux en double | oui | hors développement | `nadia-prof` |
-| `P0751`, licence des six images | reste ouvert, attendu avant le sprint | hors développement | l'utilisatrice |
-| `P0901`, mise en veille | reste à faire avant de lancer les agents | `s04.md` | l'utilisatrice |
+| `P0751`, licence des six images | reste ouvert, ne bloque pas le sprint | hors développement | l'utilisatrice |
+| `P0901`, mise en veille | réglée le 2026-12-31 | `s04.md` | l'utilisatrice |
 | `P0904`, erreurs d'outil | oui | `s04.md` | `sofia-sm` |
 
 ### Hors développement
@@ -685,7 +689,7 @@ En tant qu'élève, je veux des indices et des images qui m'aident à répondre.
 | Tâche | Qui | Quand |
 |---|---|---|
 | Faisabilité, et ADR de S4-0 | `theo-archi` | avant l'étape 1 |
-| Design de la droite graduée, des images au choix et de la scène de `QLM-CP-10` | `ines-design` | avant l'étape 1 |
+| Design de la droite graduée, des images au choix, de la scène de `QLM-CP-10` et de la disposition à 4 images | `ines-design` | avant l'étape 1 |
 | Critères : compléments à M7, A1 à A4, avis sur `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05` (second lexique exigé ou non) | `nadia-prof` | avant l'étape 1 |
 | Outil de mesure des parts par famille, avec son test | `camille-po` | avant la clôture |
 | Relevé de tokens et décision de repli | `sofia-sm` | avant l'étape 2, dans `s04.md` |
@@ -722,5 +726,3 @@ Total : 9 entrées, 5 au CP et 4 au CM1.
 | Question | Pour | Avant |
 |---|---|---|
 | `MAT-CM1-12` : une mécanique peut-elle faire poser au moins 3 éléments sur un quadrillage, à axes verticaux et horizontaux, en tenant L1 et L4 ? | `theo-archi` | le planning du sprint 5 |
-| Sprint 4 : servir le quiz avec support par la carte-question existante, sans mécanique ni habillage « quiz » ? Par défaut : oui | l'utilisatrice | S4-4 |
-| Sprint 4 : avancer quatre lignes prévues au sprint 5 et suivants (`EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05`) ? Par défaut : oui | l'utilisatrice | l'étape 1 |

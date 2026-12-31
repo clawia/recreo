@@ -1,6 +1,6 @@
 # P0901 - La mise en veille du poste a figé les agents
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par l'agent principal, le 2026-12-30, sprint s03
 - Propriétaire : l'utilisatrice, routage par `sofia-sm`
 
@@ -19,4 +19,5 @@ Mise en veille du poste.
 
 ## Correction
 
-Aucune. À faire : désactiver la mise en veille du poste pendant un sprint.
+Le 2026-12-31, l'utilisatrice a répondu que la veille est réglée. `powercfg` relu : secteur jamais, batterie 4 h. Le
+poste doit rester branché pendant un sprint.

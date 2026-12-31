@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s02
-- Propriétaire : `ines-design`
+- Propriétaire : `marc-dev`, routage par `sofia-sm` au sprint s04
 
 ## Symptôme
 
