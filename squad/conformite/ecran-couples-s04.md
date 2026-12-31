@@ -24,4 +24,5 @@ Les verdicts sont dans les fiches, pas ici.
 - Pas rejoués : le memory et les couples d'associer sans scène dessinée, sauf catégories + image + texte support, joué. Leur
   gabarit n'a pas changé. La seule règle neuve d'associer vise une scène de `/illustrations/`, les autres visent le choix, les
   suites et la droite.
-- Restent à rejouer après correction : le puzzle (`P1161`) et le support en anglais (`P1160`).
+- Rejoués à `bd84c02c` après correction : le puzzle (`P1161`) et le support en anglais (`P1160`).
+- Restent à rejouer après correction de `P0881` : l'ordre en colonne et en phrase, et le puzzle.

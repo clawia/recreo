@@ -14,7 +14,7 @@
 | phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE** | aucune |
 | élément court + tableau | `cm1-sciences-extraire-information` | **VALIDE** | aucune |
 | élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif`, `cp-emc-differences-choix`, `cm1-lire-texte-choix` | **VALIDE** | aucune |
-| élément court + support en anglais | `cm1-anglais-message-choix` | **VALIDE SOUS RESERVE** | `P1160` |
+| élément court + support en anglais | `cm1-anglais-message-choix` | **VALIDE** | aucune |
 | phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE** | aucune |
 | œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE** | aucune |
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
@@ -49,9 +49,10 @@ question. Rien n'est caché ni replié, le texte reste à la révélation (M8b),
 - Cinq jeux déjà servis, quatre parties chacun : `cp-texte-narratif`, `cm1-comprehension`, `cm1-substituts`,
   `cm1-histoire-geographie-lire-un-document`, `cm1-sciences-extraire-information`. Réponses à 470 px au plus à l'arrivée en
   1024 x 640, 577 après une erreur : seul le bas de la dernière réponse demande de défiler.
-- **Support en anglais, sous réserve de `P1160`** : des lignes vides s'ajoutent autour du texte et entre les traductions. Le bloc
-  finit à 635 px sur 551 à l'arrivée, 730 après une erreur, et à 640 x 1024 les réponses à 1038 px après une erreur. L'enfant doit
-  défiler pour des blancs. Rien n'est perdu ni coupé, donc réserve et non refus. M8f est tenu sur la page servie.
+- **Support en anglais, `P1160` levé à `bd84c02c`** : les 10 textes, quatre parties par fenêtre, `controle-ecran.js` sans défaut. Plus
+  de ligne vide. Le support finit au plus bas à 299 px à l'arrivée et 394 après une erreur en 1024 x 640, les réponses à 424 et
+  539 pour un bas limite de 551. À 640 x 1024, les réponses finissent à 707 px après une erreur. À la révélation en 1024 x 640,
+  elles finissent à 643 px : le verdict et le texte se voient sans défiler. M8f est tenu sur la page servie.
 
 **Les six autres couples, maintenus.** Les autres jeux à choix et à trou, 112 en tout, sont joués aux trois fenêtres, une partie mêlée
 chacun. À chacun des 7 947 états, la page est mesurée avec le style de `4d4cc7e5` puis avec le nouveau : 0 écart sans texte

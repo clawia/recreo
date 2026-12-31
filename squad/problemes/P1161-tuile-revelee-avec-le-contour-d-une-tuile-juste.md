@@ -29,3 +29,5 @@ Jar de `01bd2df1`, `puzzle-geographie-cm1`, "périurbain" révélé avec deux tu
 
 Contrôle : `controle-ecran.js` refuse une tuile révélée dont le trait dessiné n'est pas double. Cas fautif dans
 `EcranTest`.
+
+Rejoué par `nadia-prof` à `bd84c02c` : levé pour les trois couples (`ecran-puzzle.md`).

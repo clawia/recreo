@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-anglais-message-choix.yaml`, `24127701`
-- **Source** : contenu neuf (R9), relu item par item. Écran : `ecran-choix.md`, sous réserve de `P1160`
+- **Source** : contenu neuf (R9), relu item par item. Écran : `ecran-choix.md`
 - **Critères** : `criteres-prealables.md` (section 3, AN1 à AN5, M8c, M8e)
 - **Verdict** : **VALIDE**. ANM-R1 et ANM-R2 levées le 2026-12-31 (R8), textes recopiés mot pour mot
 - **Couverture** : `LVE-CM1-05`

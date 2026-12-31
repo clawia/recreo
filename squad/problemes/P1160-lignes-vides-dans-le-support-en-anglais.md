@@ -33,3 +33,5 @@ gabarit s'affichent.
 
 Contrôle : `controle-ecran.js` refuse un support dont les retours à la ligne du gabarit s'affichent entre ses blocs.
 Cas fautif dans `EcranTest`.
+
+Rejoué par `nadia-prof` à `bd84c02c` : levé (`ecran-choix.md`).

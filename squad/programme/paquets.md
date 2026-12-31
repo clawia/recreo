@@ -201,14 +201,14 @@ Mêmes règles que les paquets à associer.
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
 | cp-ranger-nombres-glisser | MAT-CP-02 | validé | cp-ranger-nombres-glisser.md:7 | oui |
-| cp-semaine-glisser | MAT-CP-09 | validé sous réserve | cp-semaine-glisser.md:7 | oui |
-| cp-qlm-saisons-glisser | QLM-CP-13 | validé sous réserve | cp-qlm-saisons-glisser.md:7 | oui |
+| cp-semaine-glisser | MAT-CP-09 | validé | cp-semaine-glisser.md:7 | oui |
+| cp-qlm-saisons-glisser | QLM-CP-13 | validé | cp-qlm-saisons-glisser.md:7 | oui |
 | cp-frise-glisser | QLM-CP-14 | validé | cp-frise-glisser.md:7 | oui |
 | cp-qlm-cycle-de-vie-glisser | QLM-CP-02 | validé | cp-qlm-cycle-de-vie-glisser.md:7 | oui |
 | cp-qlm-hygiene-glisser | QLM-CP-04 | validé | cp-qlm-hygiene-glisser.md:7 | oui |
 | cm1-grands-nombres-glisser | MAT-CM1-01 | validé | cm1-grands-nombres-glisser.md:7 | oui |
 | cm1-fractions-glisser | MAT-CM1-06 | validé | cm1-fractions-glisser.md:7 | oui |
-| cm1-mesures-glisser | MAT-CM1-08 | validé sous réserve | cm1-mesures-glisser.md:7 | oui |
+| cm1-mesures-glisser | MAT-CM1-08 | validé | cm1-mesures-glisser.md:7 | oui |
 | cm1-periodes-glisser | HG-CM1-01 | validé | cm1-periodes-glisser.md:7 | oui |
 | cm1-faits-dates-glisser | HG-CM1-02 | validé | cm1-faits-dates-glisser.md:7 | oui |
 | cm1-sciences-developpement-glisser | SCI-CM1-08 | validé | cm1-sciences-developpement-glisser.md:7 | oui |
@@ -248,10 +248,10 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
 | cp-mot-image-choix | FRA-CP-05 | validé | cp-mot-image-choix.md:7 | oui |
-| cp-emc-differences-choix | EMC-CP-04 | validé sous réserve | cp-emc-differences-choix.md:7 | oui |
-| cp-qlm-position-associer | QLM-CP-10 | validé sous réserve | cp-qlm-position-associer.md:7 | oui |
+| cp-emc-differences-choix | EMC-CP-04 | validé | cp-emc-differences-choix.md:7 | oui |
+| cp-qlm-position-associer | QLM-CP-10 | validé | cp-qlm-position-associer.md:7 | oui |
 | cm1-lire-texte-choix | FRA-CM1-01 | validé | cm1-lire-texte-choix.md:7 | oui |
-| cm1-anglais-message-choix | LVE-CM1-05 | validé sous réserve | cm1-anglais-message-choix.md:7 | oui |
+| cm1-anglais-message-choix | LVE-CM1-05 | validé | cm1-anglais-message-choix.md:7 | oui |
 
 ## Paquets neufs de round-three, à la droite graduée (S4-2)
 

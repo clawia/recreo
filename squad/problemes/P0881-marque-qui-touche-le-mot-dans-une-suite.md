@@ -1,6 +1,6 @@
 # P0881 - « À replacer » touche une lettre du mot dans les jeux à ordonner
 
-- Statut : résolu
+- Statut : ouvert
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -29,6 +29,22 @@ l'échelle 4, dans la réserve après une erreur. Aucune rangée de pixels vide 
 `controle-ecran.js`, lancé sur ces mêmes écrans, ne signale rien. Liste non exhaustive : seuls les plus petits écarts sont
 relevés.
 
+**Rejoué à `bd84c02c`, après la seconde correction : le contact a disparu, le critère n'est pas tenu.** Le backlog demande
+"au moins 1 px vide entre l'encre du mot et celle de sa marque, puzzle compris", et le dépôt compte en pixels CSS (`ADR-0009`).
+Les 14 jeux à ordonner et les 10 puzzles, réserve après une erreur, aux trois fenêtres :
+
+| Échelle | Mesures | Écart minimal | Sous 1 px |
+|---|---|---|---|
+| 1 | 705 | 2 px | 0 |
+| 2 | 680 | 0,5 px | 118 |
+| 4 | 694 | 0,5 px | 108 |
+
+- 11 jeux en colonne ou en phrase : "jeudi", "juin", "l'épervier", "Moyen Âge", "julien".
+- Les 10 puzzles : "j", "g", "p", "dys", "gle".
+- Aucun cas en Rang.
+
+L'échelle 1 arrondit l'encre à la rangée entière et cache l'écart. À l'échelle 2, il reste une seule rangée de l'écran.
+
 ## Cause
 
 `recreo.css` : `.suite .element .element-texte + .marques` mettait 2 px entre le mot et sa marque, à la place des 5 px de la
@@ -40,9 +56,8 @@ correction de `P0642`. `controle-ecran.js` ne comparait pas l'encre.
 
 Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les marques, et exige une rangée de pixels vide
 entre les deux encres. Il remplace le calcul par les métriques de police. Cas fautifs « jeudi » et « j » dans
-`EcranTest`. Mesure à l'échelle 1. Rejoué par `nadia-prof` à `01bd2df1`, à l'échelle 4 : aucun contact, 0,5 px au moins
-(`ecran-glisser-deposer.md`).
+`EcranTest`. Mesure à l'échelle 1 : `lea-dev` y relève 1 rangée vide au moins sur toutes les paires.
 
-Mesure de `lea-dev` à l'échelle 1, sprint s04, `ControleDesItemsTest` avec `Encre` imprimant chaque écart : 1 rangée
-vide au moins sur toutes les paires mot et marque, jeux à ordonner et puzzle compris. Le critère du backlog est tenu à
-l'échelle 1. À l'échelle 4, le minimum relevé par `nadia-prof` reste 0,5 px.
+**Reste à faire** : 0,5 px d'écart de plus, sans déplacer ni agrandir une tuile (G8), et `Encre` à l'échelle 2 ou plus, avec
+2 rangées vides exigées à l'échelle 2. Si `camille-po` ramène le critère à "aucun contact", il est tenu : pour la lecture, je
+ne vois pas de gêne à 0,5 px. La réserve reste jusque-là.

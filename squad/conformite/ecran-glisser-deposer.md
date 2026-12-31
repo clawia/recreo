@@ -11,8 +11,8 @@
 | Couple | Jeux joués (paquet) | Verdict | Problèmes |
 |---|---|---|---|
 | ordre, en Rang | `cp-ranger-nombres`, `cm1-fractions` | **VALIDE** | |
-| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE** | |
-| ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE** | |
+| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE SOUS RESERVE** | `P0881` |
+| ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE SOUS RESERVE** | `P0881` |
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
 
@@ -21,9 +21,9 @@ Les noms de paquets sont écrits sans leur fin `-glisser`.
 Les 14 jeux aux trois fenêtres, quatre parties chacun : que des réponses fausses, une erreur par plateau, sans faute, mêlées.
 `controle-ecran.js` à chaque état, sans défaut.
 
-- **`P0881`, levé** : l'accent du "À" ne touche plus aucune lettre. Encre du mot et encre de la marque mesurées à l'échelle 4 dans la
-  réserve après une erreur, 12 jeux à ordonner et 7 puzzles, 555 mesures : 0,5 px vide au moins. 87 sont sous 1 px, le nombre du
-  critère. Accepté : 1 px est tenu à l'échelle 1, où `Encre` le contrôle, et le défaut relevé était le contact.
+- **`P0881`, réserve** : l'accent du "À" ne touche plus aucune lettre, mais le critère du backlog, 1 px vide au moins, n'est pas
+  tenu. Mesure refaite à `bd84c02c` : voir la fiche. J'avais accepté 0,5 px à `01bd2df1` : c'était assouplir un critère écrit.
+  Le Rang n'est pas touché.
 - Bouts neufs de `cp-semaine` et `cp-qlm-saisons` (SEM-R1, SAI-R1) : ils tiennent aux trois fenêtres.
 - G8 : le plateau vide finit au plus bas à 895 px sur 1024, 836 sur 1133 et 505 sur 551. E7 : verdict à 296, 269 et 242 px.
 
