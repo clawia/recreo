@@ -55,9 +55,9 @@ items:
     indice: "Relis la dernière phrase."
   - enonce: "Où est la personne qui écrit ?"
     supportAnglais:
-      texte: "Come to the field. I am on the bridge."
+      texte: "Go to the field. I am on the bridge."
       traductions:
-        - { mot: "come", traduction: "viens" }
+        - { mot: "go", traduction: "va" }
         - { mot: "to", traduction: "à" }
         - { mot: "the", traduction: "le, la" }
         - { mot: "I am", traduction: "je suis" }
@@ -75,7 +75,7 @@ items:
         - { mot: "is", traduction: "est" }
         - { mot: "the", traduction: "le, la" }
     bonneReponse: "l'ami"
-    distracteurs: ["la personne qui écrit", "le roi"]
+    distracteurs: ["la personne qui écrit", "le chien"]
     indice: "Relis la phrase où se trouve « street »."
   - enonce: "Où est le roi ?"
     supportAnglais:

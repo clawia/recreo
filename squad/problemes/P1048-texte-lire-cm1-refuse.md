@@ -19,4 +19,4 @@ Non recherchée.
 
 ## Correction
 
-Attendue : le tableau « Textes acceptés d'avance » de la fiche, mot pour mot. Seuls ces textes seront relus.
+Attendue : le tableau « Textes acceptés d'avance » de la fiche, mot pour mot. Seuls ces textes seront relus. Appliquée le 2026-12-31, relecture de `nadia-prof` à faire.

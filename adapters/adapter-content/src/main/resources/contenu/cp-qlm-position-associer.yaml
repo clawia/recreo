@@ -40,7 +40,7 @@ plateaux:
   - illustration: "position-d"
     illustrationTexteAlternatif: "Une table, avec un ballon, un cartable, un chat, une horloge, une lampe et un oiseau."
     indice: "Trouve d'abord la table, puis chaque objet."
-    explication: "La lampe, l'oiseau et l'horloge sont en haut. Le chat, le ballon et le cartable sont sous la table."
+    explication: "La lampe, l'oiseau et l'horloge sont au-dessus de la table. Le chat, le ballon et le cartable sont au-dessous."
     categories:
       - nom: "au-dessus de la table"
         elements: ["la lampe", "l'oiseau", "l'horloge"]

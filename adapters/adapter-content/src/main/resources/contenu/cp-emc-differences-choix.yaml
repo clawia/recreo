@@ -15,46 +15,46 @@ items:
     distracteurs: ["la poésie à copier", "le travail à faire"]
     indice: "Relis avec quelle main écrit chaque enfant."
   - enonce: "Qu'est-ce qui est pareil ?"
-    texteSupport: "Zoé et Paul lisent le même livre. Zoé parle tout bas. Paul parle très fort."
-    bonneReponse: "le livre"
+    texteSupport: "Zoé et Paul lisent le même livre. Zoé est grande et parle fort. Paul est petit et parle tout bas."
+    bonneReponse: "leur livre"
     distracteurs: ["leur voix", "leur taille"]
     indice: "Relis la première phrase."
   - enonce: "Qu'est-ce qui est différent ?"
-    texteSupport: "Hugo est grand. Nina est petite. Ils sautent tous les deux à la corde."
+    texteSupport: "Hugo est grand. Nina est petite. Ils jouent au même jeu, avec la même corde."
     bonneReponse: "leur taille"
     distracteurs: ["leur jeu", "leur corde"]
     indice: "Relis les deux premières phrases."
   - enonce: "Qu'est-ce qui est pareil ?"
-    texteSupport: "Léa porte des lunettes. Tom n'en porte pas. Tous les deux dessinent un chat."
-    bonneReponse: "ce qu'ils dessinent"
+    texteSupport: "Léa a les cheveux courts et des lunettes. Tom a les cheveux longs, sans lunettes. Ils ont le même ballon rouge."
+    bonneReponse: "leur ballon"
     distracteurs: ["leurs lunettes", "leurs cheveux"]
     indice: "Relis la dernière phrase."
-  - enonce: "Que peut faire Aya ?"
+  - enonce: "Que peut faire Aya pour Tom ?"
     texteSupport: "Tom bégaie un peu. Il veut raconter son histoire à Aya. Il cherche ses mots."
-    bonneReponse: "le laisser finir"
-    distracteurs: ["finir ses phrases à sa place", "raconter sa propre histoire"]
+    bonneReponse: "l'écouter jusqu'au bout"
+    distracteurs: ["parler à sa place", "raconter sa propre histoire"]
     indice: "Pense à ce que Tom a envie de faire."
-  - enonce: "Que peut faire Hugo ?"
+  - enonce: "Que peut faire Hugo pour Nina ?"
     texteSupport: "Nina est la plus petite de la classe. Hugo forme les équipes pour le ballon."
     bonneReponse: "la prendre dans une équipe"
-    distracteurs: ["lui demander de compter les points", "la prendre seulement s'il manque un joueur"]
+    distracteurs: ["la laisser regarder", "la prendre seulement s'il manque un joueur"]
     indice: "Pense à ce que Nina voudrait faire."
-  - enonce: "Que peut faire Zoé ?"
+  - enonce: "Que peut faire Zoé pour Sam ?"
     texteSupport: "Ce matin, Sam arrive avec de nouvelles lunettes rondes. Zoé joue avec lui d'habitude."
     bonneReponse: "jouer avec lui comme avant"
-    distracteurs: ["lui dire qu'elles sont bizarres", "aller jouer avec d'autres enfants"]
+    distracteurs: ["rire de ses lunettes", "lui dire qu'elles sont bizarres"]
     indice: "Pense à Sam, qui arrive avec ses lunettes."
-  - enonce: "Que peut faire Paul ?"
+  - enonce: "Que peut faire Paul pour Maya ?"
     texteSupport: "Maya écrit de la main gauche. En classe, son coude touche souvent celui de Paul."
     bonneReponse: "échanger leurs places"
     distracteurs: ["lui demander d'écrire de la main droite", "lui dire de se serrer contre le mur"]
     indice: "Relis pourquoi les coudes se touchent."
-  - enonce: "Que peut faire Jade ?"
+  - enonce: "Que peut faire Jade pour Noé ?"
     texteSupport: "Noé dit « sat » quand il veut dire « chat ». Des enfants l'imitent. Jade les entend."
     bonneReponse: "leur demander d'arrêter"
-    distracteurs: ["imiter Noé avec les autres", "conseiller à Noé de se taire"]
+    distracteurs: ["rire avec les autres", "conseiller à Noé de se taire"]
     indice: "Pense à ce que Noé entend."
-  - enonce: "Que peut faire Max ?"
+  - enonce: "Que peut faire Max pour Lina ?"
     texteSupport: "Lina est très grande. Max dit qu'on la verra trop si elle joue à cache-cache."
     bonneReponse: "la laisser jouer avec eux"
     distracteurs: ["lui demander de compter à chaque fois", "lui proposer de jouer toute seule"]

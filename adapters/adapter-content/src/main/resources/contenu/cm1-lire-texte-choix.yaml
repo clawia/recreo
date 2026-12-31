@@ -16,9 +16,9 @@ items:
     indice: "Relis le début et la fin du texte."
   # Source : https://fr.vikidia.org/wiki/Abeille (revision 2788103), lue le 2026-12-31.
   - enonce: "Quelle phrase résume ce texte ?"
-    texteSupport: "Les abeilles à miel vivent à des milliers dans une colonie. La reine pond les œufs. Les ouvrières, elles, changent de travail en grandissant : elles nettoient, puis elles nourrissent les petites larves. D'autres vont chercher le nectar des fleurs. Avec ce nectar, la colonie fabrique le miel qui la nourrit pendant l'hiver."
+    texteSupport: "Les abeilles à miel vivent par milliers dans une colonie. La reine pond les œufs. Les ouvrières, elles, changent de travail en vieillissant : elles nettoient, puis elles nourrissent les petites larves. Les plus âgées vont chercher le nectar des fleurs. Avec ce nectar, la colonie fabrique le miel qui la nourrit pendant l'hiver."
     bonneReponse: "Les abeilles s'organisent pour vivre ensemble."
-    distracteurs: ["La reine pond des œufs chaque jour.", "Le miel sert de réserve pour l'hiver."]
+    distracteurs: ["La reine pond les œufs de la colonie.", "Le miel sert de réserve pour l'hiver."]
     indice: "Cherche ce qui réunit toutes les phrases."
   - enonce: "Quel titre convient à ce texte ?"
     texteSupport: "Ce soir-là, Yanis termine son dessin près de la fenêtre. Soudain, toutes les lumières de la rue s'éteignent. Il prend une lampe et conduit les voisins jusqu'à la place. Chacun apporte une bougie, puis on chante dans le noir. Quand le courant revient, personne n'a envie de rentrer."
@@ -39,19 +39,19 @@ items:
   # Source : https://fr.vikidia.org/wiki/H%C3%A9risson (revision 2737681), lue le 2026-12-31.
   - enonce: "Quel titre convient à ce texte ?"
     texteSupport: "Le hérisson est un petit mammifère couvert de piquants. Il chasse surtout la nuit et mange des insectes ou des limaces. On le trouve dans les haies, les champs et les jardins. Quand l'hiver arrive, la nourriture devient rare. Il s'endort alors à l'abri, sous un tas de feuilles ou de bois."
-    bonneReponse: "La vie d'un hérisson"
-    distracteurs: ["Les piquants du hérisson", "Le sommeil de l'hiver"]
+    bonneReponse: "La vie du hérisson"
+    distracteurs: ["Les piquants du hérisson", "Le sommeil d'hiver"]
     indice: "Cherche de quel animal parlent toutes les phrases."
   - enonce: "Quelle phrase résume ce texte ?"
     texteSupport: "Nina regarde le ciel et hésite à mettre ses chaussures de sport. La pluie tombe sans arrêt sur le stade. Pourtant, son équipe décide de jouer le match prévu. Le terrain devient si glissant que tout le monde finit couvert de boue. Personne ne marque, mais les joueurs rentrent en riant."
     bonneReponse: "Une équipe joue un match malgré la pluie."
-    distracteurs: ["Le terrain devient vite très glissant.", "Nina hésite avant d'entrer sur le terrain."]
+    distracteurs: ["Le terrain devient très glissant.", "Nina hésite à mettre ses chaussures."]
     indice: "Cherche ce qui revient du début à la fin."
   # Source : https://fr.vikidia.org/wiki/Volcan (revision 2789636), lue le 2026-12-31.
   - enonce: "Quel titre convient à ce texte ?"
-    texteSupport: "Un volcan est un endroit par où sort une roche fondue venue des profondeurs de la Terre. Quand elle coule à la surface, on l'appelle la lave. Une éruption peut être calme ou provoquer de violentes explosions. Certains volcans prennent la forme d'un cône. D'autres restent endormis pendant des milliers d'années."
-    bonneReponse: "Ce qu'est un volcan"
-    distracteurs: ["La coulée de lave", "Le long sommeil des volcans"]
+    texteSupport: "Un volcan est un endroit par où sort une roche fondue venue des profondeurs de la Terre. Quand elle coule à la surface, on l'appelle la lave. Une éruption peut être calme ou provoquer de violentes explosions. Certains volcans prennent la forme d'un cône. Un volcan peut aussi rester endormi pendant des milliers d'années."
+    bonneReponse: "Les volcans de la Terre"
+    distracteurs: ["Les coulées de lave", "Le long sommeil des volcans"]
     indice: "Cherche de quoi parlent toutes les phrases."
   - enonce: "Quelle phrase résume ce texte ?"
     texteSupport: "Hugo et Aya passent la matinée au marché. Ils comparent le prix des pommes et des poires, goûtent un fromage, puis remplissent leur panier. Au moment de payer, Hugo cherche dans toutes ses poches : il a oublié son porte-monnaie. Aya lui prête des pièces, et ils rapportent toutes leurs courses à la maison."
