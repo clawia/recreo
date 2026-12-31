@@ -203,7 +203,8 @@ summary { list-style: none; cursor: pointer; }
 /* U7 et P1080 : en paysage, deux lignes d'images finissent au-dessus du bas limite. Un dessin garde 170 px de large. */
 @media (orientation: landscape) and (min-width: 700px) {
     .choix.oeuvres img { height: 170px; object-fit: contain; }
-}
+    /* P1101 : le verdict final prend de la hauteur, les deux lignes marquées restent au-dessus du bas limite. */
+    .jeu:has(.verdict--juste, .verdict--revele) .choix.oeuvres img { height: 150px; }
 }
 
 /* ---- Texte support de la carte-question (ADR-0016) ---- */

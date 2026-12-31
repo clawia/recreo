@@ -158,6 +158,9 @@ class EcranTest {
                 // P0893 : bordure de 5 px sur une tuile dimensionnée pour son texte.
                 Arguments.of("tuile serree : trom", "<div class='suite--mot'><div class='element' style='display:inline-block;"
                         + "border:5px solid;font-size:28px'><span class='element-texte'>trom</span></div></div>"),
+                // P1101 : à la révélation, une image au choix passe sous le bas limite en paysage.
+                Arguments.of("image au choix a ", "<p class='verdict--revele'>r</p><div class='choix oeuvres'><div "
+                        + "style='margin-top:400px'><img src=\"" + NEUF_PIXELS + "\" style='height:180px'></div></div>"),
                 Arguments.of("images collees", "<ul class='rangement' style='list-style:none'><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li><li><img src=\"" + NEUF_PIXELS
                         + "\" style='display:block'></li></ul>"),

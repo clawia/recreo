@@ -36,9 +36,9 @@
         defauts.push(`images au choix sur ${lignesDImages} lignes`);
     }
 
-    // A6, U7, P1080 : chaque image au choix finit au-dessus du bas limite, à l'arrivée et après une erreur.
+    // A6, U7, P1080 : chaque image au choix finit au-dessus du bas limite, à la révélation aussi en paysage (P1101).
     const fini = document.querySelector('.verdict--juste, .verdict--revele');
-    for (const choix of fini ? [] : choisir) {
+    for (const choix of fini && window.innerWidth <= window.innerHeight ? [] : choisir) {
         const bas = choix.getBoundingClientRect().bottom + window.scrollY;
         if (bas > basLimite + 1) {
             defauts.push(`image au choix a ${Math.round(bas)} px pour ${basLimite}`);
