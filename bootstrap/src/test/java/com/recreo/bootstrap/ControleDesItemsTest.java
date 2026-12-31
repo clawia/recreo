@@ -217,6 +217,7 @@ class ControleDesItemsTest {
         int lus = 0;
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 if (jeu.id().equals(FAUTIF) || jeu.mecanique() == Mecanique.MEMORY
@@ -399,7 +400,8 @@ class ControleDesItemsTest {
                 lances.add(fils.submit(() -> {
                     try (var playwright = Playwright.create()) {
                         var page = playwright.chromium().launch()
-                                .newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE));
+                                .newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE)
+                                        .setDeviceScaleFactor(Fenetre.ECHELLE));
                         page.addInitScript(PartieTest.SANS_DELAI_A2);
                         for (var suivant = file.poll(); suivant != null; suivant = file.poll()) {
                             travail.accept(page, suivant);
@@ -577,6 +579,7 @@ class ControleDesItemsTest {
         int lus = 0;
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 if (jeu.mecanique() != Mecanique.DENOMBRER) {
@@ -605,6 +608,7 @@ class ControleDesItemsTest {
     void leControleVoitDesDizainesUneCollectionTropBasseEtUnPaquetQuiPousse() {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PAYSAGE.appliquer(page);
             naviguer(page, "http://localhost:" + port + "/controle/collections-fictives/0/AVANT", 30_000);
@@ -628,6 +632,7 @@ class ControleDesItemsTest {
         int lus = 0;
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 if (jeu.mecanique() != Mecanique.DENOMBRER) {
@@ -701,6 +706,7 @@ class ControleDesItemsTest {
         var defauts = new ConcurrentLinkedQueue<String>();
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions()
                     .setContent(".suite .gabarit::after { display: none; }")));
@@ -720,6 +726,7 @@ class ControleDesItemsTest {
         var defauts = new ConcurrentLinkedQueue<String>();
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions().setContent("""
                     .cible-titre > .icone { top: 0; bottom: auto; right: calc(50% - 10px); }
@@ -738,6 +745,7 @@ class ControleDesItemsTest {
         int lus = 0;
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 if (jeu.mecanique() != Mecanique.ASSOCIER || jeu.consigneAdulte().isEmpty()) {
@@ -778,6 +786,7 @@ class ControleDesItemsTest {
                 }""";
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             for (var jeu : catalogue.jeux()) {
                 if (jeu.mecanique() != Mecanique.ASSOCIER || !aDesDessins(jeu)) {
@@ -950,6 +959,7 @@ class ControleDesItemsTest {
     void leControleVoitUnePlaceInegaleUnPlateauTropBasEtUnPlateauQuiBouge() {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PAYSAGE.appliquer(page);
             naviguer(page, "http://localhost:" + port + "/controle/rang-fictif/0/AVANT", 30_000);
@@ -973,6 +983,7 @@ class ControleDesItemsTest {
     void leControleVoitUnMotSurDeuxLignesEtUnEnonceTropHaut() {
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PORTRAIT_ETROIT.appliquer(page);
             naviguer(page, "http://localhost:" + port + "/controle/mot-long-fictif/0/AVANT", 30_000);
@@ -1091,6 +1102,7 @@ class ControleDesItemsTest {
                 .findFirst().orElseThrow();
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                    .setDeviceScaleFactor(Fenetre.ECHELLE)
                     .setReducedMotion(ReducedMotion.REDUCE));
             Fenetre.PORTRAIT_ETROIT.appliquer(page);
             naviguer(page, "http://localhost:" + port + "/controle/" + jeu.id() + "/" + rang + "/AVANT", 30_000);
@@ -1115,6 +1127,7 @@ class ControleDesItemsTest {
         try (var playwright = Playwright.create()) {
             for (var espacement : List.of("0.3px", "1px")) {
                 var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
+                        .setDeviceScaleFactor(Fenetre.ECHELLE)
                         .setReducedMotion(ReducedMotion.REDUCE));
                 page.onLoad(chargee -> chargee.addStyleTag(new Page.AddStyleTagOptions()
                         .setContent(".element, .gabarit { letter-spacing: " + espacement + "; }")));
@@ -1204,7 +1217,7 @@ class ControleDesItemsTest {
         var defauts = new ArrayList<String>();
         try (var playwright = Playwright.create()) {
             var page = playwright.chromium().launch().newPage(new Browser.NewPageOptions()
-                    .setReducedMotion(ReducedMotion.REDUCE));
+                    .setReducedMotion(ReducedMotion.REDUCE).setDeviceScaleFactor(Fenetre.ECHELLE));
             for (var jeu : catalogue.jeux()) {
                 if (!jeu.mecanique().enPlateaux()) {
                     continue;

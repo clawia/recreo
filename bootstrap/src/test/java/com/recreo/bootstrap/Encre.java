@@ -11,7 +11,7 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 /**
- * P0881 : au moins une rangée de pixels vide entre l'encre d'un mot et celle de sa marque. Les métriques de police ne
+ * P0881 : au moins 1 px CSS vide entre l'encre d'un mot et celle de sa marque, mesuré à l'échelle 2. Les métriques de police ne
  * voient pas ce contact : l'écran est photographié avec et sans les mots, puis sans les marques.
  */
 final class Encre {
@@ -43,16 +43,21 @@ final class Encre {
         if (paires.isEmpty()) {
             return List.of();
         }
+        int echelle = ((Number) page.evaluate("devicePixelRatio")).intValue();
+        if (echelle < Fenetre.ECHELLE) {
+            throw new IllegalStateException("page à l'échelle " + echelle + " : l'encre se mesure à l'échelle "
+                    + Fenetre.ECHELLE);
+        }
         var tout = photo(page, FOND_UNI);
         var sansMots = photo(page, FOND_UNI + ".element-texte { color: transparent !important; }");
         var sansMarques = photo(page, FOND_UNI + ".element .marque { visibility: hidden !important; }");
         var defauts = new ArrayList<String>();
         for (var lue : paires) {
             var paire = (Map<?, ?>) lue;
-            int gauche = (int) Math.floor(nombre(paire, "x"));
-            int haut = (int) Math.floor(nombre(paire, "y"));
-            int droite = Math.min(tout.getWidth(), (int) Math.ceil(nombre(paire, "x") + nombre(paire, "l")));
-            int bas = Math.min(tout.getHeight(), (int) Math.ceil(nombre(paire, "y") + nombre(paire, "h")));
+            int gauche = (int) Math.floor(nombre(paire, "x") * echelle);
+            int haut = (int) Math.floor(nombre(paire, "y") * echelle);
+            int droite = Math.min(tout.getWidth(), (int) Math.ceil((nombre(paire, "x") + nombre(paire, "l")) * echelle));
+            int bas = Math.min(tout.getHeight(), (int) Math.ceil((nombre(paire, "y") + nombre(paire, "h")) * echelle));
             int basDuMot = -1;
             int hautDeLaMarque = Integer.MAX_VALUE;
             for (int y = Math.max(0, haut); y < bas; y++) {
@@ -65,7 +70,7 @@ final class Encre {
                     }
                 }
             }
-            if (basDuMot >= 0 && hautDeLaMarque - basDuMot < 2) {
+            if (basDuMot >= 0 && hautDeLaMarque - basDuMot - 1 < echelle) {
                 defauts.add("marque qui touche le mot : " + paire.get("mot"));
                 System.out.println("ENCRE " + (hautDeLaMarque - basDuMot) + " " + page.url().replaceAll(".*controle.", "") + " " + paire.get("mot") + " " + tout.getWidth());
             }
