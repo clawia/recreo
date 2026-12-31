@@ -158,6 +158,12 @@ class EcranTest {
                 // P0893 : bordure de 5 px sur une tuile dimensionnée pour son texte.
                 Arguments.of("tuile serree : trom", "<div class='suite--mot'><div class='element' style='display:inline-block;"
                         + "border:5px solid;font-size:28px'><span class='element-texte'>trom</span></div></div>"),
+                // P1161 : la tuile révélée porte le contour plein des tuiles justes.
+                Arguments.of("tuile revelee au contour d'une juste", "<div class='element element--REPONSE' "
+                        + "style='border:3px solid transparent;outline:5px solid green'>a</div>"),
+                // P1160 : les retours à la ligne du gabarit s'affichent.
+                Arguments.of("lignes vides dans le support",
+                        "<div class='support' style='white-space:pre-line'>\n<p>one</p>\n</div>"),
                 // P1101 : à la révélation, une image au choix passe sous le bas limite en paysage.
                 Arguments.of("image au choix a ", "<p class='verdict--revele'>r</p><div class='choix oeuvres'><div "
                         + "style='margin-top:400px'><img src=\"" + NEUF_PIXELS + "\" style='height:180px'></div></div>"),

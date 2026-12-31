@@ -42,3 +42,7 @@ Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les m
 entre les deux encres. Il remplace le calcul par les métriques de police. Cas fautifs « jeudi » et « j » dans
 `EcranTest`. Mesure à l'échelle 1. Rejoué par `nadia-prof` à `01bd2df1`, à l'échelle 4 : aucun contact, 0,5 px au moins
 (`ecran-glisser-deposer.md`).
+
+Mesure de `lea-dev` à l'échelle 1, sprint s04, `ControleDesItemsTest` avec `Encre` imprimant chaque écart : 1 rangée
+vide au moins sur toutes les paires mot et marque, jeux à ordonner et puzzle compris. Le critère du backlog est tenu à
+l'échelle 1. À l'échelle 4, le minimum relevé par `nadia-prof` reste 0,5 px.

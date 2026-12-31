@@ -1,6 +1,6 @@
 # P1161 - Au puzzle, une tuile révélée a le contour d'une tuile juste
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, sprint s04
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -25,6 +25,7 @@ Jar de `01bd2df1`, `puzzle-geographie-cm1`, "périurbain" révélé avec deux tu
 
 ## Correction
 
-Essayée dans le navigateur, non codée :
-`.suite--mot .element.element--REPONSE { outline: 5px double var(--bleu-fonce); outline-offset: -3px; }`. Le contour redevient double et
-bleu. Un cas fautif reste à écrire : une tuile révélée au contour d'une tuile juste.
+`recreo.css` : `.suite--mot .element.element--REPONSE`, le contour redevient double et bleu.
+
+Contrôle : `controle-ecran.js` refuse une tuile révélée dont le trait dessiné n'est pas double. Cas fautif dans
+`EcranTest`.

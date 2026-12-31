@@ -1,6 +1,6 @@
 # P1160 - Lignes vides dans le support en anglais
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, sprint s04
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -29,5 +29,7 @@ gabarit s'affichent.
 
 ## Correction
 
-Essayée dans le navigateur, non codée : `.jeu:not(.jeu--trou) .jeu-question > div.support { white-space: normal; }`. Les 10 items
-joués trois fois à chaque fenêtre, sans défaut. Un cas fautif reste à écrire.
+`recreo.css` : `.jeu:not(.jeu--trou) .jeu-question > div.support { white-space: normal; }`.
+
+Contrôle : `controle-ecran.js` refuse un support dont les retours à la ligne du gabarit s'affichent entre ses blocs.
+Cas fautif dans `EcranTest`.

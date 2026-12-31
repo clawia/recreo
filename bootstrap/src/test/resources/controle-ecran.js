@@ -146,6 +146,21 @@
             defauts.push(`tuile serree : ${mot.textContent.trim()}`);
         }
     }
+    // P1161 : une tuile révélée garde le contour double de la légende, pas celui d'une tuile juste.
+    for (const tuile of document.querySelectorAll('.element--REPONSE')) {
+        const style = getComputedStyle(tuile);
+        const trait = style.outlineStyle === 'none' ? style.borderTopStyle : style.outlineStyle;
+        if (visible(tuile) && trait !== 'double') {
+            defauts.push(`tuile revelee au contour d'une juste : ${tuile.textContent.trim()}`);
+        }
+    }
+    // P1160 : les retours à la ligne du gabarit ne s'affichent pas entre les blocs d'un support.
+    for (const bloc of document.querySelectorAll('.support, .support *')) {
+        if (visible(bloc) && bloc.childElementCount && getComputedStyle(bloc).whiteSpace.startsWith('pre')
+                && [...bloc.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && /^\s*\n\s*$/.test(n.textContent))) {
+            defauts.push(`lignes vides dans le support : ${nom(bloc)}`);
+        }
+    }
     // P0883 : deux images d'une liste à revoir ne sont pas collées.
     const revues = [...document.querySelectorAll('.rangement img')].filter(visible)
         .map((image) => image.getBoundingClientRect());
