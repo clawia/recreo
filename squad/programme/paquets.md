@@ -260,6 +260,6 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
 | cp-droite-jusqu-a-20 | MAT-CP-02 | validé | cp-droite-jusqu-a-20.md:7 | oui |
-| cp-droite-dizaines | MAT-CP-02 | non validé | cp-droite-dizaines.md:7 | oui |
-| cm1-droite-entiers | MAT-CM1-01 | non validé | cm1-droite-entiers.md:7 | oui |
+| cp-droite-dizaines | MAT-CP-02 | validé | cp-droite-dizaines.md:7 | oui |
+| cm1-droite-entiers | MAT-CM1-01 | validé | cm1-droite-entiers.md:7 | oui |
 | cm1-droite-fractions | MAT-CM1-06 | validé | cm1-droite-fractions.md:7 | oui |
