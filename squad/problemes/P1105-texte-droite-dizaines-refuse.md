@@ -1,6 +1,6 @@
 # P1105 - Le texte de cp-droite-dizaines est refusé
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `marc-dev`
 
@@ -18,4 +18,4 @@ Non recherchée.
 
 ## Correction
 
-Aucune. Textes de remplacement dans la fiche.
+Les 9 explications remplacées par les textes de la fiche, motif DIZ-1. Nouveau verdict de `nadia-prof` attendu.

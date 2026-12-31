@@ -13,31 +13,31 @@ droites:
     pas: "100 000"
     nombres:
       - nombre: "200 000"
-        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 200 000."
+        explication: "200 000 est à 2 sauts de 100 000 après 0."
       - nombre: "700 000"
-        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 700 000."
+        explication: "700 000 est à 2 sauts de 100 000 après 500 000."
       - nombre: "900 000"
-        explication: "Sur cette droite, on avance de 100 000 en 100 000 : voici 900 000."
+        explication: "900 000 est à 1 saut de 100 000 avant 1 000 000."
   - reperes: ["30 000", "40 000"]
     pas: "1 000"
     nombres:
       - nombre: "32 000"
-        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 32 000."
+        explication: "32 000 est à 2 sauts de 1 000 après 30 000."
       - nombre: "37 000"
-        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 37 000."
+        explication: "37 000 est à 3 sauts de 1 000 avant 40 000."
       - nombre: "39 000"
-        explication: "Sur cette droite, on avance de 1 000 en 1 000 : voici 39 000."
+        explication: "39 000 est à 1 saut de 1 000 avant 40 000."
   - reperes: ["400", "450", "500"]
     pas: "10"
     nombres:
       - nombre: "420"
-        explication: "Sur cette droite, on avance de 10 en 10 : voici 420."
+        explication: "420 est à 2 sauts de 10 après 400."
       - nombre: "480"
-        explication: "Sur cette droite, on avance de 10 en 10 : voici 480."
+        explication: "480 est à 2 sauts de 10 avant 500."
   - reperes: ["6 000", "7 000"]
     pas: "100"
     nombres:
       - nombre: "6 300"
-        explication: "Sur cette droite, on avance de 100 en 100 : voici 6 300."
+        explication: "6 300 est à 3 sauts de 100 après 6 000."
       - nombre: "6 800"
-        explication: "Sur cette droite, on avance de 100 en 100 : voici 6 800."
+        explication: "6 800 est à 2 sauts de 100 avant 7 000."
