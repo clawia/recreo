@@ -8,6 +8,7 @@ designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte p
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
 (ligne a 5 colonnes comme les autres). Il n'est compare a rien. Un paquet sans verdict est refuse.
 Une image neuve de oeuvres/ inscrite au registre des droits est admise avant le paquet qui la nommera.
+S4-6 admet en plus les dessins de DESSINS_CORRIGES (FRI-R3) et les textes de TEXTES_CORRIGES (PCL-R1).
 Les reproductions de RENOMMEES sont comparees, contenu et fichier, sous leur ancien nom.
 Il faut PyYAML et un clone qui porte le commit de reference.
 """
@@ -44,6 +45,8 @@ A_TROU = frozenset({"cp-mot-manquant", "cp-pluriel", "cm1-accord-sujet-verbe", "
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 # "texte alternatif du ..." : le dessin dont les items changent.
 DESSINS = {"soir": "frise-soir-routine", "plan": "plan-classe"}
+# S4-6, FRI-R3 (P1010) : les seuls dessins de round-two qui peuvent differer.
+DESSINS_CORRIGES = frozenset({f"{STATIQUE}illustrations/frise-soir-routine.svg"})
 # P0411 : consignes du catalogue remplacees, par id de jeu.
 CONSIGNES_ADMISES = dict.fromkeys(
     ("bandit-manchot-nombres-jusqu-a-100-cp", "bandit-manchot-grands-nombres-cm1"),
@@ -214,7 +217,7 @@ def ecarts_images(images, lire_reference, neufs, au_registre=frozenset()):
             inscrite = Path(chemin).parent.name == "oeuvres" and Path(chemin).stem in au_registre
             if Path(chemin).stem not in admises and not inscrite:
                 yield f"{chemin} : image neuve qu'aucun paquet neuf valide ne nomme"
-        elif octets != reference:
+        elif octets != reference and chemin not in DESSINS_CORRIGES:
             yield f"{chemin} : differe de {REFERENCE}"
 
 

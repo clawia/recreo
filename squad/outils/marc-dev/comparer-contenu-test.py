@@ -246,6 +246,19 @@ class PaquetsNeufs(unittest.TestCase):
                          outil.attendu("cp-fictif", {"items": [{"illustration": "oeuvre-hippopotame",
                                                                 "distracteurs": ["oeuvre-chambre"]}]}, []))
 
+    def test_les_dessins_des_paquets_du_sprint_4_sont_admis(self):
+        mot_image = {"type": "mot-image", "items": [{"mot": "a", "image": "dessin-a",
+                                                     "distracteurs": [{"nom": "b", "image": "dessin-b"}]}]}
+        scene = {"type": "categories", "plateaux": [{"illustration": "scene-a"}]}
+        images = {f"s/illustrations/{nom}.svg": b"n" for nom in ("dessin-a", "dessin-b", "scene-a")}
+        self.assertEqual([], list(outil.ecarts_images(images, {}.get, [mot_image, scene])))
+
+    def test_seul_le_dessin_de_fri_r3_peut_differer_de_la_reference(self):
+        dossier = f"{outil.STATIQUE}illustrations/"
+        chemins = [f"{dossier}frise-soir-routine.svg", f"{dossier}frise-journee-ecole.svg"]
+        ecarts = list(outil.ecarts_images(dict.fromkeys(chemins, b"neuf"), dict.fromkeys(chemins, b"r").get, []))
+        self.assertEqual([f"{chemins[1]} : differe de {outil.REFERENCE}"], ecarts)
+
     def test_le_jeu_d_un_paquet_neuf_est_admis_et_exige(self):
         valides = {"cp-neuf-associer": True}
         neufs = frozenset(valides)
