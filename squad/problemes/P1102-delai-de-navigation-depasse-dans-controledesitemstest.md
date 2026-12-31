@@ -1,0 +1,25 @@
+# P1102 - Delai de navigation depasse dans ControleDesItemsTest sur la CI
+
+- Statut : ouvert
+- Trouvé par `sofia-sm`, le 2026-12-31, au sprint 4, sur le run 52974653672 (commit `74e37563`)
+- Propriétaire : `lea-dev`
+
+## Symptôme
+
+`ControleDesItemsTest.aucunItemNEstCoupeNiSuperpose` échoue sur la CI. 1 276 tests dans le module `bootstrap`,
+1 erreur. Le job « Garde-fous du depot » est vert.
+
+## Preuve
+
+`com.microsoft.playwright.TimeoutError: Timeout 30000ms exceeded`, à la ligne 411 du test, en naviguant vers
+`/controle/bandit-manchot-histoire-geographie-nommer-en-histoire-cm1/25/AVANT`, attente de `load`.
+Le journal du run ne porte aucune ligne `WARN` ni `ERROR` du serveur.
+Le run précédent, 52967133054, est vert. La vérification locale de `e19dacaf` est verte (1 634 tests, `s04.md`).
+
+## Cause
+
+Non établie.
+
+## Correction
+
+À faire.
