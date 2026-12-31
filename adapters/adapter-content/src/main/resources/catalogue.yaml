@@ -1017,7 +1017,7 @@ jeux:
     nombreDeManches: 10
   - id: associer-qlm-position-cp
     titre: "Où est-ce ?"
-    consigne: "Regarde le dessin, puis range chaque objet."
+    consigne: "Regarde le dessin, puis range chaque mot."
     mecanique: associer
     paquet: cp-qlm-position-associer
     nombreDeManches: 4
@@ -1046,7 +1046,7 @@ jeux:
     paquet: cp-droite-dizaines
     nombreDeManches: 9
   - id: droite-entiers-cm1
-    titre: "Les grands nombres sur la droite"
+    titre: "Les nombres entiers sur la droite"
     consigne: "Place le nombre sur la droite graduée."
     mecanique: droite-graduee
     paquet: cm1-droite-entiers
