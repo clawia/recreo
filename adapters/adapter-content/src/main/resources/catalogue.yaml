@@ -1003,3 +1003,33 @@ jeux:
     mecanique: puzzle
     paquet: cp-musique-instruments-puzzle
     nombreDeManches: 5
+  - id: bandit-manchot-mot-image-cp
+    titre: "Lis et touche l'image"
+    consigne: "Lis le mot et touche son image."
+    mecanique: choix
+    paquet: cp-mot-image-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-emc-differences-cp
+    titre: "Pareil ou différent"
+    consigne: "Lis l'histoire, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-emc-differences-choix
+    nombreDeManches: 10
+  - id: associer-qlm-position-cp
+    titre: "Où est-ce ?"
+    consigne: "Regarde le dessin, puis range chaque objet."
+    mecanique: associer
+    paquet: cp-qlm-position-associer
+    nombreDeManches: 4
+  - id: bandit-manchot-lire-texte-cm1
+    titre: "L'essentiel du texte"
+    consigne: "Lis le texte en entier, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-lire-texte-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-anglais-message-cm1
+    titre: "Messages en anglais"
+    consigne: "Lis le texte en anglais, puis réponds en français."
+    mecanique: choix
+    paquet: cm1-anglais-message-choix
+    nombreDeManches: 10

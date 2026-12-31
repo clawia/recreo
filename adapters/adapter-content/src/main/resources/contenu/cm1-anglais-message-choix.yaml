@@ -1,0 +1,120 @@
+schema: 1
+id: cm1-anglais-message-choix
+type: question
+descripteur:
+  matiere: "Langues vivantes (anglais)"
+  niveau: "CM1"
+  domaine: "Lire et comprendre"
+  competence: "Lire et comprendre un texte court et simple (consigne, message, courte description)."
+lignesDeReferentiel: ["LVE-CM1-05"]
+# S4-4, contenu neuf (R9). Items 1 a 3 : consignes ; 4 a 6 : messages ; 7 a 10 : descriptions (AN1).
+# Noms de cm1-anglais ; les autres mots sont traduits sous le texte (AN2).
+items:
+  - enonce: "Où faut-il aller ?"
+    supportAnglais:
+      texte: "Go to the bridge, not to the hill."
+      traductions:
+        - { mot: "go", traduction: "va" }
+        - { mot: "to", traduction: "à" }
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "not", traduction: "pas" }
+    bonneReponse: "au pont"
+    distracteurs: ["à la colline", "au champ"]
+    indice: "Cherche ce que dit « not »."
+  - enonce: "Où faut-il aller en premier ?"
+    supportAnglais:
+      texte: "Go to the town, then to the castle."
+      traductions:
+        - { mot: "go", traduction: "va" }
+        - { mot: "to", traduction: "à" }
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "then", traduction: "ensuite" }
+    bonneReponse: "à la ville"
+    distracteurs: ["au château", "à la maison"]
+    indice: "Cherche le mot qui veut dire « ensuite »."
+  - enonce: "Qui faut-il regarder ?"
+    supportAnglais:
+      texte: "Look at the ghost, not at the witch."
+      traductions:
+        - { mot: "look at", traduction: "regarde" }
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "not", traduction: "pas" }
+    bonneReponse: "le fantôme"
+    distracteurs: ["la sorcière", "la fée"]
+    indice: "Cherche ce que dit « not »."
+  - enonce: "Où est le chien ?"
+    supportAnglais:
+      texte: "Hello! My friend is in the house. My dog is in the street."
+      traductions:
+        - { mot: "my", traduction: "mon, ma" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "in", traduction: "dans" }
+        - { mot: "the", traduction: "le, la" }
+    bonneReponse: "dans la rue"
+    distracteurs: ["dans la maison", "dans le champ"]
+    indice: "Relis la dernière phrase."
+  - enonce: "Où est la personne qui écrit ?"
+    supportAnglais:
+      texte: "Go to the field. I am on the bridge."
+      traductions:
+        - { mot: "go", traduction: "va" }
+        - { mot: "to", traduction: "à" }
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "I am", traduction: "je suis" }
+        - { mot: "on", traduction: "sur" }
+    bonneReponse: "sur le pont"
+    distracteurs: ["dans le champ", "sur la colline"]
+    indice: "Cherche « I am »."
+  - enonce: "Qui est dans la rue ?"
+    supportAnglais:
+      texte: "Yes! I am in my bedroom. My friend is in the street."
+      traductions:
+        - { mot: "I am", traduction: "je suis" }
+        - { mot: "in", traduction: "dans" }
+        - { mot: "my", traduction: "mon, ma" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "the", traduction: "le, la" }
+    bonneReponse: "l'ami"
+    distracteurs: ["la personne qui écrit", "le chien"]
+    indice: "Relis la phrase où se trouve « street »."
+  - enonce: "Où est le roi ?"
+    supportAnglais:
+      texte: "The king is in the castle. The witch is in the town."
+      traductions:
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "in", traduction: "dans" }
+    bonneReponse: "dans le château"
+    distracteurs: ["dans la ville", "sur la colline"]
+    indice: "Relis la phrase où se trouve « king »."
+  - enonce: "Qui est sur la colline ?"
+    supportAnglais:
+      texte: "The fairy is on the bridge. The ghost is on the hill."
+      traductions:
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "on", traduction: "sur" }
+    bonneReponse: "le fantôme"
+    distracteurs: ["la fée", "la sorcière"]
+    indice: "Relis la phrase où se trouve « hill »."
+  - enonce: "Qu'est-ce qui est dans le champ ?"
+    supportAnglais:
+      texte: "The house is on the hill. The castle is in the field."
+      traductions:
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "on", traduction: "sur" }
+        - { mot: "in", traduction: "dans" }
+    bonneReponse: "le château"
+    distracteurs: ["la maison", "le pont"]
+    indice: "Relis la phrase où se trouve « field »."
+  - enonce: "Où est le chien ?"
+    supportAnglais:
+      texte: "The dog is in the castle. The king is in the house."
+      traductions:
+        - { mot: "the", traduction: "le, la" }
+        - { mot: "is", traduction: "est" }
+        - { mot: "in", traduction: "dans" }
+    bonneReponse: "dans le château"
+    distracteurs: ["dans la maison", "dans la chambre"]
+    indice: "Relis la phrase où se trouve « dog »."

@@ -1,6 +1,6 @@
 # P1100 - couples-r11.py ne connaît pas les types droite et mot-image
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé le 2026-12-31, au sprint s04, après la fusion de S4-0
 - Propriétaire : `marc-dev`, en S4-3
 
@@ -21,4 +21,5 @@ L'outil précède `ADR-0016`.
 
 ## Correction
 
-Aucune.
+`couples-r11.py` lit `droites` (une question par nombre, type « droite ») et `mot-image` (type « images au choix »,
+carte-question). Tests dans `couples-r11-test.py`.

@@ -240,3 +240,15 @@ Mêmes règles que les paquets à associer.
 | cm1-sciences-phenomenes-puzzle | SCI-CM1-16 | validé | cm1-sciences-phenomenes-puzzle.md:7 | oui |
 | cm1-geographie-puzzle | HG-CM1-11, HG-CM1-12, HG-CM1-13 | validé | cm1-geographie-puzzle.md:8 | oui |
 | cm1-emc-principes-puzzle | EMC-CM1-06 | validé | cm1-emc-principes-puzzle.md:7 | oui |
+
+## Paquets neufs de round-three, au choix (S4-3, S4-4) et position (S4-4)
+
+Mêmes règles que les paquets à associer. Un paquet refusé est « non validé ».
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-mot-image-choix | FRA-CP-05 | validé | cp-mot-image-choix.md:7 | oui |
+| cp-emc-differences-choix | EMC-CP-04 | validé sous réserve | cp-emc-differences-choix.md:7 | oui |
+| cp-qlm-position-associer | QLM-CP-10 | validé sous réserve | cp-qlm-position-associer.md:7 | oui |
+| cm1-lire-texte-choix | FRA-CM1-01 | validé | cm1-lire-texte-choix.md:7 | oui |
+| cm1-anglais-message-choix | LVE-CM1-05 | validé sous réserve | cm1-anglais-message-choix.md:7 | oui |

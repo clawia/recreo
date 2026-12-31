@@ -1,0 +1,65 @@
+schema: 1
+id: cm1-lire-texte-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Lecture et compréhension de l'écrit"
+  competence: "Lire silencieusement un texte de longueur croissante et en restituer l'essentiel."
+lignesDeReferentiel: ["FRA-CM1-01"]
+# S4-4, contenu neuf (R9). Restituer l'essentiel seul ; la longueur croissante n'est pas servie.
+items:
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Samedi, le ciel est gris et Lucas s'ennuie. Il trouve deux baguettes dans le garage, puis les attache en croix. Ensuite, il colle dessus une grande feuille de papier rouge. Sa première ficelle casse, alors il en noue une plus solide. Le soir, son cerf-volant monte enfin au-dessus des toits."
+    bonneReponse: "La fabrication d'un cerf-volant"
+    distracteurs: ["Le choix du papier rouge", "La ficelle qui casse"]
+    indice: "Relis le début et la fin du texte."
+  # Source : https://fr.vikidia.org/wiki/Abeille (revision 2788103), lue le 2026-12-31.
+  - enonce: "Quelle phrase résume ce texte ?"
+    texteSupport: "Les abeilles à miel vivent par milliers dans une colonie. La reine pond les œufs. Les ouvrières, elles, changent de travail en vieillissant : elles nettoient, puis elles nourrissent les petites larves. Les plus âgées vont chercher le nectar des fleurs. Avec ce nectar, la colonie fabrique le miel qui la nourrit pendant l'hiver."
+    bonneReponse: "Les abeilles s'organisent pour vivre ensemble."
+    distracteurs: ["La reine pond les œufs de la colonie.", "Le miel sert de réserve pour l'hiver."]
+    indice: "Cherche ce qui réunit toutes les phrases."
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Ce soir-là, Yanis termine son dessin près de la fenêtre. Soudain, toutes les lumières de la rue s'éteignent. Il prend une lampe et conduit les voisins jusqu'à la place. Chacun apporte une bougie, puis on chante dans le noir. Quand le courant revient, personne n'a envie de rentrer."
+    bonneReponse: "Une soirée sans électricité"
+    distracteurs: ["La lampe de Yanis", "Les bougies des voisins"]
+    indice: "Relis le début et la fin du texte."
+  # Source : https://fr.vikidia.org/wiki/Cycle_de_l%27eau (revision 2570425), lue le 2026-12-31.
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Le soleil chauffe l'eau des mers, qui monte dans l'air sous forme de vapeur. En montant, la vapeur refroidit et forme des nuages. L'eau retombe ensuite en pluie ou en neige. Une partie coule dans les rivières, une autre s'enfonce dans le sol. Tôt ou tard, elle rejoint la mer et tout recommence."
+    bonneReponse: "Le voyage de l'eau"
+    distracteurs: ["La formation des nuages", "La chaleur du soleil"]
+    indice: "Regarde où va l'eau du début à la fin."
+  - enonce: "Quelle phrase résume ce texte ?"
+    texteSupport: "En rentrant de l'école, Mila entend un petit cri sous un banc. Un chat tremble de froid, et elle le glisse sous sa veste. Sur son collier, elle découvre un numéro de téléphone. Elle appelle avec l'aide de la boulangère. Le soir même, un vieux monsieur serre son chat contre lui et remercie Mila."
+    bonneReponse: "Mila rend un chat perdu à son maître."
+    distracteurs: ["Mila lit un numéro sur un collier.", "Mila réchauffe un chat sous sa veste."]
+    indice: "Cherche ce qui arrive du début à la fin."
+  # Source : https://fr.vikidia.org/wiki/H%C3%A9risson (revision 2737681), lue le 2026-12-31.
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Le hérisson est un petit mammifère couvert de piquants. Il chasse surtout la nuit et mange des insectes ou des limaces. On le trouve dans les haies, les champs et les jardins. Quand l'hiver arrive, la nourriture devient rare. Il s'endort alors à l'abri, sous un tas de feuilles ou de bois."
+    bonneReponse: "La vie du hérisson"
+    distracteurs: ["Les piquants du hérisson", "Le sommeil d'hiver"]
+    indice: "Cherche de quel animal parlent toutes les phrases."
+  - enonce: "Quelle phrase résume ce texte ?"
+    texteSupport: "Nina regarde le ciel et hésite à mettre ses chaussures de sport. La pluie tombe sans arrêt sur le stade. Pourtant, son équipe décide de jouer le match prévu. Le terrain devient si glissant que tout le monde finit couvert de boue. Personne ne marque, mais les joueurs rentrent en riant."
+    bonneReponse: "Une équipe joue un match malgré la pluie."
+    distracteurs: ["Le terrain devient très glissant.", "Nina hésite à mettre ses chaussures."]
+    indice: "Cherche ce qui revient du début à la fin."
+  # Source : https://fr.vikidia.org/wiki/Volcan (revision 2789636), lue le 2026-12-31.
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Un volcan est un endroit par où sort une roche fondue venue des profondeurs de la Terre. Quand elle coule à la surface, on l'appelle la lave. Une éruption peut être calme ou provoquer de violentes explosions. Certains volcans prennent la forme d'un cône. Un volcan peut aussi rester endormi pendant des milliers d'années."
+    bonneReponse: "Les volcans de la Terre"
+    distracteurs: ["Les coulées de lave", "Le long sommeil des volcans"]
+    indice: "Cherche de quoi parlent toutes les phrases."
+  - enonce: "Quelle phrase résume ce texte ?"
+    texteSupport: "Hugo et Aya passent la matinée au marché. Ils comparent le prix des pommes et des poires, goûtent un fromage, puis remplissent leur panier. Au moment de payer, Hugo cherche dans toutes ses poches : il a oublié son porte-monnaie. Aya lui prête des pièces, et ils rapportent toutes leurs courses à la maison."
+    bonneReponse: "Un oubli n'empêche pas Hugo de faire les courses."
+    distracteurs: ["Hugo et Aya goûtent un fromage au marché.", "Aya compare le prix des pommes et des poires."]
+    indice: "Relis le début et la fin du texte."
+  - enonce: "Quel titre convient à ce texte ?"
+    texteSupport: "Paul et Zoé reçoivent une carte et une boussole. Ils marchent vite jusqu'à un grand rocher, puis partent du mauvais côté. Le chemin s'arrête devant un ruisseau, et Paul veut abandonner. Zoé aperçoit alors une balise cachée derrière un buisson. Ils retrouvent la piste et arrivent les premiers."
+    bonneReponse: "Une course pleine de surprises"
+    distracteurs: ["La carte et la boussole", "La balise derrière le buisson"]
+    indice: "Relis le début, le milieu et la fin."
