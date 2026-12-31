@@ -1,6 +1,6 @@
 # P0860 - Les gestes ne laissent pas d'emplacement vide dans une réponse
 
-- Statut : ouvert
+- Statut : résolu, le 2026-12-31 (sprint 4)
 - Trouvé par `lea-dev`, le 2026-12-30, au sprint 3 (S3-6)
 - Propriétaire : `theo-archi`
 
@@ -21,5 +21,10 @@ la fin des paquets.
 
 ## Correction
 
-Aucune dans le code : le serveur accepte un emplacement vide. `DenombrerTest` écrit la valeur du bouton avant de l'envoyer
-pour M11i, et passe par les gestes pour M11m. La phrase de l'ADR se corrige par une nouvelle décision, ou reste.
+Aucune, ni dans le code ni par une nouvelle décision. La règle d'`ADR-0014` porte sur le serveur, qui accepte un emplacement
+vide et le rend au même endroit après une erreur. Elle est vérifiée :
+
+- `QuestionADenombrerTest`, `uneReponseAvecSesPaquetsDeDixEstRecevable` : une réponse avec un emplacement vide est recevable ;
+- `DenombrerTest`, `apresUneErreurLesPaquetsRestentEtLaSecondeRevele` : la valeur du bouton est écrite avant l'envoi, et les
+  emplacements sont les mêmes après l'erreur ;
+- `DenombrerTest`, `quitterPuisContinuerRendLesPaquets` : M11m passe par les gestes.
