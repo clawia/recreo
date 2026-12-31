@@ -1,0 +1,35 @@
+schema: 1
+id: cp-droite-dizaines
+type: droite
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Comparer et ranger des nombres jusqu'à 100 (<, >, =)"
+lignesDeReferentiel: ["MAT-CP-02"]
+# S4-2, contenu neuf (R9). M7a : de 10 en 10.
+droites:
+  - reperes: ["0", "100"]
+    pas: "10"
+    nombres:
+      - nombre: "20"
+        explication: "20 vient juste après 10 quand on compte de 10 en 10."
+      - nombre: "30"
+        explication: "30 vient juste après 20 quand on compte de 10 en 10."
+      - nombre: "50"
+        explication: "50 vient juste après 40 quand on compte de 10 en 10."
+      - nombre: "70"
+        explication: "70 vient juste après 60 quand on compte de 10 en 10."
+      - nombre: "80"
+        explication: "80 vient juste après 70 quand on compte de 10 en 10."
+  - reperes: ["0", "50", "100"]
+    pas: "10"
+    nombres:
+      - nombre: "10"
+        explication: "10 vient juste après 0 quand on compte de 10 en 10."
+      - nombre: "40"
+        explication: "40 vient juste avant 50 quand on compte de 10 en 10."
+      - nombre: "60"
+        explication: "60 vient juste après 50 quand on compte de 10 en 10."
+      - nombre: "90"
+        explication: "90 vient juste avant 100 quand on compte de 10 en 10."

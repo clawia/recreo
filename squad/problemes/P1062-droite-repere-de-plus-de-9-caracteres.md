@@ -1,6 +1,6 @@
 # P1062 - Un repère de plus de 9 caractères ne tient pas sur une droite de 11 graduations
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2026-12-31, au sprint 4
 - Propriétaire : `marc-dev`, en S4-2
 
@@ -19,5 +19,5 @@ Les nombres des bouts sont centrés sous leur graduation (U3), et la marge qu'il
 
 ## Correction
 
-Aucune. Un paquet de S4-2 s'en tient à 9 caractères par repère, ou prend moins de graduations. Le contrôle d'écran
-refuse la colonne trop étroite.
+S4-2 : les repères des paquets de droite ont 9 caractères au plus (`cm1-droite-entiers`, « 500 000 » et
+« 1 000 000 »). La limite reste : le contrôle d'écran refuse la colonne trop étroite.
