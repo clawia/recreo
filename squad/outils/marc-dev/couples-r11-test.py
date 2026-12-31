@@ -84,6 +84,20 @@ class Couples(unittest.TestCase):
                           ("puzzle", "tuiles + image + lecture par l'adulte", "-"): (1, 5, "t", "plateau-0")},
                          outil.couples(jeux, paquets))
 
+    def test_les_droites_se_comptent_par_nombre_a_placer(self):
+        courte = {"reperes": ["0", "10"], "pas": "1", "nombres": [{"nombre": "5"}]}
+        longue = {"reperes": ["0", "100"], "pas": "10", "nombres": [{"nombre": "30", "explication": "abc"}]}
+        jeux = [{"mecanique": "droite-graduee", "paquet": "d"}]
+        paquets = {"d": {"type": "droite", "droites": [courte, longue]}}
+        self.assertEqual({("droite-graduee", "droite", "-"): (2, 9, "d", "item-1")}, outil.couples(jeux, paquets))
+
+    def test_les_images_au_choix_d_un_paquet_mot_image(self):
+        mot = {"mot": "salade", "image": "i1", "texteAlternatif": "t", "indice": "in", "explication": "ex",
+               "distracteurs": [{"nom": "sapin", "image": "i2", "texteAlternatif": "t"}]}
+        jeux = [{"mecanique": "choix", "paquet": "m"}]
+        paquets = {"m": {"type": "mot-image", "items": [mot]}}
+        self.assertEqual({("choix", "images au choix", "carte"): (1, 10, "m", "item-0")}, outil.couples(jeux, paquets))
+
 
 if __name__ == "__main__":
     unittest.main()

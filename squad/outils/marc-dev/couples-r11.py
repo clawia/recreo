@@ -35,6 +35,13 @@ def items(paquet):
     if paquet["type"] == "collections":
         return [(f"collection-{rang}", {**collection, "type": "collections"})
                 for rang, collection in enumerate(paquet["collections"])]
+    if paquet["type"] == "droite":
+        # Une question par nombre, dans l'ordre du paquet (ADR-0016).
+        nombres = [(droite, nombre) for droite in paquet["droites"] for nombre in droite["nombres"]]
+        return [(f"item-{rang}", {**nombre, "reperes": droite["reperes"], "type": "droite"})
+                for rang, (droite, nombre) in enumerate(nombres)]
+    if paquet["type"] == "mot-image":
+        return [(f"item-{rang}", {**item, "type": "mot-image"}) for rang, item in enumerate(paquet["items"])]
     if paquet["type"] != "additions-bornees":
         return [(f"item-{rang}", item) for rang, item in enumerate(paquet["items"])]
     somme = paquet["parametres"]["sommeMaximale"]
@@ -68,6 +75,10 @@ def type_d_item(item, adulte):
     """Les types de R11 que l'item combine."""
     if item.get("type") in PLATEAUX:
         return type_de_plateau(item, adulte)
+    if item.get("type") == "droite":
+        return "droite + lecture par l'adulte" if adulte else "droite"
+    if item.get("type") == "mot-image":
+        return "images au choix + lecture par l'adulte" if adulte else "images au choix"
     if item.get("type") == "collections":
         return "collections + lecture par l'adulte" if adulte else "collections"
     offertes = propositions(item)
@@ -118,6 +129,11 @@ def textes_d_un_plateau(plateau):
 def longueur(item):
     if item.get("type") in PLATEAUX:
         return sum(map(len, textes_d_un_plateau(item)))
+    if item.get("type") == "droite":
+        return sum(map(len, [*item["reperes"], item["nombre"], item.get("explication", "")]))
+    if item.get("type") == "mot-image":
+        # Les noms et les textes alternatifs des images ne s'ecrivent pas a l'ecran (A8).
+        return sum(map(len, [item["mot"], item["indice"], item["explication"]]))
     if item.get("type") == "collections":
         textes = [item["nombre"], *item["distracteurs"], item["indice"]]
         return sum(map(len, textes)) + int(item["nombre"])
@@ -136,7 +152,7 @@ def couples(jeux, paquets):
             # Les propositions en images se montrent toujours en carte-question.
             forme = "-"
             if jeu["mecanique"] == "choix":
-                forme = "carte" if en_images(propositions(item)) else disposition(paquets[jeu["paquet"]])
+                forme = "carte" if item.get("type") == "mot-image" or en_images(propositions(item)) else disposition(paquets[jeu["paquet"]])
             cle = (jeu["mecanique"], type_d_item(item, "consigneAdulte" in jeu), forme)
             nombre, plus_long, paquet, lequel = trouves.get(cle, (0, -1, None, None))
             if longueur(item) > plus_long:
