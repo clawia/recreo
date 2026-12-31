@@ -1,0 +1,48 @@
+schema: 1
+id: cp-qlm-position-associer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans l'espace"
+  competence: "Utiliser le vocabulaire de position pour décrire l'espace proche (devant/derrière, gauche/droite, au-dessus/au-dessous, près/loin)."
+lignesDeReferentiel: ["QLM-CP-10"]
+# S4-4, contenu neuf (R9). Une paire de contraires par plateau, les quatre joues (PO1).
+# Scenes validees : squad/conformite/dessins-s04.md.
+plateaux:
+  - illustration: "position-a"
+    illustrationTexteAlternatif: "Un arbre, avec un ballon, un chat, une fleur, un seau et un vélo."
+    indice: "Trouve d'abord l'arbre, puis chaque objet."
+    explication: "Le ballon et le chat sont à gauche. Le vélo, le seau et la fleur sont à droite."
+    categories:
+      - nom: "à gauche de l'arbre"
+        elements: ["le ballon", "le chat"]
+      - nom: "à droite de l'arbre"
+        elements: ["le vélo", "le seau", "la fleur"]
+  - illustration: "position-b"
+    illustrationTexteAlternatif: "Une maison, avec un arbre, un ballon, un chat, un seau et une voiture."
+    indice: "Trouve d'abord la maison, puis chaque objet."
+    explication: "La maison cache un peu l'arbre et la voiture : ils sont derrière."
+    categories:
+      - nom: "devant la maison"
+        elements: ["le chat", "le seau", "le ballon"]
+      - nom: "derrière la maison"
+        elements: ["l'arbre", "la voiture"]
+  - illustration: "position-c"
+    illustrationTexteAlternatif: "Une tente, avec un ballon, un chat, un seau et un vélo."
+    indice: "Trouve d'abord la tente, puis chaque objet."
+    explication: "Le ballon et le chat touchent presque la tente. Le vélo et le seau en sont loin."
+    categories:
+      - nom: "près de la tente"
+        elements: ["le ballon", "le chat"]
+      - nom: "loin de la tente"
+        elements: ["le vélo", "le seau"]
+  - illustration: "position-d"
+    illustrationTexteAlternatif: "Une table, avec un ballon, un cartable, un chat, une horloge, une lampe et un oiseau."
+    indice: "Trouve d'abord la table, puis chaque objet."
+    explication: "La lampe, l'oiseau et l'horloge sont en haut. Le chat, le ballon et le cartable sont sous la table."
+    categories:
+      - nom: "au-dessus de la table"
+        elements: ["la lampe", "l'oiseau", "l'horloge"]
+      - nom: "au-dessous de la table"
+        elements: ["le chat", "le ballon", "le cartable"]

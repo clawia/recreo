@@ -1,0 +1,61 @@
+schema: 1
+id: cp-emc-differences-choix
+type: question
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Respecter autrui"
+  competence: "Reconnaître que les personnes sont différentes et qu'aucune différence ne justifie de traiter quelqu'un moins bien."
+lignesDeReferentiel: ["EMC-CP-04"]
+# S4-4, contenu neuf (R9). Deux taches (EC1) : items 1 a 4, differences et ressemblances ; 5 a 10, reactions.
+items:
+  - enonce: "Qu'est-ce qui est différent ?"
+    texteSupport: "Aya et Malo copient la même poésie. Aya écrit de la main gauche. Malo écrit de la main droite."
+    bonneReponse: "la main qui écrit"
+    distracteurs: ["la poésie à copier", "le travail à faire"]
+    indice: "Relis avec quelle main écrit chaque enfant."
+  - enonce: "Qu'est-ce qui est pareil ?"
+    texteSupport: "Zoé et Paul lisent le même livre. Zoé parle tout bas. Paul parle très fort."
+    bonneReponse: "le livre"
+    distracteurs: ["leur voix", "leur taille"]
+    indice: "Relis la première phrase."
+  - enonce: "Qu'est-ce qui est différent ?"
+    texteSupport: "Hugo est grand. Nina est petite. Ils sautent tous les deux à la corde."
+    bonneReponse: "leur taille"
+    distracteurs: ["leur jeu", "leur corde"]
+    indice: "Relis les deux premières phrases."
+  - enonce: "Qu'est-ce qui est pareil ?"
+    texteSupport: "Léa porte des lunettes. Tom n'en porte pas. Tous les deux dessinent un chat."
+    bonneReponse: "ce qu'ils dessinent"
+    distracteurs: ["leurs lunettes", "leurs cheveux"]
+    indice: "Relis la dernière phrase."
+  - enonce: "Que peut faire Aya ?"
+    texteSupport: "Tom bégaie un peu. Il veut raconter son histoire à Aya. Il cherche ses mots."
+    bonneReponse: "le laisser finir"
+    distracteurs: ["finir ses phrases à sa place", "raconter sa propre histoire"]
+    indice: "Pense à ce que Tom a envie de faire."
+  - enonce: "Que peut faire Hugo ?"
+    texteSupport: "Nina est la plus petite de la classe. Hugo forme les équipes pour le ballon."
+    bonneReponse: "la prendre dans une équipe"
+    distracteurs: ["lui demander de compter les points", "la prendre seulement s'il manque un joueur"]
+    indice: "Pense à ce que Nina voudrait faire."
+  - enonce: "Que peut faire Zoé ?"
+    texteSupport: "Ce matin, Sam arrive avec de nouvelles lunettes rondes. Zoé joue avec lui d'habitude."
+    bonneReponse: "jouer avec lui comme avant"
+    distracteurs: ["lui dire qu'elles sont bizarres", "aller jouer avec d'autres enfants"]
+    indice: "Pense à Sam, qui arrive avec ses lunettes."
+  - enonce: "Que peut faire Paul ?"
+    texteSupport: "Maya écrit de la main gauche. En classe, son coude touche souvent celui de Paul."
+    bonneReponse: "échanger leurs places"
+    distracteurs: ["lui demander d'écrire de la main droite", "lui dire de se serrer contre le mur"]
+    indice: "Relis pourquoi les coudes se touchent."
+  - enonce: "Que peut faire Jade ?"
+    texteSupport: "Noé dit « sat » quand il veut dire « chat ». Des enfants l'imitent. Jade les entend."
+    bonneReponse: "leur demander d'arrêter"
+    distracteurs: ["imiter Noé avec les autres", "conseiller à Noé de se taire"]
+    indice: "Pense à ce que Noé entend."
+  - enonce: "Que peut faire Max ?"
+    texteSupport: "Lina est très grande. Max dit qu'on la verra trop si elle joue à cache-cache."
+    bonneReponse: "la laisser jouer avec eux"
+    distracteurs: ["lui demander de compter à chaque fois", "lui proposer de jouer toute seule"]
+    indice: "Pense à ce que Lina aimerait faire."

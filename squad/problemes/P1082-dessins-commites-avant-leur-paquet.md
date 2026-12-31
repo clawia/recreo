@@ -15,4 +15,6 @@ A7 et PO6 : `nadia-prof` voit les dessins avant l'écriture du YAML. Les paquets
 
 ## Correction
 
-Aucune. Attendue avec les paquets validés. Ne pas fusionner la branche dans `round-three` avant.
+`cp-mot-image-choix` et `cp-qlm-position-associer` nomment les 30 images. `comparer-contenu.py` les refuse encore : ils
+n'ont pas de verdict dans `paquets.md`, pas plus que les trois autres paquets de S4-4. Ne pas fusionner la branche dans
+`round-three` avant les verdicts de `nadia-prof`.
