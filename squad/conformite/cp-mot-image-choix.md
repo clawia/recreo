@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-mot-image-choix.yaml`, `4f5065a9`
-- **Source** : contenu neuf (R9), relu item par item, avec les 26 dessins rendus à 148 px. Écran non jugé (R12)
+- **Source** : contenu neuf (R9), relu item par item, avec les 26 dessins rendus à 148 px. Écran : `ecran-choix.md`
 - **Critères** : `criteres-prealables.md` (section 3, A1 à A5, A7 et A9)
 - **Verdict** : **VALIDE**
 - **Couverture** : `FRA-CP-05`
@@ -18,4 +18,4 @@
   du CP (comparaison par script sur `f688e7dc`, qui porte aussi les paquets EMC et position).
 - Titre et consigne : acceptés.
 
-A6 et A8 se jugent sur l'écran.
+A6 et A8 sont tenus à l'écran.

@@ -1,6 +1,6 @@
 # Audit d'écran : puzzle
 
-- **Juge** : `nadia-prof`, 2026-12-30, sprint s03
+- **Juge** : `nadia-prof`, 2026-12-30, sprint s03, rejoué le 2026-12-31 au sprint s04
 - **Objet** : jar construit depuis `round-three` à `9a60ee68`, puis à `18c52de4` pour `cp-figures` seul
 - **Critères** : `criteres-prealables.md` (R11 à R14, G1 à G9, M4, M9h, sections 1, 2 et 4), `design-s03.md` (T1 à T4, T8,
   T9), fenêtres d'`ADR-0009`
@@ -8,11 +8,31 @@
 
 | Couple | Jeux joués (paquet) | Verdict | Problèmes |
 |---|---|---|---|
-| tuiles | `cm1-anglais`, `cm1-emc-principes`, `cm1-geographie`, `cm1-sciences-nutrition`, `cm1-sciences-phenomenes` | **VALIDE SOUS RESERVE** | `P0881`, `P0893` |
-| tuiles + lecture par l'adulte | `cp-mot-dicte`, `cp-digraphes`, `cp-qlm-corps`, `cp-musique-instruments` | **VALIDE SOUS RESERVE** | `P0881`, `P0893` |
-| tuiles + image + lecture par l'adulte | `cp-figures` | **VALIDE SOUS RESERVE** | `P0881` |
+| tuiles | `cm1-anglais`, `cm1-emc-principes`, `cm1-geographie`, `cm1-sciences-nutrition`, `cm1-sciences-phenomenes` | **REFUSE** | `P1161` |
+| tuiles + lecture par l'adulte | `cp-mot-dicte`, `cp-digraphes`, `cp-qlm-corps`, `cp-musique-instruments` | **REFUSE** | `P1161` |
+| tuiles + image + lecture par l'adulte | `cp-figures` | **REFUSE** | `P1161` |
 
 Les noms de paquets sont écrits sans leur fin `-puzzle`.
+
+## Sprint 4 à `01bd2df1` : refusé
+
+Les 10 jeux aux trois fenêtres, quatre parties chacun. `controle-ecran.js` sans défaut : il ne voit pas ce qui suit.
+
+- **Motif unique, `P1161` (T4 de `design-s03.md`, G7)** : à la révélation, une tuile donnée par le jeu porte le contour vert plein des
+  tuiles que l'enfant a trouvées. La légende montre encore un cadre double bleu pour "Réponse", et aucune tuile ne l'a. L'enfant
+  lit que le jeu lui compte juste ce qu'il n'avait pas trouvé. Seule l'ampoule les distingue, et la légende ne la montre pas.
+  Avant ce sprint, le cadre était double et bleu. La cause est la correction de `P0893`.
+- **À corriger** : le contour d'une tuile révélée redevient double et bleu, comme la légende, avec les 2 px de `P0893` et sans changer
+  la taille de la tuile. Un cas fautif échoue quand une tuile révélée a le contour d'une tuile juste. Le CSS de la fiche `P1161`, essayé
+  dans le navigateur, suffit.
+- Au rejeu, je ne regarde que cela : le reste est tenu.
+
+Tenu :
+
+- **`P0893`, levé** : 2 px au moins entre le texte et la bordure, tuile posée, juste ou révélée, sur "trom", "enne" et "bour" aux trois
+  fenêtres.
+- **`P0881`, levé** : voir `ecran-glisser-deposer.md`.
+- Plateau vide à 774 px sur 1024, 747 sur 1133 et 418 sur 551. Verdict à 308, 281 et 281 px.
 
 ## Tuiles + image + lecture par l'adulte, rejoué à `18c52de4`
 

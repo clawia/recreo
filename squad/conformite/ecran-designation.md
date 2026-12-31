@@ -7,7 +7,18 @@
 
 | Couple | Jeux | Verdict |
 |---|---|---|
-| désignation, image | `designation-plan-de-la-classe`, `designation-frise-de-la-journee` | **VALIDE SOUS RESERVE** |
+| désignation, image | `designation-plan-de-la-classe`, `designation-frise-de-la-journee` | **VALIDE** |
+
+## Sprint 4 à `01bd2df1`
+
+2026-12-31, jar construit depuis `01bd2df1`, aux trois fenêtres d'`ADR-0009`. Les 6 items du plan et les 11 de la frise, quatre parties par jeu et par
+fenêtre, jusqu'à la fin. `controle-ecran.js` sans défaut. Le verdict passe à **VALIDE**, les deux réserves de contenu sont levées (R8) :
+
+- **`PCL-R1`, levée** (`6381f5f3`) : les six indices disent où chercher, contre quel mur ou en face de quoi, et le plan le confirme. Aucun
+  n'emploie le libellé de la zone (M10k), et l'enfant doit encore regarder le dessin.
+- **`FRI-R3`, levée** (`6381f5f3`) : un bol fumant et sa cuillère sous une lampe allumée, au début de la frise du soir. Le dessin dit
+  un repas du soir et se distingue du petit-déjeuner.
+- M10f : le plan finit à 533 px sur 1024 et 420 sur 551, la frise à 395 et 244. Verdict à 231 px au plus.
 
 ## Rejeu du sprint 3
 
@@ -53,7 +64,7 @@ de `design-s01.md`.
 
 ## Réserves
 
-- Réserves de contenu déjà ouvertes : `PCL-R1`, `FRI-R3`.
+- Réserves de contenu `PCL-R1` et `FRI-R3` : levées au sprint 4.
 
 `P0424` : texte alternatif corrigé et servi sur les 6 items. La ligne ajoutée au tableau de la section 5 de
 `criteres-prealables.md` est confirmée.

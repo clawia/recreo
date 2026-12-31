@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-droite-fractions.yaml` et sa ligne de `catalogue.yaml`, `776e13d1`
-- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran non jugé (R12)
+- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran : `ecran-droite-graduee.md`
 - **Critères** : `criteres-prealables.md` (section 3, M7b, M7f, M7i, M7q)
 - **Verdict** : **VALIDE**
 - **Couverture** : `MAT-CM1-06`, moitié « repérage sur une droite numérique », pour le texte. La mention de couverture partielle ne sort de la

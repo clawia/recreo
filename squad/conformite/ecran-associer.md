@@ -15,8 +15,27 @@
 | catégories | `cm1-emc-fait-opinion`, `cm1-histoire-traces`, `cm1-sciences-etats`, `cm1-sciences-melanges`, `cm1-sciences-regimes`, `cp-nature-mot`, `cp-pluriel`, `cp-qlm-matiere`, `cp-qlm-vivant`, `cp-syllabes` | **VALIDE** | |
 | paires + image | `cp-nombres-collections` | **VALIDE** | |
 | catégories + image | `cm1-hda-epoques-civilisations` | **VALIDE** | |
+| catégories + image, scène dessinée | `cp-qlm-position` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
+
+## Sprint 4 à `01bd2df1`
+
+2026-12-31, jar construit depuis `01bd2df1`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` sans défaut.
+
+**Scène dessinée de `QLM-CP-10`, validé.** Les 4 plateaux, quatre parties par fenêtre.
+
+- PO6 : la scène de 300 x 240 px, les cases et la réserve se voient ensemble à l'arrivée : bas à 838 px sur 1024, 811 sur 1133 et
+  469 sur 551. En paysage, la réserve descend quand les cases se remplissent, jusqu'à 667 px. L'enfant défile de 128 px au
+  plus et la scène reste entière en haut, joué dans une fenêtre de 551 px.
+- Chaque objet se reconnaît à cette taille. PO1 : les quatre paires de contraires sortent dans chaque partie. PO5 : les mots de position ne
+  sont que sur les cases.
+- Deux cases par plateau, donc ni révélation ni cœur perdu (`P0503`) : après une erreur, l'enfant replace et trouve. L'explication
+  s'affiche alors.
+- En 1024 x 640, "au-dessous" passe à la ligne après son trait d'union dans l'explication du plateau 4 : accepté, la case porte le
+  mot entier.
+
+`cm1-hda-decrire`, rejoué quatre parties par fenêtre : maintenu.
 
 ## Sprint 3
 

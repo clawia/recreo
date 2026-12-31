@@ -40,4 +40,5 @@ correction de `P0642`. `controle-ecran.js` ne comparait pas l'encre.
 
 Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les marques, et exige une rangée de pixels vide
 entre les deux encres. Il remplace le calcul par les métriques de police. Cas fautifs « jeudi » et « j » dans
-`EcranTest`. Mesure à l'échelle 1 : `nadia-prof` rejoue les couples (R14), à l'échelle 4.
+`EcranTest`. Mesure à l'échelle 1. Rejoué par `nadia-prof` à `01bd2df1`, à l'échelle 4 : aucun contact, 0,5 px au moins
+(`ecran-glisser-deposer.md`).

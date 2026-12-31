@@ -13,10 +13,50 @@
 | élément court + image | `cp-decrire-une-oeuvre`, `cp-figures-planes`, `cp-monnaie` | **VALIDE** | aucune |
 | phrase + image | `cp-monnaie`, `cp-decrire-une-oeuvre` | **VALIDE** | aucune |
 | élément court + tableau | `cm1-sciences-extraire-information` | **VALIDE** | aucune |
-| élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif` | **VALIDE** | aucune |
+| élément court + texte support | `cm1-sciences-extraire-information`, `cp-texte-narratif`, `cp-emc-differences-choix`, `cm1-lire-texte-choix` | **VALIDE** | aucune |
+| élément court + support en anglais | `cm1-anglais-message-choix` | **VALIDE SOUS RESERVE** | `P1160` |
 | phrase + texte support | `cm1-histoire-geographie-lire-un-document`, `cp-texte-narratif` | **VALIDE** | aucune |
-| œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE SOUS RESERVE** | `P0502` |
+| œuvres au choix + image | `cp-rapprocher-deux-oeuvres` | **VALIDE** | aucune |
+| images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
+
+## Sprint 4 à `01bd2df1`
+
+2026-12-31, jar construit depuis `01bd2df1`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+
+**Images au choix, validé.** Les 10 mots, quatre parties par fenêtre.
+
+- A6 : le mot et les trois images se voient ensemble. Bas des propositions à l'arrivée : 451 px sur 1024, 500 sur 1133, 520 sur
+  551. Dessins de 186, 160 et 170 px de large. Une fois la réponse donnée, 150 px en paysage : accepté, il n'y a plus à choisir.
+- A8, A3 : aucun nom d'image dans les noms accessibles ni dans le texte visible des 6 questions relues, une description à la place.
+- A4 : l'indice découpe le mot, la révélation le relit. L'écran de fin montre le mot et son dessin, calé à gauche sous un mot
+  centré : accepté.
+
+**Œuvres au choix + image, validé.** Les 6 items.
+
+- **`P0502`, levé, 753 px acceptés.** À 640 x 1024, les images finissent à 753 px et leurs cadres à 798 px pour un bas limite de
+  1024 : les trois œuvres se voient sans défiler, ce que demandait la réserve. 713 px n'est pas nécessaire. Après une erreur, 852 px.
+- **`P1080`, levé, 117 px acceptés.** En 1024 x 640, `oeuvre-10` mesure 117 x 170 px, et `oeuvre-quatre-saisons` 125 x 170. La
+  question demande comment l'eau est dessinée : les traits de pluie et le pont se voient, relus à la densité 2 d'une tablette.
+  Aucun critère ne fixe 148 px pour une œuvre au choix.
+
+**Texte support.** Dès 700 px, le texte est à gauche, la question et les réponses à droite. Accepté : l'enfant relit sans perdre la
+question. Rien n'est caché ni replié, le texte reste à la révélation (M8b), et l'écran de fin le rend par « Revoir le texte ».
+
+- `cm1-lire-texte-choix`, 48 à 54 mots (M8d) : texte à 386 px au plus à l'arrivée en 1024 x 640, 481 après une erreur, réponses à
+  503. Tout se voit sans défiler.
+- `cp-emc-differences-choix` : réponses à 387 px à l'arrivée, 501 après une erreur, en 1024 x 640.
+- Cinq jeux déjà servis, quatre parties chacun : `cp-texte-narratif`, `cm1-comprehension`, `cm1-substituts`,
+  `cm1-histoire-geographie-lire-un-document`, `cm1-sciences-extraire-information`. Réponses à 470 px au plus à l'arrivée en
+  1024 x 640, 577 après une erreur : seul le bas de la dernière réponse demande de défiler.
+- **Support en anglais, sous réserve de `P1160`** : des lignes vides s'ajoutent autour du texte et entre les traductions. Le bloc
+  finit à 635 px sur 551 à l'arrivée, 730 après une erreur, et à 640 x 1024 les réponses à 1038 px après une erreur. L'enfant doit
+  défiler pour des blancs. Rien n'est perdu ni coupé, donc réserve et non refus. M8f est tenu sur la page servie.
+
+**Les six autres couples, maintenus.** Les autres jeux à choix et à trou, 112 en tout, sont joués aux trois fenêtres, une partie mêlée
+chacun. À chacun des 7 947 états, la page est mesurée avec le style de `4d4cc7e5` puis avec le nouveau : 0 écart sans texte
+support. Le script ne sait pas répondre à `cp-additions-jusqu-a-10`, et n'a pas fini `cp-position-syllabe`,
+`cp-digraphe-du-son` ni `cm1-mots-de-liaison` à toutes les fenêtres.
 
 ## Rejeu du sprint 3 à `9a60ee68`
 

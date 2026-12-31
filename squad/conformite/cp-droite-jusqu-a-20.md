@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-droite-jusqu-a-20.yaml` et sa ligne de `catalogue.yaml`, `776e13d1`
-- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran non jugé (R12)
+- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran : `ecran-droite-graduee.md`
 - **Critères** : `criteres-prealables.md` (section 3, M7a, M7f, M7i)
 - **Verdict** : **VALIDE**
 - **Couverture** : `MAT-CP-02`, déjà couverte. Exercice de plus.

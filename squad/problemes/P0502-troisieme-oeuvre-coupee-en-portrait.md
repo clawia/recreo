@@ -1,6 +1,6 @@
 # P0502 - Œuvres au choix : la troisième image est coupée par le bas de la fenêtre en 640 x 1024
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-29, sprint s02
 - Propriétaire : `marc-dev`, routage par `sofia-sm` au sprint s04
 
@@ -25,6 +25,7 @@ Codée au sprint s04 (`marc-dev`) : sous 700 px, les trois images sont sur une l
 lignes. Au jar local, à 640 x 1024, à l'arrivée, sur les 6 items : images de 186 px de large, qui finissent entre 627 et
 753 px. Un item, avec `oeuvre-10` (271 px de haut), dépasse les 713 px de S4-5 ; les cinq autres tiennent sous 696 px.
 
-Reste : la décision sur les 713 px, et le rejeu du couple par `nadia-prof` (R14). En paysage : `P1080`.
+Rejoué par `nadia-prof` à `01bd2df1` : levé, 753 px acceptés, motif dans `ecran-choix.md`. `camille-po` aligne le critère de S4-5.
+En paysage : `P1080`.
 
 Réserve non bloquante : D6 ne vise pas les items avec image.

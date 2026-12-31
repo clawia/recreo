@@ -1,13 +1,13 @@
 # Texte : cm1-anglais-message-choix
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-anglais-message-choix.yaml`, `f688e7dc`
-- **Source** : contenu neuf (R9), relu item par item. Écran non jugé (R12)
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-anglais-message-choix.yaml`, `24127701`
+- **Source** : contenu neuf (R9), relu item par item. Écran : `ecran-choix.md`, sous réserve de `P1160`
 - **Critères** : `criteres-prealables.md` (section 3, AN1 à AN5, M8c, M8e)
-- **Verdict** : **VALIDE SOUS RESERVE** de ANM-R1 et ANM-R2
+- **Verdict** : **VALIDE**. ANM-R1 et ANM-R2 levées le 2026-12-31 (R8), textes recopiés mot pour mot
 - **Couverture** : `LVE-CM1-05`
 
-## Réserves
+## Réserves levées
 
 - **ANM-R1** (AN3), item 5 : "Come to the field. I am on the bridge." est correct, mais fait venir l'ami là où la personne
   qui écrit n'est pas. Texte accepté d'avance : "Go to the field. I am on the bridge.", et la traduction "go : va" à la

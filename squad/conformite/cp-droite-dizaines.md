@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-droite-dizaines.yaml` et sa ligne de `catalogue.yaml`, `c860ba79`
-- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran non jugé (R12)
+- **Source** : contenu neuf (R9), relu nombre par nombre, avant fusion. Écran : `ecran-droite-graduee.md`
 - **Critères** : `criteres-prealables.md` (section 3, M7a, M7f, M7i)
 - **Verdict** : **VALIDE**. DIZ-1 (`P1105`), motif du refus rendu sur `776e13d1`, est levé
 - **Couverture** : `MAT-CP-02`, déjà couverte. Exercice de plus.

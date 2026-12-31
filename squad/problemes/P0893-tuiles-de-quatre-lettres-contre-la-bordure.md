@@ -32,4 +32,5 @@ La place fait 70 à 74 px de large et la bordure passe de 3 à 5 px. Lecture des
 5 px rentré de 3 px. La taille des tuiles et des places ne change pas.
 
 Contrôle : `controle-ecran.js` exige 2 px entre le texte et la bordure dessinée. Cas fautif « trom » dans `EcranTest`.
-`nadia-prof` rejoue le puzzle.
+Rejoué par `nadia-prof` à `01bd2df1` : 2 px tenus.
+La correction a changé le contour des tuiles révélées : `P1161`.

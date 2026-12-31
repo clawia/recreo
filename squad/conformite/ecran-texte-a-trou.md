@@ -10,6 +10,11 @@
 | élément court | `cp-mot-manquant`, `cp-pluriel`, `cm1-accord-sujet-verbe`, `cm1-accords-groupe-nominal`, `cm1-conjugaison-present`, `cm1-homophones`, `cm1-mots-de-liaison` | **VALIDE** | |
 | phrase | `cp-pluriel`, premier item, le seul du couple | **VALIDE** | |
 
+## Sprint 4 à `01bd2df1`
+
+Verdicts maintenus. Les 7 jeux aux trois fenêtres, une partie mêlée chacun, sauf `cm1-mots-de-liaison`, fini à 1024 x 640
+seulement. La page mesurée avec l'ancien et le nouveau style : 0 écart. `controle-ecran.js` sans défaut.
+
 ## Rejeu à `9a60ee68`
 
 Les 7 jeux aux trois fenêtres. Les 151 items sont vus à 640 px, 149 à 1024 px et 148 à 744 px de large : manquent des items de

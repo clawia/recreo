@@ -1,17 +1,17 @@
 # Texte : cp-emc-differences-choix
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-emc-differences-choix.yaml`, `24127701`
-- **Source** : contenu neuf (R9), relu item par item. Écran non jugé (R12)
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-emc-differences-choix.yaml`, `a450473e`
+- **Source** : contenu neuf (R9), relu item par item. Écran : `ecran-choix.md`
 - **Critères** : `criteres-prealables.md` (section 3, EC1 à EC6, M8c, M8e)
-- **Verdict** : **VALIDE SOUS RESERVE** de EMD-R1, après un premier refus sur `f688e7dc` (`P1047`)
+- **Verdict** : **VALIDE**, après un premier refus sur `f688e7dc` (`P1047`). EMD-R1 levée le 2026-12-31 (R8)
 - **Couverture** : `EMC-CP-04`
 
-## Réserve
+## Réserve levée
 
 - **EMD-R1** (EC3), item 7 : la bonne réponse est la seule gentille par son ton, car les deux réponses fausses sont des
   moqueries. Ce défaut vient de mon propre texte. `distracteurs` acceptés d'avance : "attendre qu'il enlève ses lunettes",
-  "lui dire qu'elles sont bizarres".
+  "lui dire qu'elles sont bizarres". Recopiés mot pour mot, rien d'autre n'a changé.
 
 ## Motifs du premier refus, levés
 
@@ -50,7 +50,8 @@ l'espace insécable devant "?", qui est correcte. L'item 7 est repris par EMD-R1
 | 9 | `distracteurs` | "rire avec les autres", "conseiller à Noé de se taire" |
 | 10 | `enonce` | "Que peut faire Max pour Lina ?" |
 
-La bonne réponse reste la plus courte aux items 8 et 10 : accepté pour deux items sur six.
+La bonne réponse est la plus courte aux items 7, 8 et 10. L'item 7 l'est depuis EMD-R1, par mon propre texte : accepté pour trois
+items sur six, choisir la plus courte échoue une fois sur deux.
 
 ## Accepté
 

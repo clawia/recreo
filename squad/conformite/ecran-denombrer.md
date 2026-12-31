@@ -13,6 +13,11 @@
 Le texte est validé dans `cp-nombres-collections-denombrer.md`. Texte et écran étant validés, `MAT-CP-01` peut passer à
 couverte (R15).
 
+## Sprint 4 à `01bd2df1`
+
+Verdict maintenu : `fin.html` a changé (R14). Une partie par fenêtre, 4 collections chacune, avec réponses justes, révélation et fin.
+`controle-ecran.js` sans défaut.
+
 ## N1
 
 **Tenu.** L'enfant marque les objets un par un et décide quand son paquet est prêt. Avec 0, 9 ou 11 marques, aucun paquet ne

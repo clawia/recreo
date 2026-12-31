@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-lire-texte-choix.yaml`, `24127701`
-- **Source** : contenu neuf (R9), relu item par item. Écran non jugé (R12)
+- **Source** : contenu neuf (R9), relu item par item. Écran : `ecran-choix.md`
 - **Critères** : `criteres-prealables.md` (section 3, LI1 à LI6, M8c, M8e)
 - **Verdict** : **VALIDE**, après un premier refus sur `f688e7dc` (`P1048`)
 - **Couverture** : `FRA-CM1-01`, avec la mention "restituer l'essentiel seul ; la longueur croissante n'est pas servie"
@@ -61,6 +61,11 @@ Lus le 2026-12-31 sur Vikidia, aux quatre révisions citées dans le YAML.
 | 8 | milliers d'années | oui | "des dizaines, voire des milliers d'années" |
 
 Le retour à la mer est accepté : "tôt ou tard" couvre l'eau qui s'évapore avant d'y arriver.
+
+## Doute F2 du relecteur, non retenu
+
+Item 4 : "Le soleil chauffe l'eau des mers, qui monte dans l'air sous forme de vapeur." reste. "monte" est au singulier : "qui" ne peut
+reprendre que "l'eau". La phrase proposée est juste aussi, mais ne corrige rien.
 
 ## Accepté
 

@@ -10,6 +10,11 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Sprint 4 à `01bd2df1`
+
+Verdicts maintenus : `fin.html` a changé (R14). Les 2 jeux aux trois fenêtres, une partie de réponses fausses chacun, 7 révélations, toutes
+relues à la fin. `controle-ecran.js` sans défaut.
+
 ## Rejeu du sprint 3
 
 2026-12-30, jar construit depuis `9a60ee68`, aux trois fenêtres d'`ADR-0009` : `fin.html` a changé (R14). **Verdicts maintenus.** Les
