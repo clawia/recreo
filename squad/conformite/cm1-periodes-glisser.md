@@ -20,22 +20,6 @@ Les espaces de 3 300 et de 20 000 sont insécables.
 
 ## Faits
 
-Lus le 2026-12-30 sur Wikipédia en français.
-
-| Fait | Vérifié | Page |
-|---|---|---|
-| Écriture vers 3300 avant J.-C., fin de la Préhistoire | oui, repère conventionnel | Préhistoire |
-| Fin de l'Antiquité, 476 | oui, repère conventionnel | Antiquité |
-| Fin du Moyen Âge, 1492 | oui, 1453 existe aussi | Époque moderne |
-| Fin des Temps modernes, 1789 | oui | Époque moderne, Époque contemporaine |
-| Versailles voulu par Louis XIV | oui | Château de Versailles |
-| Louis XIV roi, 1643 | oui. N'est plus dans le paquet | Louis XIV |
-| Première locomotive à vapeur, 1804 | oui | Locomotive à vapeur |
-| Avion « vers 1900 » | en partie : Ader, 1890. N'est plus dans le paquet | Clément Ader |
-| Lascaux | oui, datation débattue, autour de 21 000 ans | Grotte de Lascaux |
-| César en Gaule, 58 avant J.-C. | oui | Guerre des Gaules |
-| Croisades, 1095 à 1291 | oui, définition traditionnelle | Croisade |
-| Édit de Nantes, 1598 ; tour Eiffel, 1889 | oui | Édit de Nantes, Tour Eiffel |
-| Silex taillé, arènes romaines, château fort | non sourcé ici | arènes et châteaux : déjà validés dans le paquet source ; silex : accepté sur mes connaissances |
+Lus le 2026-12-30 sur Wikipédia en français. Le tableau est en commentaire du YAML (HIS-3), seul exemplaire (`P0902`).
 
 Titre et consigne proposés : acceptés.

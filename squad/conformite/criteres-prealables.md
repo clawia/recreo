@@ -4,7 +4,8 @@
 découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M10 (désignation) sont ajoutés le
 2026-12-28, avant leur code. Les fenêtres de tablette, M2d à M2n, M3f à M3m et la section 8 sont ajoutés le
 2026-12-29, avant le code du sprint 2. G3 à G9, M4e à M4j, M5e à M5j, M6d à M6h, M11 et la section 9 sont ajoutés le
-2026-12-30, avant le code du sprint 3.
+2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
+code du sprint 4.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
@@ -279,11 +280,35 @@ anglais, le mot français peut servir de définition.
   un lecteur d'écran donne sa position, pas sa valeur.
 - **M7f** Au moins 7 valeurs différentes à placer par paquet. La partie s'arrête quand elles sont épuisées.
 
+| N° | Critère | Vérification |
+|---|---|---|
+| M7g | Au départ, aucun curseur n'est posé et "Valider" est inactif. Poser ou déplacer le curseur ne coûte rien, seul "Valider" compte | Test et jeu |
+| M7h | E2 et V7 sur la droite : une graduation refusée porte une marque de forme et ne peut plus être validée. Révélation à la troisième erreur | Test et jeu |
+| M7i | Les deux bouts de la droite sont écrits, et trois nombres au plus en tout. La valeur demandée n'est jamais écrite sur la droite, ni au départ ni après une erreur | Test |
+| M7j | Les graduations sont à égale distance, à 48 px au moins l'une de l'autre aux trois fenêtres. La droite est entière, sans défilement horizontal, et ses nombres ne se touchent pas | Test d'écran |
+| M7k | L'énoncé, la droite entière et "Valider" sont visibles ensemble sans défiler aux trois fenêtres (F1), à l'arrivée et après une erreur | Test d'écran |
+| M7l | L'indice de M7d est calculé depuis la dernière réponse : "plus à droite" est toujours vrai. Il ne donne ni la valeur du curseur, ni le nombre de graduations à parcourir | Test |
+| M7m | À la confirmation et à la révélation, le nombre s'écrit sous sa graduation. À la révélation, la dernière réponse de l'enfant reste visible, avec une autre forme | Test et jeu |
+| M7n | Au clavier, les flèches déplacent le curseur d'une graduation et Entrée valide. Le curseur s'annonce par sa position, "graduation 4 sur 11" | Jeu |
+| M7o | L'écran de fin montre chaque question révélée avec sa droite et le nombre placé | Test et jeu |
+| M7p | Au CM1, entiers : au moins trois pas différents dans le paquet, et au moins la moitié des droites ne partent pas de 0. Les milliers ont une espace insécable | Lecture |
+| M7q | Au CM1, fractions : droites de 0 à 1, car la ligne s'arrête aux fractions inférieures à 1. Au moins 3 dénominateurs. Dans un tiers des questions au moins, le dénominateur n'est pas le nombre de parts de la droite, comme 1/2 sur une droite en quarts. Sinon l'enfant compte les traits sans penser à la fraction. Deux fractions égales comptent pour une seule valeur (M7f) | Test pour le compte, lecture |
+
 **Quiz aventure**
 
 - **M8a** Le mot "aventure" n'est pas affiché tant que rien n'avance dans une histoire ou un parcours.
 - **M8b** Avec un texte support, un document ou une image, la question et le support restent accessibles à
   tous les essais.
+
+Le quiz servi par la carte-question du jeu à choix est **accepté** (sprint 4). Le mot "quiz" n'a pas besoin d'être affiché.
+M8a est tenu tant que "aventure" ne l'est pas non plus.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| M8c | Le support est nécessaire : sans lui, l'enfant ne peut pas choisir la réponse. Il ne contient pas la réponse mot pour mot, sauf pour trouver une information | Lecture |
+| M8d | Un support plus long que les supports déjà servis (18 mots au CP, 41 au CM1) fait rejouer le couple avec cet item (R12). Défiler est admis, sans rien perdre de ce qui est déjà choisi ou refusé | Jeu |
+| M8e | Après une erreur, l'indice dit quelle partie du support relire ou regarder, sans donner la réponse | Lecture |
+| M8f | Un support en anglais est marqué `lang="en"` pour le lecteur d'écran | Test sur le HTML servi |
 
 **Saisie**
 
@@ -763,3 +788,116 @@ sous conditions :
 | `cp-qlm-saisons-glisser` | M5f : la saison de départ est écrite |
 | `cp-figures-puzzle` | "cercle" demande la voix de l'adulte (M4a) |
 | `cp-digraphes-puzzle` | La tuile en trop de M4g est obligatoire, sinon le digraphe est donné |
+
+## 10. Lignes visées au sprint 4
+
+Avis du 2026-12-31 sur `backlog.md` (`500792f7`), avant le code. Base : lecture du référentiel, des quatre paquets sources de
+`round-two` et de mes arbitrages. Aucun contenu futur n'est validé ici.
+
+| Ligne | Forme proposée | Avis |
+|---|---|---|
+| `FRA-CP-05` | lire un mot, choisir son image | **VALIDE SOUS RESERVE** de A1 à A9 |
+| `EMC-CP-04` | lire une scène, choisir la réaction | **REFUSE** avec cette seule tâche. **VALIDE SOUS RESERVE** avec deux tâches : EC1 à EC6 |
+| `QLM-CP-10` | classer les objets d'une scène dessinée | **VALIDE SOUS RESERVE** de PO1 à PO7 |
+| `FRA-CM1-01` | lire un texte, choisir l'essentiel | **VALIDE SOUS RESERVE** de LI1 à LI6, couverture partielle |
+| `LVE-CM1-05` | lire un message en anglais, répondre en français | **VALIDE SOUS RESERVE** de AN1 à AN5. Second lexique : **non exigé** |
+
+**`FRA-CP-05`**. A1 à A4 restent (section 9). S'y ajoutent :
+
+- **A5** Au moins une image fausse a un nom qui commence par la même lettre que le mot. Sinon la première lettre suffit.
+- **A6** Trois images par question suffisent. Chacune fait au moins 148 px de large, et le mot et toutes les images sont
+  visibles ensemble sans défiler aux trois fenêtres (F1).
+- **A7** Je vois chaque dessin avant l'écriture du YAML. S'il peut recevoir deux noms, il est remplacé. Aucune lettre n'est
+  dessinée dans l'image.
+- **A8** Le nom d'une image n'est écrit nulle part avant la fin de la question.
+- **A9** Un mot retenu n'est écrit dans aucun paquet de CP, y compris ceux de ce sprint : `cp-emc-differences-choix`,
+  `cp-qlm-position-associer` et les droites.
+
+Mots retenus. Le 2026-12-31, aucun n'est dans les textes des paquets de CP ni dans leurs lignes de `catalogue.yaml`, au
+singulier comme au pluriel (comparaison par script). "lapin" et "sapin" y sont déjà : "lapin" n'est pas utilisé, "sapin"
+sert seulement d'image fausse, car son nom n'est pas affiché.
+
+| Mot | Indice (A4) | Images fausses | De rechange | À dessiner avec soin (A3) |
+|---|---|---|---|---|
+| cabane | ca - ba - ne | banane, canard | carotte | en planches, dans un arbre : sinon "maison" |
+| salade | sa - la - de | sandale, sapin | savon | une salade entière, verte |
+| carotte | ca - rot - te | cabane, botte | canard | |
+| pantalon | pan - ta - lon | panda, ballon | papillon | |
+| poule | pou - le | poupée, loupe | ampoule | avec un œuf : sinon "coq" |
+| loupe | lou - pe | louche, poule | toupie | |
+| mouche | mou - che | mouton, bouche | louche | grise, gros yeux, sans rayures : sinon "abeille" |
+| cochon | co - chon | coquillage, bouchon | torchon | |
+| râteau | râ - teau | radis, gâteau | bateau | |
+| château | châ - teau | chapeau, gâteau | chameau | avec des tours |
+
+Cela fait 26 dessins : 10 mots et 16 images fausses qui ne sont pas aussi des mots. Mots de réserve, dans cet ordre :
+"parachute" (parapluie, parasol), "dragon" (drapeau, wagon), "poubelle" (poupée, échelle). "lavabo" est écarté : son image
+se dit aussi "évier". "pirate", "tulipe" et "limonade" aussi : leurs images fausses sont trop éloignées, ou leur image se
+dit "fleur" ou "verre".
+
+**`EMC-CP-04`**. La ligne a deux moitiés : les personnes sont différentes, et aucune différence ne justifie de traiter
+quelqu'un moins bien. Choisir la réaction ne sert que la seconde. Mon arbitrage de `round-two` (s31) demandait déjà une
+seconde tâche, sur des différences individuelles nommées.
+
+- **EC1** Deux tâches : dire ce qui est différent, ou pareil, entre deux enfants (3 questions au moins), et choisir la
+  réaction qui convient (6 au moins). 10 questions au moins en tout.
+- **EC2** Chaque différence est celle d'un enfant nommé, jamais d'un groupe. Le goût ne suffit pas : au moins 3 questions
+  portent sur autre chose, comme la taille, les lunettes, la façon de parler ou la main qui écrit. Ni origine, ni
+  religion, ni couleur de peau, ni argent, ni famille.
+- **EC3** Une seule réaction est défendable. "Jouer chacun à son jeu" peut l'être : ce n'est jamais une réponse fausse. Les
+  réponses fausses sont des réactions réelles d'enfants, pas des caricatures, et la bonne n'est ni la plus longue ni la
+  seule gentille par son ton.
+- **EC4** Une scène arrive une fois. L'exclusion répétée est la ligne `EMC-CP-03`. L'enfant qui écarte et l'enfant écarté
+  changent d'une scène à l'autre, filles et garçons.
+- **EC5** Aucune question ne porte sur l'enfant qui joue, ni sur ce qu'il ressent. L'indice fait penser à l'enfant de la
+  scène, sans morale.
+- **EC6** Scène de 25 mots au plus, en deux ou trois phrases. L'adulte peut la lire (E12).
+
+**`QLM-CP-10`**. La ligne peut être couverte en entier : l'enfant emploie le mot en le donnant à un objet qu'il voit.
+
+- **PO1** Les huit mots de la ligne servent de catégories. Une paire de contraires par plateau, donc 4 plateaux au moins,
+  tous joués dans une partie. 4 à 6 objets par plateau (M2a).
+- **PO2** La catégorie nomme son repère : "à gauche de l'arbre". Le repère est dessiné, unique, au même endroit pendant tout
+  le plateau.
+- **PO3** Pour gauche et droite, le repère n'a ni face ni dos : un arbre, pas un enfant ni un animal, dont la gauche n'est
+  pas celle de l'enfant qui regarde. Pour devant et derrière, la face du repère est tournée vers l'enfant.
+- **PO4** Chaque objet a une seule place défendable. Un objet "derrière" est caché en partie mais se reconnaît. "loin" est
+  au moins trois fois plus éloigné du repère que "près". Un objet "au-dessus" n'est ni à côté ni de travers.
+- **PO5** L'image porte la position. Ni la consigne, ni le nom de l'objet, ni l'indice, ni le texte alternatif ne la
+  donnent. Le texte alternatif nomme le repère et les objets. Un enfant qui ne voit pas l'écran ne peut donc pas jouer :
+  réserve ouverte, pas un motif de refus.
+- **PO6** La scène entière reste visible pendant que l'enfant pose un objet. Chaque objet s'y reconnaît à la taille
+  affichée et n'a qu'un nom (D10). Je vois les scènes avant l'écriture du YAML.
+- **PO7** L'indice dit comment regarder, par exemple "Trouve d'abord l'arbre, puis l'objet."
+
+Si un plateau ne peut pas porter la scène, j'accepte la carte-question : la scène, "Où est le ballon ?" et trois positions,
+avec PO1 à PO7 et 10 questions au moins. "choisir" passerait alors à 59 entrées sur 86 au CP, soit 68,6 %, sous le plafond
+de `DEC-0003`.
+
+**`FRA-CM1-01`**. Mention obligatoire à la matrice : "restituer l'essentiel seul ; la longueur croissante n'est pas servie".
+
+- **LI1** Au moins 10 textes, de 45 à 70 mots. L'enfant les lit seul : pas de bloc "Adulte".
+- **LI2** Deux tâches : choisir le titre, et choisir la phrase qui résume le texte (3 textes au moins).
+- **LI3** Chaque réponse fausse est vraie dans le texte, mais n'en est qu'un détail. Une réponse absente du texte se trouve
+  sans comprendre.
+- **LI4** Dans la moitié des textes au moins, la première phrase seule ne donne pas la réponse.
+- **LI5** Les trois réponses ont la même forme et une longueur voisine. Dans la source, "Mila retrouve le propriétaire d'un
+  chat" est la seule phrase parmi trois : à reprendre.
+- **LI6** Chaque fait d'un texte documentaire a sa source en commentaire du YAML (C1). Dans la source, "Un volcan est une
+  montagne" est inexact : à corriger.
+
+**`LVE-CM1-05`**. En 2026-09, je demandais un second lexique avant d'ouvrir la ligne. Je lève cette condition : les noms de
+`cm1-anglais` sont servis par trois jeux (choix, memory, puzzle), et AN2 règle les mots que l'enfant n'a jamais vus.
+
+- **AN1** Les trois natures de la ligne sont lues : consigne, message, courte description, 3 textes au moins de chacune. 10
+  questions au moins.
+- **AN2** Tous les noms viennent de `cm1-anglais`. Tout autre mot est donné avec sa traduction sous le texte, par exemple
+  "in : dans", sauf "hello", "yes" et "no". 5 mots traduits au plus par texte, et aucun n'est la réponse à lui seul.
+- **AN3** L'anglais est correct et naturel, avec "the" quand il le faut. La source l'évite à cause d'un test de `round-two`
+  absent de `round-three`. Un texte a 2 à 4 phrases, sauf une consigne, qui peut n'en avoir qu'une.
+- **AN4** Le texte porte au moins deux informations de même nature, et une réponse fausse est l'autre information. Sinon
+  reconnaître un seul mot suffit.
+- **AN5** Question et réponses en français. Aucune question sur la grammaire, et personne ne doit prononcer l'anglais.
+
+**Points du relecteur sur des paquets servis**. Avis dans les fiches `cm1-mesures-glisser`, `cm1-mesures-associer`,
+`cp-semaine-glisser` et `cp-qlm-saisons-glisser`.

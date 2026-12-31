@@ -1,6 +1,6 @@
 # P0902 - Les tableaux « Faits » sont écrits dans la fiche et dans le paquet
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2026-12-30, sprint s03
 - Propriétaire : `nadia-prof`, routage par `sofia-sm`
 
@@ -20,4 +20,6 @@ du YAML.
 
 ## Correction
 
-Aucune. À faire au sprint 4 : `nadia-prof` garde un seul tableau, et la fiche ou le paquet y renvoie.
+Le 2026-12-31, `nadia-prof` garde le tableau du paquet, exigé par `HIS-3`, et les deux fiches y renvoient. Les tableaux des deux
+endroits étaient identiques, ligne à ligne, avant le retrait. Les autres fiches avec une section « Faits » n'ont pas de
+double dans leur YAML.

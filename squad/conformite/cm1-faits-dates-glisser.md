@@ -18,24 +18,6 @@ Textes identiques aux textes acceptés d'avance, comparés mot pour mot dans `4b
 
 ## Faits
 
-Dates lues le 2026-12-30 sur Wikipédia en français.
-
-| Fait | Vérifié | Page |
-|---|---|---|
-| Clovis roi, 481 | oui (« 481 ou 482 ») | Clovis Ier |
-| Charlemagne empereur, 800 | oui | Charlemagne |
-| Hugues Capet roi, 987 | oui | Hugues Capet |
-| Saint Louis roi, 1226 | oui | Louis IX |
-| Jeanne d'Arc à Orléans, 1429 | oui | Siège d'Orléans (1428-1429) |
-| François Ier roi, 1515 | oui | François Ier (roi de France) |
-| Édit de Nantes, 1598 | oui | Édit de Nantes |
-| Louis XIV roi, 1643 | oui | Louis XIV |
-| Prise de la Bastille, 1789 | oui | Prise de la Bastille |
-| Napoléon empereur, 1804 | oui | Sacre de Napoléon Ier, Premier Empire |
-| Loi de 1882 | oui, pour l'instruction obligatoire | Lois Jules Ferry |
-| École primaire gratuite, 1881 | oui | Lois Jules Ferry |
-| Grande Guerre, 1914 | oui | Première Guerre mondiale |
-| Droit de vote des femmes, 1944 ; premier vote, 1945 | oui | Droit de vote des femmes |
-| L'homme sur la Lune, 1969 | oui | Apollo 11 |
+Lus le 2026-12-30 sur Wikipédia en français. Le tableau est en commentaire du YAML (HIS-3), seul exemplaire (`P0902`).
 
 M5g : aucune date dans un élément. Titre et consigne proposés : acceptés.
