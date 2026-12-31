@@ -1,13 +1,19 @@
 # Texte : cp-emc-differences-choix
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-emc-differences-choix.yaml`, `f688e7dc`
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-emc-differences-choix.yaml`, `24127701`
 - **Source** : contenu neuf (R9), relu item par item. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (section 3, EC1 à EC6, M8c, M8e)
-- **Verdict** : **REFUSE**, premier refus (`P1047`)
-- **Couverture** : `EMC-CP-04`, après correction
+- **Verdict** : **VALIDE SOUS RESERVE** de EMD-R1, après un premier refus sur `f688e7dc` (`P1047`)
+- **Couverture** : `EMC-CP-04`
 
-## Motifs
+## Réserve
+
+- **EMD-R1** (EC3), item 7 : la bonne réponse est la seule gentille par son ton, car les deux réponses fausses sont des
+  moqueries. Ce défaut vient de mon propre texte. `distracteurs` acceptés d'avance : "attendre qu'il enlève ses lunettes",
+  "lui dire qu'elles sont bizarres".
+
+## Motifs du premier refus, levés
 
 - **EMD-1** (C1), items 2, 3 et 4 : une réponse fausse peut être vraie. Le texte ne dit rien de la taille de Zoé et de
   Paul, ni des cheveux de Léa et de Tom. Hugo et Nina peuvent avoir chacun leur corde. L'enfant qui se trompe ne peut pas
@@ -22,7 +28,8 @@
 
 ## Textes acceptés d'avance
 
-Un champ absent du tableau ne change pas.
+Un champ absent du tableau ne change pas. Recopiés dans `24127701`, comparés au YAML par script : aucun écart, sauf
+l'espace insécable devant "?", qui est correcte. L'item 7 est repris par EMD-R1.
 
 | Item | Champ | Texte |
 |---|---|---|
@@ -49,5 +56,5 @@ La bonne réponse reste la plus courte aux items 8 et 10 : accepté pour deux it
 
 - Item 1, les scènes des items 5 à 10, les bonnes réponses des items 6 à 10 et les 10 indices.
 - EC1 : 4 questions et 6 réactions. EC2 : des différences d'enfants nommés, sur la main, la voix, la taille, les lunettes
-  et la façon de parler. EC4, EC5 et EC6 (19 mots au plus) sont tenus.
+  et la façon de parler. EC4, EC5 et EC6 (21 mots au plus) sont tenus.
 - Titre et consigne : acceptés.

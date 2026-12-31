@@ -1,13 +1,13 @@
 # Texte : cm1-lire-texte-choix
 
 - **Juge** : `nadia-prof`, 2026-12-31, sprint s04
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-lire-texte-choix.yaml`, `f688e7dc`
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-lire-texte-choix.yaml`, `24127701`
 - **Source** : contenu neuf (R9), relu item par item. Écran non jugé (R12)
 - **Critères** : `criteres-prealables.md` (section 3, LI1 à LI6, M8c, M8e)
-- **Verdict** : **REFUSE**, premier refus (`P1048`)
-- **Couverture** : `FRA-CM1-01` après correction, avec la mention "restituer l'essentiel seul ; la longueur croissante n'est pas servie"
+- **Verdict** : **VALIDE**, après un premier refus sur `f688e7dc` (`P1048`)
+- **Couverture** : `FRA-CM1-01`, avec la mention "restituer l'essentiel seul ; la longueur croissante n'est pas servie"
 
-## Motifs
+## Motifs du premier refus, levés
 
 - **LIR-1** (C1), item 2 : les ouvrières changent de travail "en grandissant". Une abeille adulte ne grandit pas : la
   source écrit "en fonction de leur âge". "D'autres vont chercher le nectar" fait croire à d'autres abeilles, alors que ce
@@ -24,7 +24,8 @@
 
 ## Textes acceptés d'avance
 
-Un champ absent du tableau ne change pas.
+Un champ absent du tableau ne change pas. Recopiés dans `24127701`, comparés au YAML par script : aucun écart, sauf
+l'espace insécable devant ":", qui est correcte.
 
 | Item | Champ | Texte |
 |---|---|---|
@@ -45,7 +46,7 @@ Lus le 2026-12-31 sur Vikidia, aux quatre révisions citées dans le YAML.
 |---|---|---|---|
 | 2 | milliers d'abeilles, une colonie | oui | "plusieurs milliers d'individus : la colonie" |
 | 2 | la reine pond | oui | "Sa seule activité est de pondre des œufs" |
-| 2 | travaux des ouvrières | **faux** dans la forme (LIR-1) | "En fonction de leur âge" : nettoyage, larves, puis nectar "les trois dernières semaines" |
+| 2 | travaux des ouvrières | oui, depuis `24127701` (LIR-1) | "En fonction de leur âge" : nettoyage, larves, puis nectar "les trois dernières semaines" |
 | 2 | miel et hiver | oui | "vit sur ses réserves de miel" |
 | 4 | vapeur, nuages, pluie ou neige | oui | évaporation, condensation, précipitations |
 | 4 | rivières et sol | oui | "elle ruisselle ou s'infiltre dans le sol" |

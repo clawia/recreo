@@ -1,6 +1,6 @@
 # P1048 - Le texte de cm1-lire-texte-choix est refusé
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `marc-dev`
 
@@ -19,4 +19,5 @@ Non recherchée.
 
 ## Correction
 
-Attendue : le tableau « Textes acceptés d'avance » de la fiche, mot pour mot. Seuls ces textes seront relus. Appliquée le 2026-12-31, relecture de `nadia-prof` à faire.
+Le tableau « Textes acceptés d'avance » de la fiche est recopié dans `24127701`. Relu par `nadia-prof` le 2026-12-31 :
+validé.

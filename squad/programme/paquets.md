@@ -248,7 +248,7 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | Paquet | Lignes | Verdict | Preuve | Catalogue |
 |---|---|---|---|---|
 | cp-mot-image-choix | FRA-CP-05 | validé | cp-mot-image-choix.md:7 | oui |
-| cp-emc-differences-choix | EMC-CP-04 | non validé | cp-emc-differences-choix.md:7 | oui |
+| cp-emc-differences-choix | EMC-CP-04 | validé sous réserve | cp-emc-differences-choix.md:7 | oui |
 | cp-qlm-position-associer | QLM-CP-10 | validé sous réserve | cp-qlm-position-associer.md:7 | oui |
-| cm1-lire-texte-choix | FRA-CM1-01 | non validé | cm1-lire-texte-choix.md:7 | oui |
+| cm1-lire-texte-choix | FRA-CM1-01 | validé | cm1-lire-texte-choix.md:7 | oui |
 | cm1-anglais-message-choix | LVE-CM1-05 | validé sous réserve | cm1-anglais-message-choix.md:7 | oui |
