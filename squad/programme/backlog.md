@@ -590,8 +590,8 @@ En tant qu'élève, je veux que la droite et les images au choix se jouent comme
 - `Mecanique` déclare la droite graduée dans la famille « situer » (`DEC-0002`). `MecaniqueTest` passe.
 - `CatalogueYamlTest` refuse un paquet hors schéma, dont ceux qui enfreignent M7a, M7b, M7f ou A2.
 - `theo-archi` dit si un plateau à associer peut porter la scène dessinée de `QLM-CP-10` (S4-4).
-- `comparer-contenu.py` accepte les paquets neufs validés et leurs images, et les seuls écarts de texte de S4-6.
-  Un test le vérifie.
+- `comparer-contenu.py` accepte les paquets neufs validés et leurs images, et les seuls écarts de S4-6 : les textes
+  de `PCL-R1` et le dessin `frise-soir-routine` de `FRI-R3` (`P1010`). Un test le vérifie.
 
 ### S4-1 - Droite graduée
 
@@ -626,7 +626,8 @@ En tant qu'élève de CP, je veux lire seul un mot et toucher son image, afin de
 - A2 : 3 ou 4 images, les fausses avec un nom proche du mot. A3 : une image n'a qu'un nom, et son texte
   alternatif la décrit sans la nommer.
 - A4 : l'indice découpe le mot en syllabes, l'explication le relit.
-- Chaque image a sa ligne au registre des droits, et `ReproductionsLibresTest` passe.
+- Chaque image est un dessin du dépôt, déclaré comme le fixe l'ADR de S4-0. Le registre des droits ne couvre que les
+  reproductions de `static/oeuvres/` (`P1010`).
 - Le contrôle d'écran couvre le couple. Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à
   « couverte » avec son run et son verdict.
 
