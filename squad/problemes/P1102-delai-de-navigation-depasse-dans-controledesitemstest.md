@@ -2,7 +2,7 @@
 
 - Statut : ouvert
 - Trouvé par `sofia-sm`, le 2026-12-31, au sprint 4, sur le run 52974653672 (commit `74e37563`)
-- Propriétaire : `lea-dev`
+- Propriétaire : à désigner
 
 ## Symptôme
 
@@ -15,6 +15,8 @@
 `/controle/bandit-manchot-histoire-geographie-nommer-en-histoire-cm1/25/AVANT`, attente de `load`.
 Le journal du run ne porte aucune ligne `WARN` ni `ERROR` du serveur.
 Le run précédent, 52967133054, est vert. La vérification locale de `e19dacaf` est verte (1 634 tests, `s04.md`).
+
+Le run 52984929030 (`e389a029`, même code que `74e37563`) est vert : le délai est intermittent.
 
 ## Cause
 
