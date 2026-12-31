@@ -13,28 +13,28 @@ lignesDeReferentiel: ["MAT-CP-09"]
 # Propose pour le catalogue : titre "Les jours de la semaine", consigne "Range les jours de la semaine.".
 # M5f : la semaine part du lundi, aucune suite ne passe du dimanche au lundi.
 plateaux:
-  - debut: "près du lundi"
-    fin: "près du dimanche"
+  - debut: "lundi, début de semaine"
+    fin: "dimanche, fin de semaine"
     elements: ["lundi", "mardi", "mercredi"]
     indice: "Récite les jours à partir de lundi."
     explication: "La semaine commence par lundi, mardi, mercredi."
-  - debut: "près du lundi"
-    fin: "près du dimanche"
+  - debut: "lundi, début de semaine"
+    fin: "dimanche, fin de semaine"
     elements: ["jeudi", "vendredi", "samedi", "dimanche"]
     indice: "Récite les jours à partir de lundi."
     explication: "La semaine finit par jeudi, vendredi, samedi, dimanche."
-  - debut: "près du lundi"
-    fin: "près du dimanche"
+  - debut: "lundi, début de semaine"
+    fin: "dimanche, fin de semaine"
     elements: ["mardi", "jeudi", "samedi"]
     indice: "Récite les jours à partir de lundi."
     explication: "Mardi vient avant jeudi, et jeudi avant samedi."
-  - debut: "près du lundi"
-    fin: "près du dimanche"
+  - debut: "lundi, début de semaine"
+    fin: "dimanche, fin de semaine"
     elements: ["lundi", "mercredi", "vendredi", "dimanche"]
     indice: "Récite les jours à partir de lundi."
     explication: "Lundi, mercredi, vendredi, dimanche : on saute un jour à chaque fois."
-  - debut: "près du lundi"
-    fin: "près du dimanche"
+  - debut: "lundi, début de semaine"
+    fin: "dimanche, fin de semaine"
     elements: ["mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
     indice: "Récite les jours à partir de lundi."
     explication: "Après mercredi viennent jeudi, vendredi, samedi puis dimanche."

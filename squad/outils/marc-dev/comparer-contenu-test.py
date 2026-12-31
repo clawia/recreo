@@ -1,4 +1,5 @@
 """Tests de comparer-contenu.py, sur des donnees fabriquees : ils ne demandent pas l'historique."""
+import copy
 import importlib.util
 import unittest
 from pathlib import Path
@@ -187,6 +188,19 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(["catalogue : cp-c n'est pas un paquet valide"], self.ecarts(lu))
 
 
+class IndicesDuPlan(unittest.TestCase):
+
+    REFERENCE = {"items": [{"indice": "ancien", "bonneZone": "z"} for _ in range(6)]}
+
+    def test_seuls_les_indices_ecrits_dans_l_outil_sont_admis(self):
+        admises = [("cp-plan-de-la-classe", 1, "indice", "section 5"), *outil.INDICES_DU_PLAN]
+        voulu = outil.attendu("cp-plan-de-la-classe", self.REFERENCE, admises)
+        self.assertEqual([texte for *_, texte in outil.INDICES_DU_PLAN], [i["indice"] for i in voulu["items"]])
+        lu = copy.deepcopy(voulu)
+        lu["items"][0]["indice"] = "autre"
+        self.assertEqual(1, len(list(outil.differences("p", voulu, lu))))
+
+
 class PaquetsNeufs(unittest.TestCase):
 
     VERDICTS = """
@@ -245,6 +259,19 @@ class PaquetsNeufs(unittest.TestCase):
         self.assertEqual({"items": [{"illustration": "oeuvre-07", "distracteurs": ["oeuvre-chambre"]}]},
                          outil.attendu("cp-fictif", {"items": [{"illustration": "oeuvre-hippopotame",
                                                                 "distracteurs": ["oeuvre-chambre"]}]}, []))
+
+    def test_les_dessins_des_paquets_du_sprint_4_sont_admis(self):
+        mot_image = {"type": "mot-image", "items": [{"mot": "a", "image": "dessin-a",
+                                                     "distracteurs": [{"nom": "b", "image": "dessin-b"}]}]}
+        scene = {"type": "categories", "plateaux": [{"illustration": "scene-a"}]}
+        images = {f"s/illustrations/{nom}.svg": b"n" for nom in ("dessin-a", "dessin-b", "scene-a")}
+        self.assertEqual([], list(outil.ecarts_images(images, {}.get, [mot_image, scene])))
+
+    def test_seul_le_dessin_de_fri_r3_peut_differer_de_la_reference(self):
+        dossier = f"{outil.STATIQUE}illustrations/"
+        chemins = [f"{dossier}frise-soir-routine.svg", f"{dossier}frise-journee-ecole.svg"]
+        ecarts = list(outil.ecarts_images(dict.fromkeys(chemins, b"neuf"), dict.fromkeys(chemins, b"r").get, []))
+        self.assertEqual([f"{chemins[1]} : differe de {outil.REFERENCE}"], ecarts)
 
     def test_le_jeu_d_un_paquet_neuf_est_admis_et_exige(self):
         valides = {"cp-neuf-associer": True}

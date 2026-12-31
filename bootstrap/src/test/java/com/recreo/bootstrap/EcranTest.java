@@ -16,6 +16,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -165,6 +166,18 @@ class EcranTest {
         page.setContent("<body style='margin:0;font:20px sans-serif'>" + html);
         var lus = defauts();
         assertTrue(lus.stream().anyMatch(d -> d.startsWith(attendu)), lus::toString);
+    }
+
+    /** P0502 : sous 700 px, deux colonnes sont refusées et trois acceptées. */
+    @ParameterizedTest
+    @CsvSource({"2, true", "3, false"})
+    void sous700PixelsTroisImagesAuChoixSontSurUneLigne(int colonnes, boolean refuse) {
+        fenetre = Fenetre.PORTRAIT_ETROIT;
+        page = navigateur.newPage(fenetre.options());
+        var proposition = "<div><img src=\"" + NEUF_PIXELS + "\"></div>";
+        page.setContent("<body style='margin:0'><div class='choix oeuvres' style='display:grid;gap:8px;"
+                + "grid-template-columns:repeat(" + colonnes + ",1fr)'>" + proposition.repeat(3) + "</div>");
+        assertEquals(refuse, defauts().contains("images au choix sur 2 lignes"), () -> defauts().toString());
     }
 
     /** P0611 : l'ordre servi tient, un autre ordre dépasse. Les deux cibles hautes sont d'abord sur la même ligne. */

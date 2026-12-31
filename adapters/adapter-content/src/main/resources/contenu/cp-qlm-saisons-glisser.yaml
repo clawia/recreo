@@ -13,13 +13,13 @@ lignesDeReferentiel: ["QLM-CP-13"]
 # Propose pour le catalogue : titre "Les mois et les saisons", consigne "Range les mois ou les saisons.".
 # M5f : depart ecrit ; aucune suite de mois ne passe de decembre a janvier.
 plateaux:
-  - debut: "près de janvier"
-    fin: "près de décembre"
+  - debut: "janvier, début d'année"
+    fin: "décembre, fin d'année"
     elements: ["janvier", "février", "mars"]
     indice: "Récite les mois à partir de janvier."
     explication: "L'année commence par janvier, février, mars."
-  - debut: "près de janvier"
-    fin: "près de décembre"
+  - debut: "janvier, début d'année"
+    fin: "décembre, fin d'année"
     elements: ["mars", "avril", "mai", "juin"]
     indice: "Récite les mois à partir de janvier."
     explication: "Après mars viennent avril, mai puis juin."
@@ -28,8 +28,8 @@ plateaux:
     elements: ["l'été", "l'automne", "l'hiver"]
     indice: "Pense au temps qu'il fait à chaque saison."
     explication: "Après le printemps viennent l'été, l'automne puis l'hiver."
-  - debut: "près de janvier"
-    fin: "près de décembre"
+  - debut: "janvier, début d'année"
+    fin: "décembre, fin d'année"
     elements: ["août", "septembre", "octobre", "novembre"]
     indice: "Récite les mois à partir de janvier."
     explication: "Août, septembre, octobre et novembre se suivent."
