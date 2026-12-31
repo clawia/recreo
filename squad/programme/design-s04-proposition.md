@@ -4,7 +4,7 @@
 - **Statut** : à juger par `nadia-prof`, avant tout code
 - **Départ** : `recreo.css`, gabarits `choix`, `associer`, `supports` à `500792f7` ; `main`
   (`fragments/droitegraduee.html`, `static/css/app.css`)
-- **Cadre** : `ADR-0009`, `ADR-0015`, `criteres-prealables.md` (D, E, G, M2, M7, M8, A1 à A9, section 10)
+- **Cadre** : `ADR-0009`, `ADR-0016`, `criteres-prealables.md` (D, E, G, M2, M7, M8, A1 à A9, section 10)
 - **Non vérifié** : aucune maquette rendue. Les hauteurs sont calculées à la main.
 
 Fond, cartes, cœurs, verdict en haut et "Valider" vert : inchangés. Aucune couleur neuve.
@@ -18,7 +18,8 @@ partout (M7j). Énoncé, droite et "Valider" tiennent ensemble sans défiler, à
 
 **La droite** : un trait à l'encre de 6 px, des graduations verticales de 24 px et 4 px, toutes identiques, à égale
 distance, chacune au centre de sa colonne. De haut en bas : le curseur, le trait, une rangée pour les croix, la rangée
-des nombres (28 px). La bande d'appui fait 96 px de haut.
+des repères, la rangée du nombre placé, la rangée du mot "Juste" ou "Réponse" (nombres à 28 px). La bande d'appui fait
+96 px de haut.
 
 **Repères écrits** : ceux du paquet (`reperes`), les deux bouts toujours, trois nombres au plus (M7i).
 
@@ -29,6 +30,9 @@ des nombres (28 px). La bande d'appui fait 96 px de haut.
 
 Les nombres des bouts sont alignés vers l'intérieur, pour que "1 000 000", avec espaces insécables (M7p), tienne sans
 coupure.
+
+**Nombre placé** (`P1033`) : il a sa rangée, sous celle des repères, à 4 px au moins. Il y est seul, centré sous sa
+graduation et sans sortir de la carte. Il ne peut donc pas recouvrir un repère, même à côté d'un bout.
 
 **Geste** (M7c, M7g, M7n) :
 
@@ -50,13 +54,14 @@ Le curseur s'annonce "Graduation 4 sur 11", jamais par sa valeur (M7e, M7n).
 |---|---|
 | Graduation refusée | croix sous le trait ; colonne inactive (M7h) |
 | Indice | dans le verdict (E7), sans rien ajouter sur la droite |
-| Juste | curseur à bordure pleine avec une coche, "Juste" dessous, nombre écrit sous la graduation |
-| Révélé | curseur à bordure double sur la bonne graduation, "Réponse" dessous, nombre écrit ; les croix restent, dont celle de la dernière réponse (M7m) |
+| Juste | curseur à bordure pleine avec une coche, nombre dans la rangée du nombre placé, "Juste" dessous |
+| Révélé | curseur à bordure double sur la bonne graduation, nombre dans la rangée du nombre placé, "Réponse" dessous ; les croix restent, dont celle de la dernière réponse (M7m) |
 
-La place du mot "Juste" ou "Réponse" est réservée dès l'arrivée. Aux bouts, le mot s'aligne vers l'intérieur. À la
+Les rangées du nombre placé et du mot sont réservées dès l'arrivée. Aux bouts, le mot s'aligne vers l'intérieur. À la
 question suivante, seuls les repères restent (M7e). Aucune animation.
 
-**Écran de fin** (M7o) : chaque question révélée montre sa droite et le nombre placé sous sa graduation.
+**Écran de fin** (M7o) : chaque question révélée montre sa droite et le nombre placé sous sa graduation, dans la même
+rangée à part.
 
 Repris de `main` : la ligne unique avec ses graduations. Pas repris : le formulaire par graduation (réponse au premier
 appui), la graduation essayée seulement grisée.
@@ -88,7 +93,7 @@ remplacerait la description. Les œuvres gardent ce nom.
 
 ## 3. Scène de `QLM-CP-10` sur le plateau à associer
 
-Plateau "classer" existant avec `illustration` (`ADR-0015`, sans changement de code) : la scène est le support, les
+Plateau "classer" existant avec `illustration` (`ADR-0016`, sans changement de schéma ni de code) : la scène est le support, les
 éléments sont des mots, les deux catégories sont des positions.
 
 **Plateaux** : 4 au moins, tous joués dans une partie. Une paire de contraires par plateau, 4 à 6 objets (PO1). La
@@ -126,10 +131,10 @@ Le gabarit `choix` rend déjà le support et l'image au-dessus de la question. P
   page : la page entière défile, sans perdre ce qui est choisi ou refusé (M8d).
 - Les textes de `FRA-CM1-01` font 45 à 70 mots (LI1) : la question peut passer sous 551 px en paysage.
 - Message en anglais : `lang="en"` sur le support (M8f). Les traductions d'AN2 sont sous le texte, dans la même carte,
-  hors de la zone `lang="en"`, à 20 px. `ADR-0015` ne dit pas comment le paquet déclare la langue ni les traductions.
+  hors de la zone `lang="en"`, à 20 px. Le paquet les déclare par `supportAnglais` (`ADR-0016`).
 - Aucun mot du support n'est surligné pour désigner la réponse.
 
 ## 5. Contrôle d'écran attendu
 
-États de la droite et des images : ceux d'`ADR-0015`. Cas fautifs à livrer avec le code : colonne de moins de 48 px,
+États de la droite et des images : ceux d'`ADR-0016`. Cas fautifs à livrer avec le code : colonne de moins de 48 px,
 repères superposés, bouton à moins de 8 px de la bande, 3 œuvres sur deux colonnes à 640 x 1024 (`P0502`).

@@ -1,6 +1,6 @@
 # P1033 - Le nombre placé recouvre le nombre du bout de la droite
 
-- Statut : ouvert
+- Statut : résolu, le 2026-12-31
 - Trouvé par `theo-archi`, le 2026-12-31, au sprint 4
 - Propriétaire : `ines-design`, avant S4-1
 
@@ -20,4 +20,6 @@ La proposition ne traite que les repères, pas le nombre ajouté à la fin de la
 
 ## Correction
 
-À proposer par `ines-design`, par exemple une rangée réservée au nombre placé. `ADR-0016` fait mesurer ce cas.
+`design-s04-proposition.md`, section 1 : le nombre placé a sa propre rangée, sous celle des repères. La proposition reste
+à juger par `nadia-prof`. Non mesuré : l'écran n'est pas codé, `ADR-0016` fait mesurer ce cas en S4-1, et la hauteur
+ajoutée est à vérifier contre M7k.
