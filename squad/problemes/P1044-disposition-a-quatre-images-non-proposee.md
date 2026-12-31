@@ -1,6 +1,6 @@
 # P1044 - La disposition à quatre images demandée par S4-5 n'est pas proposée
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `camille-po`
 
@@ -18,4 +18,4 @@ A6, écrit après le backlog, se contente de trois images par question.
 
 ## Correction
 
-Retirer cette demande de S4-5. Aucun item à quatre images n'est servi avant une disposition acceptée (`conformite/design-s04.md`, section 3).
+Demande retirée de S4-5 (`programme/backlog.md`) et de la tâche de design (`programme/backlog.md`, `sprints/s04.md`). Aucun item à quatre images n'est servi avant une disposition acceptée (`conformite/design-s04.md`, section 3).

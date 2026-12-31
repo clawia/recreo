@@ -664,7 +664,6 @@ En tant qu'élève, je veux que les défauts d'affichage de mes jeux soient corr
 - `P0881` et `P0893` : critères dans « Sprint 4 : réserves et points à soumettre ».
 - `P0502` : les trois œuvres tiennent sur une ligne sous 700 px (`conformite/design-s03.md`, section 6). Les images
   finissent à 713 px au plus à 640 x 1024, et le contrôle d'écran échoue sur la disposition à deux colonnes.
-  La disposition à 4 images est livrée avec : `ines-design` la propose, `nadia-prof` l'accepte.
 - `nadia-prof` rejoue les couples touchés (R14).
 
 ### S4-6 - Réserves de texte
@@ -697,7 +696,7 @@ En tant qu'élève, je veux des indices et des images qui m'aident à répondre.
 | Tâche | Qui | Quand |
 |---|---|---|
 | Faisabilité, et ADR de S4-0 | `theo-archi` | avant l'étape 1 |
-| Design de la droite graduée, des images au choix, de la scène de `QLM-CP-10` et de la disposition à 4 images | `ines-design` | avant l'étape 1 |
+| Design de la droite graduée, des images au choix et de la scène de `QLM-CP-10` | `ines-design` | avant l'étape 1 |
 | Critères : compléments à M7, A1 à A4, avis sur `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05` (second lexique exigé ou non) | `nadia-prof` | avant l'étape 1 |
 | Outil de mesure des parts par famille, avec son test | `camille-po` | avant la clôture |
 | Relevé de tokens et décision de repli | `sofia-sm` | avant l'étape 2, dans `s04.md` |
