@@ -26,6 +26,15 @@ L'utilisatrice fixe la direction. Elle n'intervient pas dans le Done.
 5. **Done technique**, puis **Done pédagogique**.
 6. **Clôture** : review et rétro dans le même `sNN.md`. Un sprint a un seul fichier.
 
+`sofia-sm` ajoute à la clôture, avec `sofia-sm/analyser-sessions.py` :
+
+- aux sprints 6, 9, 12 et tous les 3 sprints, une section `## Revue des sessions` : les erreurs shell des 3 derniers
+  sprints, et une fiche par cause nouvelle. La correction revient à son propriétaire.
+- au sprint suivant une revue, et au sprint 4 pour `P0903` (sprints 4, 7, 10), une section
+  `## Effet des corrections` : les mêmes causes avant et après, et la suite donnée aux fiches sans effet.
+
+`verifier-depot.py` refuse un sprint clos sans sa section.
+
 Un sprint s'arrête et se découpe à 2 millions de tokens générés.
 
 ## Done
