@@ -1,6 +1,6 @@
 # P0803 - Un mvn verify local dure 31 minutes
 
-- Statut : résolu en local, durée en CI non mesurée
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03
 - Propriétaire : `yanis-qa`
 
@@ -43,7 +43,7 @@ cibles. Le relevé ne contient pas les booléens « le plateau bouge au choix »
 est inchangé. 23 tests sur 23, cas fautifs compris. Avec une feuille de style cassée (défaut à 744 px seul, marge haute,
 message des restants), 6 tests échouent.
 
-`mvn -B verify` à `ba32b726` : 1 239 tests, 0 échec, 16 min 44.
+`mvn -B verify` à `ba32b726` : 1 239 tests, 0 échec, 16 min 44. En CI, run 52859499873 sur `503f4f5f` : 16 min 38.
 
 Limite : un script qui placerait le contenu selon la taille de la fenêtre au chargement, sans écouter `resize`, ne serait
 vu qu'à 640 x 1024. `recreo.js` n'en a pas. Aucune règle exécutable ne l'interdit.

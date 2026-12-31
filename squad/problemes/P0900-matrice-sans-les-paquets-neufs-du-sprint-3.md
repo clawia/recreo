@@ -1,6 +1,6 @@
 # P0900 - La matrice ne cite pas les paquets neufs du sprint 3
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `yanis-qa`, le 2026-12-31, sprint s03
 - Propriétaire : `camille-po`, routage par `sofia-sm`
 
@@ -15,8 +15,8 @@ ne lance pas cet outil.
 
 ## Cause
 
-Non vérifiée. Probable : la matrice est mise à jour à l'étape 11 du sprint.
+La matrice est mise à jour à l'étape 11 du sprint, après le relevé.
 
 ## Correction
 
-Aucune.
+Matrice mise à jour (`ad078a96`). `totaux-couverture.py` sort en code 0 sur `bb521f82`.

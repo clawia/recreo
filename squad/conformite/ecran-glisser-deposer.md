@@ -55,7 +55,7 @@ Les sections suivantes sont celles du passage à `f50f3ff9`.
 - **`P0802`, tenu** : avec "Charlemagne empereur" et "époque contemporaine", « Valider » ne bouge à aucune pose. Toutes les
   tuiles de la réserve ont la hauteur de la plus grande.
 - **`P0771`, accepté** : en Rang, "À" et "replacer" sur deux lignes ne touchent ni la bordure ni le nombre.
-- **Milliers** : aucun espace ordinaire entre les milliers dans les textes affichés, ni dans les textes des YAML.
+- **Milliers** : aucune espace ordinaire entre les milliers dans les textes affichés, ni dans les textes des YAML.
 
 ## Tenu
 
