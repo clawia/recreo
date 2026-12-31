@@ -530,7 +530,7 @@ ne démarre pas avant. Propriétaire : `sofia-sm`.
 
 ## Sprint 4 : réserves et points à soumettre
 
-Contenu principal : voir « Sprints suivants ».
+Contenu principal : voir « Sprint 4 ».
 
 | Sujet | À faire | Critère | Qui |
 |---|---|---|---|
@@ -539,15 +539,187 @@ Contenu principal : voir « Sprints suivants ».
 | Unités écrites « cL / mL » dans `cm1-mesures-glisser` et « cl / ml » dans `cm1-mesures-associer` (point du relecteur) | soumettre à `nadia-prof` | son avis est écrit dans les deux fiches ; si elle demande une correction, elle juge le texte corrigé (R8) | `nadia-prof`, puis `marc-dev` |
 | Bouts « près du lundi » / « près du dimanche » (`cp-semaine-glisser`) et « près de janvier » / « près de décembre » (`cp-qlm-saisons-glisser`) (point du relecteur) | soumettre à `nadia-prof` | comme ci-dessus | `nadia-prof`, puis `marc-dev` |
 
+## Sprint 4
+
+**Objectif** :
+
+- 127 lignes sur 138 couvertes (CP 57/59, CM1 70/79), soit 5 de plus : `FRA-CP-05`, `EMC-CP-04`, `QLM-CP-10`,
+  `FRA-CM1-01`, `LVE-CM1-05` ;
+- 4 entrées « droite graduée » validées, 2 au CP et 2 au CM1, et la moitié « droite numérique » de `MAT-CM1-06`
+  servie ;
+- aucune famille au-dessus de 70 % à la clôture, au CP comme au CM1 (`DEC-0003`).
+
+Une ligne dont `nadia-prof` refuse la forme avant le code sort du sprint, et l'objectif baisse d'autant.
+
+**Plafond de `DEC-0003`.** Le catalogue compte 81 jeux au CP, dont 56 « choisir » (69,1 %), et 84 au CM1, dont 58
+(69,0 %). Entrées ajoutées par ce sprint :
+
+| Niveau | « choisir » | « classer » | « situer » | Catalogue à la clôture | Part de « choisir » | Sans la droite graduée |
+|---|---|---|---|---|---|---|
+| CP | 2 | 1 | 2 | 86 | 67,4 % | 69,0 % |
+| CM1 | 2 | 0 | 2 | 88 | 68,2 % | 69,8 % |
+
+Toute autre entrée « choisir » demande une entrée d'une autre famille au même niveau.
+
+### Ordre et répartition
+
+| Étape | `lea-dev` | `marc-dev` |
+|---|---|---|
+| 0 | S4-0 contrat avec `theo-archi` | S4-6 réserves de texte |
+| 1 | S4-3 images au choix | S4-3 images et paquet de `FRA-CP-05` |
+| 2 | S4-1 droite graduée | S4-4 contenus avec support |
+| 3 | S4-5 (`P0881`, `P0893`) | S4-2 contenus de la droite ; S4-5 (`P0502`) |
+
+`lea-dev` tient le domaine, l'application, les gabarits et les gestes. `marc-dev` tient le gabarit commun, le
+style, le contenu et les contrôles.
+
+**Repli** si le sprint approche 2 millions de tokens générés, dans cet ordre :
+
+1. S4-1 et S4-2, droite graduée : aucune ligne nouvelle, et le plafond tient sans elles.
+2. S4-5 et S4-6, réserves.
+3. Dans S4-4, `FRA-CM1-01` puis `LVE-CM1-05`.
+
+`FRA-CP-05` et les trois autres contenus du CP restent.
+
+### S4-0 - Contrat de la droite et des images au choix
+
+En tant qu'élève, je veux que la droite et les images au choix se jouent comme les autres jeux. Transverse.
+
+- Un ADR fixe la forme de la réponse et le type de paquet de la droite graduée, et la façon de déclarer une image
+  proposée au choix, qu'une œuvre du registre ne couvre pas.
+- `Mecanique` déclare la droite graduée dans la famille « situer » (`DEC-0002`). `MecaniqueTest` passe.
+- `CatalogueYamlTest` refuse un paquet hors schéma, dont ceux qui enfreignent M7a, M7b, M7f ou A2.
+- `theo-archi` dit si un plateau à associer peut porter la scène dessinée de `QLM-CP-10` (S4-4).
+- `comparer-contenu.py` accepte les paquets neufs validés et leurs images, et les seuls écarts de texte de S4-6.
+  Un test le vérifie.
+
+### S4-1 - Droite graduée
+
+En tant qu'élève, je veux placer un nombre sur une droite, afin de voir où il se trouve parmi les autres.
+
+- **Mécanique** : droite graduée (M7).
+- **Lignes** : aucune à elle seule, voir S4-2.
+- Des tests côté serveur vérifient E1 à E5, les vies (V1 à V7, V9), M7a, M7b et M7f, aux deux niveaux.
+- M7c : appui, correction puis « Valider », au doigt et au clavier (D8), vérifié par des tests d'acceptation.
+- M7e est vérifié sur le HTML servi.
+- Le contrôle d'écran couvre tous les états aux fenêtres d'`ADR-0009`, avec ses cas fautifs dans le même commit.
+- Verdict de `nadia-prof` dans `squad/conformite/ecran-droite-graduee.md`.
+
+### S4-2 - Contenus de la droite
+
+En tant qu'élève, je veux de nouveaux exercices où je situe un nombre.
+
+- **Mécanique** : droite graduée. Contenu neuf (R9).
+- **Lignes** : `MAT-CP-02`, `MAT-CM1-01`, déjà couvertes ; `MAT-CM1-06`, dont la mention de couverture partielle
+  sort de la matrice.
+- 2 entrées au CP, 2 au CM1, chacune avec au moins 7 valeurs différentes (M7f).
+- Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié.
+
+### S4-3 - Lire un mot et choisir son image
+
+En tant qu'élève de CP, je veux lire seul un mot et toucher son image, afin de montrer que je sais le décoder.
+
+- **Mécanique** : choix, propositions en images. Famille « choisir ».
+- **Lignes** : `FRA-CP-05`.
+- Au moins 10 mots. A1 : un test échoue si un mot est écrit dans un autre jeu de CP. La consigne ne le fait pas
+  lire par l'adulte avant la fin.
+- A2 : 3 ou 4 images, les fausses avec un nom proche du mot. A3 : une image n'a qu'un nom, et son texte
+  alternatif la décrit sans la nommer.
+- A4 : l'indice découpe le mot en syllabes, l'explication le relit.
+- Chaque image a sa ligne au registre des droits, et `ReproductionsLibresTest` passe.
+- Le contrôle d'écran couvre le couple. Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à
+  « couverte » avec son run et son verdict.
+
+### S4-4 - Contenus avec support
+
+En tant qu'élève, je veux répondre à une question à partir d'un texte ou d'un dessin que je garde sous les yeux.
+
+- **Mécanique** : quiz avec support (M8), servi par la carte-question du jeu à choix et ses `texteSupport`, sans
+  nouvelle mécanique. `QLM-CP-10` passe par associer sur une scène dessinée.
+- **Lignes** : `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05`. Contenu neuf (R9) : les paquets sans verdict
+  donnent les faits, pas la forme (`P0103`).
+- M8a et M8b : le support et la question restent accessibles à tous les essais.
+- `QLM-CP-10` : l'image porte la position, aucun énoncé ne la décrit, et gauche / droite ne se joue pas sans
+  image.
+- `FRA-CM1-01` porte la mention « restituer l'essentiel seul ; la longueur croissante n'est pas servie ».
+- Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié. Chaque ligne passe à
+  « couverte » avec son run et son verdict.
+
+### S4-5 - Réserves d'écran
+
+En tant qu'élève, je veux que les défauts d'affichage de mes jeux soient corrigés.
+
+- **Lignes** : aucune nouvelle.
+- `P0881` et `P0893` : critères dans « Sprint 4 : réserves et points à soumettre ».
+- `P0502` : les trois œuvres tiennent sur une ligne sous 700 px (`conformite/design-s03.md`, section 6). Les images
+  finissent à 713 px au plus à 640 x 1024, et le contrôle d'écran échoue sur la disposition à deux colonnes.
+- `nadia-prof` rejoue les couples touchés (R14).
+
+### S4-6 - Réserves de texte
+
+En tant qu'élève, je veux des indices et des images qui m'aident à répondre.
+
+- **Lignes** : aucune nouvelle.
+- `PCL-R1` : chaque indice de `cp-plan-de-la-classe` dit où chercher sur le plan, sans le libellé de la zone
+  (M10k).
+- `FRI-R3` : le pictogramme du dîner de `cp-frise-de-la-journee` représente le repas du soir.
+- Unités et bouts : critères dans « Sprint 4 : réserves et points à soumettre ».
+- `nadia-prof` juge chaque texte et image corrigés (R8).
+
+### Problèmes et réserves repris
+
+| Sujet | Sprint 4 | Où | Qui |
+|---|---|---|---|
+| `P0502`, `P0881`, `P0893` | oui | S4-5 | `marc-dev`, `lea-dev` |
+| `PCL-R1`, `FRI-R3` | oui | S4-6 | `marc-dev` |
+| `P0103`, paquets sans validation | en partie : les sources de S4-3 et S4-4 ; les autres au sprint 5 | S4-3, S4-4 | `camille-po` |
+| `P0860`, règle d'`ADR-0014` | oui : nouvelle décision, ou fiche fermée sans | hors développement | `theo-archi` |
+| `P0902`, tableaux en double | oui | hors développement | `nadia-prof` |
+| `P0751`, licence des six images | reste ouvert, attendu avant le sprint | hors développement | l'utilisatrice |
+| `P0901`, mise en veille | reste à faire avant de lancer les agents | `s04.md` | l'utilisatrice |
+| `P0904`, erreurs d'outil | oui | `s04.md` | `sofia-sm` |
+
+### Hors développement
+
+| Tâche | Qui | Quand |
+|---|---|---|
+| Faisabilité, et ADR de S4-0 | `theo-archi` | avant l'étape 1 |
+| Design de la droite graduée, des images au choix et de la scène de `QLM-CP-10` | `ines-design` | avant l'étape 1 |
+| Critères : compléments à M7, A1 à A4, avis sur `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05` (second lexique exigé ou non) | `nadia-prof` | avant l'étape 1 |
+| Outil de mesure des parts par famille, avec son test | `camille-po` | avant la clôture |
+| Relevé de tokens et décision de repli | `sofia-sm` | avant l'étape 2, dans `s04.md` |
+| Relecture des textes | `relecteur-pedagogique` | avant le Done pédagogique |
+| Liste des couples touchés (R14), puis audit d'écran (R12) | `nadia-prof` | avant la clôture |
+
+### Paquets neufs
+
+La source donne la matière première, pas un verdict.
+
+| Paquet | Ce que l'enfant fait | Ligne | Source |
+|---|---|---|---|
+| `cp-mot-image-choix` | lit un mot et choisit son image | `FRA-CP-05` | mots à écrire, absents des autres jeux de CP |
+| `cp-droite-jusqu-a-20` | place un nombre de 0 à 10 ou de 10 à 20 | `MAT-CP-02` | `cp-comparer-nombres` |
+| `cp-droite-dizaines` | place une dizaine de 0 à 100 | `MAT-CP-02` | `cp-ranger-nombres` |
+| `cp-emc-differences-choix` | lit une courte scène entre deux enfants qui n'aiment pas la même chose et choisit la réaction | `EMC-CP-04` | `cp-emc-personnes-differentes`, sans verdict |
+| `cp-qlm-position-associer` | regarde une scène et classe les objets par position | `QLM-CP-10` | `cp-qlm-vocabulaire-de-position`, sans verdict |
+| `cm1-droite-entiers` | place un grand nombre | `MAT-CM1-01` | `cm1-grands-nombres` |
+| `cm1-droite-fractions` | place une fraction | `MAT-CM1-06` | `cm1-fractions` |
+| `cm1-lire-texte-choix` | lit un texte et choisit ce qu'il dit d'essentiel | `FRA-CM1-01` | `cm1-lire-et-restituer`, sans verdict |
+| `cm1-anglais-message-choix` | lit un court message en anglais et répond en français | `LVE-CM1-05` | `cm1-anglais-lire-texte`, sans verdict |
+
+Total : 9 entrées, 5 au CP et 4 au CM1.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
 |---|---|
-| 4 | Droite graduée et quiz avec support (M7, M8), `FRA-CP-05` : lire un mot et choisir son image (A1 à A4, famille « choisir »), mesure du plafond de familles (`DEC-0003`) |
-| 5 et suivants | Les lignes restantes, puis `MAT-CM1-12` si elle est faisable |
+| 4 | Voir « Sprint 4 » |
+| 5 et suivants | Les lignes restantes : `MAT-CP-10`, `QLM-CP-12`, `HG-CM1-09`, `HG-CM1-10`, `LVE-CM1-06`, `ART-CM1-07`, `ART-CM1-08`, `HDA-CM1-02`, `HDA-CM1-03`, `HDA-CM1-06`, `HDA-CM1-09`, puis `MAT-CM1-12` si elle est faisable |
 
 ## Questions ouvertes
 
 | Question | Pour | Avant |
 |---|---|---|
 | `MAT-CM1-12` : une mécanique peut-elle faire poser au moins 3 éléments sur un quadrillage, à axes verticaux et horizontaux, en tenant L1 et L4 ? | `theo-archi` | le planning du sprint 5 |
+| Sprint 4 : servir le quiz avec support par la carte-question existante, sans mécanique ni habillage « quiz » ? Par défaut : oui | l'utilisatrice | S4-4 |
+| Sprint 4 : avancer quatre lignes prévues au sprint 5 et suivants (`EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05`) ? Par défaut : oui | l'utilisatrice | l'étape 1 |
