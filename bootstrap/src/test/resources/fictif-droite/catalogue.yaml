@@ -1,0 +1,21 @@
+schema: 1
+jeux:
+  - id: droite-cp-fictive
+    titre: "Droite de 0 à 10"
+    consigne: "Place le nombre."
+    mecanique: droite-graduee
+    paquet: cp-droite-fictive
+    nombreDeManches: 7
+  # U1 : une consigne de deux lignes en paysage.
+  - id: droite-grands-fictive
+    titre: "Grands nombres"
+    consigne: "Regarde les nombres écrits sous la droite, compte de cent mille en cent mille, puis place le nombre."
+    mecanique: droite-graduee
+    paquet: cm1-droite-grands-fictive
+    nombreDeManches: 8
+  - id: droite-fractions-fictive
+    titre: "Fractions"
+    consigne: "Place la fraction."
+    mecanique: droite-graduee
+    paquet: cm1-droite-fractions-fictive
+    nombreDeManches: 7

@@ -576,6 +576,57 @@ summary { list-style: none; cursor: pointer; }
 .dessin-suite .bouton { flex: none; }
 .enonce-nu { text-align: center; }
 
+/* ---- Droite graduée (ADR-0016) : la bande d'appui, puis les nombres écrits. ---- */
+.situer { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.situer-consigne { display: flex; flex-direction: column; gap: 8px; }
+.situer-envoi { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* U2 : 16 px entre une flèche et « Valider ». */
+.situer-boutons { display: flex; justify-content: center; gap: 16px; width: 100%; }
+.pas { width: 96px; flex: none; }
+.valider { flex: 0 1 240px; }
+.situer .bouton:disabled { border-style: dashed; background: var(--essaye-fond); cursor: default; }
+.choisir { line-height: 1.2; }
+
+/* U3 : chaque nombre est centré sous sa graduation, la place d'un long repère est prise par les marges. */
+.droite { --marge: max(12px, calc(var(--chiffres) * 7.5px - 24px)); }
+.droite.carte { padding-inline: 0; }
+.graduations, .ecrits { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 0 var(--marge); }
+.graduation { position: relative; height: 96px; }
+/* Le bouton radio n'a pas de dessin : le curseur et le contour de sa colonne le montrent. */
+.graduation input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; outline: none; cursor: pointer; }
+.graduation input:disabled { cursor: default; }
+.graduation:has(input:focus-visible) { outline: 4px solid var(--encre); outline-offset: -4px; border-radius: 8px; }
+.graduation::before { content: ""; position: absolute; top: 53px; left: 0; right: 0; height: 6px; background: var(--encre); pointer-events: none; }
+.graduation:first-child::before { left: 50%; }
+.graduation:last-child::before { right: 50%; }
+.graduation::after { content: ""; position: absolute; top: 44px; left: calc(50% - 2px); width: 4px; height: 24px; background: var(--encre); pointer-events: none; }
+.curseur { position: absolute; top: 0; left: calc(50% - 24px); width: 48px; height: 48px; visibility: hidden; pointer-events: none; }
+.goutte { fill: var(--carte); stroke: var(--encre); stroke-width: 3px; }
+.goutte-double { fill: none; stroke: var(--encre); stroke-width: 3px; }
+.graduation:has(input:checked) .curseur, .graduation--JUSTE .curseur, .graduation--REPONSE .curseur { visibility: visible; }
+.croix { position: absolute; top: 66px; left: calc(50% - 15px); display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 3px solid transparent; border-radius: 50%; pointer-events: none; }
+/* U4 */
+.croix--entouree { border-color: var(--encre); }
+.croix .icone { width: 18px; height: 18px; }
+/* Les rangées du nombre placé et du mot sont gardées dès l'arrivée. */
+.ecrits { grid-template-rows: 34px 48px 28px; text-align: center; }
+.ecrits > span { justify-self: center; white-space: nowrap; }
+.repere { grid-row: 1; font-size: 28px; line-height: 34px; }
+.nombre-place { grid-row: 2; align-self: end; padding: 0 4px; border: 5px solid var(--vert-fonce); border-radius: 10px; font-size: 28px; font-weight: 700; line-height: 34px; }
+.nombre-place--REPONSE { border: 5px double var(--bleu-fonce); }
+.resultat { grid-row: 3; font-weight: 700; line-height: 28px; }
+
+/* U1 : en paysage, le nombre à gauche et « Valider » à droite, puis la droite sur toute la largeur. */
+@media (orientation: landscape) and (min-width: 700px) {
+    .situer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px;
+        grid-template-areas: "consigne consigne" "nombre envoi" "droite droite"; }
+    .situer-consigne { grid-area: consigne; }
+    .situer > .enonce-carte { grid-area: nombre; }
+    .situer > .droite { grid-area: droite; }
+    .situer-envoi { grid-area: envoi; width: 480px; }
+    .situer:not(:has(.situer-envoi)) > .enonce-carte { grid-column: 1 / -1; }
+}
+
 /* ---- Fin, quitter, session perdue ---- */
 .fin { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .etoile { width: 64px; height: 64px; fill: var(--jaune); stroke: var(--orange-fonce); }
@@ -592,7 +643,7 @@ summary { list-style: none; cursor: pointer; }
 
 @media (min-width: 700px) {
     .entete { grid-template-areas: "quitter avancement coeurs"; }
-    .jeu:not(.jeu--saisie):not(.jeu--plateau):not(.jeu--memory):not(.jeu--denombrer) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .jeu:not(.jeu--saisie):not(.jeu--plateau):not(.jeu--memory):not(.jeu--denombrer):not(.jeu--droite) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
     .illustration { max-height: 240px; }
     .jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

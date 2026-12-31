@@ -56,6 +56,11 @@ public record Ecran(Jeu jeu, int numero, int total, int coeurs, QuestionEnCours 
         return Denombrement.de(question);
     }
 
+    /** Pour la mécanique droite graduée seulement. */
+    public DroiteGraduee droite() {
+        return DroiteGraduee.de(question);
+    }
+
     /** Le même écran après un envoi qui n'a rien coûté (V7). */
     public Ecran sansEffet(String reponse) {
         return new Ecran(jeu, numero, total, coeurs, question, Optional.of(reponse));

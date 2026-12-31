@@ -1,0 +1,23 @@
+schema: 1
+id: cm1-droite-fractions-fictive
+type: droite
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+droites:
+  - reperes: ["0", "1"]
+    pas: "1/8"
+    nombres:
+      - nombre: "1/8"
+        explication: "1/8 est à sa place sur la droite."
+      - nombre: "7/8"
+        explication: "7/8 est à sa place sur la droite."
+      - nombre: "1/2"
+        explication: "1/2 est à sa place sur la droite."
+      - nombre: "3/4"
+        explication: "3/4 est à sa place sur la droite."
+      - nombre: "1/4"
+        explication: "1/4 est à sa place sur la droite."
+      - nombre: "3/8"
+        explication: "3/8 est à sa place sur la droite."
+      - nombre: "5/8"
+        explication: "5/8 est à sa place sur la droite."

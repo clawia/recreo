@@ -1,0 +1,25 @@
+schema: 1
+id: cm1-droite-grands-fictive
+type: droite
+descripteur: { matiere: "Une matière", niveau: "CM1", domaine: "Un domaine", competence: "Une compétence" }
+lignesDeReferentiel: ["XXX-CM1-01"]
+droites:
+  - reperes: ["0", "500 000", "1 000 000"]
+    pas: "100 000"
+    nombres:
+      - nombre: "100 000"
+        explication: "100 000 est à sa place sur la droite."
+      - nombre: "900 000"
+        explication: "900 000 est à sa place sur la droite."
+      - nombre: "200 000"
+        explication: "200 000 est à sa place sur la droite."
+      - nombre: "800 000"
+        explication: "800 000 est à sa place sur la droite."
+      - nombre: "300 000"
+        explication: "300 000 est à sa place sur la droite."
+      - nombre: "700 000"
+        explication: "700 000 est à sa place sur la droite."
+      - nombre: "400 000"
+        explication: "400 000 est à sa place sur la droite."
+      - nombre: "600 000"
+        explication: "600 000 est à sa place sur la droite."
