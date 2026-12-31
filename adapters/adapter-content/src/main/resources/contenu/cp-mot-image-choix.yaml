@@ -1,0 +1,92 @@
+schema: 1
+id: cp-mot-image-choix
+type: mot-image
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Lecture et compréhension de l'écrit"
+  competence: "Décoder un mot régulier inconnu par assemblage syllabique."
+lignesDeReferentiel: ["FRA-CP-05"]
+# S4-3, contenu neuf (R9). Dessins valides : squad/conformite/dessins-s04.md. Mots et images fausses :
+# criteres-prealables.md, section 10 ("savon" remplace "sandale", dessins-s04.md).
+items:
+  - mot: "cabane"
+    image: "lecture-e"
+    texteAlternatif: "Une petite maisonnette en planches perchée dans un arbre, avec une échelle."
+    distracteurs:
+      - { nom: "banane", image: "lecture-l", texteAlternatif: "Un long fruit jaune et courbé." }
+      - { nom: "canard", image: "lecture-v", texteAlternatif: "Un oiseau jaune au bec orange qui flotte sur l'eau." }
+    indice: "ca - ba - ne"
+    explication: "ca - ba - ne : cabane."
+  - mot: "salade"
+    image: "lecture-b"
+    texteAlternatif: "De larges feuilles vertes au bord frisé, serrées autour d'un cœur clair."
+    distracteurs:
+      - { nom: "savon", image: "lecture-z", texteAlternatif: "Un pain rose couvert de mousse et de bulles." }
+      - { nom: "sapin", image: "lecture-j", texteAlternatif: "Un arbre vert en forme de triangle, avec des branches pointues." }
+    indice: "sa - la - de"
+    explication: "sa - la - de : salade."
+  - mot: "carotte"
+    image: "lecture-p"
+    texteAlternatif: "Un long légume orange et pointu, avec des feuilles vertes."
+    distracteurs:
+      - { nom: "cabane", image: "lecture-e", texteAlternatif: "Une petite maisonnette en planches perchée dans un arbre, avec une échelle." }
+      - { nom: "botte", image: "lecture-a", texteAlternatif: "Une chaussure haute et bleue qui monte sur la jambe." }
+    indice: "ca - rot - te"
+    explication: "ca - rot - te : carotte."
+  - mot: "pantalon"
+    image: "lecture-k"
+    texteAlternatif: "Un vêtement vert avec deux longues jambes."
+    distracteurs:
+      - { nom: "panda", image: "lecture-g", texteAlternatif: "La tête d'un animal blanc aux oreilles noires et aux taches noires autour des yeux." }
+      - { nom: "ballon", image: "lecture-t", texteAlternatif: "Une boule blanche à taches noires que l'on lance avec le pied." }
+    indice: "pan - ta - lon"
+    explication: "pan - ta - lon : pantalon."
+  - mot: "poule"
+    image: "lecture-r"
+    texteAlternatif: "Un oiseau blanc à crête rouge, avec un œuf à côté."
+    distracteurs:
+      - { nom: "poupée", image: "lecture-o", texteAlternatif: "Un jouet en tissu avec des cheveux orange et une robe rose." }
+      - { nom: "loupe", image: "lecture-x", texteAlternatif: "Un verre rond qui grossit, avec un manche en bois." }
+    indice: "pou - le"
+    explication: "pou - le : poule."
+  - mot: "loupe"
+    image: "lecture-x"
+    texteAlternatif: "Un verre rond qui grossit, avec un manche en bois."
+    distracteurs:
+      - { nom: "louche", image: "lecture-h", texteAlternatif: "Un grand ustensile creux et gris, avec un long manche recourbé." }
+      - { nom: "poule", image: "lecture-r", texteAlternatif: "Un oiseau blanc à crête rouge, avec un œuf à côté." }
+    indice: "lou - pe"
+    explication: "lou - pe : loupe."
+  - mot: "mouche"
+    image: "lecture-u"
+    texteAlternatif: "Un insecte gris à deux ailes, avec de gros yeux rouges."
+    distracteurs:
+      - { nom: "mouton", image: "lecture-d", texteAlternatif: "Un animal à la laine blanche et bouclée, sur des pattes noires." }
+      - { nom: "bouche", image: "lecture-m", texteAlternatif: "Des lèvres rouges qui montrent des dents blanches." }
+    indice: "mou - che"
+    explication: "mou - che : mouche."
+  - mot: "cochon"
+    image: "lecture-i"
+    texteAlternatif: "Un animal rose au nez rond, avec une petite queue enroulée."
+    distracteurs:
+      - { nom: "coquillage", image: "lecture-q", texteAlternatif: "Une coque rayée en forme d'éventail, ramassée sur la plage." }
+      - { nom: "bouchon", image: "lecture-y", texteAlternatif: "Un petit morceau de liège enfoncé dans un goulot." }
+    indice: "co - chon"
+    explication: "co - chon : cochon."
+  - mot: "râteau"
+    image: "lecture-s"
+    texteAlternatif: "Un outil de jardin à long manche, avec une rangée de dents."
+    distracteurs:
+      - { nom: "radis", image: "lecture-f", texteAlternatif: "Un petit légume rouge à pointe blanche, avec deux feuilles." }
+      - { nom: "gâteau", image: "lecture-w", texteAlternatif: "Une pâtisserie à étages avec trois bougies allumées." }
+    indice: "râ - teau"
+    explication: "râ - teau : râteau."
+  - mot: "château"
+    image: "lecture-n"
+    texteAlternatif: "Une grande demeure de pierre grise avec deux tours et des drapeaux."
+    distracteurs:
+      - { nom: "chapeau", image: "lecture-c", texteAlternatif: "Une coiffe jaune à large bord, entourée d'un ruban rouge." }
+      - { nom: "gâteau", image: "lecture-w", texteAlternatif: "Une pâtisserie à étages avec trois bougies allumées." }
+    indice: "châ - teau"
+    explication: "châ - teau : château."

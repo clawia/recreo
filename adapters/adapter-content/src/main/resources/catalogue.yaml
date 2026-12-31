@@ -1003,3 +1003,9 @@ jeux:
     mecanique: puzzle
     paquet: cp-musique-instruments-puzzle
     nombreDeManches: 5
+  - id: bandit-manchot-mot-image-cp
+    titre: "Lis et touche l'image"
+    consigne: "Lis le mot et touche son image."
+    mecanique: choix
+    paquet: cp-mot-image-choix
+    nombreDeManches: 10
