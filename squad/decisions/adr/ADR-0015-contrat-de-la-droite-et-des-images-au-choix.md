@@ -2,7 +2,7 @@
 
 - **Date** : 2026-12-31
 - **Auteur** : `theo-archi`
-- **Statut** : Acceptée
+- **Statut** : Remplacée par `ADR-0016`
 - **Complète** : `ADR-0008` (contrat), `ADR-0009` (contrôle d'écran, une exception de plus), `ADR-0013` et `ADR-0014`, qui
   restent en vigueur
 
