@@ -1,6 +1,6 @@
 # P1041 - Les nombres des bouts ne sont pas sous leur graduation
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `lea-dev`, en S4-1
 
@@ -18,4 +18,4 @@ L'alignement évite que « 1 000 000 » sorte de la carte.
 
 ## Correction
 
-`conformite/design-s04.md`, U3 : nombres centrés et marge de chaque côté de la droite. Colonnes mesurées : 48,5 px. Pas encore codée.
+`conformite/design-s04.md`, U3, codée en S4-1. `controle-ecran.js` refuse un nombre décentré de plus de 1 px, cas fautif dans `EcranTest`.

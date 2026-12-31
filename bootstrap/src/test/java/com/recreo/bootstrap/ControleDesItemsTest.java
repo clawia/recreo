@@ -84,6 +84,7 @@ class ControleDesItemsTest {
                     new CatalogueYaml("/fictif-puzzle").jeux().stream(),
                     new CatalogueYaml("/fictif-denombrer").jeux().stream(),
                     new CatalogueYaml("/fictif-images").jeux().stream(),
+                    new CatalogueYaml("/fictif-droite").jeux().stream(),
                     // Le texte à trou de ces fixtures n'est pas contrôlé ici.
                     new CatalogueYaml("/fictif-suites").jeux().stream()
                             .filter(jeu -> jeu.mecanique() != Mecanique.TEXTE_A_TROU),
@@ -442,6 +443,17 @@ class ControleDesItemsTest {
                 controles.incrementAndGet();
                 return;
             }
+        }
+        if (affichage.chemin().endsWith("/CURSEUR") || affichage.chemin().endsWith("/CURSEUR_ERREUR")) {
+            var libres = page.locator("[data-droite] input[type=radio]:enabled");
+            libres.first().dispatchEvent("click");
+            for (var mesure : ecran) {
+                mesure.fenetre().appliquer(page);
+                mesure.fenetre().defauts(page)
+                        .forEach(defaut -> defauts.add(mesure.ou() + " au premier bout : " + defaut));
+            }
+            libres.last().dispatchEvent("click");
+            assertTrue(page.locator("[data-valider]").isEnabled(), "curseur posé");
         }
         for (var mesure : ecran) {
             mesure.fenetre().appliquer(page);

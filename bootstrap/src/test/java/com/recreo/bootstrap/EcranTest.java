@@ -163,6 +163,23 @@ class EcranTest {
                 Arguments.of("dessin au choix de 120 px de large", "<div class='choix oeuvres'><div><img src=\""
                         + "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'>"
                         + "<!--/illustrations/--></svg>\" style='width:200px;height:120px;object-fit:contain'></div></div>"),
+                // Droite graduée : une colonne étroite, un bouton trop près de la bande, deux repères superposés.
+                Arguments.of("cible de 40", "<form data-droite><label data-graduation='0' style='display:block;"
+                        + "width:40px;height:96px'><input type='radio' style='width:40px;height:96px;margin:0'>"
+                        + "</label></form>"),
+                Arguments.of("cibles trop proches", "<form data-droite><label data-graduation='0' style='display:block;"
+                        + "width:56px;height:96px'><input type='radio' style='width:56px;height:96px;margin:0'>"
+                        + "</label><button style='width:60px;height:60px;margin-top:4px'>a</button></form>"),
+                Arguments.of("superposition", "<div class='droite'><span>1 000 000</span>"
+                        + "<span style='margin-left:-20px'>900 000</span></div>"),
+                Arguments.of("graduations inegales", "<div class='droite'><p data-graduation='0' style='width:50px'>"
+                        + "</p><p data-graduation='1' style='width:60px'></p></div>"),
+                Arguments.of("nombre non centre : 0", "<div class='droite'><p data-graduation='0' style='width:100px;"
+                        + "height:9px'></p><p data-sous='0' style='width:104px'>0</p></div>"),
+                Arguments.of("croix entourees : 2", "<div class='droite'><span class='croix croix--entouree'>a</span>"
+                        + " <span class='croix croix--entouree'>b</span></div>"),
+                Arguments.of("droite a ", "<form data-droite><button data-valider style='margin-top:520px;width:96px;"
+                        + "height:56px'>Valider</button></form>"),
                 // U11 : la question sous un texte support.
                 Arguments.of("question a ", "<div class='jeu'><div class='jeu-question'><p class='support' "
                         + "style='height:520px'>Un texte.</p><div class='enonce-carte'>Question</div></div></div>"));
@@ -176,6 +193,18 @@ class EcranTest {
         page.setContent("<body style='margin:0;font:20px sans-serif'>" + html);
         var lus = defauts();
         assertTrue(lus.stream().anyMatch(d -> d.startsWith(attendu)), lus::toString);
+    }
+
+    /** ADR-0016 : les boutons radio d'une même droite se touchent et recouvrent leur colonne. */
+    @Test
+    void lesColonnesDUneDroiteSeTouchentSansDefaut() {
+        fenetre = Fenetre.PAYSAGE;
+        page = navigateur.newPage(fenetre.options());
+        var colonne = "<label data-graduation='0' style='position:relative;width:56px;height:96px'><input type='radio' "
+                + "style='position:absolute;inset:0;width:56px;height:96px;margin:0'><span></span></label>";
+        page.setContent("<body style='margin:0'><form data-droite style='display:flex'>" + colonne.repeat(2)
+                + "</form>");
+        assertEquals(List.of(), defauts());
     }
 
     /** P0502 : sous 700 px, deux colonnes sont refusées et trois acceptées. */

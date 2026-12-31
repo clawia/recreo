@@ -29,9 +29,11 @@ import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionADesignation.Cadre;
 import com.recreo.domain.mechanic.QuestionADesignation.Zone;
 import com.recreo.domain.mechanic.QuestionASaisir;
+import com.recreo.domain.mechanic.QuestionASituer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
@@ -61,7 +63,10 @@ class PartieParMecaniqueTest {
 
     /** Les mécaniques à vies (V8 exclut le memory, voir MemoryTest). */
     static final List<Mecanique> AVEC_ECRAN = List.of(Mecanique.CHOIX, Mecanique.SAISIE, Mecanique.DESIGNATION,
-            Mecanique.TEXTE_A_TROU);
+            Mecanique.TEXTE_A_TROU, Mecanique.DROITE_GRADUEE);
+
+    /** Sur la droite, le nombre est à la graduation 4 ou plus loin : les erreurs sont à sa gauche. */
+    private static final Map<String, String> FAUX_RANGS = Map.of("faux-a", "1", "faux-b", "2", "faux-c", "3");
 
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
@@ -79,7 +84,9 @@ class PartieParMecaniqueTest {
             var id = id(mecanique, niveau);
             var items = IntStream.range(0, 12).mapToObj(i -> question(mecanique, i)).toList();
             var paquet = new Paquet(id, new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(items));
-            return new Jeu(id, id, "Réponds.", Optional.empty(), mecanique, paquet, 20);
+            // La droite a 12 valeurs différentes, et ne joue pas plus de manches (M7f).
+            int manches = mecanique == Mecanique.DROITE_GRADUEE ? 12 : 20;
+            return new Jeu(id, id, "Réponds.", Optional.empty(), mecanique, paquet, manches);
         }
 
         private static Question question(Mecanique mecanique, int rang) {
@@ -99,7 +106,11 @@ class PartieParMecaniqueTest {
                                 new Zone("faux-b", "place trois", new Cadre(0, 60, 40, 40)),
                                 new Zone("faux-c", "place quatre", new Cadre(60, 60, 40, 40))),
                         "juste", indice);
-                case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, DENOMBRER, DROITE_GRADUEE ->
+                // Les droites du CP (M7a) : 4 à 9 sur 0 à 10, puis 14 à 19 sur 10 à 20.
+                case DROITE_GRADUEE -> new QuestionASituer(id,
+                        rang < 6 ? List.of("0", "10") : List.of("10", "20"), "1",
+                        String.valueOf(rang < 6 ? 4 + rang : 8 + rang), Optional.empty());
+                case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, DENOMBRER ->
                         throw new AssertionError("sans écran : " + mecanique);
             };
         }
@@ -164,7 +175,9 @@ class PartieParMecaniqueTest {
         }
         repondre("faux-a");
         coeurs(3);
-        assertEquals("Un indice.", page.locator(".indice").textContent());
+        assertEquals(mecanique == Mecanique.DROITE_GRADUEE
+                ? "Pars de la croix entourée. Le nombre à placer est plus à droite." : "Un indice.",
+                page.locator(".indice").textContent());
         envoyer(1, 0, "faux-b");
         envoyer(1, 1, "faux-a");
         page.reload();
@@ -223,7 +236,11 @@ class PartieParMecaniqueTest {
         for (int i = 0; i < revisions.count(); i++) {
             var texte = revisions.nth(i).textContent().replace('\u00a0', ' ');
             assertTrue(texte.contains(enonces.get(revelees.get(i))), texte);
-            assertTrue(texte.contains(mecanique == Mecanique.DESIGNATION ? "place un" : "juste"), texte);
+            assertTrue(texte.contains(switch (mecanique) {
+                case DESIGNATION -> "place un";
+                case DROITE_GRADUEE -> "Réponse";
+                default -> "juste";
+            }), texte);
         }
         var ecran = page.locator("#ecran").innerText();
         assertFalse(Pattern.compile("\\d\\s*(/|%|points?)|(?i)\\bnote\\b|score").matcher(ecran).find(), ecran);
@@ -348,12 +365,20 @@ class PartieParMecaniqueTest {
         if (mecanique == Mecanique.SAISIE) {
             page.locator(".champ").fill(reponse);
             page.getByText("Valider", new Page.GetByTextOptions().setExact(true)).click();
+        } else if (mecanique == Mecanique.DROITE_GRADUEE) {
+            page.locator("[data-graduation='" + graduation(reponse) + "']").click();
+            page.locator("[data-valider]").click();
         } else {
             page.locator("button[value='" + reponse + "']").click();
         }
         // L'envoi retire data-pret : son retour marque le nouvel écran.
         pret();
         verifier();
+    }
+
+    /** La graduation à toucher sur la droite affichée. */
+    private String graduation(String reponse) {
+        return reponse.equals("juste") ? String.valueOf(Integer.parseInt(enonce()) % 10) : FAUX_RANGS.get(reponse);
     }
 
     /** Les erreurs qui restent jusqu'à la révélation : deux à trois propositions, trois autrement. */
@@ -386,7 +411,8 @@ class PartieParMecaniqueTest {
             case CHOIX, TEXTE_A_TROU -> ".proposition--essayee";
             case SAISIE -> ".refus li";
             case DESIGNATION -> ".zone--essayee";
-            case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, DENOMBRER, DROITE_GRADUEE ->
+            case DROITE_GRADUEE -> ".graduation--ESSAYEE";
+            case ASSOCIER, MEMORY, GLISSER_DEPOSER, PUZZLE, DENOMBRER ->
                         throw new AssertionError("sans écran : " + mecanique);
         }).count();
     }
@@ -415,7 +441,8 @@ class PartieParMecaniqueTest {
         var valeurs = page.locator("#ecran").getAttribute("hx-vals");
         var partie = valeurs.substring(valeurs.indexOf(":\"") + 2, valeurs.lastIndexOf('"'));
         var formulaire = FormData.create().set("partie", partie).set("question", question)
-                .set("essais", essais).set("reponse", reponse);
+                .set("essais", essais)
+                .set("reponse", mecanique == Mecanique.DROITE_GRADUEE ? graduation(reponse) : reponse);
         assertEquals(200, page.request()
                 .post(adresse("/partie/reponse"), RequestOptions.create().setForm(formulaire)).status());
     }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!--/* Ordre du document : verdict, consigne, nombre, droite, « Valider » (ADR-0016). Le paysage met le nombre et
+         « Valider » sur une même rangée, au-dessus de la droite (U1). */-->
+  <div th:fragment="question(ecran)" class="jeu jeu--droite"
+       th:with="d=${ecran.droite()}, q=${ecran.question().question()}, etat=${ecran.question().etat().name()},
+                erreurs=${ecran.question().erreurs()}, indice=${ecran.question().indice().orElse(null)}">
+    <th:block th:if="${etat != 'A_REPONDRE' or !erreurs.isEmpty()}"
+              th:with="type=${etat == 'TROUVEE' ? 'juste' : (etat == 'REVELEE' ? 'revele' : 'faux')},
+                       phrase=${etat == 'TROUVEE'} ? |C'est juste&#160;!| : (${etat == 'REVELEE'} ? |Voici la réponse.| : |Ce n'est pas ça. Essaie encore.|)">
+      <div th:replace="~{commun/blocs :: verdict(${type}, ${phrase}, ~{:: .details})}">
+        <div class="details">
+          <!--/* U4 */-->
+          <p class="indice" th:if="${indice != null}" th:text="|Pars de la croix entourée. ${indice}|">indice</p>
+          <p class="explication" th:if="${etat != 'A_REPONDRE' and q.explication().isPresent()}"
+             th:text="${q.explication().orElse(null)}">explication</p>
+          <form th:if="${etat != 'A_REPONDRE'}" th:attr="hx-post=@{/partie/suite}">
+            <input type="hidden" name="question" th:value="${ecran.numero()}">
+            <button type="submit" class="bouton bouton--vert bouton--large" data-garde>Continuer</button>
+          </form>
+        </div>
+      </div>
+    </th:block>
+
+    <form class="situer" data-droite autocomplete="off" th:attr="hx-post=@{/partie/reponse}">
+      <input type="hidden" name="question" th:value="${ecran.numero()}">
+      <input type="hidden" name="essais" th:value="${erreurs.size()}">
+
+      <div class="situer-consigne">
+        <p th:replace="~{commun/blocs :: consigne(${ecran.jeu().consigne()})}"></p>
+        <th:block th:if="${ecran.jeu().consigneAdulte().isPresent()}">
+          <div th:replace="~{commun/blocs :: adulte(${ecran.jeu().consigneAdulte().orElse(null)}, null, true)}"></div>
+        </th:block>
+      </div>
+
+      <div class="enonce-carte" tabindex="-1" data-enonce>
+        <p class="enonce enonce--court" th:text="${q.enonce()}">7</p>
+      </div>
+
+      <div th:replace="~{:: droite(${d}, true)}"></div>
+
+      <div class="situer-envoi" th:unless="${d.finie()}">
+        <div class="situer-boutons">
+          <button type="button" class="bouton bouton--bleu pas" data-pas="-1" aria-label="Vers la gauche" disabled>
+            <svg th:replace="~{commun/icones :: icone('gauche')}"></svg>
+          </button>
+          <button type="submit" class="bouton bouton--vert valider" data-valider data-garde disabled>Valider</button>
+          <button type="button" class="bouton bouton--bleu pas" data-pas="1" aria-label="Vers la droite" disabled>
+            <svg th:replace="~{commun/icones :: icone('droite')}"></svg>
+          </button>
+        </div>
+        <p class="choisir">Choisis un trait.</p>
+      </div>
+    </form>
+  </div>
+
+  <!--/* Jouable, chaque colonne porte son bouton radio : coché, il est le curseur (M7c). Les nombres écrits sont
+         sous la bande d'appui, chacun dans la colonne de sa graduation. */-->
+  <div th:fragment="droite(d, jouable)" class="droite" th:classappend="${jouable ? 'carte' : 'droite--revue'}"
+       th:style="|--n:${d.graduations().size()};--chiffres:${d.chiffres()}|">
+    <div class="graduations">
+      <label class="graduation" th:each="g : ${d.graduations()}" th:with="marque=${g.marque().name()}"
+             th:classappend="|graduation--${marque}|" th:attr="data-graduation=${g.rang()}">
+        <input th:if="${jouable}" type="radio" name="reponse" th:value="${g.rang()}"
+               th:disabled="${d.finie() or marque == 'ESSAYEE'}"
+               th:with="nom=|Graduation ${g.rang() + 1} sur ${d.graduations().size()}|"
+               th:attr="aria-label=${marque == 'ESSAYEE'} ? |${nom}, déjà essayée| : (${marque == 'JUSTE' or marque == 'REPONSE'} ? |${nom}, la bonne réponse| : ${nom})">
+        <svg class="curseur" viewBox="0 0 48 48" aria-hidden="true">
+          <path class="goutte" d="M24 46C14 34 6 27 6 19a18 18 0 0 1 36 0c0 8-8 15-18 27z"/>
+          <path class="goutte-double" th:if="${marque == 'REPONSE'}" d="M24 38C17 30 12 25 12 19a12 12 0 0 1 24 0c0 6-5 11-12 19z"/>
+          <path class="trait" th:if="${marque == 'JUSTE'}" d="M16 19l6 6 11-12"/>
+        </svg>
+        <span class="croix" th:if="${marque == 'ESSAYEE'}" th:classappend="${g.derniere()} ? 'croix--entouree'">
+          <svg th:replace="~{commun/icones :: icone('faux')}"></svg>
+        </span>
+      </label>
+    </div>
+    <div class="ecrits">
+      <th:block th:each="g : ${d.graduations()}" th:with="colonne=|grid-column:${g.rang() + 1}|">
+        <span class="repere" th:if="${g.repere().isPresent()}" th:style="${colonne}" th:attr="data-sous=${g.rang()}"
+              th:text="${g.repere().orElse(null)}">0</span>
+        <th:block th:if="${g.nombrePlace().isPresent()}">
+          <!--/* U6 : un cadre, plein s'il est juste, double s'il est révélé. */-->
+          <span th:class="|nombre-place nombre-place--${g.marque().name()}|" th:style="${colonne}"
+                th:attr="data-sous=${g.rang()}" th:text="${g.nombrePlace().orElse(null)}">7</span>
+          <span class="resultat" th:style="${colonne}" th:attr="data-sous=${g.rang()}"
+                th:text="${g.marque().name() == 'JUSTE' ? 'Juste' : 'Réponse'}">Juste</span>
+        </th:block>
+      </th:block>
+    </div>
+  </div>
+
+  <li th:fragment="revision(q, d)" class="carte">
+    <p class="enonce" th:text="${q.enonce()}">7</p>
+    <div th:replace="~{:: droite(${d}, false)}"></div>
+    <p th:if="${q.explication().isPresent()}" th:text="${q.explication().orElse(null)}">explication</p>
+  </li>
+</body>
+</html>

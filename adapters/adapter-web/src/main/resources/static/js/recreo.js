@@ -266,6 +266,57 @@
         }
     });
 
+    // Droite graduée (ADR-0016) : le bouton radio coché est le curseur, sans calcul de position (M7c).
+    const graduations = (droite) => [...droite.querySelectorAll('input[type=radio]')];
+
+    const cocher = (radio) => {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', {bubbles: true}));
+    };
+
+    // La graduation active suivante d'un côté du curseur : les essayées sont sautées, rien au bout.
+    const voisine = (droite, sens) => {
+        const radios = graduations(droite);
+        for (let k = radios.findIndex((radio) => radio.checked) + sens; k >= 0 && k < radios.length; k += sens) {
+            if (!radios[k].disabled) {
+                return radios[k];
+            }
+        }
+        return null;
+    };
+
+    // M7g : rien n'est actif tant qu'aucun curseur n'est posé.
+    document.addEventListener('change', (evenement) => {
+        const droite = evenement.target.closest('[data-droite]');
+        if (droite) {
+            droite.querySelectorAll('[data-valider], [data-pas]').forEach((bouton) => { bouton.disabled = false; });
+            droite.querySelector('.choisir')?.classList.add('invisible');
+        }
+    });
+
+    document.addEventListener('click', (evenement) => {
+        const pas = evenement.target.closest('[data-pas]');
+        const radio = pas && voisine(pas.closest('[data-droite]'), Number(pas.dataset.pas));
+        if (radio) {
+            cocher(radio);
+        }
+    });
+
+    // M7n : la flèche du navigateur reviendrait au premier bout après le dernier.
+    document.addEventListener('keydown', (evenement) => {
+        const sens = {ArrowLeft: -1, ArrowRight: 1}[evenement.key];
+        const droite = evenement.target.closest('[data-droite]');
+        if (!sens || !droite || !evenement.target.matches('input[type=radio]')) {
+            return;
+        }
+        evenement.preventDefault();
+        const radio = graduations(droite).some((r) => r.checked) ? voisine(droite, sens) : evenement.target;
+        if (radio) {
+            cocher(radio);
+            radio.focus({preventScroll: true});
+        }
+    });
+
     // M11m : « Quitter » ouvre le dialogue de l'écran quand il en a un, et la page reste.
     document.addEventListener('click', (evenement) => {
         const quitter = evenement.target.closest('.quitter');

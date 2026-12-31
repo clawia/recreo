@@ -1,6 +1,6 @@
 # P1040 - « Valider » de la droite graduée passe sous le bas limite en paysage
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `lea-dev`, en S4-1
 
@@ -18,4 +18,4 @@ Verdict, consigne, nombre, droite et « Valider » sont empilés. Les hauteurs �
 
 ## Correction
 
-`conformite/design-s04.md`, U1. Pas encore codée.
+`conformite/design-s04.md`, U1, codée en S4-1. `controle-ecran.js` refuse une droite ou « Valider » sous le bas limite, cas fautif dans `EcranTest`.

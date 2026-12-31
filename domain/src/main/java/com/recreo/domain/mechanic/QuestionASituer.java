@@ -66,6 +66,11 @@ public record QuestionASituer(
         return rang(Nombre.lire(reperes.getLast())) + 1;
     }
 
+    /** Le rang de la graduation d'un nombre écrit, à partir de 0. */
+    public int rang(String ecrit) {
+        return rang(Nombre.lire(ecrit));
+    }
+
     private int rang(Nombre valeur) {
         return valeur.moins(Nombre.lire(reperes.getFirst())).divisePar(Nombre.lire(pas)).numerateur().intValueExact();
     }

@@ -1,6 +1,6 @@
 # P1042 - L'indice de la droite ne dit pas de quelle croix il part
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-31, au sprint 4
 - Propriétaire : `lea-dev`, en S4-1
 
@@ -18,4 +18,4 @@ La dernière réponse n'a pas de marque à elle.
 
 ## Correction
 
-`conformite/design-s04.md`, U4 : dernière croix entourée et phrase « Pars de la croix entourée. » Le texte de l'indice ne change pas. Pas encore codée.
+`conformite/design-s04.md`, U4, codée en S4-1. `DroiteGradueeTest` vérifie que seule la dernière croix est entourée.

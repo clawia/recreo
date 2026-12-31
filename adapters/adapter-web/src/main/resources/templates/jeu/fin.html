@@ -31,7 +31,13 @@
             <li th:replace="~{jeu/denombrer :: revision(${q})}"></li>
           </th:block>
         </th:block>
-        <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' or bilan.jeu().mecanique().id() == 'denombrer' ? {} : bilan.aRevoir()}"
+        <!--/* Une question à situer se relit sur sa droite, le nombre placé (M7o). */-->
+        <th:block th:if="${bilan.jeu().mecanique().id() == 'droite-graduee'}">
+          <th:block th:each="q : ${bilan.aRevoir()}">
+            <li th:replace="~{jeu/droite-graduee :: revision(${q}, ${bilan.droite(q)})}"></li>
+          </th:block>
+        </th:block>
+        <li class="carte" th:each="q : ${plateaux or bilan.jeu().mecanique().id() == 'designation' or bilan.jeu().mecanique().id() == 'denombrer' or bilan.jeu().mecanique().id() == 'droite-graduee' ? {} : bilan.aRevoir()}"
             th:with="images=${q.propositionsEnImages()}">
           <th:block th:if="${!images and q.illustration().isPresent()}">
             <img th:replace="~{jeu/supports :: image(${q.illustration().get().id()}, ${q.illustration().get().texteAlternatif()}, 'illustration')}">

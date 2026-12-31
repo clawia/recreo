@@ -203,6 +203,32 @@
         }
     }
 
+    // Droite graduée : M7j, U3, U4 et M7k.
+    for (const droite of document.querySelectorAll('.droite')) {
+        const colonnes = [...droite.querySelectorAll('[data-graduation]')].map((c) => c.getBoundingClientRect());
+        const largeurs = colonnes.map((c) => c.width);
+        if (Math.max(...largeurs) - Math.min(...largeurs) > 1) {
+            defauts.push('graduations inegales');
+        }
+        for (const ecrit of droite.querySelectorAll('[data-sous]')) {
+            const colonne = droite.querySelector(`[data-graduation="${ecrit.dataset.sous}"]`).getBoundingClientRect();
+            const boite = ecrit.getBoundingClientRect();
+            if (Math.abs(boite.left + boite.right - colonne.left - colonne.right) / 2 > 1) {
+                defauts.push(`nombre non centre : ${ecrit.textContent.trim()}`);
+            }
+        }
+        const entourees = droite.querySelectorAll('.croix--entouree').length;
+        if (droite.querySelector('.croix') && !droite.querySelector('.graduation--JUSTE') && entourees !== 1) {
+            defauts.push(`croix entourees : ${entourees}`);
+        }
+    }
+    for (const e of fini ? [] : document.querySelectorAll('[data-droite] :is(.enonce-carte, .droite, [data-valider])')) {
+        const bas = e.getBoundingClientRect().bottom + window.scrollY;
+        if (bas > basLimite + 1) {
+            defauts.push(`droite a ${Math.round(bas)} px pour ${basLimite}`);
+        }
+    }
+
     // Cibles : 48 x 48 et 8 px d'écart (D4).
     const cibles = [...document.querySelectorAll('button, a[href], summary, input')].filter(visible);
     cibles.forEach((cible, i) => {
@@ -213,23 +239,31 @@
         for (const autre of cibles.slice(i + 1)) {
             const b = autre.getBoundingClientRect();
             const ecart = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
-            if (ecart < 7.5) {
+            // ADR-0016 : les boutons radio d'une même droite se touchent, M7c applique D4 à la bande.
+            const memeDroite = cible.matches('[data-droite] [data-graduation] input')
+                && autre.matches('[data-droite] [data-graduation] input')
+                && cible.closest('[data-droite]') === autre.closest('[data-droite]');
+            if (ecart < 7.5 && !memeDroite) {
                 defauts.push(`cibles trop proches : ${nom(cible)} et ${nom(autre)}`);
             }
         }
     });
 
-    // Superpositions. Seule exception : un bouton de zone, et ce qu'il porte, sur son dessin.
+    // Superpositions. Exceptions : un bouton de zone, et ce qu'il porte, sur son dessin ; le bouton radio d'une
+    // graduation sur ce que porte sa colonne.
     for (const e of document.querySelectorAll('button, a[href], input, img, svg, div:empty, span:empty')) {
         if (visible(e) && !e.closest('.bande')) {
             boites.push({element: e, rect: e.getBoundingClientRect()});
         }
     }
     const zoneSurDessin = (x, y) => x.element.closest('.zone') && y.element.matches('.dessin > img');
+    const radioSurColonne = (x, y) => x.element.matches('[data-graduation] > input')
+        && x.element.parentElement.contains(y.element);
     boites.forEach((a, i) => {
         for (const b of boites.slice(i + 1)) {
             if (!a.element.contains(b.element) && !b.element.contains(a.element) && croisent(a.rect, b.rect)
-                    && !zoneSurDessin(a, b) && !zoneSurDessin(b, a)) {
+                    && !zoneSurDessin(a, b) && !zoneSurDessin(b, a)
+                    && !radioSurColonne(a, b) && !radioSurColonne(b, a)) {
                 defauts.push(`superposition : ${nom(a.element)} et ${nom(b.element)}`);
             }
         }

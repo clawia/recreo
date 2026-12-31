@@ -11,6 +11,7 @@ import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionADenombrer;
+import com.recreo.domain.mechanic.QuestionASituer;
 import com.recreo.domain.mechanic.QuestionASuite;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import java.util.ArrayList;
@@ -35,9 +36,11 @@ class ControleEcrans {
      * Les états de R13. L'indice n'existe pas quand une seule erreur révèle la réponse. PARTIEL, COMPLET, CHOISI
      * et TROUVE sont ceux d'un plateau ; les trois premiers n'existent que dans le navigateur : PARTIEL et COMPLET
      * partent de la page vide (ADR-0009), CHOISI de la page après une erreur, un élément choisi (P0610). MARQUE (dix
-     * objets), REFUS et PAQUETS sont ceux d'une collection, dans le navigateur aussi.
+     * objets), REFUS et PAQUETS sont ceux d'une collection, dans le navigateur aussi. CURSEUR et CURSEUR_ERREUR sont
+     * ceux d'une droite, posés dans le navigateur à chaque bout ; BOUTS est une erreur à chacun des bouts.
      */
-    enum Etat { AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, INDICE, CHOISI, TROUVE, REVELATION }
+    enum Etat { AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, INDICE, CHOISI, TROUVE, REVELATION,
+            CURSEUR, CURSEUR_ERREUR, BOUTS }
 
     private static final List<Etat> D_UN_PLATEAU = List.of(Etat.AVANT, Etat.PARTIEL, Etat.COMPLET, Etat.INDICE,
             Etat.CHOISI, Etat.TROUVE, Etat.REVELATION);
@@ -78,6 +81,10 @@ class ControleEcrans {
             return List.of(Etat.AVANT, Etat.MARQUE, Etat.REFUS, Etat.PAQUETS, Etat.INDICE, Etat.TROUVE,
                     Etat.REVELATION);
         }
+        if (question instanceof QuestionASituer) {
+            return List.of(Etat.AVANT, Etat.CURSEUR, Etat.INDICE, Etat.CURSEUR_ERREUR, Etat.BOUTS, Etat.TROUVE,
+                    Etat.REVELATION);
+        }
         return question.erreursAvantRevelation() > 1
                 ? List.of(Etat.AVANT, Etat.INDICE, Etat.REVELATION)
                 : List.of(Etat.AVANT, Etat.REVELATION);
@@ -90,11 +97,15 @@ class ControleEcrans {
         var enCours = QuestionEnCours.nouvelle(question);
         var fausses = JeuxJouablesTest.mauvaisesReponses(question);
         for (var reponse : fausses.subList(0, switch (etat) {
-            case AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, TROUVE -> 0;
-            case INDICE, CHOISI -> 1;
+            case AVANT, PARTIEL, COMPLET, MARQUE, REFUS, PAQUETS, TROUVE, CURSEUR, BOUTS -> 0;
+            case INDICE, CHOISI, CURSEUR_ERREUR -> 1;
             case REVELATION -> fausses.size();
         })) {
             enCours = enCours.repondre(reponse);
+        }
+        if (etat == Etat.BOUTS) {
+            var situation = (QuestionASituer) question;
+            enCours = enCours.repondre("0").repondre(String.valueOf(situation.graduations() - 1));
         }
         if (etat == Etat.TROUVE) {
             enCours = enCours.repondre(question.bonneReponse());
