@@ -1,20 +1,34 @@
 package com.recreo.domain.content;
 
+import com.recreo.domain.mechanic.Nombre;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAComposer;
 import com.recreo.domain.mechanic.QuestionADenombrer;
 import com.recreo.domain.mechanic.QuestionAOrdonner;
+import com.recreo.domain.mechanic.QuestionASituer;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public record Paquet(String id, Descripteur descripteur, List<String> lignesDeReferentiel, Source source) {
+
+    private static final int VALEURS_A_PLACER_AU_MOINS = 7;
+
+    /** Bouts et pas des seules droites du CP (M7a). */
+    private static final List<List<Nombre>> DROITES_DU_CP = Stream.of(
+                    List.of("0", "10", "1"), List.of("10", "20", "1"), List.of("0", "100", "10"))
+            .map(droite -> droite.stream().map(Nombre::lire).toList())
+            .toList();
 
     /** Les bornes d'un plateau changent avec le niveau, que la mécanique ignore (ADR-0008). */
     public Paquet {
         boolean cp = descripteur.niveau() == Niveau.CP;
         var collections = new ArrayList<QuestionADenombrer>();
+        var situations = new ArrayList<QuestionASituer>();
         for (var manche : source.toutes(new Random(0))) {
             String ou = id + " " + manche.id() + " : ";
             if (manche instanceof QuestionAAssocier plateau) {
@@ -42,10 +56,15 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
                 verifierLePuzzle(ou, puzzle, cp);
             } else if (manche instanceof QuestionADenombrer collection) {
                 collections.add(collection);
+            } else if (manche instanceof QuestionASituer situation) {
+                situations.add(situation);
             }
         }
         if (!collections.isEmpty()) {
             verifierLesCollections(id + " : ", collections, cp);
+        }
+        if (!situations.isEmpty()) {
+            verifierLesDroites(id + " : ", situations, cp);
         }
     }
 
@@ -64,6 +83,73 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
                 .distinct().count();
         if (visees != QuestionADenombrer.Erreur.values().length) {
             throw new IllegalArgumentException(ou + "chaque erreur de comptage sert au moins une fois");
+        }
+    }
+
+    /** M7a, M7b, M7f et M7q sur tout le paquet. */
+    private static void verifierLesDroites(String ou, List<QuestionASituer> situations, boolean cp) {
+        situations.forEach(situation -> verifierLeNiveau(ou + situation.id() + " : ", situation, cp));
+        var valeurs = situations.stream().map(QuestionASituer::valeur).distinct().count();
+        if (valeurs < VALEURS_A_PLACER_AU_MOINS) {
+            throw new IllegalArgumentException(ou + "valeurs différentes à placer : " + valeurs + ", il en faut "
+                    + VALEURS_A_PLACER_AU_MOINS);
+        }
+        // Une droite se reconnaît à ses repères et à son pas, quelle que soit leur écriture.
+        var droites = situations.stream().collect(Collectors.groupingBy(
+                s -> List.of(s.reperes().stream().map(Nombre::lire).toList(), Nombre.lire(s.pas()))));
+        var enFractions = new ArrayList<QuestionASituer>();
+        for (var droite : droites.values()) {
+            if (droite.stream().map(QuestionASituer::valeur).distinct().count() < droite.size()) {
+                throw new IllegalArgumentException(ou + "deux nombres de même valeur sur une même droite : "
+                        + droite.stream().map(QuestionASituer::nombre).toList());
+            }
+            if (droite.stream().anyMatch(s -> Nombre.ecritEnFraction(s.pas()) || Nombre.ecritEnFraction(s.nombre()))) {
+                enFractions.addAll(droite);
+            }
+        }
+        if (!enFractions.isEmpty()) {
+            verifierLesFractions(ou, enFractions);
+        }
+    }
+
+    private static void verifierLeNiveau(String ou, QuestionASituer situation, boolean cp) {
+        var debut = Nombre.lire(situation.reperes().getFirst());
+        var fin = Nombre.lire(situation.reperes().getLast());
+        var pas = Nombre.lire(situation.pas());
+        if (cp) {
+            if (!DROITES_DU_CP.contains(List.of(debut, fin, pas))) {
+                throw new IllegalArgumentException(
+                        ou + "au CP, la droite va de 0 à 10 ou de 10 à 20 de 1 en 1, ou de 0 à 100 de 10 en 10");
+            }
+        } else if (!pas.entier() && !pas.equals(Nombre.lire("0,1")) && !Nombre.ecritEnFraction(situation.pas())) {
+            throw new IllegalArgumentException(ou + "au CM1, le pas est un entier, 0,1 ou une fraction");
+        }
+    }
+
+    private static void verifierLesFractions(String ou, List<QuestionASituer> situations) {
+        var denominateurs = new HashSet<Integer>();
+        int autresQueLesParts = 0;
+        for (var situation : situations) {
+            var bouts = List.of(Nombre.lire(situation.reperes().getFirst()),
+                    Nombre.lire(situation.reperes().getLast()));
+            if (!bouts.equals(List.of(Nombre.lire("0"), Nombre.lire("1")))
+                    || !Nombre.ecritEnFraction(situation.nombre())) {
+                throw new IllegalArgumentException(ou + situation.id()
+                        + " : une droite en fractions va de 0 à 1 et ne place que des fractions");
+            }
+            var nombre = situation.nombre();
+            int denominateur = Integer.parseInt(nombre.substring(nombre.indexOf('/') + 1));
+            denominateurs.add(denominateur);
+            if (denominateur != situation.graduations() - 1) {
+                autresQueLesParts++;
+            }
+        }
+        if (denominateurs.size() < 3) {
+            throw new IllegalArgumentException(ou + "il faut au moins 3 dénominateurs écrits : " + denominateurs);
+        }
+        if (3 * autresQueLesParts < situations.size()) {
+            throw new IllegalArgumentException(ou + "dans un tiers des questions au moins, le dénominateur n'est pas "
+                    + "le nombre de parts : " + autresQueLesParts + " sur " + situations.size());
         }
     }
 

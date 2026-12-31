@@ -71,7 +71,7 @@ public final class QuestionEnCours {
             case REVELEE -> question.erreursAvantRevelation() == 1;
             case TROUVEE -> false;
         };
-        return montre ? question.indice() : Optional.empty();
+        return montre ? question.indice(erreurs) : Optional.empty();
     }
 
     /** M1b : la question vient d'arriver, sans réponse de l'enfant. */

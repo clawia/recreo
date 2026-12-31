@@ -3,6 +3,7 @@ package com.recreo.domain.content;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionASituer;
 import java.util.Optional;
 import java.util.List;
 import java.util.Random;
@@ -30,6 +31,14 @@ public record Jeu(
             if (!mecanique.manche().isInstance(manche)) {
                 throw new IllegalArgumentException("la mécanique " + mecanique.id() + " ne sait pas jouer "
                         + manche.id() + " du paquet " + paquet.id());
+            }
+        }
+        // M7f : la partie s'arrête quand les valeurs sont épuisées.
+        if (mecanique == Mecanique.DROITE_GRADUEE) {
+            var valeurs = manches.stream().map(manche -> ((QuestionASituer) manche).valeur()).distinct().count();
+            if (nombreDeManches > valeurs) {
+                throw new IllegalArgumentException("le paquet " + paquet.id() + " n'a que " + valeurs
+                        + " valeurs différentes à placer");
             }
         }
         // E9 pour les plateaux.

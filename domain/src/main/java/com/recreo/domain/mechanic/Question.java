@@ -18,6 +18,11 @@ public interface Question extends Manche {
     /** Vide quand le paquet n'a pas d'indice à montrer. */
     Optional<String> indice();
 
+    /** L'indice d'après les réponses fausses déjà données. {@link QuestionEnCours} décide quand il se montre. */
+    default Optional<String> indice(List<String> erreurs) {
+        return indice();
+    }
+
     Optional<String> explication();
 
     /** E12 : lu par l'adulte, à afficher séparément avec la mention "Adulte". */
