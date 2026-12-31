@@ -634,6 +634,7 @@ En tant qu'élève de CP, je veux lire seul un mot et toucher son image, afin de
   reproductions de `static/oeuvres/` (`P1010`).
 - A5 à A9, mots retenus, images fausses et mots de réserve : `criteres-prealables.md`, section 10. `nadia-prof` voit les dessins avant le
   YAML (A7).
+- Livre aussi, avant les contenus de S4-4, le code de `supportAnglais` et le contrôle de PO6 (`ADR-0016`), par `lea-dev`.
 - Le contrôle d'écran couvre le couple. Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à
   « couverte » avec son run et son verdict.
 
@@ -641,8 +642,8 @@ En tant qu'élève de CP, je veux lire seul un mot et toucher son image, afin de
 
 En tant qu'élève, je veux répondre à une question à partir d'un texte ou d'un dessin que je garde sous les yeux.
 
-- **Mécanique** : quiz avec support (M8), servi par la carte-question du jeu à choix et ses `texteSupport`, sans
-  nouvelle mécanique. `QLM-CP-10` passe par associer sur une scène dessinée.
+- **Mécanique** : quiz avec support (M8), servi par la carte-question du jeu à choix et ses `texteSupport`
+  (`supportAnglais` pour l'anglais, `ADR-0016`), sans nouvelle mécanique. `QLM-CP-10` passe par associer sur une scène dessinée.
 - **Lignes** : `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05`. Contenu neuf (R9) : les paquets sans verdict
   donnent les faits, pas la forme (`P0103`).
 - M8a à M8f (`criteres-prealables.md`, section 5 (M8)).
