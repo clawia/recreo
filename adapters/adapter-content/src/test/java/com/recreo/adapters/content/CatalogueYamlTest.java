@@ -1,9 +1,11 @@
 package com.recreo.adapters.content;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.recreo.domain.mechanic.Illustration;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import java.util.Map;
 import java.util.Optional;
@@ -482,6 +484,165 @@ class CatalogueYamlTest {
         refuse(catalogue, remplacer(juste, "[\"62\", \"51\"]", "[\"62\"]"), "deux distracteurs");
         refuse(catalogueDeCollections(2), juste, "toutes les collections");
         refuse(catalogueDeCollections(4), juste, "toutes les collections");
+    }
+
+    static final String CATALOGUE_DROITE = CATALOGUE.replace("mecanique: choix", "mecanique: droite-graduee")
+            .replace("nombreDeManches: 10", "nombreDeManches: 7");
+
+    /** Des droites écrites « repère repère|pas|nombre nombre », « _ » pour l'espace des milliers. */
+    private static String droites(String niveau, String... droites) {
+        var paquet = new StringBuilder("""
+                schema: 1
+                id: fictif
+                type: droite
+                descripteur: { matiere: "Une matière", niveau: "%s", domaine: "Un domaine", competence: "Une compétence" }
+                lignesDeReferentiel: ["XXX-CP-01"]
+                droites:
+                """.formatted(niveau));
+        for (var droite : droites) {
+            var parties = droite.split("\\|");
+            paquet.append("  - reperes: ").append(liste(parties[0])).append("\n")
+                    .append("    pas: \"").append(parties[1]).append("\"\n    nombres:\n");
+            for (var nombre : parties[2].split(" ")) {
+                paquet.append("      - nombre: \"").append(nombre.replace('_', ' ')).append("\"\n");
+            }
+        }
+        return paquet.toString();
+    }
+
+    private static String liste(String nombres) {
+        return Stream.of(nombres.split(" ")).map(nombre -> "\"" + nombre.replace('_', ' ') + "\"")
+                .collect(Collectors.joining(", ", "[", "]"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = ';', value = {
+        "CP  ; 0 10|1|1 2 3 4 5 6 7                               ; ''",
+        "CP  ; 10 15 20|1|11 12 13 14 16 17 18                    ; ''",
+        "CP  ; 0 100|10|10 20 30 40 50 60 70                      ; ''",
+        "CP  ; 0 10|1|1 2 3 4 5 6                                 ; il en faut 7",
+        "CP  ; 0 10|2|2 4 6 8+10 20|1|11 12 13                    ; au CP, la droite",
+        "CP  ; 0 5|1|1 2 3 4+10 20|1|11 12 13                     ; au CP, la droite",
+        "CM1 ; 100 200|10|110 120 130 140 150 160 170             ; ''",
+        "CM1 ; 1_000_000 2_000_000|100000|1_100_000 1_200_000 1_300_000 1_400_000 1_500_000 1_600_000 1_700_000 ; ''",
+        "CM1 ; 0 1|0,1|0,1 0,2 0,3 0,4 0,5 0,6 0,7                ; ''",
+        "CM1 ; 0 1|0,2|0,2 0,4+100 200|10|110 120 130 140 150     ; au CM1, le pas",
+        "CM1 ; 0 11|1|1 2 3 4 5 6 7                               ; plus de 11 graduations",
+        "CM1 ; 0|1|1                                              ; deux ou trois repères",
+        "CM1 ; 0 2 4 10|1|1                                       ; deux ou trois repères",
+        "CM1 ; 10 0|1|1                                           ; doivent croître",
+        "CM1 ; 0 2,5 10|1|1                                       ; un repère n'est pas",
+        "CM1 ; 0 10|0|1                                           ; le pas est nul",
+        "CM1 ; 0 10|un|1                                          ; n'est pas un nombre",
+        "CM1 ; 0 10|1|1,5                                         ; n'est pas sur une graduation",
+        "CM1 ; 0 10|1|11                                          ; n'est pas sur une graduation",
+        "CM1 ; 0 5 10|1|5                                         ; c'est un repère",
+        "CM1 ; 0 10|1|1 2 3 4 5 6 7 7                             ; même valeur sur une même droite",
+        "CM1 ; 0 10|1|1 2 3 4+0 10|1|4 5 6 7                      ; même valeur sur une même droite",
+        "CM1 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10      ; ''",
+        "CM1 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/2|2/4+0 1|1/10|1/10 3/10 7/10 1/5 ; ''",
+        "CM1 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/2|2/4+0 1|1/10|1/5 3/5  ; il en faut 7",
+        "CM1 ; 0 1|1/10|1/10 3/10 7/10 9/10 1/5 2/5 3/5           ; au moins 3 dénominateurs",
+        "CM1 ; 0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2          ; un tiers",
+        "CM1 ; 0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10      ; va de 0 à 1",
+        "CM1 ; 0 1|1/4|1/4 1/2 3/4+0 1|0,1|0,1 1/5 3/5 4/5        ; que des fractions",
+    })
+    void lesDroitesSontBornees(String niveau, String lues, String message) {
+        juger(CATALOGUE_DROITE, droites(niveau, lues.split("\\+")), message.isEmpty(), message);
+    }
+
+    @Test
+    void uneDroiteFautiveEstRefusee() {
+        var juste = droites("CM1", "0 10|1|1 2 3 4 5 6 7");
+        lire(CATALOGUE_DROITE, juste);
+        refuse(CATALOGUE_DROITE, remplacer(juste, "    pas: \"1\"\n", "    pas: \"1\"\n    indice: \"x\"\n"),
+                "clé inconnue 'indice'");
+        refuse(CATALOGUE_DROITE.replace("nombreDeManches: 7", "nombreDeManches: 8"), juste,
+                "7 valeurs différentes à placer");
+        refuse(CATALOGUE, juste, "ne sait pas jouer");
+    }
+
+    static final String MOT_IMAGE = """
+            schema: 1
+            id: fictif
+            type: mot-image
+            descripteur: { matiere: "Une matière", niveau: "CP", domaine: "Un domaine", competence: "Une compétence" }
+            lignesDeReferentiel: ["XXX-CP-01"]
+            items:
+              - mot: "salade"
+                image: "dessin-a"
+                texteAlternatif: "Des feuilles vertes dans un bol."
+                distracteurs:
+                  - nom: "sandale"
+                    image: "dessin-b"
+                    texteAlternatif: "Une chaussure ouverte."
+                  - nom: "balai"
+                    image: "dessin-c"
+                    texteAlternatif: "Un outil pour nettoyer le sol."
+                indice: "sa - la - de"
+                explication: "Le mot est salade."
+            """;
+
+    @Test
+    void unMotEnImageDonneUneQuestionAChoixSansLesNoms() {
+        var question = (QuestionAChoix) lire(CATALOGUE, MOT_IMAGE).jeux().getFirst().paquet().source()
+                .questions(new Random(1)).getFirst();
+
+        assertEquals("salade", question.enonce());
+        assertEquals("dessin-a", question.bonneReponse());
+        assertEquals(question.propositions(), question.images().stream().map(Illustration::id).toList());
+        assertEquals(Optional.empty(), question.reponseAPlacer());
+        assertEquals(Optional.empty(), question.texteAVoixHaute());
+        assertEquals(2, question.erreursAvantRevelation());
+        assertFalse(question.toString().contains("sandale"));
+    }
+
+    @ParameterizedTest
+    @CsvSource(quoteCharacter = '`', delimiter = '|', value = {
+        "mot: \"salade\"          | mot: \"Salade\"                 | A1",
+        "nom: \"balai\"            | nom: \"Sandale\"                | deux noms identiques",
+        "nom: \"balai\"            | nom: \"Salade\"                 | deux noms identiques",
+        "nom: \"balai\"            | nom: \"vélo\"                   | n'est pas proche",
+        "nom: \"sandale\"         | nom: \"malade\"                 | A5",
+        "\"sa - la - de\"         | \"Pas une Sandale.\"            | A8",
+        "Une chaussure ouverte.   | Une sandale ouverte.           | le texte alternatif nomme",
+        "Une chaussure ouverte.   | Une SALADE.                    | le texte alternatif nomme",
+        "image: \"dessin-c\"      | image: \"dessin-b\"             | deux images identiques",
+        "Un outil pour nettoyer le sol. | Une chaussure ouverte.         | deux textes alternatifs identiques",
+        "image: \"dessin-c\"      | image: \"oeuvre-x\"             | reproduction du registre",
+        "image: \"dessin-c\"      | image: \"un-balai\"             | contient le nom 'balai'",
+        "indice: \"sa - la - de\" | texteAVoixHaute: \"salade\"     | clé inconnue 'texteAVoixHaute'",
+        "indice: \"sa - la - de\" | explication: \"x\"              | duplicate key",
+        "explication: \"Le mot est salade.\" | ``                   | 'explication' est absent",
+        "indice: \"sa - la - de\" | ``                              | 'indice' est absent",
+    })
+    void unMotEnImageFautifEstRefuse(String juste, String fautif, String message) {
+        refuse(CATALOGUE, remplacer(MOT_IMAGE, juste, fautif), message);
+    }
+
+    @Test
+    void lesImagesSontAuNombreDeTroisOuQuatre() {
+        var troisieme = """
+                      - nom: "%s"
+                        image: "dessin-%s"
+                        texteAlternatif: "Dessin %s."
+                """;
+        var quatre = remplacer(MOT_IMAGE, "    indice:",
+                troisieme.formatted("sapin", "d", "d") + "    indice:");
+        lire(CATALOGUE, quatre);
+        refuse(CATALOGUE, remplacer(quatre, "    indice:",
+                troisieme.formatted("savon", "e", "e") + "    indice:"), "3 ou 4 images");
+        var deux = MOT_IMAGE.replaceFirst("(?s)      - nom: \"balai\".*?(?=    indice:)", "");
+        refuse(CATALOGUE, deux, "3 ou 4 images");
+    }
+
+    /** A2 : la même longueur à une lettre près suffit, sans deux lettres de suite en commun. */
+    @Test
+    void unNomALaLettrePresEstProche() {
+        var paquet = MOT_IMAGE.replace("salade", "roi").replace("sa - la - de", "r - oi")
+                .replace("sandale", "rat").replace("balai", "rui");
+        refuse(CATALOGUE, paquet, "'rat' n'est pas proche");
+        lire(CATALOGUE, paquet.replace("nom: \"rat\"", "nom: \"rai\""));
     }
 
     private static void juger(String catalogue, String paquet, boolean accepte, String message) {

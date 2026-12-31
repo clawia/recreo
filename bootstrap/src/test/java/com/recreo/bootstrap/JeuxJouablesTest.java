@@ -23,6 +23,7 @@ import com.recreo.domain.mechanic.Suite;
 import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionAChoix;
 import com.recreo.domain.mechanic.QuestionASaisir;
+import com.recreo.domain.mechanic.QuestionASituer;
 import com.recreo.domain.mechanic.QuestionEnCours;
 import com.recreo.domain.mechanic.QuestionEnCours.Etat;
 import java.util.ArrayList;
@@ -164,12 +165,7 @@ class JeuxJouablesTest {
     void chaqueImageNommeeExiste(Jeu jeu) {
         for (var question : jeu.paquet().source().questions(new Random(1))) {
             if (question instanceof QuestionAChoix choix) {
-                var images = new ArrayList<String>();
-                choix.illustration().ifPresent(illustration -> images.add(illustration.id()));
-                if (choix.propositionsEnImages()) {
-                    images.addAll(choix.propositions());
-                }
-                for (var image : images) {
+                for (var image : images(choix).toList()) {
                     var chemin = image.startsWith("oeuvre-")
                             ? "/static/oeuvres/" + image + ".jpg" : "/static/illustrations/" + image + ".svg";
                     assertNotNull(getClass().getResource(chemin), jeu.paquet().id() + " " + chemin);
@@ -213,11 +209,12 @@ class JeuxJouablesTest {
 
     private static Stream<String> images(Question question) {
         return switch (question) {
-            case QuestionAChoix choix -> Stream.concat(choix.illustration().stream().map(Illustration::id),
-                    choix.propositionsEnImages() ? choix.propositions().stream() : Stream.empty());
+            case QuestionAChoix choix -> Stream.concat(choix.illustration().stream(), choix.images().stream())
+                    .map(Illustration::id);
             case QuestionADesignation designation -> Stream.of(designation.dessin().id());
             case QuestionASaisir saisie -> Stream.empty();
             case QuestionADenombrer collection -> Stream.empty();
+            case QuestionASituer situation -> Stream.empty();
             case QuestionAComposer puzzle -> puzzle.illustration().stream().map(Illustration::id);
             case QuestionAOrdonner ordre -> Stream.empty();
             case QuestionAAssocier plateau -> Stream.concat(plateau.illustration().stream(),
@@ -257,6 +254,10 @@ class JeuxJouablesTest {
                     .map(QuestionADesignation.Zone::id)
                     .filter(zone -> !designation.juste(zone))
                     .limit(designation.erreursAvantRevelation()).toList();
+            case QuestionASituer situation -> IntStream.range(0, situation.graduations())
+                    .mapToObj(String::valueOf)
+                    .filter(rang -> !situation.juste(rang))
+                    .limit(situation.erreursAvantRevelation()).toList();
             // Les deux nombres faux, avec les paquets faits.
             case QuestionADenombrer collection -> collection.propositions().stream()
                     .filter(nombre -> nombre != collection.nombre())

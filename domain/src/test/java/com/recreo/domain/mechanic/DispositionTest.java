@@ -42,7 +42,10 @@ class DispositionTest {
     }
 
     private static Question question(boolean images, String juste, String faux, Optional<String> aVoixHaute) {
-        return new QuestionAChoix("q", "Énoncé", List.of(juste, faux), images, juste, Optional.empty(),
+        var propositions = List.of(juste, faux);
+        var dessins = images ? propositions.stream().map(id -> new Illustration(id, "")).toList()
+                : List.<Illustration>of();
+        return new QuestionAChoix("q", "Énoncé", propositions, dessins, juste, Optional.empty(),
                 Optional.empty(), aVoixHaute, Optional.empty(), Optional.empty(), Optional.empty(),
                 Optional.empty());
     }

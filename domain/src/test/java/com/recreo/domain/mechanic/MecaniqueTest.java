@@ -23,6 +23,11 @@ class MecaniqueTest {
     }
 
     @Test
+    void laDroiteGradueeEstDeLaFamilleSituer() {
+        assertEquals(Famille.SITUER, Mecanique.de("droite-graduee").famille());
+    }
+
+    @Test
     void unIdentifiantInconnuEstRefuse() {
         assertThrows(IllegalArgumentException.class, () -> Mecanique.de("inconnue"));
     }

@@ -28,6 +28,8 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
             Map.entry("memory", new TypeDePaquet(Set.of("plateaux"), LecturePlateaux::memory)),
             Map.entry("question",
                     new TypeDePaquet(Set.of("items", "indicesNommentLaReponse"), TypeDePaquet::questions)),
+            Map.entry("droite", new TypeDePaquet(Set.of("droites"), LectureDroites::questions)),
+            Map.entry("mot-image", new TypeDePaquet(Set.of("items"), LectureMotsEnImages::questions)),
             Map.entry("designation",
                     new TypeDePaquet(Set.of("items", "emplacementDuLibelleDeZone"), LectureDesignation::questions)),
             Map.entry("additions-bornees", new TypeDePaquet(Set.of("parametres"), TypeDePaquet::additions)),
@@ -65,8 +67,11 @@ record TypeDePaquet(Set<String> cles, Function<Champs, Source> source) {
         var propositions = new ArrayList<>(List.of(bonneReponse));
         propositions.addAll(item.textes("distracteurs"));
         var indice = item.texteFacultatif("indice").map(TypeDePaquet::insecable);
-        boolean enImages = propositions.stream().allMatch(texte -> texte.startsWith(PREFIXE_D_UNE_OEUVRE));
-        return new QuestionAChoix(id, insecable(item.texte("enonce")), propositions, enImages, bonneReponse,
+        // Le texte alternatif d'une oeuvre proposée reste vide.
+        List<Illustration> images = propositions.stream().allMatch(texte -> texte.startsWith(PREFIXE_D_UNE_OEUVRE))
+                ? propositions.stream().map(oeuvre -> new Illustration(oeuvre, "")).toList()
+                : List.of();
+        return new QuestionAChoix(id, insecable(item.texte("enonce")), propositions, images, bonneReponse,
                 indicesUtilisables ? indice : Optional.empty(),
                 item.texteFacultatif("explication").map(TypeDePaquet::insecable),
                 item.texteFacultatif("texteAVoixHaute"),
