@@ -536,8 +536,8 @@ Contenu principal : voir « Sprint 4 ».
 |---|---|---|---|
 | `P0881`, « À replacer » touche une lettre du mot | corriger | au moins 1 px vide entre l'encre du mot et celle de sa marque, puzzle compris ; le contrôle échoue sur « jeudi » et sur « j » ; `nadia-prof` rejoue les couples (R14) | `lea-dev` |
 | `P0893`, tuiles du puzzle contre leur bordure | corriger | 2 px au moins entre le texte et la bordure dans tous les états, sans changer la taille d'une place (T4), places sur une ligne (M4c) ; `nadia-prof` rejoue le puzzle | `lea-dev` |
-| Unités écrites « cL / mL » dans `cm1-mesures-glisser` et « cl / ml » dans `cm1-mesures-associer` (point du relecteur) | soumettre à `nadia-prof` | son avis est écrit dans les deux fiches ; si elle demande une correction, elle juge le texte corrigé (R8) | `nadia-prof`, puis `marc-dev` |
-| Bouts « près du lundi » / « près du dimanche » (`cp-semaine-glisser`) et « près de janvier » / « près de décembre » (`cp-qlm-saisons-glisser`) (point du relecteur) | soumettre à `nadia-prof` | comme ci-dessus | `nadia-prof`, puis `marc-dev` |
+| Unités de `cm1-mesures-glisser` (point du relecteur) | corriger | MES-R1, dans `conformite/cm1-mesures-glisser.md` | `marc-dev`, puis `nadia-prof` (R8) |
+| Bouts de `cp-semaine-glisser` et `cp-qlm-saisons-glisser` (point du relecteur) | corriger | SEM-R1 et SAI-R1, dans les fiches des deux paquets | `marc-dev`, puis `nadia-prof` (R8) |
 
 ## Sprint 4
 
@@ -604,6 +604,7 @@ En tant qu'élève, je veux placer un nombre sur une droite, afin de voir où il
 - Des tests côté serveur vérifient E1 à E5, les vies (V1 à V7, V9), M7a, M7b et M7f, aux deux niveaux.
 - M7c : appui, correction puis « Valider », au doigt et au clavier (D8), vérifié par des tests d'acceptation.
 - M7e est vérifié sur le HTML servi.
+- M7g à M7o : `criteres-prealables.md`, section 5 (M7), avec la vérification indiquée pour chacun.
 - Le contrôle d'écran couvre tous les états aux fenêtres d'`ADR-0009`, avec ses cas fautifs dans le même commit.
 - Verdict de `nadia-prof` dans `squad/conformite/ecran-droite-graduee.md`.
 
@@ -615,6 +616,7 @@ En tant qu'élève, je veux de nouveaux exercices où je situe un nombre.
 - **Lignes** : `MAT-CP-02`, `MAT-CM1-01`, déjà couvertes ; `MAT-CM1-06`, dont la mention de couverture partielle
   sort de la matrice.
 - 2 entrées au CP, 2 au CM1, chacune avec au moins 7 valeurs différentes (M7f).
+- M7p et M7q (`criteres-prealables.md`, section 5 (M7)).
 - Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié.
 
 ### S4-3 - Lire un mot et choisir son image
@@ -630,6 +632,8 @@ En tant qu'élève de CP, je veux lire seul un mot et toucher son image, afin de
 - A4 : l'indice découpe le mot en syllabes, l'explication le relit.
 - Chaque image est un dessin du dépôt, déclaré comme le fixe l'ADR de S4-0. Le registre des droits ne couvre que les
   reproductions de `static/oeuvres/` (`P1010`).
+- A5 à A9, mots retenus, images fausses et mots de réserve : `criteres-prealables.md`, section 10. `nadia-prof` voit les dessins avant le
+  YAML (A7).
 - Le contrôle d'écran couvre le couple. Verdict du paquet et de l'écran par `nadia-prof`, puis la ligne passe à
   « couverte » avec son run et son verdict.
 
@@ -641,9 +645,12 @@ En tant qu'élève, je veux répondre à une question à partir d'un texte ou d'
   nouvelle mécanique. `QLM-CP-10` passe par associer sur une scène dessinée.
 - **Lignes** : `EMC-CP-04`, `QLM-CP-10`, `FRA-CM1-01`, `LVE-CM1-05`. Contenu neuf (R9) : les paquets sans verdict
   donnent les faits, pas la forme (`P0103`).
-- M8a et M8b : le support et la question restent accessibles à tous les essais.
-- `QLM-CP-10` : l'image porte la position, aucun énoncé ne la décrit, et gauche / droite ne se joue pas sans
-  image.
+- M8a à M8f (`criteres-prealables.md`, section 5 (M8)).
+- `EMC-CP-04` : deux tâches, dire ce qui est différent ou pareil, et choisir la réaction. EC1 à EC6 (`criteres-prealables.md`, section 10).
+- `QLM-CP-10` : PO1 à PO7, avec la carte-question admise en repli (`criteres-prealables.md`, section 10). Le repli ajoute une entrée
+  « choisir » au CP à la place d'une entrée « classer ».
+- `FRA-CM1-01` : LI1 à LI6 (`criteres-prealables.md`, section 10).
+- `LVE-CM1-05` : AN1 à AN5 (`criteres-prealables.md`, section 10). Aucun second lexique n'est exigé.
 - `FRA-CM1-01` porte la mention « restituer l'essentiel seul ; la longueur croissante n'est pas servie ».
 - Chaque paquet a un verdict dans `squad/conformite/`, et aucun test ne lui est dédié. Chaque ligne passe à
   « couverte » avec son run et son verdict.
@@ -667,7 +674,7 @@ En tant qu'élève, je veux des indices et des images qui m'aident à répondre.
 - `PCL-R1` : chaque indice de `cp-plan-de-la-classe` dit où chercher sur le plan, sans le libellé de la zone
   (M10k).
 - `FRI-R3` : le pictogramme du dîner de `cp-frise-de-la-journee` représente le repas du soir.
-- Unités et bouts : critères dans « Sprint 4 : réserves et points à soumettre ».
+- MES-R1, SEM-R1 et SAI-R1 : voir « Sprint 4 : réserves et points à soumettre ».
 - `nadia-prof` juge chaque texte et image corrigés (R8).
 
 ### Problèmes et réserves repris
@@ -705,12 +712,12 @@ La source donne la matière première, pas un verdict.
 | `cp-mot-image-choix` | lit un mot et choisit son image | `FRA-CP-05` | mots à écrire, absents des autres jeux de CP |
 | `cp-droite-jusqu-a-20` | place un nombre de 0 à 10 ou de 10 à 20 | `MAT-CP-02` | `cp-comparer-nombres` |
 | `cp-droite-dizaines` | place une dizaine de 0 à 100 | `MAT-CP-02` | `cp-ranger-nombres` |
-| `cp-emc-differences-choix` | lit une courte scène entre deux enfants qui n'aiment pas la même chose et choisit la réaction | `EMC-CP-04` | `cp-emc-personnes-differentes`, sans verdict |
+| `cp-emc-differences-choix` | lit une courte scène entre deux enfants différents, dit ce qui est différent ou pareil, ou choisit la réaction | `EMC-CP-04` | `cp-emc-personnes-differentes`, sans verdict |
 | `cp-qlm-position-associer` | regarde une scène et classe les objets par position | `QLM-CP-10` | `cp-qlm-vocabulaire-de-position`, sans verdict |
 | `cm1-droite-entiers` | place un grand nombre | `MAT-CM1-01` | `cm1-grands-nombres` |
 | `cm1-droite-fractions` | place une fraction | `MAT-CM1-06` | `cm1-fractions` |
 | `cm1-lire-texte-choix` | lit un texte et choisit ce qu'il dit d'essentiel | `FRA-CM1-01` | `cm1-lire-et-restituer`, sans verdict |
-| `cm1-anglais-message-choix` | lit un court message en anglais et répond en français | `LVE-CM1-05` | `cm1-anglais-lire-texte`, sans verdict |
+| `cm1-anglais-message-choix` | lit une consigne, un message ou une description en anglais et répond en français | `LVE-CM1-05` | `cm1-anglais-lire-texte`, sans verdict |
 
 Total : 9 entrées, 5 au CP et 4 au CM1.
 
