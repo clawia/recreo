@@ -25,9 +25,9 @@ plateaux:
     explication: "1 kg = 1 000 g et 3 kg = 3 000 g."
   - debut: "la plus petite"
     fin: "la plus grande"
-    elements: ["90 cL", "1 L", "150 cL", "2 L", "2 500 mL"]
-    indice: "Écris toutes les contenances en mL."
-    explication: "90 cL = 900 mL, 1 L = 1 000 mL, 150 cL = 1 500 mL et 2 L = 2 000 mL."
+    elements: ["90 cl", "1 L", "150 cl", "2 L", "2 500 ml"]
+    indice: "Écris toutes les contenances en ml."
+    explication: "90 cl = 900 ml, 1 L = 1 000 ml, 150 cl = 1 500 ml et 2 L = 2 000 ml."
   - debut: "la plus courte"
     fin: "la plus longue"
     elements: ["700 m", "1 km", "1 200 m", "2 km"]

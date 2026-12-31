@@ -45,6 +45,14 @@ A_TROU = frozenset({"cp-mot-manquant", "cp-pluriel", "cm1-accord-sujet-verbe", "
 PAQUETS_DE_DESIGNATION = {"plan": "cp-plan-de-la-classe", "frise": "cp-frise-de-la-journee"}
 # "texte alternatif du ..." : le dessin dont les items changent.
 DESSINS = {"soir": "frise-soir-routine", "plan": "plan-classe"}
+# S4-6, PCL-R1 : indices du plan, par rang d'item. Ils remplacent ceux de la section 5.
+INDICES_DU_PLAN = [("cp-plan-de-la-classe", rang, "indice", texte) for rang, texte in enumerate((
+    "Cherche contre un mur, à un endroit que toute la classe peut lire.",
+    "Cherche près du tableau la table du maître ou de la maîtresse, avec sa chaise.",
+    "Cherche dans un mur, en face de l'armoire, une ouverture pour voir dehors.",
+    "Cherche contre un mur, en face de la fenêtre, un meuble à deux portes.",
+    "Cherche loin du tableau un tapis avec des livres.",
+    "Cherche dans le mur en face du tableau, là où un trait fait une courbe."), 1)]
 # S4-6, FRI-R3 (P1010) : les seuls dessins de round-two qui peuvent differer.
 DESSINS_CORRIGES = frozenset({f"{STATIQUE}illustrations/frise-soir-routine.svg"})
 # P0411 : consignes du catalogue remplacees, par id de jeu.
@@ -264,7 +272,7 @@ def principal():
                for nom in sorted({c[0] for c in admises} - a_choix)]
 
     servis = {f.stem: yaml.safe_load(f.read_bytes()) for f in Path(RESSOURCES, "contenu").glob("*.yaml")}
-    erreurs += ecarts_paquets(valides, references, servis, admises + designation)
+    erreurs += ecarts_paquets(valides, references, servis, admises + designation + INDICES_DU_PLAN)
 
     catalogue = f"{RESSOURCES}catalogue.yaml"
     erreurs += ecarts_catalogue(yaml.safe_load(git_show(catalogue))["jeux"],
@@ -278,7 +286,8 @@ def principal():
 
     for erreur in erreurs:
         print(f"::error::{erreur}")
-    print(f"{len(references)} paquets compares a {REFERENCE} avec {len(admises) + len(designation)} corrections admises, "
+    print(f"{len(references)} paquets compares a {REFERENCE} avec "
+          f"{len(admises) + len(designation) + len(INDICES_DU_PLAN)} corrections admises, "
           f"{len(neufs)} paquet(s) neuf(s), {len(images)} images, {len(erreurs)} ecart(s).")
     return 1 if erreurs else 0
 

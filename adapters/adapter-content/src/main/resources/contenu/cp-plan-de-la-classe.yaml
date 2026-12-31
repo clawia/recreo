@@ -13,7 +13,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: tableau
-    indice: "On y écrit pour que toute la classe puisse lire."
+    indice: "Cherche contre un mur, à un endroit que toute la classe peut lire."
     zones:
       - id: tableau
         libelle: "en haut, au centre"
@@ -37,7 +37,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: bureau
-    indice: "C'est là que le maître ou la maîtresse pose ses affaires."
+    indice: "Cherche près du tableau la table du maître ou de la maîtresse, avec sa chaise."
     zones:
       - id: tableau
         libelle: "en haut, au centre"
@@ -61,7 +61,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: fenetre
-    indice: "C'est par là qu'on voit dehors."
+    indice: "Cherche dans un mur, en face de l'armoire, une ouverture pour voir dehors."
     zones:
       - id: tableau
         libelle: "en haut, au centre"
@@ -85,7 +85,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: armoire
-    indice: "C'est là qu'on range le matériel."
+    indice: "Cherche contre un mur, en face de la fenêtre, un meuble à deux portes."
     zones:
       - id: tableau
         libelle: "en haut, au centre"
@@ -109,7 +109,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: coin-lecture
-    indice: "C'est là qu'on peut lire tranquillement."
+    indice: "Cherche loin du tableau un tapis avec des livres."
     zones:
       - id: tableau
         libelle: "en haut, au centre"
@@ -133,7 +133,7 @@ items:
     illustration: plan-classe
     illustrationTexteAlternatif: "Plan de la classe vu de dessus, avec six éléments."
     bonneZone: porte
-    indice: "C'est par là qu'on entre et qu'on sort."
+    indice: "Cherche dans le mur en face du tableau, là où un trait fait une courbe."
     zones:
       - id: tableau
         libelle: "en haut, au centre"

@@ -1,4 +1,5 @@
 """Tests de comparer-contenu.py, sur des donnees fabriquees : ils ne demandent pas l'historique."""
+import copy
 import importlib.util
 import unittest
 from pathlib import Path
@@ -185,6 +186,19 @@ class Catalogue(unittest.TestCase):
         lu = [{"id": "j", "mecanique": "choix", "paquet": "cp-a"},
               {"id": "k", "mecanique": "choix", "paquet": "cp-c"}]
         self.assertEqual(["catalogue : cp-c n'est pas un paquet valide"], self.ecarts(lu))
+
+
+class IndicesDuPlan(unittest.TestCase):
+
+    REFERENCE = {"items": [{"indice": "ancien", "bonneZone": "z"} for _ in range(6)]}
+
+    def test_seuls_les_indices_ecrits_dans_l_outil_sont_admis(self):
+        admises = [("cp-plan-de-la-classe", 1, "indice", "section 5"), *outil.INDICES_DU_PLAN]
+        voulu = outil.attendu("cp-plan-de-la-classe", self.REFERENCE, admises)
+        self.assertEqual([texte for *_, texte in outil.INDICES_DU_PLAN], [i["indice"] for i in voulu["items"]])
+        lu = copy.deepcopy(voulu)
+        lu["items"][0]["indice"] = "autre"
+        self.assertEqual(1, len(list(outil.differences("p", voulu, lu))))
 
 
 class PaquetsNeufs(unittest.TestCase):
