@@ -5,6 +5,7 @@ import com.microsoft.playwright.Page;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Les tailles de contrôle d'ADR-0009. "Visible sans défiler" : le bas de l'élément ne dépasse pas basLimite. */
@@ -34,9 +35,11 @@ enum Fenetre {
         page.setViewportSize(largeur, hauteur);
     }
 
-    /** Les défauts que controle-ecran.js lit sur la page. */
+    /** Les défauts que controle-ecran.js lit sur la page, puis ceux qui ne se voient qu'aux pixels. */
     List<?> defauts(Page page) {
-        return (List<?>) page.evaluate(SCRIPT, basLimite);
+        var defauts = new ArrayList<Object>((List<?>) page.evaluate(SCRIPT, basLimite));
+        defauts.addAll(Encre.defauts(page));
+        return defauts;
     }
 
     static final String SCRIPT = lire();

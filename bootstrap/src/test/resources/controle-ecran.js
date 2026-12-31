@@ -36,7 +36,7 @@
         defauts.push(`images au choix sur ${lignesDImages} lignes`);
     }
 
-    // A6, U7, P1080 : à l'arrivée et après une erreur, chaque image au choix finit au-dessus du bas limite.
+    // A6, U7, P1080 : chaque image au choix finit au-dessus du bas limite, à l'arrivée et après une erreur.
     const fini = document.querySelector('.verdict--juste, .verdict--revele');
     for (const choix of fini ? [] : choisir) {
         const bas = choix.getBoundingClientRect().bottom + window.scrollY;
@@ -127,36 +127,6 @@
                 if (new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size > 1) {
                     defauts.push(`mot coupe : ${mot[0]}`);
                 }
-            }
-        }
-    }
-    // P0881 : l'encre de la marque, accent compris, reste sous celle du mot, jambes comprises.
-    const pinceau = document.createElement('canvas').getContext('2d');
-    const encre = (element, rang) => {
-        const noeud = [...element.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()).pop();
-        if (!noeud) {
-            return null;
-        }
-        pinceau.font = getComputedStyle(element).font;
-        const mesure = pinceau.measureText(noeud.textContent.trim());
-        const plage = document.createRange();
-        plage.selectNodeContents(noeud);
-        const ligne = [...plage.getClientRects()].at(rang);
-        const base = ligne.top + mesure.fontBoundingBoxAscent;
-        return {left: ligne.left, right: ligne.right, top: ligne.top,
-            haut: base - mesure.actualBoundingBoxAscent, bas: base + mesure.actualBoundingBoxDescent};
-    };
-    for (const mot of document.querySelectorAll('.element .element-texte')) {
-        for (const marque of mot.closest('.element').querySelectorAll('.marque')) {
-            if (!visible(mot) || !visible(marque)) {
-                continue;
-            }
-            const a = encre(mot, -1);
-            const b = encre(marque, 0);
-            // Côte à côte, elles ne se rejoignent pas.
-            if (a && b && b.top > a.top + 5 && Math.min(a.right, b.right) > Math.max(a.left, b.left)
-                    && b.haut <= a.bas) {
-                defauts.push(`marque qui touche le mot : ${mot.textContent.trim()}`);
             }
         }
     }
