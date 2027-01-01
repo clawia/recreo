@@ -1130,15 +1130,17 @@ ranger, puzzle, selon la rubrique « Atteignable ». Critères C-1 à C-8.
 
 ### S7-8 - Le million sort du CM1
 
-En tant qu'élève de CM1, je veux des nombres de mon programme, jusqu'à 999 999. **Ligne** : `MAT-CM1-01` (`P1175`,
-`P1210`). **Mécaniques** : choix, ranger, droite graduée, inchangées.
+En tant qu'élève de CM1, je veux des nombres de mon programme, jusqu'à 999 999. **Lignes** : `MAT-CM1-01` (`P1175`,
+`P1210`) ; `SCI-CM1-17` (`P1500`, `P1404`). **Mécaniques** : choix, ranger, droite graduée, inchangées.
 
 | Critère | Vérification | Par, sortie attendue |
 |---|---|---|
 | Les items « un million » à écrire et à lire, la comparaison à 1 000 000, le plateau 4 et la première droite des trois paquets sont remplacés, et eux seuls | diff des trois YAML | `yanis-qa` : diff ; aucun `1 000 000` ni « million » dans les paquets `cm1-grands-nombres*` et `cm1-droite-entiers` |
 | `competence` des trois paquets ne dit plus « jusqu'au million » | lecture des trois YAML | `yanis-qa` : même relevé |
-| `comparer-contenu.py` admet les écarts de `cm1-grands-nombres`, `competence` comprise, et aucun autre. Les deux autres paquets, neufs, ne sont pas comparés à round-two : le diff de `yanis-qa` en tient lieu (`P1490`) | code 0 et test sur cas fautif | `marc-dev` : run vert |
+| `comparer-contenu.py` admet les écarts de `cm1-grands-nombres`, `competence` comprise, ceux de `cm1-sciences-chaine-alimentaire` au critère ci-dessous, et aucun autre. Les deux autres paquets, neufs, ne sont pas comparés à round-two : le diff de `yanis-qa` en tient lieu (`P1490`) | code 0 et test sur cas fautif | `marc-dev` : run vert |
 | Items rejugés, sans item coupé aux trois fenêtres | verdict et `ControleDesItemsTest` | `nadia-prof` : trois fiches ; `marc-dev` : run vert |
+| `cm1-sciences-chaine-alimentaire` : les textes F1 à F4 (`P1500` : indices des items 2, 4 et 9, distracteurs de l'item 9) et ceux de l'item 10 (`P1404` : indice et distracteurs) sont servis mot pour mot, tels que la section 15 de `criteres-prealables.md` les donne. Aucun autre champ ne change | diff du YAML ; `comparer-contenu.py`, qui lit le tableau de la section 15 après celui de la section 14, et son test sur cas fautif | `yanis-qa` : diff de six champs ; `marc-dev` : code 0 et run vert |
+| Les items 2, 4, 9 et 10 sont rejugés, sans proposition ni indice coupé aux trois fenêtres | partie jouée avec erreurs ; `ControleDesItemsTest` | `nadia-prof` : verdict dans `conformite/cm1-sciences-chaine-alimentaire.md` ; `marc-dev` : run vert |
 
 ### S7-9 - Matrice du CM2
 

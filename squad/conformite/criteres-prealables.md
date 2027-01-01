@@ -6,9 +6,10 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 2026-12-29, avant le code du sprint 2. G3 à G9, M4e à M4j, M5e à M5j, M6d à M6h, M11 et la section 9 sont ajoutés le
 2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
 code du sprint 4. Les sections 11 et 12 et la précision de L3 sont ajoutées le 2027-01-01, avant le code du sprint 5.
-La section 14 est ajoutée le 2027-01-01, avant la correction de S7-1.
+La section 14 est ajoutée le 2027-01-01, avant la correction de S7-1. La section 15 est ajoutée le 2027-01-01, avant le code et
+les contenus de S7-3 à S7-8.
 
-Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en section 12.
+Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en sections 12 et 15.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
@@ -985,9 +986,9 @@ ont le plus besoin. V5 à V9 ne changent pas.
 | M3i | Les paires viennent d'un contenu déjà validé et servi au CM2. Le premier jeu du CM2 ne peut donc pas être un memory |
 | M4b, M4e, M4g, puzzle | Une définition ; 3 à 8 emplacements ; 1 ou 2 tuiles en trop, qui portent une graphie de même son ou un accent |
 | M5a, ranger | 4 à 6 éléments. Une phrase va jusqu'à 7, l'élément en trop compris |
-| M7b, droite | 11 graduations au plus, deux repères au moins. Pas entier, de 0,1 ou en fraction |
+| M7b, droite | 11 graduations au plus, deux repères au moins. Pas : DC1, DC2 et DC7 (section 15) |
 | M7p, entiers | Celle du CM1 |
-| M7q, fractions | 3 dénominateurs au moins, et un tiers des questions au moins où le dénominateur n'est pas le nombre de parts. Bouts : voir NV5 |
+| M7q, fractions | DC3 à DC6 (section 15) |
 | M8d, support | Le premier support du CM2 fait rejouer le couple. Ensuite, tout support plus long que le plus long déjà joué au CM2 |
 | R1, reprise | Sans objet : tout contenu du CM2 est neuf et relu en entier (R9) |
 | R12 | Je joue aussi la règle des vies sur le premier jeu du CM2 |
@@ -1001,7 +1002,7 @@ bien dans les 551 px de F1. Les sections 7 à 10 portent sur des lignes du CP et
 | NV2 | Chaque borne du tableau a un test au CM2 : la valeur limite acceptée et la première refusée. Un dénombrement au CM2 est refusé | Test |
 | NV3 | C4 est vérifié sur les consignes du CM2 pour toutes les mécaniques. `JeuxJouablesTest` ne le fait aujourd'hui que pour associer et memory | Test, avec un cas fautif de 21 mots au CM2 |
 | NV4 | Un message d'erreur sur un paquet du CM2 dit "CM2", pas "CM1" | Test |
-| NV5 | Droites qui dépendent du programme. Si une ligne du CM2 porte sur des fractions supérieures à 1, une droite en fractions va de 0 à un entier, et un tiers des nombres à placer au moins dépasse 1. Si une ligne porte sur les centièmes, le pas de 0,01 est admis. Sans ligne, les bornes du CM1 restent | Test une fois la ligne écrite. Aucun paquet de droite du CM2 avant |
+| NV5 | Droites qui dépendent du programme : les lignes sont écrites, la section 15 fixe les règles | DC1 à DC8 : test. DL1 à DL7 : lecture |
 | NV6 | C2 au CM2 : l'item travaille ce que la ligne du CM2 ajoute au CM1. Un paquet du CM1 dont seul le niveau change est refusé | Lecture |
 
 Aucun élève de CM2 n'a joué. La longueur de 20 mots et l'arrêt à 0 cœur sont un jugement d'enseignante, pas une mesure.
@@ -1051,15 +1052,225 @@ le même jour, en français sauf mention « en ». Critère en cause : C1.
 | `cm1-sciences-chaine-alimentaire` | `P1220` | 9 | `distracteurs` | "ils resteraient aussi peu nombreux qu'avant", "ils disparaîtraient à leur tour" |
 
 Sources des textes neufs : Chouette hulotte (proies animales seulement), Épervier d'Europe (oiseaux), Chevreuil d'Europe
-(« mammifère herbivore »), Lapin de garenne (« herbivore »). Item 9 : jugement de ma part.
+(« mammifère herbivore »), Lapin de garenne (« herbivore »). Item 9 : jugement de ma part, remplacé par F4 en section 15.
 
 | N° | Critère | Vérification |
 |---|---|---|
 | CA1 | Item 1 : les deux distracteurs changent. Remplacer le mulot seul laisse « le renard », qui est vrai : refusé | Diff du YAML |
 | CA2 | Items 2, 3, 4, 5 et 9 : corrigés aussi. Si un seul reste, le paquet n'est pas VALIDE : R6 interdit de servir un défaut de C1 | Diff du YAML |
 | CA3 | Un autre texte est admis si une source citée dans la fiche montre que la proposition est fausse, et s'il respecte C3. « La mésange » est refusée à l'item 1 : elle mange des graines d'arbres (Mésange charbonnière) | Lecture de la source |
-| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
+| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas en S7-1. S7-8 change ensuite six champs, item 10 compris (section 15) | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
 | CA5 | Aucune proposition n'est coupée ni superposée aux trois fenêtres | `ControleDesItemsTest` sur ce paquet |
 | CA6 | Je joue les items modifiés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans `cm1-sciences-chaine-alimentaire.md` |
 
 `CHA-R1` (distracteurs trop faciles, item 6 d'abord) reste ouverte et ne bloque pas S7-1.
+
+## 15. Premiers jeux du CM2 et retrait du million (S7-2)
+
+Écrit le 2027-01-01, avant tout code et tout contenu de S7-3 à S7-8. Base : « Sprint 7 » de
+[`backlog.md`](../programme/backlog.md) (T-1 à T-8), `competences-cm2.md` en mathématiques et en français, les deux PDF du
+programme qu'ils citent, relus ce jour (SHA-256 identiques ; maths p. 5 à 11, français p. 14 à 20), `Paquet.java` et
+`QuestionASituer.java` à `942fe4a6`. Rien n'est joué. Les sections 1 à 5 et 12 s'appliquent ; ce qui suit s'y ajoute.
+
+### Lecture des lignes à la droite graduée
+
+| Ligne | Décision |
+|---|---|
+| `MAT-CM2-02` | La droite place des entiers jusqu'à 999 999 999 |
+| `MAT-CM2-04` | Aucun paquet de droite ne la cite : passer de 7/4 à 1 + 3/4 se joue au choix ou à relier. Elle justifie seulement les fractions supérieures à 1 |
+| `MAT-CM2-05` | La droite place des fractions, de 0 à un entier |
+| `MAT-CM2-09` | Aucun paquet de droite ne la cite : les relations entre unités se jouent au choix ou à relier. Elle justifie seulement les centièmes et les millièmes |
+| `MAT-CM2-10` | La droite place des décimaux et des fractions décimales, toujours sur un pas écrit à virgule |
+
+- **Les centièmes ne suffisent pas.** Le CM1 va déjà jusqu'aux centièmes (p. 6), le CM2 ajoute les millièmes (p. 10). Un
+  paquet `-10` sans millième ne travaillerait rien que le CM2 ajoute (NV6). Le pas de 0,001 est donc admis.
+- **Les fractions supérieures à 1 ne suffisent pas non plus.** Elles sont déjà au CM1 (p. 6). Le CM2 ajoute les dénominateurs
+  de 21 à 60 (p. 10), d'où DL2.
+- **Parts non servies par la droite**, à nommer dans les verdicts : repérer un point (donner le nombre d'une graduation
+  montrée) et placer une somme comme 1 + 3/4 (`P1401`).
+
+### Règles de droite vérifiées par le code
+
+Au CM2 seulement. Les règles du CP et du CM1 ne changent pas. DC1 à DC8 remplacent M7b et M7q au CM2. Restent vraies au CM2
+les règles communes : deux ou trois repères, 11 graduations au plus, repères et nombres sur une graduation, 7 valeurs
+différentes au moins, pas deux nombres de même valeur sur une droite.
+
+La **forme** d'une droite est celle de l'écriture de son pas : entier (`100`), fraction (`1/4`) ou à virgule (`0,01`). Le pas
+`1/10` est une fraction, le pas `0,1` est à virgule, même si leur valeur est égale.
+
+Notation des exemples : bouts et repères, pas, nombres, comme dans `CatalogueYamlTest`. Un exemple d'une seule droite est à
+compléter par d'autres droites justes, pour que seule la règle citée soit en cause.
+
+| N° | Règle | Droite acceptée | Première refusée |
+|---|---|---|---|
+| DC1 | Pas entier : tous les repères et tous les nombres s'écrivent en entiers. 12/4 n'y est pas admis : chaque fraction y vaudrait un entier, et DC6 ne contrôlerait plus rien | 0 à 900 000 000, pas 100 000 000, placer 700 000 000 | 0 à 10, pas 1, placer 12/4 |
+| DC2 | Pas en fraction : il s'écrit `1/b`, avec b de 2 à 10. Sinon l'unité n'a pas un nombre entier de parts, ou le saut n'est pas une part | 0 à 2, pas 1/5, placer 8/5 | 0 à 2, pas 2/5, placer 8/5 |
+| DC3 | Pas en fraction : la droite part de 0 et finit à un entier, 1 au moins. Tous les repères s'écrivent en entiers | 0 à 5, pas 1/2, placer 7/2 (11 graduations) | 1 à 3, pas 1/5, placer 8/5 ; et 0 à 3/2, pas 1/4, placer 5/4 |
+| DC4 | Pas en fraction : tous les nombres s'écrivent en fractions | 0 à 2, pas 1/2, placer 3/2 | 0 à 2, pas 1/2, placer 1,5 |
+| DC5 | Parmi les questions des droites à pas en fraction du paquet, un tiers au moins place un nombre strictement supérieur à 1 | 3 questions sur 9 | 3 questions sur 10 |
+| DC6 | Parmi les mêmes questions, 3 dénominateurs écrits au moins, et un tiers au moins où le dénominateur n'est pas le nombre de parts de **l'unité**, le b de DC2 (`P1491`) | 3 questions sur 9 | 3 questions sur 10 |
+| DC7 | Pas à virgule : 0,1, 0,01 ou 0,001, et aucun autre. Le pas se compare par sa valeur : `0,10` est accepté comme `0,1`, car l'enfant ne le voit jamais | 12,34 à 12,35, pas 0,001, placer 12,347 | 12,34 à 12,341, pas 0,0001, placer 12,3407 ; 0 à 0,2, pas 0,02, placer 0,06 |
+| DC8 | Pas à virgule : les repères s'écrivent en entiers ou à virgule, et les nombres en entiers, à virgule ou en fraction de dénominateur 10, 100 ou 1 000. Ces fractions ne comptent ni dans DC5 ni dans DC6, et la droite n'a pas à partir de 0 | 0,3 à 0,4, pas 0,01, placer 37/100 et 0,32 | 0,2 à 0,3, pas 0,01, placer 1/4 ; et 3/10 à 4/10, pas 0,01, placer 0,37 |
+
+Paquets entiers pour les limites de DC5 et DC6, à recopier dans le test. Seule la règle citée refuse.
+
+| Règle | Acceptée | Refusée |
+|---|---|---|
+| DC5 | `0 2\|1/4\|1/4 1/2 3/4 3/2 7/4+0 1\|1/10\|1/5 3/5+0 3\|1/3\|2/3 4/3` | la même, 9/10 ajouté à la droite de 0 à 1 |
+| DC6, le tiers | `0 2\|1/4\|1/4 3/4 5/4 7/4 3/2+0 2\|1/3\|1/3 4/3+0 1\|1/10\|1/5 3/5` | la même, 2/3 ajouté à la droite de 0 à 2 en tiers |
+| DC6, les 3 dénominateurs | `0 2\|1/4\|1/4 1/2 3/4 5/4 3/2 7/4+0 5\|1/2\|10/4 7/2+0 3\|1/3\|4/3` | `0 2\|1/4\|1/4 1/2 3/4 5/4 3/2 7/4+0 5\|1/2\|10/4 7/2` |
+| DC6, `P1491` | | `0 2\|1/4\|1/4 3/4 5/4 7/4+0 2\|1/3\|2/3 4/3+0 2\|1/5\|3/5 7/5` |
+
+**Limites T-2 et T-3.** Trois droites restent refusées par des règles existantes : 0 à 3 par 1/4 (13 graduations), 2,3 à 2,5
+par 0,01 (21), 12,3 à 12,4 par 0,001 (101). Une droite en centièmes couvre donc un dixième au plus, une droite en millièmes un
+centième au plus. Une droite peut passer un dixième : 2,35 à 2,45 par 0,01 est admise. T-2 est vérifiée par
+`ControleDesItemsTest` : 0 à 900 000 000 par 100 000 000 a 10 graduations et tient dans la borne ; 9 000 000 à 10 000 000
+par 100 000 en a 11 avec un repère de 10 caractères et est refusée.
+
+**Tests CM2 actuels à changer en S7-3.** Le paquet `0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10`, accepté aujourd'hui au CM2,
+est refusé par DC5. Les refus ci-dessous restent des refus, mais par DC5 : aucun de ces paquets ne place un nombre supérieur à 1.
+Ils sont dans `lesDroitesSontBornees` et dans `unRefusDeBornesDeDroitesOuDeDenombrementNommeLeNiveau`, qui attendent :
+
+- « va de 0 à 1 » et « au CM2, une droite en fractions » pour `0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10` : DC3 accepte
+  désormais la droite de 0 à 2, le message attendu devient celui de DC5 ;
+- « au moins 3 dénominateurs » et « un tiers », deux paquets sur la seule droite de 0 à 1 par 1/10 : ils enfreignent aussi DC6.
+  Pour tester DC6 seule, prendre les paquets du tableau ci-dessus.
+
+### Règles de droite vérifiées à la lecture
+
+| N° | Critère |
+|---|---|
+| DL1 | `-02` : M7p (trois pas différents, la moitié des droites ne partent pas de 0). La moitié au moins des nombres placés dépassent 999 999. Aucun nombre écrit au-delà de 999 999 999. 9 000 000 à 9 900 000 par 100 000 est acceptée, 0 à 1 000 000 000 est refusée |
+| DL2 | `-05` : dénominateurs de 60 au plus. Deux questions au moins ont un dénominateur de 21 à 60, sur une fraction simple à réduire. 45/30 sur une droite de 0 à 2 par 1/2 est acceptée. 90/72 est refusée |
+| DL3 | `-05` : au-delà de 1, l'explication donne le nombre de parts de l'unité, puis l'entier et le reste. « De 0 à 1, il y a 4 parts égales. 7/4, c'est 1 et 3/4. » L'erreur visée prend toute la droite pour l'unité |
+| DL4 | `-10` : une droite au moins en centièmes et une au moins en millièmes. Pas de droite à pas en fraction. Une droite au moins est au-delà de 1. Seulement des dixièmes et des centièmes : refusé |
+| DL5 | `-10` : deux fractions décimales au moins, dont une sur une droite en centièmes ou en millièmes. Un décimal s'écrit sans zéro final inutile : 2,4, pas 2,40 |
+| DL6 | L'explication compte les sauts depuis un nombre écrit sur la droite et nomme le saut en mots : « un centième ». Elle n'emploie pas « la virgule se déplace » |
+| DL7 | Un paquet de droite cite une seule des lignes `-02`, `-05`, `-10` |
+
+### Critères communs aux contenus de S7-4 à S7-7
+
+| N° | Critère |
+|---|---|
+| CC1 | NV6 : la moitié au moins des questions, ou des éléments sur un plateau, travaillent la colonne « Le CM2 ajoute ». Un quart suffit pour `MAT-CM2-04`, `-05`, `-06` et `-11` et pour `FRA-CM2-19`, `-23` et `-31`, où le texte demande surtout de renforcer le CM1. À la droite, DL1, DL2 et DL4 fixent cette part. Le reste peut consolider. Aucun item ne vient d'un paquet du CM1 |
+| CC2 | Chaque part de la colonne « Parts » a un item au moins dans les paquets de la ligne. Une part absente est nommée dans le verdict, et la ligne n'est pas couverte en entier |
+| CC3 | En mathématiques, aucun distracteur n'a la valeur de la bonne réponse : 6/8 à côté de 3/4, ou 2,50 à côté de 2,5, est refusé. Même refus entre deux cibles à relier ou deux éléments à ranger (M2c, M5e) |
+| CC4 | Chaque distracteur de calcul ou de grammaire vient d'une erreur que le développeur sait nommer. Un nombre au hasard est refusé |
+| CC5 | L'indice rappelle la règle ou la première étape. L'explication donne la raison, pas seulement le résultat |
+| CC6 | Une explication ne dit ni « la virgule se déplace », ni « on ajoute un zéro » : les chiffres changent de rang. Elle n'emploie pas le produit en croix |
+| CC7 | Tous les résultats sont recalculés par script avant mon verdict, et je refais ce calcul |
+
+### S7-4 : nombres
+
+| Ligne | Le CM2 ajoute | Parts | Refusé |
+|---|---|---|---|
+| `-01` | la classe des millions | lire, écrire, décomposer, valeur d'un chiffre | Un paquet sans zéro intercalé, comme 30 005 060. Une faute d'accord : « deux cents millions » et « quatre-vingts millions », mais « deux cent mille ». Deux conventions de trait d'union dans un paquet |
+| `-02` | les nombres de 7 à 9 chiffres | comparer, encadrer, intercaler, ordonner | Un encadrement sans sa précision (« entre deux millions qui se suivent »). Un rangement où le nombre de chiffres suffit |
+| `-03` | diviseurs d'un nombre jusqu'à 100, diviseurs communs jusqu'à 30, multiples communs de deux nombres inférieurs à 15 | multiples, diviseurs, diviseurs communs, multiples communs | Un critère de divisibilité autre que 2, 5 et 10. Un élément à classer juste dans deux catégories : 20 avec « multiples de 2 » et « multiples de 5 » |
+| `-04` | les dénominateurs de 21 à 60 | représenter, lire ou écrire ; fraction vers entier et fraction ; l'inverse | Un dessin dont les parts ne sont pas égales, ou dont l'unité n'est pas identifiable quand la fraction dépasse 1 |
+| `-05`, hors droite | les dénominateurs de 21 à 60 | comparer, encadrer entre deux entiers | Une comparaison qui exige un calcul hors du CM2. Sont admis : même dénominateur, même numérateur, un dénominateur multiple de l'autre, position par rapport à 1/2 ou à un entier |
+| `-06` | les dénominateurs de 21 à 60 et le calcul par un multiple commun | additionner, soustraire | Un paquet où tous les dénominateurs d'un même calcul sont égaux. L'erreur « 1/2 + 1/3 = 2/5 » doit servir de distracteur une fois au moins |
+| `-07` | la fraction non unitaire d'une quantité et le produit d'un entier et d'une fraction | produit, fraction d'une quantité, fraction d'une grandeur avec son unité | Une fraction de quantité sans signification, comme 2/3 de 10 enfants. Le tiers ou le quart seuls : c'est le CM1 |
+| `-08` | les millièmes | fraction décimale vers virgule, l'inverse, lecture en mots | Un paquet sans zéro intercalé, comme 7/100 = 0,07 |
+| `-09` | les millièmes | relations entre unités, partie entière, arrondi à l'entier | Un arrondi d'un nombre à égale distance de deux entiers, comme 2,5. Un paquet où l'arrondi est toujours égal à la partie entière |
+| `-10`, hors droite | les millièmes | comparer, encadrer, intercaler, ordonner ; décimaux et fractions décimales | Un paquet où le nombre qui a le plus de chiffres est toujours le plus grand : 3,8 et 3,125 doivent s'y opposer |
+
+Les limites T-4 à T-8 s'appliquent. Les fractions s'écrivent `a/b`, comme au CM1.
+
+### S7-6 : calcul
+
+| Ligne | Le CM2 ajoute | Parts | Refusé |
+|---|---|---|---|
+| `-11` | la moitié des nombres impairs jusqu'à 15 | tables, moitiés, relations entre fractions, écritures décimales | « 1/3 = 0,33 », faux. |
+| `-12` | × et ÷ par 100 et 1 000 sur un décimal | multiplier, diviser | Un résultat au-delà des millièmes |
+| `-13` | deux décimaux à additionner, un entier ajouté avec retenue, 48, 49, ..., 98, 99 à ajouter ou à soustraire | entier et décimal (ajouter, soustraire), deux décimaux à additionner, 8, 9, ..., 98, 99 | Une soustraction de deux décimaux, ou d'un entier à un décimal avec retenue : le texte ne les demande pas (p. 11, `P1402`) |
+| `-14` | dizaines, centaines ou milliers entre eux, diviser par 4 ou par 8 | produit, distributivité, division | Une division qui ne tombe pas juste. Un facteur de plus de 9 dizaines, centaines ou milliers |
+| `-15` | toute la ligne | double, moitié, × 5, × 50 | Un nombre de plus de deux chiffres après la virgule |
+| `-16` | les décimaux et la division | une estimation pour deux opérations différentes au moins | Le résultat exact parmi les propositions. Un distracteur dont l'écart au résultat exact n'atteint pas 3 fois celui de la bonne réponse |
+| `-17` | deux paires de parenthèses | une paire, deux paires | Un calcul qui suppose la priorité de × sur + : 3 + 4 × (2 + 1). Un calcul dont le résultat ne change pas sans les parenthèses, de gauche à droite : (2 + 3) × 4. Ce résultat sans parenthèses est l'un des distracteurs |
+| `-18` | le multiplicateur de deux chiffres ou plus | | Un paquet où la place de la virgule suffit toujours à trouver. Il faut aussi des erreurs de table ou de retenue |
+| `-19` | le quotient décimal | dividende entier, dividende décimal | Un quotient qui ne finit pas, ou qui dépasse les millièmes. Un diviseur de plus d'un chiffre |
+
+`-18` et `-19` : une question demande le résultat. Le verdict dit que la technique posée n'est pas servie.
+
+### S7-7 : français
+
+Chaque phrase est lue en entier par l'enfant. Le mot ou le groupe à analyser est toujours donné dans sa phrase, et il est
+nommé ou recopié, pas seulement coloré. La terminologie est celle du programme (p. 16).
+
+| Ligne | Le CM2 ajoute | Parts | Refusé |
+|---|---|---|---|
+| `-18` | les sens figurés ou abstraits | trois mots polysémiques au moins, deux sens chacun | Un sens qu'aucun dictionnaire cité dans la fiche ne donne. Deux sens qui conviennent à la même phrase |
+| `-19` | l'homonyme et la formation des mots rapprochée du sens | radical, préfixe, suffixe, synonyme, antonyme, homonyme | Un faux préfixe (« image » avec im-). Un synonyme hors contexte (R10) ou d'une autre nature |
+| `-23` | le sujet inversé | sujet, sujet inversé, groupe verbal, groupe circonstanciel | Un paquet où « qui est avant le verbe » suffit toujours |
+| `-24` | l'attribut, et COD contre COI | attribut, COD, COI | « du pain » ou « des pommes » sans explication de l'article. Un lieu exigé par le verbe (« aller à l'école ») donné comme COI. Un attribut avec le seul verbe être |
+| `-25` | toute la ligne | temps, lieu, cause | Un complément qui a deux lectures (« à la fête », « au dîner »). Un complément donné hors de sa phrase s'il en dépend. T-6 : 6 éléments |
+| `-27` | la préposition et la conjonction de subordination | ces deux classes, et trois autres au moins | Un mot hors phrase qui a deux natures (« ferme », « avant »). « que » ou « qui » pronom relatif donné comme conjonction |
+| `-28` | la fonction et les variations | sujet, complément, personne, nombre | « nous », « vous » ou « elle » hors phrase. « le », « la », « les » ou « leur » déterminant compté comme pronom |
+| `-30` | toute la ligne | phrase simple, phrase complexe | Un paquet où la phrase la plus longue est toujours la complexe. Il faut une phrase simple avec un infinitif et une avec un temps composé, qui compte pour un seul verbe |
+| `-31` | les variations particulières (-al, -eux, -eau, x du pluriel), en contexte | classes qui varient, accord en genre, accord en nombre | Un adjectif qui peut s'accorder avec deux noms (« des boîtes de chocolat noir(es) ») |
+| `-32` | le sujet inversé et l'attribut | verbe, verbe avec sujet inversé, attribut | Un sujet qui admet deux accords (« une foule de gens », « la plupart ») |
+| `-33` | toute la ligne | être, avoir, un verbe du 1er et un du 2e groupe aux deux temps ; les huit autres verbes une fois au moins ; deux temps | Faire nommer le temps d'une forme ambiguë : « il finit », « il dit » sont au présent et au passé simple. « je chantais » comme distracteur de « je chantai » sans rien qui fixe le temps |
+| `-34` | le plus-que-parfait | auxiliaire et participe, forme négative aux deux temps | « personne », qui se place après le participe. À ranger : un mot qui peut changer de place (« hier »). Moins de la moitié au plus-que-parfait |
+
+`-31`, `-32` et `-33` : un distracteur est une forme qui existe ou une erreur que les enfants écrivent. L'accord du participe
+passé avec avoir relève de `-35` : aucun item n'en dépend. Avec être, l'accord est juste partout où il apparaît.
+
+### S7-8 : le million sort du CM1
+
+Les textes ci-dessous remplacent le champ entier, mot pour mot. Les espaces des milliers et celle du deux-points sont
+insécables. Un champ absent ne change pas. Un autre texte repasse devant moi avant le code.
+
+**Textes acceptés d'avance, S7-8** : `cm1-grands-nombres` et `cm1-sciences-chaine-alimentaire`, comparés à round-two. Ces lignes
+s'appliquent après celles de la section 14 et l'emportent sur elles.
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cm1-grands-nombres` | `P1175` | 7 | `enonce` | "Écris en chiffres : deux cent quatre mille soixante." |
+| `cm1-grands-nombres` | `P1175` | 7 | `bonneReponse` | "204 060" |
+| `cm1-grands-nombres` | `P1175` | 7 | `distracteurs` | "240 060", "204 600" |
+| `cm1-grands-nombres` | `P1175` | 7 | `indice` | "Écris d'abord le nombre de mille, puis trois chiffres pour le reste." |
+| `cm1-grands-nombres` | `P1175` | 14 | `enonce` | "Lis ce nombre : 605 080." |
+| `cm1-grands-nombres` | `P1175` | 14 | `bonneReponse` | "six cent cinq mille quatre-vingts" |
+| `cm1-grands-nombres` | `P1175` | 14 | `distracteurs` | "six cent cinquante mille quatre-vingts", "six cent cinq mille huit cents" |
+| `cm1-grands-nombres` | `P1175` | 14 | `indice` | "Lis d'abord la classe des mille, puis les trois derniers chiffres ensemble." |
+| `cm1-grands-nombres` | `P1210` | 23 | `enonce` | "Compare 99 999 et 100 000." |
+| `cm1-grands-nombres` | `P1210` | 23 | `indice` | "Compte d'abord les chiffres de chaque nombre." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 2 | `indice` | "Ce prédateur chasse au sol, dans la forêt." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 4 | `indice` | "Ce prédateur chasse le lapin, et aussi l'écureuil." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `indice` | "Sans celui qui les chasse, des animaux peuvent se multiplier davantage." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `distracteurs` | "ils resteraient aussi nombreux qu'avant", "ils disparaîtraient à leur tour" |
+| `cm1-sciences-chaine-alimentaire` | `P1404` | 10 | `indice` | "Sans celle qui les chasse la nuit, des animaux peuvent se multiplier davantage." |
+| `cm1-sciences-chaine-alimentaire` | `P1404` | 10 | `distracteurs` | "ils resteraient aussi nombreux qu'avant", "ils quitteraient la forêt à leur tour" |
+
+Relecture de S7-1 (`P1500`), les quatre écarts sont retenus avec le texte du relecteur :
+
+| Écart | Motif |
+|---|---|
+| F1, item 4 | Les items sont tirés au hasard : un indice ne renvoie pas à un autre item |
+| F2, item 9 | « ce qui » ne désigne pas un animal |
+| F3, item 2 | Le pied d'un arbre est au sol : l'opposition n'aide pas à chercher |
+| F4, item 9 | L'énoncé ne dit pas que les lapins sont peu nombreux. Le distracteur neuf vise l'erreur « rien ne change » et reste faux (C1) |
+
+`cm1-grands-nombres-glisser` et `cm1-droite-entiers`, neufs, ne sont pas comparés à round-two :
+
+| Paquet | Ce qui change | Valeur acceptée |
+|---|---|---|
+| `cm1-grands-nombres-glisser` | plateau 4, `elements` | "99 999", "999 000", "999 090", "999 900", "999 999" |
+| `cm1-grands-nombres-glisser` | plateau 4, `explication` | "99 999 a cinq chiffres, les autres en ont six : c'est le plus petit." |
+| `cm1-droite-entiers` | première droite, `reperes` | "0", "500 000", "900 000" |
+| `cm1-droite-entiers` | première droite, troisième nombre | "800 000", à la place de 900 000 |
+| `cm1-droite-entiers` | son `explication` | "800 000 est à 1 saut de 100 000 avant 900 000." |
+
+Dans les trois paquets du million, `competence` devient "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999 999".
+
+| N° | Critère | Vérification |
+|---|---|---|
+| MI1 | Aucun autre champ ne change dans les quatre paquets | Diff des YAML |
+| MI2 | Ni « million » ni `1 000 000` dans les trois paquets du million, quelle que soit l'espace | Recherche |
+| MI3 | La droite a 10 graduations, 10 valeurs différentes restent dans le paquet, trois droites sur quatre ne partent pas de 0 | Calcul et chargement |
+| MI4 | Aucun item coupé ni superposé, aux trois fenêtres | `ControleDesItemsTest` sur les quatre paquets |
+| MI5 | Je rejoue les items changés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans les quatre fiches |
+
+Aucun élève de CM2 n'a joué. Les seuils de cette section (moitié, quart, tiers, deux items, 3 fois l'écart) sont des
+jugements d'enseignante, pas des mesures.
