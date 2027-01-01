@@ -716,6 +716,29 @@ class CatalogueYamlTest {
                 "traduit deux fois");
     }
 
+    /** NV4 : le refus d'un paquet du CM2 nomme le CM2. */
+    @Test
+    void unRefusDeBornesDeDroitesOuDeDenombrementNommeLeNiveau() {
+        refuse(CATALOGUE_ASSOCIER, classer("CM2", 5, 6), "au CM2, catégories");
+        refuse(CATALOGUE_ASSOCIER, classer("CM2", 2, 9), "au CM2, éléments à classer");
+        refuse(CATALOGUE_ASSOCIER, relier("CM2", 7), "au CM2, paires à relier");
+        refuse(CATALOGUE_MEMORY, memory("CM2", 9), "au CM2, paires d'un memory");
+        refuse(catalogueDe("glisser-deposer"), suites("rangement", "CM2", 7, 0), "au CM2, éléments à ranger");
+        refuse(catalogueDe("glisser-deposer"), suites("phrase", "CM2", 7, 1), "au CM2, éléments d'une phrase");
+        refuse(catalogueDe("glisser-deposer"), suites("phrase", "CM2", 4, 2), "au CM2, élément en trop");
+        refuse(catalogueDe("puzzle"), suites("tuiles", "CM2", 9, 1), "au CM2, tuiles du mot");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 2|1/4|1/4 1/2 3/4", "0 1|1/10|1/5 3/5 4/5 9/10"),
+                "au CM2, une droite en fractions");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 1|1/10|1/10 3/10 7/10 9/10 1/5 2/5 3/5"),
+                "au CM2, il faut au moins 3 dénominateurs");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2"),
+                "au CM2, dans un tiers");
+        refuse(catalogueDeCollections(3), collections("CM2", "61:62:51", "21:22:12", "23:22:13"),
+                "au CM2, on ne dénombre qu'au CP");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 10|1|1 2 3 4 5 6"), "au CM2, valeurs différentes à placer");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 10|1|1 2 3 4 5 6 7 7"), "au CM2, deux nombres de même valeur");
+    }
+
     private static void juger(String catalogue, String paquet, boolean accepte, String message) {
         if (accepte) {
             lire(catalogue, paquet);
