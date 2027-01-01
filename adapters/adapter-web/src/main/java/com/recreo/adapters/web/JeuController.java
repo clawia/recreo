@@ -27,7 +27,7 @@ class JeuController {
 
     /** Les écrans de choix où « Retour » peut ramener depuis la liste entière. */
     private static final Pattern ECRAN_DE_CHOIX =
-            Pattern.compile("/(classes|matieres)(/[\\p{L}\\p{N}-]+){0,2}");
+            Pattern.compile("/matieres|/classes(/[\\p{L}\\p{N}-]+){0,2}");
 
     private final Rayons rayons;
     private final Parties parties;

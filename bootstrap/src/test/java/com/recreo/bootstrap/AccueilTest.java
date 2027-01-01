@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.Route;
@@ -120,8 +121,8 @@ class AccueilTest {
     @Test
     void leParcoursParMatiereMeneAUnJeu() {
         toucherDepuisLAccueil("Par matière");
-        toucher(".tuile");
-        toucher(".jeux button");
+        toucher("summary");
+        toucher(".jeux button:visible");
         unJeuEstOuvert();
     }
 
@@ -144,15 +145,37 @@ class AccueilTest {
                     .findFirst().orElseThrow().segment();
             couples.computeIfAbsent("/classes/" + descripteur.niveau() + "/" + segment, a -> new ArrayList<>())
                     .add("/jeux/" + jeu.id());
-            parMatiere.computeIfAbsent("/matieres/" + segment, a -> new ArrayList<>()).add("/jeux/" + jeu.id());
+            parMatiere.computeIfAbsent(segment, a -> new ArrayList<>()).add("/jeux/" + jeu.id());
         }
-        couples.putAll(parMatiere);
         couples.put("/jeux", catalogue.jeux().stream().map(jeu -> "/jeux/" + jeu.id()).toList());
         couples.forEach((adresse, attendus) -> {
             assertEquals(200, aller(adresse), adresse);
             var affiches = page.locator(".jeux form").all().stream().map(jeu -> jeu.getAttribute("action"));
             assertEquals(attendus.stream().sorted().toList(), affiches.sorted().toList(), adresse);
         });
+        aller("/matieres");
+        assertEquals(parMatiere.size(), page.locator("details").count());
+        parMatiere.forEach((segment, attendus) -> {
+            var affiches = accordeon(segment).locator(".jeux form").all().stream()
+                    .map(jeu -> jeu.getAttribute("action"));
+            assertEquals(attendus.stream().sorted().toList(), affiches.sorted().toList(), segment);
+        });
+    }
+
+    /** Les accordéons sont fermés à l'arrivée ; un clic ouvre le sien et montre ses jeux, un second le referme. */
+    @Test
+    void chaqueMatiereEstUnAccordeonFerme() {
+        ouvrirUnePage(744);
+        aller("/matieres");
+        assertEquals(rayons.matieres().size(), page.locator("details").count());
+        assertEquals(0, page.locator("details[open]").count());
+        assertEquals(0, page.locator(".jeux button:visible").count());
+        var maths = accordeon("maths");
+        maths.locator("summary").click();
+        assertEquals(1, page.locator("details[open]").count());
+        assertEquals(maths.locator(".jeux button").count(), page.locator(".jeux button:visible").count());
+        maths.locator("summary").click();
+        assertEquals(0, page.locator(".jeux button:visible").count());
     }
 
     /** A-3 : tout jeu du catalogue est atteignable par la classe et par la matière. */
@@ -178,7 +201,7 @@ class AccueilTest {
             assertEquals(0, page.locator(".barre .tous").count(), ecran);
             assertEquals(ecran, page.locator(".barre .retour").getAttribute("href"), ecran);
         }
-        for (var adresse : List.of("/jeux", "/jeux?depuis=https://example.org/", "/jeux?depuis=//example.org",
+        for (var adresse : List.of("/jeux", "/jeux?depuis=/matieres/maths", "/jeux?depuis=https://example.org/", "/jeux?depuis=//example.org",
                 "/jeux?depuis=/partie")) {
             aller(adresse);
             assertEquals("/", page.locator(".barre .retour").getAttribute("href"), adresse);
@@ -198,10 +221,10 @@ class AccueilTest {
         assertEquals("Maths", page.locator(".rayon h2").textContent());
         aller("/matieres");
         assertEquals("Choisis une matière", page.locator("h1").textContent());
-        assertTrue(page.locator(".tuile img").all().stream().allMatch(image -> image.getAttribute("alt").isEmpty()));
-        aller("/matieres/maths");
-        assertEquals("Maths", page.locator("h1").textContent());
-        assertEquals(List.of("CP", "CM1"), page.locator("h2").allTextContents());
+        assertTrue(page.locator("summary img").all().stream().allMatch(image -> image.getAttribute("alt").isEmpty()));
+        assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
+                page.locator("summary .nom").allTextContents());
+        assertEquals(List.of("CP", "CM1"), accordeon("maths").locator("h2").allTextContents());
 
         aller("/jeux");
         assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
@@ -212,7 +235,7 @@ class AccueilTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/classes/CE2", "/classes/CP/inconnue", "/matieres/inconnue"})
+    @ValueSource(strings = {"/classes/CE2", "/classes/CP/inconnue", "/matieres/maths"})
     void unChoixInconnuNExistePas(String adresse) {
         ouvrirUnePage(744);
         assertEquals(404, aller(adresse));
@@ -231,6 +254,9 @@ class AccueilTest {
             aller(ecran);
             fenetre.defauts(page).forEach(defaut -> defauts.add(ecran + " : " + defaut));
         }
+        aller("/matieres");
+        ouvrirLesAccordeons();
+        fenetre.defauts(page).forEach(defaut -> defauts.add("/matieres ouverts : " + defaut));
         assertEquals(List.of(), defauts);
     }
 
@@ -270,10 +296,19 @@ class AccueilTest {
         return page.locator("a.tuile").all().stream().map(lien -> lien.getAttribute("href")).toList();
     }
 
-    /** Les envois de jeu de tous les écrans qu'on atteint en suivant les tuiles. */
+    private Locator accordeon(String segment) {
+        return page.locator("details:has(> summary.matiere--" + segment + ")");
+    }
+
+    private void ouvrirLesAccordeons() {
+        page.locator("summary").all().forEach(Locator::click);
+    }
+
+    /** Les envois de jeu visibles sur tous les écrans qu'on atteint en ouvrant les accordéons et en suivant les tuiles. */
     private Set<String> atteints(String depart) {
         aller(depart);
-        var envois = page.locator(".jeux form").all().stream().map(jeu -> jeu.getAttribute("action"))
+        ouvrirLesAccordeons();
+        var envois = page.locator(".jeux form:visible").all().stream().map(jeu -> jeu.getAttribute("action"))
                 .collect(Collectors.toCollection(HashSet::new));
         for (var suite : liens()) {
             envois.addAll(atteints(suite));

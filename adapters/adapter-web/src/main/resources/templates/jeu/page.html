@@ -31,7 +31,7 @@
         <nav th:replace="~{commun/blocs :: barre(${retour}, null)}"></nav>
         <h1 class="titre">Tous les jeux</h1>
         <th:block th:each="groupe : ${groupes}">
-          <div th:replace="~{commun/blocs :: rayon(${groupe.key}, false)}"></div>
+          <div th:replace="~{commun/blocs :: rayon(${groupe.key})}"></div>
           <ul th:replace="~{commun/blocs :: cartes(${groupe.key}, ${groupe.value}, true)}"></ul>
         </th:block>
       </th:block>

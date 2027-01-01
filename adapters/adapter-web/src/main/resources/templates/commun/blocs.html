@@ -17,10 +17,9 @@
   <a th:if="${depuis != null}" class="bouton tous" th:href="@{/jeux(depuis=${depuis})}">Tous les jeux</a>
 </nav>
 
-<div th:fragment="rayon(matiere, principal)" class="rayon matiere" th:classappend="|matiere--${matiere.segment()}|">
+<div th:fragment="rayon(matiere)" class="rayon matiere" th:classappend="|matiere--${matiere.segment()}|">
   <img th:if="${!matiere.pictogramme().isEmpty()}" class="pictogramme" alt="" th:src="@{|/images/matieres/${matiere.pictogramme()}|}">
-  <h1 th:if="${principal}" class="nom" th:text="${matiere.libelle()}"></h1>
-  <h2 th:unless="${principal}" class="nom" th:text="${matiere.libelle()}"></h2>
+  <h2 class="nom" th:text="${matiere.libelle()}"></h2>
 </div>
 
 <ul th:fragment="cartes(matiere, jeux, avecClasse)" class="jeux">

@@ -2,7 +2,10 @@ package com.recreo.adapters.web;
 
 import com.recreo.application.Matiere;
 import com.recreo.application.Rayons;
+import com.recreo.domain.content.Jeu;
 import com.recreo.domain.content.Niveau;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -56,23 +59,17 @@ class AccueilController {
         choix(modele, "jeux", "/classes/" + niveau, "/classes/" + niveau + "/" + segment);
         modele.addAttribute("classe", classe);
         modele.addAttribute("matiere", matiere);
-        modele.addAttribute("groupes", Map.of(classe, jeux));
+        modele.addAttribute("jeux", jeux);
         return PAGE;
     }
 
+    /** Une matière, un accordéon fermé : ses jeux par classe sont déjà dans la page. */
     @GetMapping("/matieres")
     String matieres(Model modele) {
-        choix(modele, "matieres", "/", "/matieres");
-        modele.addAttribute("matieres", rayons.matieres());
-        return PAGE;
-    }
-
-    @GetMapping("/matieres/{segment}")
-    String jeuxDUneMatiere(@PathVariable String segment, Model modele) {
-        var matiere = matiere(segment);
-        choix(modele, "jeux", "/matieres", "/matieres/" + segment);
-        modele.addAttribute("matiere", matiere);
-        modele.addAttribute("groupes", rayons.parClasse(matiere));
+        choix(modele, "accordeons", "/", "/matieres");
+        var rayonnages = new LinkedHashMap<Matiere, Map<Niveau, List<Jeu>>>();
+        rayons.matieres().forEach(matiere -> rayonnages.put(matiere, rayons.parClasse(matiere)));
+        modele.addAttribute("rayonnages", rayonnages);
         return PAGE;
     }
 

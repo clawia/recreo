@@ -749,6 +749,11 @@ restent.
 
 ### S5-1 - Page d'accueil
 
+Demande de l'utilisatrice du 2027-01-01, qui prime sur la story et sur AC1 à AC14 là où ils la contredisent : le
+parcours par matière tient sur `/matieres`, un accordéon fermé par matière, ses jeux groupés par classe ;
+`/matieres/{matiere}` n'existe plus. Écarts : « Parcours », A-2 et A-5 (plus de liste filtrée par matière), AC7 (la
+matière choisie n'est plus écrite en titre, son bandeau la porte).
+
 En tant qu'élève, je veux trouver un jeu par ma classe ou par la matière, afin de ne pas le chercher dans la liste
 entière. Transverse.
 

@@ -44,7 +44,8 @@ class AccueilFictifTest {
             var page = navigateur.newPage();
             assertEquals(List.of("Français", "Maths"), tuiles(page, "/classes/CP"));
             assertEquals(List.of("Sciences"), tuiles(page, "/classes/CM1"));
-            assertEquals(List.of("Français", "Maths", "Sciences"), tuiles(page, "/matieres"));
+            page.navigate("http://localhost:" + port + "/matieres");
+            assertEquals(List.of("Français", "Maths", "Sciences"), page.locator("summary .nom").allTextContents());
             page.navigate("http://localhost:" + port + "/jeux");
             assertEquals(List.of("Français", "Maths", "Sciences"), page.locator(".rayon h2").allTextContents());
         }
@@ -57,8 +58,9 @@ class AccueilFictifTest {
             var page = navigateur.newPage();
             assertEquals(List.of("CP", "CM1", "CM2"), tuiles(page, "/classes"));
             assertEquals(List.of("Sciences"), tuiles(page, "/classes/CM2"));
-            page.navigate("http://localhost:" + port + "/matieres/sciences");
-            assertEquals(List.of("CM1", "CM2"), page.locator("h2").allTextContents());
+            page.navigate("http://localhost:" + port + "/matieres");
+            assertEquals(List.of("CM1", "CM2"),
+                    page.locator("details:has(> summary.matiere--sciences) h2").allTextContents());
         }
     }
 
