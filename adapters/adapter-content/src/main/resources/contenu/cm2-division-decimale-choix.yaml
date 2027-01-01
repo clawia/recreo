@@ -14,7 +14,7 @@ lignesDeReferentiel: ["MAT-CM2-19"]
 items:
   - enonce: "17 ÷ 4 = ?"
     bonneReponse: "4,25"
-    distracteurs: ["42,5", "4,5"]
+    distracteurs: ["42,5", "4,1"]
     indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
     explication: "4,25 × 4 = 17, donc 17 ÷ 4 = 4,25."
   - enonce: "27 ÷ 6 = ?"

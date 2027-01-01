@@ -1,5 +1,5 @@
 # P1441 - Écarts de relecture sur les neuf paquets de calcul CM2 (S7-6)
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 7
 - Propriétaire : `lea-dev`
 
@@ -50,4 +50,8 @@ Non recherchée.
 
 ## Correction
 
-À faire par `lea-dev`.
+`lea-dev`, le 2027-01-02 : les 29 textes proposés sont appliqués aux huit YAML concernés. Contrôle d'écran de ces huit
+paquets et tests ciblés verts en local.
+
+F10 à F20 changent le rang de la bonne réponse parmi les trois propositions de `cm2-estimer-choix`. Sur 12 items, elle
+est la plus petite 1 fois, au milieu 7 fois, la plus grande 4 fois (avant : 5, 4 et 3). À juger par `nadia-prof`.

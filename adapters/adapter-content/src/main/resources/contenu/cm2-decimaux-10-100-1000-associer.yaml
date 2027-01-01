@@ -5,7 +5,7 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM2"
   domaine: "Nombres et calculs"
-  competence: "Multiplier et diviser un nombre décimal par 10, 100 ou 1 000"
+  competence: "Multiplier et diviser un nombre décimal par 10, 100 ou 1 000"
 lignesDeReferentiel: ["MAT-CM2-12"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-decimaux-10-100-1000-associer.md.

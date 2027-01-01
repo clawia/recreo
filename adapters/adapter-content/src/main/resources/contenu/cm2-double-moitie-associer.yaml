@@ -5,13 +5,13 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM2"
   domaine: "Nombres et calculs"
-  competence: "Doubler, prendre la moitié d'un décimal, le multiplier par 5 ou par 50"
+  competence: "Doubler un décimal, en prendre la moitié, le multiplier par 5 ou par 50"
 lignesDeReferentiel: ["MAT-CM2-15"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-double-moitie-associer.md.
 plateaux:
   - indice: "Double la partie entière, double la partie après la virgule, puis additionne."
-    explication: "Le double de 3,6 : 6 et 12 dixièmes, soit 7 et 2 dixièmes."
+    explication: "Le double de 3 est 6, le double de 6 dixièmes est 12 dixièmes. 6 et 12 dixièmes font 7,2."
     paires:
       - element: "le double de 3,6"
         cible: "7,2"
@@ -24,7 +24,7 @@ plateaux:
       - element: "le double de 12,8"
         cible: "25,6"
     cibleEnTrop: "6,12"
-  - indice: "Prends la moitié de la partie entière, puis la moitié du reste, et additionne."
+  - indice: "Prends la moitié de la partie entière, puis la moitié de la partie après la virgule, et additionne."
     explication: "La moitié de 4,5 : la moitié de 4 est 2, la moitié de 0,5 est 0,25. Total : 2,25."
     paires:
       - element: "la moitié de 6,8"
@@ -37,7 +37,7 @@ plateaux:
         cible: "9,2"
       - element: "la moitié de 12,5"
         cible: "6,25"
-    cibleEnTrop: "3,04"
+    cibleEnTrop: "2,5"
   - indice: "Multiplier par 5, c'est multiplier par 10 puis prendre la moitié."
     explication: "2,4 × 5 : 2,4 × 10 = 24, et la moitié de 24 est 12."
     paires:

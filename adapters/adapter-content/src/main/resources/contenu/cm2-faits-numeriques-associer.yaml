@@ -5,13 +5,13 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM2"
   domaine: "Nombres et calculs"
-  competence: "Retrouver de mémoire des faits numériques : tables, moitiés, fractions et écritures décimales usuelles"
+  competence: "Retrouver de mémoire des faits numériques : tables, moitiés, fractions et écritures décimales usuelles"
 lignesDeReferentiel: ["MAT-CM2-11"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-faits-numeriques-associer.md.
 plateaux:
   - indice: "Appuie-toi sur un calcul que tu connais, juste avant ou juste après."
-    explication: "8 × 7, c'est 7 × 7 plus encore un 7 : 49 + 7 = 56."
+    explication: "8 × 7, c'est 7 × 7 et encore une fois 7 : 49 + 7 = 56."
     paires:
       - element: "7 + 8"
         cible: "15"
@@ -41,7 +41,7 @@ plateaux:
         cible: "6,5"
       - element: "la moitié de 15"
         cible: "7,5"
-    cibleEnTrop: "2,5"
+    cibleEnTrop: "6"
   - indice: "Imagine une barre partagée en quarts : un demi vaut deux quarts."
     explication: "La moitié d'un demi est un quart, et un demi plus un quart font trois quarts."
     paires:
@@ -56,7 +56,7 @@ plateaux:
       - element: "la moitié de 1/4"
         cible: "1/8"
     cibleEnTrop: "1/3"
-  - indice: "Pense à 1 euro, c'est-à-dire 100 centimes : quelle part en prend chaque fraction ?"
+  - indice: "Pense à 1 euro, c'est-à-dire 100 centimes : combien de centimes représente chaque fraction ?"
     explication: "1/4 de 100 centimes, c'est 25 centimes : 1/4 = 0,25. 1/5, c'est 20 centimes : 0,2."
     paires:
       - element: "1/2"

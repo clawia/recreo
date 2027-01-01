@@ -10,7 +10,7 @@ lignesDeReferentiel: ["MAT-CM2-13"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-calcul-mental-associer.md.
 plateaux:
-  - indice: "Pour 9, 19 ou 99, passe par le nombre rond juste après, puis corrige de 1."
+  - indice: "Passe par le nombre rond juste après : 10 pour 9, 50 pour 48, 100 pour 98. Puis corrige ce que tu as ajouté ou enlevé en trop."
     explication: "152 - 98 : on enlève 100, c'est 2 de trop, on les rend : 52 + 2 = 54."
     paires:
       - element: "46 + 9"

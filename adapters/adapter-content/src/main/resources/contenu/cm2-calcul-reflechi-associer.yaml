@@ -5,12 +5,12 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM2"
   domaine: "Nombres et calculs"
-  competence: "Multiplier des dizaines et des centaines, distribuer, diviser par 4 ou par 8"
+  competence: "Multiplier des dizaines, des centaines et des milliers, utiliser la distributivité, diviser par 4 ou par 8"
 lignesDeReferentiel: ["MAT-CM2-14"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-calcul-reflechi-associer.md.
 plateaux:
-  - indice: "Multiplie d'abord les chiffres qui ne sont pas des zéros, puis cherche l'unité : dizaines, centaines ou milliers."
+  - indice: "Multiplie d'abord les chiffres qui ne sont pas des zéros, puis cherche l'unité du résultat : centaines, milliers ou dizaines de milliers."
     explication: "30 × 40, c'est 3 dizaines × 4 dizaines : 12 centaines, soit 1 200."
     paires:
       - element: "30 × 40"
