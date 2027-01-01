@@ -24,9 +24,9 @@ class PaquetTest {
                 new QuestionASaisir("s", "Énoncé", "mot", List.of(), Optional.of("i"), Optional.empty(),
                         Optional.empty()),
                 new QuestionADesignation("d", "Énoncé", new Illustration("plan", "Un dessin."),
-                        List.of(new Zone("a", "un", new Cadre(0, 0, 40, 40)),
-                                new Zone("b", "deux", new Cadre(60, 0, 40, 40)),
-                                new Zone("c", "trois", new Cadre(0, 60, 40, 40))),
+                        List.of(new Zone("a", "place un", new Cadre(0, 0, 40, 40)),
+                                new Zone("b", "place deux", new Cadre(60, 0, 40, 40)),
+                                new Zone("c", "place trois", new Cadre(0, 60, 40, 40))),
                         "a", Optional.of("i")));
     }
 

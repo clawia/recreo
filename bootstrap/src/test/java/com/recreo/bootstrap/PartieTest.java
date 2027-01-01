@@ -240,7 +240,7 @@ class PartieTest {
         repondre("juste");
         sessionPerdue();
         page.getByText("Les jeux").click();
-        assertEquals(4, page.locator(".jeux button").count());
+        assertEquals(6, page.locator(".jeux button").count());
     }
 
     @Test
