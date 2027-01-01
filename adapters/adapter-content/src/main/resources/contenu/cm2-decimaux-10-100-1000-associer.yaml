@@ -1,0 +1,56 @@
+schema: 1
+id: cm2-decimaux-10-100-1000-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Multiplier et diviser un nombre décimal par 10, 100 ou 1 000"
+lignesDeReferentiel: ["MAT-CM2-12"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-decimaux-10-100-1000-associer.md.
+plateaux:
+  - indice: "Regarde de combien de rangs chaque chiffre change, et dans quel sens : 10, un rang ; 100, deux ; 1 000, trois."
+    explication: "× 100 donne à chaque chiffre une valeur 100 fois plus grande : les 3 unités de 3,5 deviennent 3 centaines."
+    paires:
+      - element: "3,5 × 10"
+        cible: "35"
+      - element: "3,5 × 100"
+        cible: "350"
+      - element: "3,5 × 1 000"
+        cible: "3 500"
+      - element: "3,5 ÷ 10"
+        cible: "0,35"
+      - element: "3,5 ÷ 100"
+        cible: "0,035"
+    cibleEnTrop: "30,5"
+  - indice: "Regarde de combien de rangs chaque chiffre change, et dans quel sens : 10, un rang ; 100, deux ; 1 000, trois."
+    explication: "÷ 100 donne à chaque chiffre une valeur 100 fois plus petite : les 7 unités de 7,2 deviennent 7 centièmes."
+    paires:
+      - element: "42,7 × 100"
+        cible: "4 270"
+      - element: "0,08 × 1 000"
+        cible: "80"
+      - element: "0,6 × 100"
+        cible: "60"
+      - element: "63,5 ÷ 10"
+        cible: "6,35"
+      - element: "7,2 ÷ 100"
+        cible: "0,072"
+      - element: "45 ÷ 1 000"
+        cible: "0,045"
+    cibleEnTrop: "427"
+  - indice: "Regarde de combien de rangs chaque chiffre change, et dans quel sens : 10, un rang ; 100, deux ; 1 000, trois."
+    explication: "2,04 × 100 = 204 : les 4 centièmes deviennent 4 unités. 2,4 × 100 = 240 : les 4 dixièmes deviennent 4 dizaines."
+    paires:
+      - element: "2,04 × 100"
+        cible: "204"
+      - element: "2,4 × 100"
+        cible: "240"
+      - element: "20,4 × 100"
+        cible: "2 040"
+      - element: "24 ÷ 100"
+        cible: "0,24"
+      - element: "204 ÷ 1 000"
+        cible: "0,204"
+    cibleEnTrop: "24"

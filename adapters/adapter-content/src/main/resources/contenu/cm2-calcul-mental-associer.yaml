@@ -1,0 +1,60 @@
+schema: 1
+id: cm2-calcul-mental-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Ajouter ou soustraire mentalement des entiers et des décimaux"
+lignesDeReferentiel: ["MAT-CM2-13"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-calcul-mental-associer.md.
+plateaux:
+  - indice: "Pour 9, 19 ou 99, passe par le nombre rond juste après, puis corrige de 1."
+    explication: "152 - 98 : on enlève 100, c'est 2 de trop, on les rend : 52 + 2 = 54."
+    paires:
+      - element: "46 + 9"
+        cible: "55"
+      - element: "37 + 48"
+        cible: "85"
+      - element: "125 + 99"
+        cible: "224"
+      - element: "83 - 19"
+        cible: "64"
+      - element: "152 - 98"
+        cible: "54"
+      - element: "264 - 59"
+        cible: "205"
+    cibleEnTrop: "225"
+  - indice: "Ajoute ou enlève les unités entre elles : les chiffres après la virgule gardent leur rang."
+    explication: "17 + 6,4 : on ajoute 6 à 17, puis les 4 dixièmes : 23,4."
+    paires:
+      - element: "3,6 + 8"
+        cible: "11,6"
+      - element: "17 + 6,4"
+        cible: "23,4"
+      - element: "12,5 + 9"
+        cible: "21,5"
+      - element: "8,4 - 5"
+        cible: "3,4"
+      - element: "25,7 - 4"
+        cible: "21,7"
+      - element: "14 + 0,8"
+        cible: "14,8"
+    cibleEnTrop: "4,4"
+  - indice: "Additionne les dixièmes avec les dixièmes : dix dixièmes font une unité."
+    explication: "2,5 + 3,7 : 5 et 7 dixièmes font 12 dixièmes, soit 1 unité et 2 dixièmes. Total : 6,2."
+    paires:
+      - element: "2,5 + 3,7"
+        cible: "6,2"
+      - element: "4,8 + 1,6"
+        cible: "6,4"
+      - element: "6,9 + 5,4"
+        cible: "12,3"
+      - element: "0,7 + 0,6"
+        cible: "1,3"
+      - element: "7,5 + 2,5"
+        cible: "10"
+      - element: "3,2 + 4,3"
+        cible: "7,5"
+    cibleEnTrop: "5,2"

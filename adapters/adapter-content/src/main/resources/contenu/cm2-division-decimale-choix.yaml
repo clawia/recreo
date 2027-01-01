@@ -1,0 +1,79 @@
+schema: 1
+id: cm2-division-decimale-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Poser et effectuer une division décimale par un diviseur à un chiffre"
+lignesDeReferentiel: ["MAT-CM2-19"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-division-decimale-choix.md.
+# Erreurs visees : reste ecrit apres la virgule ; division arretee trop tot ; virgule oubliee ou au mauvais
+# rang ; zero du quotient oublie ou ajoute ; produit de table faux. La technique posee n'est pas verifiee.
+items:
+  - enonce: "17 ÷ 4 = ?"
+    bonneReponse: "4,25"
+    distracteurs: ["42,5", "4,5"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "4,25 × 4 = 17, donc 17 ÷ 4 = 4,25."
+  - enonce: "27 ÷ 6 = ?"
+    bonneReponse: "4,5"
+    distracteurs: ["4,3", "45"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "4,5 × 6 = 27, donc 27 ÷ 6 = 4,5."
+  - enonce: "45 ÷ 8 = ?"
+    bonneReponse: "5,625"
+    distracteurs: ["56,25", "6,625"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "5,625 × 8 = 45, donc 45 ÷ 8 = 5,625."
+  - enonce: "9 ÷ 4 = ?"
+    bonneReponse: "2,25"
+    distracteurs: ["22,5", "3,25"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "2,25 × 4 = 9, donc 9 ÷ 4 = 2,25."
+  - enonce: "100 ÷ 8 = ?"
+    bonneReponse: "12,5"
+    distracteurs: ["12,4", "13,5"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "12,5 × 8 = 100, donc 100 ÷ 8 = 12,5."
+  - enonce: "7 ÷ 5 = ?"
+    bonneReponse: "1,4"
+    distracteurs: ["1,2", "14"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "1,4 × 5 = 7, donc 7 ÷ 5 = 1,4."
+  - enonce: "12,6 ÷ 3 = ?"
+    bonneReponse: "4,2"
+    distracteurs: ["0,42", "4,02"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "4,2 × 3 = 12,6, donc 12,6 ÷ 3 = 4,2."
+  - enonce: "8,56 ÷ 4 = ?"
+    bonneReponse: "2,14"
+    distracteurs: ["2,4", "21,4"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "2,14 × 4 = 8,56, donc 8,56 ÷ 4 = 2,14."
+  - enonce: "6,3 ÷ 5 = ?"
+    bonneReponse: "1,26"
+    distracteurs: ["1,13", "0,126"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "1,26 × 5 = 6,3, donc 6,3 ÷ 5 = 1,26."
+  - enonce: "24,6 ÷ 6 = ?"
+    bonneReponse: "4,1"
+    distracteurs: ["4,01", "0,41"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "4,1 × 6 = 24,6, donc 24,6 ÷ 6 = 4,1."
+  - enonce: "15,3 ÷ 9 = ?"
+    bonneReponse: "1,7"
+    distracteurs: ["1,07", "0,17"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "1,7 × 9 = 15,3, donc 15,3 ÷ 9 = 1,7."
+  - enonce: "32,4 ÷ 8 = ?"
+    bonneReponse: "4,05"
+    distracteurs: ["4,5", "40,5"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "4,05 × 8 = 32,4, donc 32,4 ÷ 8 = 4,05."
+  - enonce: "7,2 ÷ 6 = ?"
+    bonneReponse: "1,2"
+    distracteurs: ["1,02", "0,12"]
+    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    explication: "1,2 × 6 = 7,2, donc 7,2 ÷ 6 = 1,2."

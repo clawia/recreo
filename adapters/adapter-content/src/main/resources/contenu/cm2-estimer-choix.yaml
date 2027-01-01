@@ -1,0 +1,74 @@
+schema: 1
+id: cm2-estimer-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Estimer le résultat d'une opération"
+lignesDeReferentiel: ["MAT-CM2-16"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-estimer-choix.md.
+# Erreurs visees : mauvais ordre de grandeur (un zero de trop ou de moins), mauvais arrondi d'un des nombres,
+# autre operation. Le resultat exact n'est jamais propose ; chaque distracteur est au moins 3 fois plus loin.
+items:
+  - enonce: "Environ combien font 198 + 403 ?"
+    bonneReponse: "600"
+    distracteurs: ["800", "900"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "198 est proche de 200 et 403 de 400 : 200 + 400 = 600."
+  - enonce: "Environ combien font 48,7 + 51,6 ?"
+    bonneReponse: "100"
+    distracteurs: ["70", "80"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "48,7 est proche de 50 et 51,6 aussi : 50 + 50 = 100."
+  - enonce: "Environ combien font 902 - 397 ?"
+    bonneReponse: "500"
+    distracteurs: ["300", "700"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "902 est proche de 900 et 397 de 400 : 900 - 400 = 500."
+  - enonce: "Environ combien font 19,8 - 9,9 ?"
+    bonneReponse: "10"
+    distracteurs: ["20", "30"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "19,8 est proche de 20 et 9,9 de 10 : 20 - 10 = 10."
+  - enonce: "Environ combien font 49 × 21 ?"
+    bonneReponse: "1 000"
+    distracteurs: ["700", "100"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "49 est proche de 50 et 21 de 20 : 50 × 20 = 1 000."
+  - enonce: "Environ combien font 3,9 × 52 ?"
+    bonneReponse: "200"
+    distracteurs: ["20", "500"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "3,9 est proche de 4 et 52 de 50 : 4 × 50 = 200."
+  - enonce: "Environ combien font 302 × 29 ?"
+    bonneReponse: "9 000"
+    distracteurs: ["6 000", "900"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "302 est proche de 300 et 29 de 30 : 300 × 30 = 9 000."
+  - enonce: "Environ combien font 6,1 × 98 ?"
+    bonneReponse: "600"
+    distracteurs: ["900", "6 000"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "6,1 est proche de 6 et 98 de 100 : 6 × 100 = 600."
+  - enonce: "Environ combien font 397 ÷ 4 ?"
+    bonneReponse: "100"
+    distracteurs: ["200", "300"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "397 est proche de 400 : 400 ÷ 4 = 100."
+  - enonce: "Environ combien font 63,5 ÷ 8 ?"
+    bonneReponse: "8"
+    distracteurs: ["5", "80"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "63,5 est proche de 64 : 64 ÷ 8 = 8."
+  - enonce: "Environ combien font 1 198 ÷ 6 ?"
+    bonneReponse: "200"
+    distracteurs: ["600", "800"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "1 198 est proche de 1 200 : 1 200 ÷ 6 = 200."
+  - enonce: "Environ combien font 35,7 ÷ 4 ?"
+    bonneReponse: "9"
+    distracteurs: ["6", "90"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche, puis calcule de tête."
+    explication: "35,7 est proche de 36 : 36 ÷ 4 = 9."
