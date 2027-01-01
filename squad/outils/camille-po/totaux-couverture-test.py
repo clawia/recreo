@@ -63,15 +63,22 @@ class Totaux(unittest.TestCase):
         self.assertTrue(self.analyser(matrice, paquets)[3])
 
     def test_contradictions(self):
-        cas = [
-            {"matrice": MATRICE.replace("| MAT-CM1-01 | c | non couvrable | - | non couverte |\n", "")},
-            {"matrice": MATRICE + "| MAT-CP-01 | a | validé | cp-a | non couverte |\n"},
-            {"matrice": MATRICE.replace("| cp-a |", "| - |")},
-            {"paquets": PAQUETS.replace("| validé |", "| à voir |")},
-        ]
-        for modification in cas:
-            with self.subTest(modification=modification):
-                self.assertTrue(self.analyser(**modification)[3])
+        double = "| MAT-CP-01 | a | validé | cp-a | non couverte |\n"
+        cas = {
+            "MAT-CM1-01 : absent de la matrice": {
+                "matrice": MATRICE.replace("| MAT-CM1-01 | c | non couvrable | - | non couverte |\n", "")},
+            "MAT-CP-01 : deux lignes dans la matrice": {"matrice": MATRICE + double},
+            "MAT-CP-02 : deux fois dans les referentiels": {"reference": REFERENTIEL + ligne("MAT-CP-02", "b")},
+            "cp-a : ligne inconnue MAT-CP-99": {
+                "paquets": PAQUETS.replace("| MAT-CP-01 |", "| MAT-CP-01, MAT-CP-99 |")},
+            "MAT-CP-01 : paquets sources differents": {"matrice": MATRICE.replace("| cp-a |", "| - |")},
+            "MAT-CP-02 : statut inconnu": {"matrice": MATRICE.replace("| non couvert |", "| à voir |")},
+            "cp-a : verdict ou catalogue inconnu": {"paquets": PAQUETS.replace("| validé |", "| à voir |")},
+            "referentiel ou liste des paquets vide": {"paquets": ""},
+        }
+        for message, modification in cas.items():
+            with self.subTest(message):
+                self.refuse(message, **modification)
 
     def test_codes_retires(self):
         retire = MATRICE + "\n## Codes retirés\n\n| MAT-CP-03 | vieux | absente | - | BO |\n"
