@@ -2,7 +2,8 @@
 
 Usage : python squad/outils/marc-dev/comparer-contenu.py
 Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" de la section 6 de
-squad/conformite/criteres-prealables.md, les "Textes acceptes d'avance" de sa section 14 (P1220), le retrait d'indicesNommentLaReponse (P0003), la valeur
+squad/conformite/criteres-prealables.md, les "Textes acceptes d'avance" de sa section 14 (P1220) puis ceux de S7-8 en
+section 15, qui l'emportent, la competence de COMPETENCES_ADMISES, le retrait d'indicesNommentLaReponse (P0003), la valeur
 "choix" de la mecanique au catalogue ("texte-a-trou" pour A_TROU) et, pour la designation (P0201), le tableau "Textes de la
 designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411 et les titres de P1163.
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
@@ -30,6 +31,10 @@ REGISTRE = "squad/corpus/oeuvres-domaine-public.yaml"
 CONJUGAISON = "cm1-conjugaison-present"
 TABLEAU_DE_R6 = "**Textes corrigés avant de servir (R6)**"
 TABLEAU_DE_S7_1 = "**Textes acceptés d'avance.**"
+TABLEAU_DE_S7_8 = "**Textes acceptés d'avance, S7-8**"
+# S7-8 : le million sort du CM1. Les deux autres paquets du million, neufs, ne sont pas compares.
+COMPETENCES_ADMISES = {
+    "cm1-grands-nombres": "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999\u00a0999"}
 CLE_RETIREE = "indicesNommentLaReponse"
 # P0750 : reproductions de round-two servies sous un nom neutre (H5), ancien identifiant -> nouveau.
 RENOMMEES = {
@@ -88,7 +93,7 @@ def paquets_valides(texte):
 
 
 def corrections(texte, tableau=TABLEAU_DE_R6):
-    """Section 6 ou 14 : liste de (paquet, rang de l'item a partir de 1, champ, valeur)."""
+    """Section 6, 14 ou 15 : liste de (paquet, rang de l'item a partir de 1, champ, valeur)."""
     debut = texte.index(tableau)
     fin = texte.find("\n## ", debut)
     section = texte[debut:] if fin < 0 else texte[debut:fin]
@@ -179,6 +184,8 @@ def attendu(nom, reference, admises):
     for cible, rang, champ, valeur in admises:
         if cible == nom:
             paquet["items"][rang - 1][champ] = valeur
+    if nom in COMPETENCES_ADMISES:
+        paquet["descripteur"]["competence"] = COMPETENCES_ADMISES[nom]
     if nom == CONJUGAISON:
         paquet.pop(CLE_RETIREE, None)
     return paquet
@@ -280,7 +287,8 @@ def principal():
         return 1
     valides = paquets_valides(Path(PAQUETS).read_text(encoding="utf-8"))
     criteres = Path(CRITERES).read_text(encoding="utf-8")
-    admises = corrections(criteres) + corrections(criteres, TABLEAU_DE_S7_1)
+    admises = [c for tableau in (TABLEAU_DE_R6, TABLEAU_DE_S7_1, TABLEAU_DE_S7_8)
+               for c in corrections(criteres, tableau)]
 
     octets = {nom: git_show(f"{RESSOURCES}contenu/{nom}.yaml") for nom, valide in valides.items() if valide}
     references = {nom: yaml.safe_load(texte) for nom, texte in octets.items() if texte is not None}

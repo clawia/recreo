@@ -5,19 +5,19 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM1"
   domaine: "Nombres et calculs"
-  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million"
+  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999 999"
 lignesDeReferentiel: ["MAT-CM1-01"]
 # S4-2, contenu neuf (R9). M7p : quatre pas, trois droites sur quatre ne partent pas de 0 ; repères de 9 caractères au plus (P1062).
 droites:
-  - reperes: ["0", "500 000", "1 000 000"]
+  - reperes: ["0", "500 000", "900 000"]
     pas: "100 000"
     nombres:
       - nombre: "200 000"
         explication: "200 000 est à 2 sauts de 100 000 après 0."
       - nombre: "700 000"
         explication: "700 000 est à 2 sauts de 100 000 après 500 000."
-      - nombre: "900 000"
-        explication: "900 000 est à 1 saut de 100 000 avant 1 000 000."
+      - nombre: "800 000"
+        explication: "800 000 est à 1 saut de 100 000 avant 900 000."
   - reperes: ["30 000", "40 000"]
     pas: "1 000"
     nombres:
