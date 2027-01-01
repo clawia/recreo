@@ -1009,7 +1009,7 @@ le français ouvre une deuxième matière.
 
 | Étape | Travail | Qui | Dépend de | Problèmes |
 |---|---|---|---|---|
-| 1 | Faisabilité | `theo-archi` | | |
+| 1 | Faisabilité | `theo-archi` | | `P1490` à `P1499` |
 | 2 | S7-2, critères préalables | `nadia-prof` | | `P1400` à `P1409` |
 | 3 | S7-3, `P1173` F1 et F2 | `marc-dev` (ADR : `theo-archi`) | S7-2 | `P1410` à `P1419` |
 | 3 | S7-4, nombres CM2 | `marc-dev` | S7-2 | `P1420` à `P1429` |
@@ -1031,6 +1031,38 @@ lot rendu et ne lance pas un lot du repli au-delà de 1,4 million.
 Taille visée : une trentaine de paquets. Repère : le sprint 3 a livré 26 paquets neufs et de la mécanique pour
 1 309 751 tokens.
 
+### Faisabilité
+
+Mesures du 2027-01-01 sur `c181d394`, dans une copie jetable : 18 paquets CM2 fictifs joués par `ControleDesItemsTest`,
+les deux refus de `P1173` levés. Un contenu réel n'est vérifié que par son propre passage en CI.
+
+| Code | Constat | Conséquence |
+|---|---|---|
+| T-1 | Tiennent aux trois fenêtres : 11 graduations de 0 à 2 par 1/5, de 0 à 5 par 1/2, de 2,3 à 2,4 par 0,01, de 12,34 à 12,35 par 0,001 | ni gabarit ni style à changer pour S7-3 |
+| T-2 | 11 graduations et un repère de 10 caractères (« 10 000 000 ») : colonnes de 47 px, refusées. Tiennent : 10 graduations avec « 100 000 000 » | au-delà de 9 caractères, 10 graduations au plus |
+| T-3 | Une droite a 11 graduations et trois repères au plus (`ADR-0016`) | pas de quarts de 0 à 3 ; les centièmes couvrent un dixième, les millièmes un centième |
+| T-4 | Relier un nombre à son nom en lettres : 4 paires tiennent ; 5 et 6 finissent entre 584 et 621 px en paysage pour 551 | 4 paires au plus avec ces noms. « 345 millions » et « 1 + 3/4 » tiennent à 6 |
+| T-5 | Ranger 6 nombres de 9 chiffres, ou 6 décimaux de 6 caractères : tient avec une consigne d'une ligne en paysage, 563 px pour 551 avec deux | consigne d'une ligne |
+| T-6 | Classer : un élément de plus de 20 caractères limite le plateau à 6 éléments (`QuestionAAssocier`), le minimum du CM2. Tiennent avec 3 et 4 catégories « complément circonstanciel de ... » | 6 éléments exactement. Ces plateaux sont exemptés du bas limite : `nadia-prof` juge le défilement |
+| T-7 | Le puzzle affiche le résultat sans séparation entre les tuiles et M4g ne vise que l'orthographe | pas de puzzle de nombres en S7-4 |
+| T-8 | Hors consigne et ponctuation, seule la droite rend insécable l'espace des milliers | U+00A0 dans les YAML des autres mécaniques, comme au CM1 |
+
+Non mesurés : les grands nombres au choix, le puzzle et la remise en ordre de phrases en français, l'écran de fin, Safari.
+
+**CI.** Le run de `6b9b4eb9` dure 24 min, dont 10 pour `ControleDesItemsTest`, avec 174 jeux servis. Trente de plus : 4 min
+de plus si toute la durée suit le nombre de jeux. `ci.yml` ne fixe pas de délai. Un plateau à relier de 6 paires se mesure
+dans 5 040 ordres : 57 s en local pour un paquet de 3 plateaux, 21 s à 4 paires. `P1102` est intermittent et sa cause n'est
+pas établie : plus de navigations l'exposent davantage. Un run rouge de ce seul fait est relancé, après copie du message.
+
+**Fusions**, une à la fois, dans cet ordre : S7-8, S7-3, S7-4, S7-5, S7-6. S7-7 ne partage aucune ligne de la matrice et se
+fusionne dès qu'elle est prête. S7-5 suit S7-4 : elles citent toutes deux `MAT-CM2-02`, `-05` et `-10`.
+
+- Une fusion porte ensemble le YAML, son jeu en fin de `catalogue.yaml`, sa ligne dans `paquets.md` avec le verdict, et la
+  colonne des paquets de `matrice.md`. Sinon `comparer-contenu.py` ou `totaux-couverture.py` échoue (`P1490`).
+- `paquets.md` a une section par story.
+- Avant d'être fusionnée, la branche intègre `round-three` : au conflit, les deux ajouts restent. Les deux outils sont
+  relancés sur le résultat.
+
 ### Critères communs aux stories de contenu (S7-4 à S7-7)
 
 | Critère | Vérification | Par, sortie attendue |
@@ -1051,7 +1083,7 @@ En tant qu'élève de CM2, je veux que la règle de mes jeux soit fixée avant l
 
 | Critère | Vérification | Par, sortie attendue |
 |---|---|---|
-| Lecture de `MAT-CM2-04`, `-05`, `-09` et `-10` à la droite : bouts d'une droite en fractions supérieures à 1, part des nombres au-delà de 1, centièmes, millièmes, fractions à pas entier ou non | une règle chiffrée par cas, avec une droite acceptée et une refusée | `nadia-prof` : section neuve de `criteres-prealables.md` ; `marc-dev` confirme que chaque règle se teste |
+| Lecture de `MAT-CM2-04`, `-05`, `-09` et `-10` à la droite : bouts d'une droite en fractions supérieures à 1, part des nombres au-delà de 1, centièmes, millièmes, fractions à pas entier ou non, fraction décimale sur une droite à pas décimal (37/100 entre 0,3 et 0,4), dans les limites T-2 et T-3 | une règle chiffrée par cas, avec une droite acceptée et une refusée | `nadia-prof` : section neuve de `criteres-prealables.md` ; `marc-dev` confirme que chaque règle se teste |
 | Ce qu'elle acceptera pour S7-4 à S7-7, et pour le remplacement des items de S7-8 | section commitée avant le premier commit de contenu | `camille-po` : ordre des commits par `git log` |
 
 ### S7-3 - `P1173` F1 et F2
@@ -1059,9 +1091,13 @@ En tant qu'élève de CM2, je veux que la règle de mes jeux soit fixée avant l
 En tant qu'élève de CM2, je veux placer des fractions supérieures à 1 et des centièmes sur une droite. **Lignes** :
 `MAT-CM2-05`, `MAT-CM2-10`. **Mécanique** : droite graduée, sans niveau ni matière en dur hors des bornes.
 
+`theo-archi` écrit un ADR court après S7-2 : `ADR-0016` impose à toute droite en fractions d'aller de 0 à 1. Le nouvel ADR
+remplace cette règle au CM2 et arrive dans le commit du code et de ses tests. Le schéma des paquets ne change pas.
+
 | Critère | Vérification | Par, sortie attendue |
 |---|---|---|
 | Chaque règle de S7-2 sur les droites : valeur limite acceptée et première refusée au CM2 (NV2, NV5), refus qui nomme le CM2 (NV4) | tests de `Paquet` et de `CatalogueYamlTest` | `marc-dev` : run vert |
+| Le tiers de M7q compare le dénominateur au nombre de parts de l'unité, pas de la droite (`P1491`) | test : trois droites de 0 à 2, en quarts, en tiers et en cinquièmes, où chacune ne place que son dénominateur, sont refusées | `marc-dev` : run vert |
 | Les bornes du CP et du CM1 ne changent pas | leurs tests inchangés ; paquets de droite servis inchangés | `yanis-qa` : diff des tests et des YAML de droite |
 | Une droite limite de chaque forme neuve tient aux fenêtres d'`ADR-0009` | contrôle d'écran sur un paquet fictif | `marc-dev` : run vert |
 | `P1173` résolu | fiche mise à jour avec le run | `marc-dev` |
@@ -1069,8 +1105,8 @@ En tant qu'élève de CM2, je veux placer des fractions supérieures à 1 et des
 ### S7-4 - Nombres du CM2
 
 En tant qu'élève de CM2, je veux jouer avec les grands nombres, les fractions et les décimaux. **Lignes** :
-`MAT-CM2-01` à `-10`, hors droite graduée. **Mécaniques** : choix, relier, classer, ranger, puzzle, selon la rubrique
-« Atteignable » de chaque ligne. Critères C-1 à C-8. `MAT-CM2-01` et `-02` exercent le million.
+`MAT-CM2-01` à `-10`, hors droite graduée. **Mécaniques** : choix, relier, classer, ranger, selon la rubrique
+« Atteignable » de chaque ligne, sans puzzle (T-7). Critères C-1 à C-8. `MAT-CM2-01` et `-02` exercent le million.
 
 ### S7-5 - Droite graduée du CM2
 
@@ -1100,7 +1136,8 @@ En tant qu'élève de CM1, je veux des nombres de mon programme, jusqu'à 999 99
 | Critère | Vérification | Par, sortie attendue |
 |---|---|---|
 | Les items « un million » à écrire et à lire, la comparaison à 1 000 000, le plateau 4 et la première droite des trois paquets sont remplacés, et eux seuls | diff des trois YAML | `yanis-qa` : diff ; aucun `1 000 000` ni « million » dans les paquets `cm1-grands-nombres*` et `cm1-droite-entiers` |
-| `comparer-contenu.py` admet ces écarts avec round-two et aucun autre | code 0 et test sur cas fautif | `marc-dev` : run vert |
+| `competence` des trois paquets ne dit plus « jusqu'au million » | lecture des trois YAML | `yanis-qa` : même relevé |
+| `comparer-contenu.py` admet les écarts de `cm1-grands-nombres`, `competence` comprise, et aucun autre. Les deux autres paquets, neufs, ne sont pas comparés à round-two : le diff de `yanis-qa` en tient lieu (`P1490`) | code 0 et test sur cas fautif | `marc-dev` : run vert |
 | Items rejugés, sans item coupé aux trois fenêtres | verdict et `ControleDesItemsTest` | `nadia-prof` : trois fiches ; `marc-dev` : run vert |
 
 ### S7-9 - Matrice du CM2
@@ -1109,7 +1146,7 @@ En tant que PO, je veux la couverture CM2 comptée. **Lignes** : celles des stor
 
 | Critère | Vérification | Par, sortie attendue |
 |---|---|---|
-| `paquets.md` et `matrice.md` portent les paquets CM2 ; une ligne « couverte » exerce toute sa part servable (G8) et cite un run vert et un verdict | `totaux-couverture.py` au code 0 | `camille-po` : sortie et lien du run |
+| `paquets.md` et `matrice.md` portent les paquets CM2, inscrits à chaque fusion ; `camille-po` y met les statuts de couverture ; une ligne « couverte » exerce toute sa part servable (G8) et cite un run vert et un verdict | `totaux-couverture.py` au code 0 | `camille-po` : sortie et lien du run |
 | `jeux-a-revoir.md` ne liste plus les trois paquets du million ; `P1175` et `P1210` résolus | lecture | `yanis-qa` : les deux fiches et la liste |
 | Le CM2 apparaît après le CM1 dans les parcours par classe et par matière | test d'acceptation sur le catalogue servi | `yanis-qa` : run vert |
 | CI verte de la tête finale de `round-three` | run GitHub | `sofia-sm` : lien dans `s07.md` |
