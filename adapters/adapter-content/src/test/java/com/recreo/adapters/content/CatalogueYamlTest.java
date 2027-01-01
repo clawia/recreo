@@ -565,13 +565,67 @@ class CatalogueYamlTest {
         "CM2 ; 0 1|0,2|0,2 0,4+100 200|10|110 120 130 140 150       ; au CM2, le pas",
         "CM2 ; 0 11|1|1 2 3 4 5 6 7                                 ; plus de 11 graduations",
         "CM2 ; 0|1|1                                                ; deux ou trois repères",
-        "CM2 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; ''",
+        "CM2 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; un nombre supérieur à 1",
         "CM2 ; 0 1|1/10|1/10 3/10 7/10 9/10 1/5 2/5 3/5             ; au moins 3 dénominateurs",
         "CM2 ; 0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2            ; un tiers",
-        "CM2 ; 0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; va de 0 à 1",
+        "CM2 ; 0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; un nombre supérieur à 1",
     })
     void lesDroitesSontBornees(String niveau, String lues, String message) {
         juger(CATALOGUE_DROITE, droites(niveau, lues.split("\\+")), message.isEmpty(), message);
+    }
+
+    /** Trois droites en fractions qui tiennent DC5 et DC6, avec de la marge pour une question de plus. */
+    private static final String FRACTIONS = "0 2|1/4|1/4 1/2 3/4 3/2 7/4+0 1|1/10|1/5 3/5+0 3|1/3|2/3 4/3";
+
+    /** Sept millièmes, qui suffisent seuls à un paquet. */
+    private static final String MILLIEMES = "12,34 12,35|0,001|12,341 12,342 12,343 12,344 12,345 12,346 12,348";
+
+    /** DC1 à DC8 (ADR-0018) : la droite limite acceptée, puis la première refusée. « F » et « M » la complètent. */
+    @ParameterizedTest
+    @CsvSource(delimiter = ';', value = {
+        "0 900_000_000|100000000|700_000_000 100_000_000 200_000_000 300_000_000 400_000_000 500_000_000 600_000_000 ; ''",
+        "0 10|1|12/4 1 2 4 5 6 7      ; au CM2, avec un pas entier",
+        "0 10|1|1,0 2 3 4 5 6 7       ; au CM2, avec un pas entier",
+        "0 20/2|1|1 2 3 4 5 6 7       ; au CM2, avec un pas entier",
+        "F+0 2|1/5|8/5                ; ''",
+        "F+0 2|2/5|8/5                ; au CM2, le pas en fraction",
+        "F+0 2|2/10|8/5               ; au CM2, le pas en fraction",
+        "F+0 10|1/1|3/1               ; au CM2, le pas en fraction",
+        "F+0 9|12/4|3/1               ; au CM2, le pas en fraction",
+        "F+0 5|1/2|7/2                ; ''",
+        "F+1 3|1/5|8/5                ; au CM2, une droite en fractions",
+        "F+0 3/2|1/4|5/4              ; au CM2, une droite en fractions",
+        "F+0 2|1/2|3/2                ; ''",
+        "F+0 2|1/2|1,5                ; au CM2, sur une droite en fractions",
+        "M+12,34 12,35|0,001|12,347   ; ''",
+        "M+12,34 12,341|0,0001|12,3407 ; au CM2, le pas à virgule",
+        "M+0 0,2|0,02|0,06            ; au CM2, le pas à virgule",
+        "0 1|0,10|0,1 0,2 0,3 0,4 0,5 0,6 0,7 ; ''",
+        "M+0,3 0,4|0,01|37/100 0,32   ; ''",
+        "M+0,2 0,3|0,01|1/4           ; au CM2, avec un pas à virgule",
+        "M+3/10 4/10|0,01|0,37        ; au CM2, avec un pas à virgule",
+        // DC5 : 3 nombres supérieurs à 1 sur 9, puis sur 10. Les fractions sur un pas à virgule ne comptent pas.
+        "F                            ; ''",
+        "0 2|1/4|1/4 1/2 3/4 3/2 7/4+0 1|1/10|1/5 3/5 9/10+0 3|1/3|2/3 4/3 ; au CM2, sur les droites en fractions, un tiers",
+        "F+0 1|0,1|1/10 9/10          ; ''",
+        // DC6 : le tiers, les 3 dénominateurs, puis P1491.
+        "0 2|1/4|1/4 3/4 5/4 7/4 3/2+0 2|1/3|1/3 4/3+0 1|1/10|1/5 3/5 ; ''",
+        "0 2|1/4|1/4 3/4 5/4 7/4 3/2+0 2|1/3|1/3 2/3 4/3+0 1|1/10|1/5 3/5 ; au CM2, dans un tiers",
+        "0 2|1/4|1/4 1/2 3/4 5/4 3/2 7/4+0 5|1/2|10/4 7/2+0 3|1/3|4/3 ; ''",
+        "0 2|1/4|1/4 1/2 3/4 5/4 3/2 7/4+0 5|1/2|10/4 7/2 ; au CM2, il faut au moins 3 dénominateurs",
+        "0 2|1/4|1/4 1/2 3/4 5/4 3/2 7/4+0 5|1/2|10/4 7/2+0 1|0,1|1/10 ; au CM2, il faut au moins 3 dénominateurs",
+        "0 2|1/4|1/4 3/4 5/4 7/4+0 2|1/3|2/3 4/3+0 2|1/5|3/5 7/5 ; au CM2, dans un tiers",
+    })
+    void lesDroitesDuCm2SontBornees(String lues, String message) {
+        var droites = Stream.of(lues.split("\\+"))
+                .map(droite -> switch (droite.strip()) {
+                    case "F" -> FRACTIONS;
+                    case "M" -> MILLIEMES;
+                    default -> droite;
+                })
+                .flatMap(droite -> Stream.of(droite.split("\\+")))
+                .toArray(String[]::new);
+        juger(CATALOGUE_DROITE, droites("CM2", droites), message.isEmpty(), message);
     }
 
     @Test
@@ -728,7 +782,7 @@ class CatalogueYamlTest {
         refuse(catalogueDe("glisser-deposer"), suites("phrase", "CM2", 4, 2), "au CM2, élément en trop");
         refuse(catalogueDe("puzzle"), suites("tuiles", "CM2", 9, 1), "au CM2, tuiles du mot");
         refuse(CATALOGUE_DROITE, droites("CM2", "0 2|1/4|1/4 1/2 3/4", "0 1|1/10|1/5 3/5 4/5 9/10"),
-                "au CM2, une droite en fractions");
+                "au CM2, sur les droites en fractions");
         refuse(CATALOGUE_DROITE, droites("CM2", "0 1|1/10|1/10 3/10 7/10 9/10 1/5 2/5 3/5"),
                 "au CM2, il faut au moins 3 dénominateurs");
         refuse(CATALOGUE_DROITE, droites("CM2", "0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2"),

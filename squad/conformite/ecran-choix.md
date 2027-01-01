@@ -51,6 +51,13 @@ Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des pa
 
 Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## S7-8 à `c06df2dc`
+
+2027-01-02, jar construit depuis `c06df2dc`, aux trois fenêtres d'`ADR-0009` : items 7, 14 et 23 de `cm1-grands-nombres`, 2, 4, 9 et 10
+de `cm1-sciences-chaine-alimentaire`, avec bonne réponse, chaque erreur, révélation et fin. `controle-ecran.js` à chaque état de
+ces items et à la fin, sans défaut, et il signale un texte élargi exprès. 17 captures relues. Bas des propositions et du verdict au plus, à
+l'arrivée : 451 px sur 1024, 276 sur 1133, 252 sur 551. Après une erreur : 582, 300 et 272. Verdicts du tableau maintenus.
+
 ## Sprint 4 à `01bd2df1`
 
 2026-12-31, jar construit depuis `01bd2df1`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.

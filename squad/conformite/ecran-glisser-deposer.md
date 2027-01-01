@@ -36,6 +36,12 @@ Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des pa
 
 Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
 
+## S7-8 à `c06df2dc`
+
+2027-01-02, jar construit depuis `c06df2dc`, aux trois fenêtres d'`ADR-0009` : `cm1-grands-nombres`, plateau 4 changé, avec erreurs,
+révélation et fin. Les éléments sont choisis puis posés par appui, pas glissés. `controle-ecran.js` sans défaut. 5 captures relues.
+Plateau vide : 841 px au plus sur 1024, 814 sur 1133, 505 sur 551 (G8). Verdict maintenu.
+
 ## Sprint 4 à `545edc3d` : réserve levée
 
 Les 64 plateaux des 14 jeux aux trois fenêtres, aux échelles 2 et 4, trois réponses fausses ou jusqu'à la bonne.

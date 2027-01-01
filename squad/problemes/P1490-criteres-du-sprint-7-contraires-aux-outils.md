@@ -24,4 +24,4 @@ Critères écrits sans lire ces deux outils.
 ## Correction
 
 « Sprint 7 » de `programme/backlog.md` : inscription à chaque fusion, statuts en S7-9, critères de S7-8 séparés par paquet.
-L'outil reste à modifier en S7-8, par `marc-dev`.
+L'outil est modifié en S7-8, par `marc-dev`.

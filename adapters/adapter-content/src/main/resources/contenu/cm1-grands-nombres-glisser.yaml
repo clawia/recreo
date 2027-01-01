@@ -5,7 +5,7 @@ descripteur:
   matiere: "Mathématiques"
   niveau: "CM1"
   domaine: "Nombres et calculs"
-  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'au million"
+  competence: "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999 999"
 lignesDeReferentiel: ["MAT-CM1-01"]
 #
 # S3-4, contenu neuf (R9). Verdict : squad/conformite/cm1-grands-nombres-glisser.md.
@@ -30,9 +30,9 @@ plateaux:
     explication: "207 mille est plus petit que 270 mille."
   - debut: "le plus petit"
     fin: "le plus grand"
-    elements: ["99 999", "999 000", "999 090", "999 900", "1 000 000"]
+    elements: ["99 999", "999 000", "999 090", "999 900", "999 999"]
     indice: "Compte les chiffres, puis compare classe par classe."
-    explication: "1 000 000 a sept chiffres : il vient juste après 999 999."
+    explication: "99 999 a cinq chiffres, les autres en ont six : c'est le plus petit."
   - debut: "le plus petit"
     fin: "le plus grand"
     elements: ["60 060", "60 600", "66 000", "600 006", "606 000", "660 000"]
