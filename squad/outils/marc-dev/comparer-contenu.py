@@ -2,7 +2,7 @@
 
 Usage : python squad/outils/marc-dev/comparer-contenu.py
 Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" de la section 6 de
-squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003), la valeur
+squad/conformite/criteres-prealables.md, les "Textes acceptes d'avance" de sa section 14 (P1220), le retrait d'indicesNommentLaReponse (P0003), la valeur
 "choix" de la mecanique au catalogue ("texte-a-trou" pour A_TROU) et, pour la designation (P0201), le tableau "Textes de la
 designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411 et les titres de P1163.
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
@@ -28,6 +28,8 @@ CRITERES = "squad/conformite/criteres-prealables.md"
 PAQUETS = "squad/programme/paquets.md"
 REGISTRE = "squad/corpus/oeuvres-domaine-public.yaml"
 CONJUGAISON = "cm1-conjugaison-present"
+TABLEAU_DE_R6 = "**Textes corrigés avant de servir (R6)**"
+TABLEAU_DE_S7_1 = "**Textes acceptés d'avance.**"
 CLE_RETIREE = "indicesNommentLaReponse"
 # P0750 : reproductions de round-two servies sous un nom neutre (H5), ancien identifiant -> nouveau.
 RENOMMEES = {
@@ -85,10 +87,11 @@ def paquets_valides(texte):
     return verdicts
 
 
-def corrections(texte):
-    """Section 6 : liste de (paquet, rang de l'item a partir de 1, champ, valeur)."""
-    debut = texte.index("**Textes corrigés avant de servir (R6)**")
-    section = texte[debut:texte.index("\n## ", debut)]
+def corrections(texte, tableau=TABLEAU_DE_R6):
+    """Section 6 ou 14 : liste de (paquet, rang de l'item a partir de 1, champ, valeur)."""
+    debut = texte.index(tableau)
+    fin = texte.find("\n## ", debut)
+    section = texte[debut:] if fin < 0 else texte[debut:fin]
     lues = []
     for ligne in section.splitlines():
         cellules = [c.strip() for c in ligne.split("|")[1:-1]]
@@ -105,7 +108,7 @@ def corrections(texte):
         for rang in rangs.split(","):
             lues.append((paquet.strip("`"), int(rang), champ, textes if champ == "distracteurs" else textes[0]))
     if not lues:
-        raise ValueError("aucune correction lue dans la section 6")
+        raise ValueError(f"aucune correction lue sous {tableau}")
     return lues
 
 
@@ -277,7 +280,7 @@ def principal():
         return 1
     valides = paquets_valides(Path(PAQUETS).read_text(encoding="utf-8"))
     criteres = Path(CRITERES).read_text(encoding="utf-8")
-    admises = corrections(criteres)
+    admises = corrections(criteres) + corrections(criteres, TABLEAU_DE_S7_1)
 
     octets = {nom: git_show(f"{RESSOURCES}contenu/{nom}.yaml") for nom, valide in valides.items() if valide}
     references = {nom: yaml.safe_load(texte) for nom, texte in octets.items() if texte is not None}

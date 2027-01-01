@@ -58,23 +58,23 @@ lignesDeReferentiel: ["SCI-CM1-17"]
 items:
   - enonce: "Dans la forêt, qui mange les glands du chêne ?"
     bonneReponse: "l'écureuil"
-    distracteurs: ["le renard", "le mulot"]
+    distracteurs: ["la chouette", "l'épervier"]
     indice: "Ce petit animal grimpe aux arbres et fait des réserves pour l'hiver."
   - enonce: "Dans la forêt, qui mange l'écureuil ?"
     bonneReponse: "le renard"
-    distracteurs: ["le lapin", "la chouette"]
+    distracteurs: ["le lapin", "le chevreuil"]
     indice: "Ce prédateur chasse aussi bien au sol que près des arbres."
   - enonce: "Dans la forêt, que mange le lapin ?"
     bonneReponse: "de l'herbe"
-    distracteurs: ["des glands", "des chenilles"]
+    distracteurs: ["des vers de terre", "des chenilles"]
     indice: "Cet animal broute les plantes basses de la clairière."
   - enonce: "Dans la forêt, qui mange le lapin ?"
     bonneReponse: "le renard"
-    distracteurs: ["la chouette", "la mésange"]
+    distracteurs: ["le chevreuil", "la mésange"]
     indice: "Ce même prédateur chasse aussi bien le lapin que l'écureuil."
   - enonce: "Dans la forêt, que mange la chouette ?"
     bonneReponse: "le mulot"
-    distracteurs: ["le renard", "l'écureuil"]
+    distracteurs: ["le renard", "les glands"]
     indice: "Ce petit rongeur se déplace surtout la nuit, comme cet oiseau chasseur."
   - enonce: "Dans la forêt, que mange la mésange ?"
     bonneReponse: "la chenille"
@@ -90,7 +90,7 @@ items:
     indice: "Un être vivant ne peut pas se nourrir facilement d'autre chose que ce qu'il mange d'habitude."
   - enonce: "Si le renard disparaissait de la forêt, que risquerait-il d'arriver aux lapins ?"
     bonneReponse: "ils risqueraient de devenir plus nombreux"
-    distracteurs: ["ils risqueraient de manquer de nourriture", "ils disparaîtraient à leur tour"]
+    distracteurs: ["ils resteraient aussi peu nombreux qu'avant", "ils disparaîtraient à leur tour"]
     indice: "Sans ce qui les chasse, des animaux peuvent se multiplier davantage."
   - enonce: "Si la chouette disparaissait de la forêt, que risquerait-il d'arriver aux mulots ?"
     bonneReponse: "ils risqueraient de devenir plus nombreux"

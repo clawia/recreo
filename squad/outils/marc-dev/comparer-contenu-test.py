@@ -79,6 +79,49 @@ class Comparaison(unittest.TestCase):
         self.assertIn(outil.CLE_RETIREE, outil.attendu("cp-fictif", paquet, []))
 
 
+class EcartsDeS71(unittest.TestCase):
+
+    CRITERES = """
+## 14. S7-1
+
+| Item | Proposition comptée fausse | Constat | Page |
+|---|---|---|---|
+| 1 | « x » | vraie | p |
+
+**Textes acceptés d'avance.** Mot pour mot.
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cm1-fictif` | `P1220` | 1 | `distracteurs` | "c", "d" |
+
+| N° | Critère | Vérification |
+|---|---|---|
+| CA1 | texte | diff |
+"""
+    REFERENCE = {"items": [{"bonneReponse": "a", "distracteurs": ["x", "y"]},
+                           {"bonneReponse": "b", "distracteurs": ["x", "y"]}]}
+
+    def ecarts(self, distracteurs_1, distracteurs_2):
+        admises = outil.corrections(self.CRITERES, outil.TABLEAU_DE_S7_1)
+        lu = copy.deepcopy(self.REFERENCE)
+        lu["items"][0]["distracteurs"], lu["items"][1]["distracteurs"] = distracteurs_1, distracteurs_2
+        return list(outil.differences("cm1-fictif", outil.attendu("cm1-fictif", self.REFERENCE, admises), lu))
+
+    def test_la_section_14_en_fin_de_fichier_est_lue(self):
+        self.assertEqual([("cm1-fictif", 1, "distracteurs", ["c", "d"])],
+                         outil.corrections(self.CRITERES, outil.TABLEAU_DE_S7_1))
+
+    def test_l_ecart_admis_passe(self):
+        self.assertEqual([], self.ecarts(["c", "d"], ["x", "y"]))
+
+    def test_un_autre_texte_ou_un_autre_item_est_un_ecart(self):
+        self.assertEqual(["cm1-fictif.items[1].distracteurs[2] : 'e' au lieu de 'd'"],
+                         self.ecarts(["c", "e"], ["x", "y"]))
+        self.assertEqual(["cm1-fictif.items[2].distracteurs[1] : 'c' au lieu de 'x'",
+                          "cm1-fictif.items[2].distracteurs[2] : 'd' au lieu de 'y'"],
+                         self.ecarts(["c", "d"], ["c", "d"]))
+
+
 class Designation(unittest.TestCase):
 
     SECTION = """
