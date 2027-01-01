@@ -15,13 +15,13 @@ items:
   - enonce: "Quelle est la plus grande fraction ?"
     bonneReponse: "17/24"
     distracteurs: ["11/24", "9/24"]
-    indice: "Regarde les dénominateurs et les numérateurs, puis compare à 1/2 ou à 1."
+    indice: "Les parts ont la même taille : compare leur nombre."
     explication: "Les parts ont la même taille : 17 parts, c'est le plus grand nombre de parts."
   # le plus grand dénominateur jugé le plus grand / même erreur, à moitié
   - enonce: "Quelle est la plus grande fraction ?"
     bonneReponse: "7/23"
     distracteurs: ["7/45", "7/32"]
-    indice: "Regarde les dénominateurs et les numérateurs, puis compare à 1/2 ou à 1."
+    indice: "On prend 7 parts chaque fois : compare la taille des parts."
     explication: "Avec 7 parts chaque fois, les vingt-troisièmes sont les plus grandes parts."
   # 13 jugé plus grand que 1 / moitié mal calculée
   - enonce: "Quel signe faut-il entre 13/30 et 1/2 ?"

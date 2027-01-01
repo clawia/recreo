@@ -20,5 +20,5 @@ Deux objectifs regroupés sous une seule borne, dans le référentiel puis dans 
 
 ## Correction
 
-Textes de remplacement dans `cm2-multiples-diviseurs.md` (MDI-R1), à appliquer par `marc-dev`. Reste à corriger l'intitulé,
+Textes de remplacement dans `cm2-multiples-diviseurs.md` (MDI-R1), appliqués par `marc-dev` (`P1424`). Reste à corriger l'intitulé,
 dans `competences-cm2.md` et `matrice.md` ensemble, avec `P1402`.

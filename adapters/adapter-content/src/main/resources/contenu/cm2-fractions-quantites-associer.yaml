@@ -9,20 +9,20 @@ descripteur:
 lignesDeReferentiel: ["MAT-CM2-07"]
 #
 # S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-quantites-associer.md.
-# Cibles en trop : numérateur et dénominateur multipliés tous les deux, une seule part comptée.
+# Cibles en trop : entier ajouté au numérateur, une seule part comptée.
 plateaux:
   - indice: "3 × 2/7, c'est 3 fois 2 septièmes."
     explication: "Le nombre de parts est multiplié, la taille des parts ne change pas."
     paires:
       - element: "3 × 2/7"
         cible: "6/7"
-      - element: "4 × 3/5"
-        cible: "12/5"
-      - element: "2 × 5/9"
-        cible: "10/9"
-      - element: "5 × 3/8"
-        cible: "15/8"
-    cibleEnTrop: "6/21"
+      - element: "2 × 4/7"
+        cible: "8/7"
+      - element: "4 × 3/7"
+        cible: "12/7"
+      - element: "5 × 2/7"
+        cible: "10/7"
+    cibleEnTrop: "5/7"
   - indice: "Calcule d'abord une part : divise par le dénominateur."
     explication: "2/3 de 12 euros : un tiers vaut 4 euros, deux tiers valent 8 euros."
     paires:

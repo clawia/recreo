@@ -12,21 +12,21 @@ lignesDeReferentiel: ["MAT-CM2-10"]
 plateaux:
   - debut: "le plus petit"
     fin: "le plus grand"
-    elements: ["3,09", "3,125", "3,2", "3,45", "3,8"]
+    elements: ["3,075", "3,125", "3,2", "3,408", "3,8"]
     indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
     explication: "Avec la même partie entière, les dixièmes décident d'abord."
   - debut: "le plus petit"
     fin: "le plus grand"
-    elements: ["0,007", "0,07", "0,7", "0,707", "0,77"]
+    elements: ["0,007", "0,07", "0,077", "0,7", "0,707"]
     indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
-    explication: "0,707 a 0 centième et 0,77 en a 7."
+    explication: "0,077 a 0 dixième et 0,7 en a 7."
   - debut: "le plus petit"
     fin: "le plus grand"
-    elements: ["12,005", "12,05", "12,104", "12,4", "12,45"]
+    elements: ["12,005", "12,05", "12,104", "12,4", "12,405"]
     indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
     explication: "12,4 est plus grand que 12,104 : 4 dixièmes contre 1."
   - debut: "le plus petit"
     fin: "le plus grand"
-    elements: ["9/1 000", "0,02", "3/10", "0,305", "31/100"]
+    elements: ["9/1 000", "0,012", "3/10", "0,305", "31/100"]
     indice: "Écris chaque fraction sous forme de nombre à virgule."
-    explication: "Les nombres valent 0,009 ; 0,02 ; 0,3 ; 0,305 et 0,31."
+    explication: "Les nombres valent 0,009 ; 0,012 ; 0,3 ; 0,305 et 0,31."

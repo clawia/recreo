@@ -10,20 +10,24 @@ lignesDeReferentiel: ["MAT-CM2-03"]
 #
 # S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-multiples-diviseurs-classer.md.
 plateaux:
-  - indice: "Un diviseur de 24 partage 24 sans reste. Un multiple de 24 est dans sa table."
-    explication: "24 = 3 × 8 : 3 et 8 le divisent. 72 = 24 × 3 : c'est un multiple."
+  - indice: "Un diviseur de 12 partage 12 sans reste. Un multiple de 12 est dans sa table."
+    explication: "12 = 3 × 4 et 36 = 12 × 3. 8 ne divise pas 12, et 30 n'est pas dans la table de 12."
     categories:
-      - nom: "Diviseur de 24"
-        elements: ["2", "3", "6", "8"]
-      - nom: "Multiple de 24"
-        elements: ["48", "72", "96", "120"]
-  - indice: "Un diviseur de 60 partage 60 sans reste. Un multiple de 60 est dans sa table."
-    explication: "60 = 5 × 12 = 15 × 4. 180 = 60 × 3."
+      - nom: "Diviseur de 12"
+        elements: ["3", "4", "6"]
+      - nom: "Multiple de 12"
+        elements: ["24", "36", "60"]
+      - nom: "Ni l'un ni l'autre"
+        elements: ["8", "30"]
+  - indice: "Un diviseur de 14 partage 14 sans reste. Un multiple de 14 est dans sa table."
+    explication: "14 = 2 × 7 et 42 = 14 × 3. 4 ne divise pas 14, et 21 n'est pas dans la table de 14."
     categories:
-      - nom: "Diviseur de 60"
-        elements: ["5", "12", "15", "20"]
-      - nom: "Multiple de 60"
-        elements: ["120", "180", "240", "300"]
+      - nom: "Diviseur de 14"
+        elements: ["2", "7"]
+      - nom: "Multiple de 14"
+        elements: ["28", "42", "70"]
+      - nom: "Ni l'un ni l'autre"
+        elements: ["4", "8", "21"]
   - indice: "Regarde le chiffre des unités."
     explication: "Un multiple de 10 finit par 0, un multiple de 5 par 0 ou 5, un multiple de 2 par un chiffre pair."
     categories:
@@ -33,3 +37,12 @@ plateaux:
         elements: ["35", "185"]
       - nom: "Multiple de 2, pas de 10"
         elements: ["48", "126"]
+  - indice: "Cherche chaque nombre dans la table de 4, puis dans celle de 6."
+    explication: "24 = 4 × 6 est dans les deux tables. 20 = 4 × 5 et 18 = 6 × 3 sont dans une seule."
+    categories:
+      - nom: "Multiple de 4, pas de 6"
+        elements: ["8", "20", "28"]
+      - nom: "Multiple de 6, pas de 4"
+        elements: ["18", "30"]
+      - nom: "Multiple de 4 et de 6"
+        elements: ["12", "24", "36"]

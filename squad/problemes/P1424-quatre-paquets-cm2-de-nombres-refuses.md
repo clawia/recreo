@@ -20,4 +20,8 @@ deux paquets, `cm2-multiples-diviseurs-classer` et `cm2-decimaux-glisser`, la pa
 
 ## Correction
 
-Recopier les textes acceptés d'avance des quatre fiches. `nadia-prof` relit le diff.
+Textes acceptés d'avance des quatre fiches recopiés par `marc-dev`, en-têtes des cibles en trop compris. Réserves
+`MDI-R1` et `FRC-R1` appliquées dans le même commit. Reste la relecture du diff par `nadia-prof`.
+
+Vérification locale : `JeuxJouablesTest` (1 032 tests), `CatalogueYamlTest` (225) et `ControleDesItemsTest` sur les
+6 paquets modifiés, verts. Pas encore de run CI.
