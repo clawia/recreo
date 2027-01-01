@@ -11,8 +11,8 @@ lignesDeReferentiel: ["MAT-CM2-08"]
 # S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-decimales-associer.md.
 # Cibles en trop : zéro intercalé oublié ou rang décalé.
 plateaux:
-  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
-    explication: "7/100 : le 7 est au rang des centièmes, le rang des dixièmes vaut 0."
+  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
+    explication: "7/100 : le 7 est au rang des centièmes, le rang des dixièmes vaut 0."
     paires:
       - element: "7/100"
         cible: "0,07"
@@ -23,7 +23,7 @@ plateaux:
       - element: "705/1 000"
         cible: "0,705"
     cibleEnTrop: "0,75"
-  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
+  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
     explication: "2,04, c'est 2 unités et 4 centièmes, soit 204 centièmes."
     paires:
       - element: "2,04"
@@ -35,7 +35,7 @@ plateaux:
       - element: "0,024"
         cible: "24/1 000"
     cibleEnTrop: "204/10"
-  - indice: "Cherche le rang nommé : il reçoit le dernier chiffre."
+  - indice: "Cherche le rang nommé : il reçoit le dernier chiffre."
     explication: "Le dernier chiffre se place au rang que le mot désigne."
     paires:
       - element: "trois millièmes"

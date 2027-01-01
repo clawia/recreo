@@ -11,7 +11,7 @@ lignesDeReferentiel: ["MAT-CM2-03"]
 # S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-multiples-diviseurs-classer.md.
 plateaux:
   - indice: "Un diviseur de 24 partage 24 sans reste. Un multiple de 24 est dans sa table."
-    explication: "24 = 3 × 8 : 3 et 8 le divisent. 72 = 24 × 3 : c'est un multiple."
+    explication: "24 = 3 × 8 : 3 et 8 le divisent. 72 = 24 × 3 : c'est un multiple."
     categories:
       - nom: "Diviseur de 24"
         elements: ["2", "3", "6", "8"]
@@ -29,7 +29,7 @@ plateaux:
     categories:
       - nom: "Multiple de 10"
         elements: ["70", "240"]
-      - nom: "De 5, pas de 10"
+      - nom: "Multiple de 5, pas de 10"
         elements: ["35", "185"]
-      - nom: "De 2, pas de 10"
+      - nom: "Multiple de 2, pas de 10"
         elements: ["48", "126"]

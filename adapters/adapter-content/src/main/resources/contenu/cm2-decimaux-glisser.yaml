@@ -24,9 +24,9 @@ plateaux:
     fin: "le plus grand"
     elements: ["12,005", "12,05", "12,104", "12,4", "12,45"]
     indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
-    explication: "12,4 est plus grand que 12,104 : 4 dixièmes contre 1."
+    explication: "12,4 est plus grand que 12,104 : 4 dixièmes contre 1."
   - debut: "le plus petit"
     fin: "le plus grand"
     elements: ["9/1 000", "0,02", "3/10", "0,305", "31/100"]
-    indice: "Écris chaque fraction avec une virgule."
-    explication: "Les nombres valent 0,009, 0,02, 0,3, 0,305 et 0,31."
+    indice: "Écris chaque fraction sous forme de nombre à virgule."
+    explication: "Les nombres valent 0,009 ; 0,02 ; 0,3 ; 0,305 et 0,31."

@@ -1,5 +1,5 @@
 # P1421 - Relecture des 16 paquets CM2 de nombres : écarts de langue et de clarté
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 7
 - Propriétaire : `marc-dev`
 
@@ -65,4 +65,8 @@ Contenu neuf, non relu avant ce passage.
 
 ## Correction
 
-`marc-dev` applique les textes, puis le contrôle d'écran des paquets modifiés.
+E1 à E24 appliqués par `marc-dev`. D1 : le distracteur `1/6` devient `2/6`, erreur nommée « dénominateur commun trouvé,
+numérateurs non changés ».
+
+Vérification locale : `JeuxJouablesTest` (1 032 tests), `CatalogueYamlTest` (225) et `ControleDesItemsTest` sur les
+16 paquets, verts. Pas encore de run CI.

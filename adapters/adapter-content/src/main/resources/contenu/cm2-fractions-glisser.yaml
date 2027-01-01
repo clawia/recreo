@@ -18,7 +18,7 @@ plateaux:
   - debut: "la plus petite"
     fin: "la plus grande"
     elements: ["5/42", "5/31", "5/22", "5/8", "5/4"]
-    indice: "On prend 5 parts chaque fois : compare la taille des parts."
+    indice: "On prend 5 parts chaque fois : compare la taille des parts."
     explication: "Plus le dénominateur est grand, plus la part est petite."
   - debut: "la plus petite"
     fin: "la plus grande"

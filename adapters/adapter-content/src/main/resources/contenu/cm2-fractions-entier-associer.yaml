@@ -12,7 +12,7 @@ lignesDeReferentiel: ["MAT-CM2-04"]
 # Cibles en trop : numérateur mal compté, entier ajouté au numérateur, une unité de trop.
 plateaux:
   - indice: "Cherche combien d'unités entières la fraction contient."
-    explication: "53/25, c'est 50/25, donc 2 unités, et encore 3/25."
+    explication: "53/25, c'est 50/25 et encore 3/25, soit 2 unités et 3/25."
     paires:
       - element: "27/25"
         cible: "1 + 2/25"
@@ -36,7 +36,7 @@ plateaux:
         cible: "7/2"
     cibleEnTrop: "6/24"
   - indice: "Cherche combien d'unités entières la fraction contient."
-    explication: "71/35, c'est 70/35, donc 2 unités, et encore 1/35."
+    explication: "71/35, c'est 70/35 et encore 1/35, soit 2 unités et 1/35."
     paires:
       - element: "47/45"
         cible: "1 + 2/45"

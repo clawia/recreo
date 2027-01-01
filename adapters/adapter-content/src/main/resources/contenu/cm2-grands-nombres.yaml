@@ -12,86 +12,86 @@ lignesDeReferentiel: ["MAT-CM2-01"]
 # Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
 items:
   # cinq mille lu comme cinq cent mille / soixante placé aux centaines
-  - enonce: "Écris en chiffres : trente millions cinq mille soixante."
+  - enonce: "Écris en chiffres : trente millions cinq mille soixante."
     bonneReponse: "30 005 060"
     distracteurs: ["30 500 060", "30 005 600"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "30 millions, puis 005 mille, puis 060 unités."
   # trois cent mille lu comme trois mille / quatre placé aux dizaines de millions
-  - enonce: "Écris en chiffres : deux cent quatre millions trois cent mille."
+  - enonce: "Écris en chiffres : deux cent quatre millions trois cent mille."
     bonneReponse: "204 300 000"
     distracteurs: ["204 003 000", "240 300 000"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "204 millions, puis 300 mille, puis 000 unités."
   # quatre-vingts unités placées dans la classe des mille / classe des millions raccourcie
-  - enonce: "Écris en chiffres : quatre-vingts millions quatre-vingts."
+  - enonce: "Écris en chiffres : quatre-vingts millions quatre-vingts."
     bonneReponse: "80 000 080"
     distracteurs: ["80 080 000", "8 000 080"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
-    explication: "La classe des mille est vide : elle s'écrit 000."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    explication: "La classe des mille est vide : elle s'écrit 000."
   # quarante mille lu comme quatre cent mille / neuf placé aux centaines
-  - enonce: "Écris en chiffres : sept millions quarante mille neuf."
+  - enonce: "Écris en chiffres : sept millions quarante mille neuf."
     bonneReponse: "7 040 009"
     distracteurs: ["7 400 009", "7 040 900"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "7 millions, puis 040 mille, puis 009 unités."
   # 600 mille lu comme 60 mille / zéro de 50 oublié
-  - enonce: "Lis ce nombre : 50 600 000."
+  - enonce: "Lis ce nombre : 50 600 000."
     bonneReponse: "cinquante millions six cent mille"
     distracteurs: ["cinquante millions soixante mille", "cinq millions six cent mille"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "Il y a 50 millions et 600 mille."
   # unités prises pour des mille / classe des millions lue comme des mille
-  - enonce: "Lis ce nombre : 300 000 200."
+  - enonce: "Lis ce nombre : 300 000 200."
     bonneReponse: "trois cents millions deux cents"
     distracteurs: ["trois cents millions deux mille", "trois cent mille deux cents"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "Il y a 300 millions, aucun mille et 200 unités."
   # 080 lu comme 800 / 005 lu comme 050
-  - enonce: "Lis ce nombre : 9 080 005."
+  - enonce: "Lis ce nombre : 9 080 005."
     bonneReponse: "neuf millions quatre-vingt mille cinq"
     distracteurs: ["neuf millions huit cent mille cinq", "neuf millions quatre-vingt mille cinquante"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "Il y a 9 millions, 80 mille et 5 unités."
   # 200 mille lu comme 20 mille / classes des millions et des mille décalées
-  - enonce: "Lis ce nombre : 200 200 000."
+  - enonce: "Lis ce nombre : 200 200 000."
     bonneReponse: "deux cents millions deux cent mille"
     distracteurs: ["deux cents millions vingt mille", "deux cent mille deux cents"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
-    explication: "Million est un nom : deux cents millions. Mille ne change pas : deux cent mille."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    explication: "Million est un nom, donc « cent » prend un s : deux cents millions. Devant mille, il n'en prend pas : deux cent mille."
   # zéro de la classe des mille mal placé / zéro de 405 oublié
-  - enonce: "Quelle décomposition correspond à 405 030 200 ?"
+  - enonce: "Quelle décomposition correspond à 405 030 200 ?"
     bonneReponse: "405 millions + 30 mille + 200"
     distracteurs: ["405 millions + 3 mille + 200", "45 millions + 30 mille + 200"]
-    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
+    indice: "Découpe le nombre en trois classes : les millions, les mille, les unités."
     explication: "405 est la classe des millions, 030 celle des mille, 200 celle des unités."
   # 50 mille écrit 500 mille / 8 placé aux dizaines
-  - enonce: "Quel nombre est égal à 6 millions + 50 mille + 8 ?"
+  - enonce: "Quel nombre est égal à 6 millions + 50 mille + 8 ?"
     bonneReponse: "6 050 008"
     distracteurs: ["6 500 008", "6 050 080"]
-    indice: "Place chaque chiffre dans le tableau : millions, mille, unités."
-    explication: "Chaque classe après les millions a trois chiffres : 050 puis 008."
+    indice: "Place chaque chiffre dans un tableau de numération : millions, mille, unités."
+    explication: "Chaque classe après les millions a trois chiffres : 050 puis 008."
   # 7 placé aux dizaines de millions / 4 placé aux dizaines de mille
-  - enonce: "Quel nombre est égal à (7 × 100 000 000) + (4 × 100 000) + (9 × 10) ?"
+  - enonce: "Quel nombre est égal à (7 × 100 000 000) + (4 × 100 000) + (9 × 10) ?"
     bonneReponse: "700 400 090"
     distracteurs: ["70 400 090", "700 040 090"]
-    indice: "Place chaque chiffre dans le tableau : millions, mille, unités."
+    indice: "Place chaque chiffre dans un tableau de numération : millions, mille, unités."
     explication: "7 centaines de millions, 4 centaines de mille et 9 dizaines. Les autres rangs valent 0."
   # rang des unités de million / rang des centaines de millions
-  - enonce: "Dans 352 418 067, quelle est la valeur du chiffre 5 ?"
+  - enonce: "Dans 352 418 067, quelle est la valeur du chiffre 5 ?"
     bonneReponse: "50 000 000"
     distracteurs: ["5 000 000", "500 000 000"]
-    indice: "Place chaque chiffre dans le tableau : millions, mille, unités."
+    indice: "Place chaque chiffre dans un tableau de numération : millions, mille, unités."
     explication: "Le 5 est au rang des dizaines de millions."
   # rang voisin à gauche / classe des mille au lieu des millions
-  - enonce: "Dans 608 041 900, quelle est la valeur du chiffre 8 ?"
+  - enonce: "Dans 608 041 900, quelle est la valeur du chiffre 8 ?"
     bonneReponse: "8 000 000"
     distracteurs: ["80 000 000", "8 000"]
-    indice: "Place chaque chiffre dans le tableau : millions, mille, unités."
+    indice: "Place chaque chiffre dans un tableau de numération : millions, mille, unités."
     explication: "Le 8 est au rang des unités de million."
   # chiffre des dizaines de mille / chiffre des centaines d'unités
-  - enonce: "Dans 74 906 215, quel est le chiffre des centaines de mille ?"
+  - enonce: "Dans 74 906 215, quel est le chiffre des centaines de mille ?"
     bonneReponse: "9"
     distracteurs: ["0", "2"]
-    indice: "Place chaque chiffre dans le tableau : millions, mille, unités."
-    explication: "La classe des mille est 906 : son chiffre des centaines est 9."
+    indice: "Place chaque chiffre dans un tableau de numération : millions, mille, unités."
+    explication: "La classe des mille est 906 : son chiffre des centaines est 9."

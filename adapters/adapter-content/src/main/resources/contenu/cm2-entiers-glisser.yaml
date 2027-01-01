@@ -29,4 +29,4 @@ plateaux:
     fin: "le plus grand"
     elements: ["7 070 707", "7 070 770", "7 077 000", "7 700 007", "7 707 000"]
     indice: "Compte les chiffres, puis compare rang par rang depuis la gauche."
-    explication: "Ces nombres ont sept chiffres : le premier rang différent décide."
+    explication: "Ces nombres ont sept chiffres : le premier rang différent décide."
