@@ -56,7 +56,9 @@ class PartieTest {
                     jeu("trois-cp", Niveau.CP, 12, "juste", "faux-a", "faux-b"),
                     jeu("trois-cm1", Niveau.CM1, 12, "juste", "faux-a", "faux-b"),
                     jeu("deux-cp", Niveau.CP, 2, "juste", "faux-a"),
-                    jeu("deux-cm1", Niveau.CM1, 2, "juste", "faux-a"));
+                    jeu("deux-cm1", Niveau.CM1, 2, "juste", "faux-a"),
+                    jeu("trois-cm2", Niveau.CM2, 12, "juste", "faux-a", "faux-b"),
+                    jeu("deux-cm2", Niveau.CM2, 2, "juste", "faux-a"));
             return () -> jeux;
         }
 
@@ -117,7 +119,7 @@ class PartieTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"trois-cp", "trois-cm1"})
+    @ValueSource(strings = {"trois-cp", "trois-cm1", "trois-cm2"})
     void avecTroisPropositionsErreurPuisRevelation(String jeu) {
         demarrer(jeu);
         assertEquals(0, page.locator("[data-verdict]").count());
@@ -145,7 +147,7 @@ class PartieTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"deux-cp", "deux-cm1"})
+    @ValueSource(strings = {"deux-cp", "deux-cm1", "deux-cm2"})
     void avecDeuxPropositionsLIndiceAccompagneLaRevelation(String jeu) {
         demarrer(jeu);
         repondre("faux-a");
@@ -164,7 +166,7 @@ class PartieTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"trois-cp, 10", "trois-cm1, 10", "deux-cp, 2"})
+    @CsvSource({"trois-cp, 10", "trois-cm1, 10", "trois-cm2, 10", "deux-cp, 2"})
     void unePartieSeJoueJusquAuBilan(String jeu, int total) {
         demarrer(jeu);
         var enonces = new ArrayList<String>();
@@ -195,9 +197,10 @@ class PartieTest {
         assertEquals("3 cœurs sur 3", coeurs());
     }
 
-    @Test
-    void auCm1TroisRevelationsMenentAuBilan() {
-        demarrer("trois-cm1");
+    @ParameterizedTest
+    @ValueSource(strings = {"trois-cm1", "trois-cm2"})
+    void auCm1EtAuCm2TroisRevelationsMenentAuBilan(String jeu) {
+        demarrer(jeu);
         for (int i = 0; i < 3; i++) {
             repondre("faux-a");
             repondre("faux-b");
@@ -237,7 +240,7 @@ class PartieTest {
         repondre("juste");
         sessionPerdue();
         page.getByText("Les jeux").click();
-        assertEquals(4, page.locator(".jeux button").count());
+        assertEquals(6, page.locator(".jeux button").count());
     }
 
     @Test

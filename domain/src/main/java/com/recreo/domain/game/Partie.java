@@ -24,7 +24,7 @@ public final class Partie implements Jouee {
         static RegleDesVies de(Niveau niveau) {
             return switch (niveau) {
                 case CP -> new RegleDesVies(true, false);
-                case CM1 -> new RegleDesVies(false, true);
+                case CM1, CM2 -> new RegleDesVies(false, true);
             };
         }
     }
