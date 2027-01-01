@@ -1,6 +1,6 @@
 # P1167 - La saisie et la désignation ne sont pas refusées au CM1
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, 2027-01-01, sprint 5
 - Propriétaire : `marc-dev` (code), avis de `nadia-prof` rendu
 
@@ -26,5 +26,6 @@ Avis de `nadia-prof`, 2027-01-01 : **refus au CM1 dans `Paquet`**, comme au CM2.
 - Aucun jeu servi n'est touché : les deux jeux de saisie et les deux de désignation sont au CP.
 - Les mécaniques s'ouvriront au CM1 si une ligne le demande, après mes critères et avant le code, comme au CM2.
 
-À faire : `Paquet` refuse une saisie et une désignation au CM1, avec un test pour chacune et un message qui dit "CM1". Ce n'est
-pas un motif de refus de l'accueil.
+Fait : `Paquet` refuse une saisie et une désignation au CM1 et au CM2, avec un message qui nomme le niveau.
+`PaquetTest.laSaisieEtLaDesignationSontRefuseesApresLeCp` couvre chacune aux deux niveaux (2 échecs avant la correction).
+`PartieParMecaniqueTest` ne joue plus ces deux mécaniques qu'au CP. Ce n'est pas un motif de refus de l'accueil.
