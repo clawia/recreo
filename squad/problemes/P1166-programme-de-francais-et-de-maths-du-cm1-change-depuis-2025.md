@@ -27,4 +27,5 @@ Les deux référentiels CM1 se déclarent eux-mêmes « non exhaustif et non off
 
 ## Correction
 
-À décider. Les référentiels CM1 ne changent pas dans ce sprint (R-5).
+La couverture annoncée est qualifiée dans `programme/matrice.md`, « Ce que compte la couverture CP et CM1 ». Reste
+ouvert : réécrire les référentiels d'après les textes, non planifié. Les référentiels CM1 ne changent pas dans ce sprint (R-5).

@@ -1,6 +1,6 @@
-# Matrice de couverture CP et CM1
+# Matrice de couverture CP, CM1 et CM2
 
-Une ligne par compétence des référentiels `squad/programme/<matiere>/competences-{cp,cm1}.md`.
+Une ligne par compétence des référentiels `squad/programme/<matiere>/competences-{cp,cm1,cm2}.md`.
 Les paquets et leurs verdicts sont dans [`paquets.md`](paquets.md). Les totaux sortent de
 `python squad/outils/camille-po/totaux-couverture.py`.
 
@@ -8,8 +8,25 @@ Les paquets et leurs verdicts sont dans [`paquets.md`](paquets.md). Les totaux s
   `couvert-valide` y devient « validé sous réserve » si au moins un de ses paquets validés l'est sous
   réserve, « validé » sinon. Les mentions de couverture partielle des lignes couvertes sont
   plus bas.
+- **état initial** (CM2, sans round-two) : « non couvrable » si le référentiel le dit, « non couvert » sinon. Une
+  ligne « atteignable en partie » est « non couvert » ; la part non servie est dans le référentiel.
 - **round-three** : « couverte » demande un run de CI vert et un verdict de `nadia-prof`, tous deux
   cités.
+
+## Ce que compte la couverture CP et CM1
+
+Elle est comptée sur les référentiels du projet, qui ne citent aucun texte officiel. Les programmes de la plupart des
+matières ont été remplacés (`P1166`, `P1168`, arrêtés cités là). L'écart avec nos lignes n'est pas mesuré : « couverte »
+ne dit pas que la ligne figure au programme en vigueur, ni que ce programme est couvert.
+
+| Niveau | Lignes « couverte » d'une matière au programme remplacé | Lignes « couverte » d'une matière sans remplacement connu |
+|---|---|---|
+| CP | 51 : français 10, mathématiques 10, questionner le monde 14, EMC 12, EPS 4, langue vivante 1 | 6 : arts plastiques 4, musique 2 |
+| CM1 | 67 : français 10, mathématiques 10, sciences 19, histoire-géographie 12, EMC 11, langue vivante 3, EPS 2 | 3 : histoire des arts 3 |
+
+Écarts déjà relevés au CM1, liste partielle : nombres décimaux, algèbre, aires et angles, probabilités,
+proportionnalité et passé composé n'ont aucune ligne (`P1166`) ; `SCI-CM1-15` demande les saisons, que le texte de 2023
+place en sixième (`P1168`). Les référentiels CM2 citent leurs textes.
 
 ## Preuves de round-three
 
@@ -423,3 +440,304 @@ et `MAT-CP-10` (se déplacer sur un quadrillage).
 | SCI-CM1-18 | Identifier un effet de l'activité humaine sur l'environnement et un geste de préservation des ressources. | validé | cm1-sciences-activite-humaine, cm1-sciences-environnement-activite-humaine | couverte |
 | SCI-CM1-19 | Mener une démarche d'investigation : formuler une hypothèse, proposer une expérience pour la tester, interpréter le résultat et communiquer sa démarche. | non couvrable | - | non couverte |
 | SCI-CM1-20 | Extraire une information d'un document scientifique (texte, tableau, schéma, graphique) et la restituer. | validé | cm1-sciences-extraire-information | couverte |
+
+## Mathématiques CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| MAT-CM2-01 | Lire, écrire et décomposer les nombres entiers jusqu'à 999 999 999, et connaître la valeur de chaque chiffre selon sa position. | non couvert | - | non couverte |
+| MAT-CM2-02 | Comparer, encadrer, intercaler et ordonner des nombres entiers jusqu'à 999 999 999, les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
+| MAT-CM2-03 | Trouver des multiples et des diviseurs d'un nombre entier (critères de divisibilité par 2, 5 et 10 ; diviseurs d'un nombre jusqu'à 100 ; diviseurs communs à deux nombres jusqu'à 30 ; multiples communs à deux nombres inférieurs à 15). | non couvert | - | non couverte |
+| MAT-CM2-04 | Interpréter, représenter, lire et écrire des fractions, et passer d'une fraction supérieure à 1 à la somme d'un entier et d'une fraction inférieure à 1, dans les deux sens. | non couvert | - | non couverte |
+| MAT-CM2-05 | Comparer des fractions, les encadrer entre deux entiers consécutifs, les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
+| MAT-CM2-06 | Additionner et soustraire des fractions. | non couvert | - | non couverte |
+| MAT-CM2-07 | Calculer le produit d'un entier et d'une fraction, et une fraction d'une quantité ou d'une grandeur (deux tiers de 12 euros, trois quarts de 100 mètres). | non couvert | - | non couverte |
+| MAT-CM2-08 | Interpréter, lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre. | non couvert | - | non couverte |
+| MAT-CM2-09 | Utiliser les relations entre unités, dixièmes, centièmes et millièmes, et donner la partie entière et l'arrondi à l'entier d'un nombre décimal. | non couvert | - | non couverte |
+| MAT-CM2-10 | Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux, les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
+| MAT-CM2-11 | Retrouver de mémoire des faits numériques : tables d'addition et de multiplication, moitié des nombres impairs jusqu'à 15, relations entre fractions usuelles, écriture décimale de fractions usuelles. | non couvert | - | non couverte |
+| MAT-CM2-12 | Multiplier et diviser un nombre décimal par 10, 100 ou 1 000. | non couvert | - | non couverte |
+| MAT-CM2-13 | Ajouter ou soustraire mentalement : un entier et un décimal, deux décimaux inférieurs à 10 à un chiffre après la virgule, ou 8, 9, 18, 19, ..., 98, 99 à un nombre. | non couvert | - | non couverte |
+| MAT-CM2-14 | Multiplier entre eux des nombres entiers de dizaines, de centaines ou de milliers, utiliser la distributivité dans des cas simples, diviser un entier par 4 ou par 8. | non couvert | - | non couverte |
+| MAT-CM2-15 | Calculer le double et la moitié d'un nombre décimal dans des cas simples, et multiplier un nombre décimal par 5 ou par 50. | non couvert | - | non couverte |
+| MAT-CM2-16 | Estimer le résultat d'une opération. | non couvert | - | non couverte |
+| MAT-CM2-17 | Effectuer un calcul contenant une ou deux paires de parenthèses. | non couvert | - | non couverte |
+| MAT-CM2-18 | Poser et effectuer la multiplication d'un nombre décimal par un nombre entier. | non couvert | - | non couverte |
+| MAT-CM2-19 | Poser et effectuer une division décimale par un diviseur à un chiffre, avec un dividende entier ou décimal. | non couvert | - | non couverte |
+| MAT-CM2-20 | Résoudre des problèmes additifs en une ou plusieurs étapes et des problèmes mixtes en plusieurs étapes. | non couvert | - | non couverte |
+| MAT-CM2-21 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | - | non couverte |
+| MAT-CM2-22 | Résoudre des problèmes de dénombrement, d'optimisation, et des problèmes préparant à l'utilisation d'algorithmes. | non couvert | - | non couverte |
+| MAT-CM2-23 | Trouver le nombre manquant dans une égalité à trous et résoudre des problèmes algébriques. | non couvert | - | non couverte |
+| MAT-CM2-24 | Exécuter ou produire un programme de calcul. | non couvert | - | non couverte |
+| MAT-CM2-25 | Trouver la règle d'une suite de nombres ou de motifs, la poursuivre, et trouver le nombre d'éléments d'une étape donnée. | non couvert | - | non couverte |
+| MAT-CM2-26 | Convertir des longueurs, des masses et des contenances en s'appuyant sur les relations entre les unités, sans tableau de conversion. | non couvert | - | non couverte |
+| MAT-CM2-27 | Comparer et déterminer des aires, dont celle d'un carré ou d'un rectangle. | non couvert | - | non couverte |
+| MAT-CM2-28 | Connaître et utiliser le centimètre carré, le décimètre carré et le mètre carré, et convertir une aire d'une unité à une autre. | non couvert | - | non couverte |
+| MAT-CM2-29 | Nommer, noter et comparer des angles, et savoir qu'un angle droit mesure 90 degrés. | non couvert | - | non couverte |
+| MAT-CM2-30 | Construire un angle égal à la somme de deux angles ou multiple d'un angle donné, et la moitié d'un angle par pliage. | non couvrable | - | non couverte |
+| MAT-CM2-31 | Lire l'heure sur une horloge à aiguilles et positionner les aiguilles, en heures, minutes et secondes. | non couvert | - | non couverte |
+| MAT-CM2-32 | Comparer et mesurer des durées en heures, minutes et secondes, et résoudre des problèmes de durées en une ou plusieurs étapes. | non couvert | - | non couverte |
+| MAT-CM2-33 | Reconnaître des droites perpendiculaires et parallèles, et connaître le vocabulaire, les notations et les codes usuels de la géométrie. | non couvert | - | non couverte |
+| MAT-CM2-34 | Reconnaître et nommer les figures planes d'après leur définition et leurs propriétés (triangles particuliers, carré, rectangle, losange, trapèze, pentagone, hexagone, cercle et disque). | non couvert | - | non couverte |
+| MAT-CM2-35 | Utiliser la règle, l'équerre et le compas pour reproduire ou construire des figures et leurs assemblages. | non couvrable | - | non couverte |
+| MAT-CM2-36 | Élaborer un programme de construction. | non couvrable | - | non couverte |
+| MAT-CM2-37 | Construire, sur papier quadrillé, la figure symétrique d'une figure par rapport à une droite verticale, horizontale ou à une diagonale du quadrillage. | non couvrable | - | non couverte |
+| MAT-CM2-38 | Nommer et décrire des solides (cube, boule, pavé, cône, pyramide, cylindre, prisme droit) avec le vocabulaire approprié, à partir d'une représentation en perspective. | non couvert | - | non couverte |
+| MAT-CM2-39 | Reconnaître un patron d'un cube et un patron d'un pavé. | non couvert | - | non couverte |
+| MAT-CM2-40 | Construire un patron d'un cube. | non couvrable | - | non couverte |
+| MAT-CM2-41 | Comprendre, utiliser et produire une suite d'instructions qui décrit un déplacement, avec un vocabulaire spatial précis. | non couvert | - | non couverte |
+| MAT-CM2-42 | Résoudre des problèmes portant sur des assemblages de cubes. | non couvert | - | non couverte |
+| MAT-CM2-43 | Recueillir des données et les présenter dans un tableau, un diagramme en barres ou un ensemble de points dans un repère. | non couvrable | - | non couverte |
+| MAT-CM2-44 | Lire et interpréter un tableau, un diagramme en barres, un diagramme circulaire ou une courbe, et résoudre des problèmes en une ou deux étapes avec ces données. | non couvert | - | non couverte |
+| MAT-CM2-45 | Identifier les issues d'une expérience aléatoire simple et celles qui réalisent un évènement, et exprimer une probabilité sous la forme « a chances sur b ». | non couvert | - | non couverte |
+| MAT-CM2-46 | Comparer des probabilités dans des cas simples et comprendre que le résultat d'un lancer ne dépend pas des lancers précédents. | non couvert | - | non couverte |
+| MAT-CM2-47 | Recenser dans un tableau ou un arbre les issues d'une expérience aléatoire en deux étapes, pour déterminer des probabilités. | non couvert | - | non couverte |
+| MAT-CM2-48 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs, par un raisonnement de linéarité. | non couvert | - | non couverte |
+
+## Français CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| FRA-CM2-01 | Lire à voix haute un texte long, après préparation, avec fluidité (120 mots par minute en moyenne) et expressivité. | non couvrable | - | non couverte |
+| FRA-CM2-02 | Lire seul des textes de plus en plus longs et complexes, et en restituer l'essentiel, informations explicites et implicites. | non couvert | - | non couverte |
+| FRA-CM2-03 | Reconnaître et nommer les principaux genres littéraires à l'aide de critères. | non couvert | - | non couverte |
+| FRA-CM2-04 | Reconnaître et nommer les éléments d'un document composite et leurs caractéristiques. | non couvert | - | non couverte |
+| FRA-CM2-05 | Rapprocher deux documents de genres différents et combiner leurs informations, avec des inférences, pour répondre à des questions. | non couvert | - | non couverte |
+| FRA-CM2-06 | S'approprier une œuvre : la relier à une autre œuvre ou référence culturelle et à ses expériences personnelles, et persévérer dans sa lecture. | non couvrable | - | non couverte |
+| FRA-CM2-07 | Se construire une culture littéraire à partir d'œuvres complètes : héroïnes et héros, merveilleux et étrange, autres vies, morale, poésie, rapport aux autres. | non couvrable | - | non couverte |
+| FRA-CM2-08 | Copier et produire des textes à la main de manière fluide, avec des stratégies de copie. | non couvrable | - | non couverte |
+| FRA-CM2-09 | Écrire pour réfléchir, apprendre et mémoriser : comparer deux documents, expliquer un point de vue, reformuler une leçon, appliquer une règle. | non couvrable | - | non couverte |
+| FRA-CM2-10 | Produire des écrits variés et cohérents : décrire, faire dialoguer, nuancer un avis, imaginer une suite. | non couvrable | - | non couverte |
+| FRA-CM2-11 | Préparer son texte au brouillon et l'améliorer à partir de remarques. | non couvrable | - | non couverte |
+| FRA-CM2-12 | Écouter et comprendre un message, un texte ou un média entendu, et reconnaître le genre de discours. | non couvrable | - | non couverte |
+| FRA-CM2-13 | Produire un oral clair et organisé pour raconter, expliquer ou argumenter, et faire vivre un texte par une lecture expressive devant un public. | non couvrable | - | non couverte |
+| FRA-CM2-14 | Participer à un échange en respectant les codes de la communication, en ajustant son propos, et porter un regard critique sur l'oral produit. | non couvrable | - | non couverte |
+| FRA-CM2-15 | Acquérir un vocabulaire précis dans différents univers de référence. | non couvert | - | non couverte |
+| FRA-CM2-16 | Comprendre un mot inconnu à l'aide du contexte et de sa formation. | non couvert | - | non couverte |
+| FRA-CM2-17 | Utiliser des dictionnaires. | non couvert | - | non couverte |
+| FRA-CM2-18 | Comprendre les différents sens d'un mot polysémique selon le contexte. | non couvert | - | non couverte |
+| FRA-CM2-19 | Approfondir les relations de forme et de sens entre les mots : radical, préfixe, suffixe, synonyme, antonyme, homonyme. | non couvert | - | non couverte |
+| FRA-CM2-20 | Réemployer à l'oral et à l'écrit le vocabulaire étudié, dont les mots polysémiques. | non couvrable | - | non couverte |
+| FRA-CM2-21 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et la formation des mots. | non couvert | - | non couverte |
+| FRA-CM2-22 | Identifier et transformer les types de phrases (déclaratif, interrogatif, impératif) et leurs formes (négative, exclamative), dans des corpus plus complexes qu'au CM1. | non couvert | - | non couverte |
+| FRA-CM2-23 | Identifier dans la phrase simple le groupe sujet, dont le sujet inversé dans des cas simples, le groupe verbal et le groupe circonstanciel. | non couvert | - | non couverte |
+| FRA-CM2-24 | Différencier l'attribut du sujet du complément d'objet, et le complément d'objet direct du complément d'objet indirect. | non couvert | - | non couverte |
+| FRA-CM2-25 | Différencier les compléments circonstanciels de temps, de lieu et de cause. | non couvert | - | non couverte |
+| FRA-CM2-26 | Distinguer la nature (ou classe grammaticale) d'un mot ou d'un groupe de sa fonction. | non couvert | - | non couverte |
+| FRA-CM2-27 | Identifier la nature des mots, dont les prépositions et les conjonctions de subordination. | non couvert | - | non couverte |
+| FRA-CM2-28 | Reconnaître les pronoms personnels sujets et compléments, et leurs variations en personne, en nombre et selon la fonction. | non couvert | - | non couverte |
+| FRA-CM2-29 | Analyser le groupe nominal : adjectif, complément du nom, et différence entre épithète et attribut du sujet. | non couvert | - | non couverte |
+| FRA-CM2-30 | Distinguer la phrase simple de la phrase complexe en repérant les verbes conjugués. | non couvert | - | non couverte |
+| FRA-CM2-31 | Repérer les classes de mots qui varient et réaliser les accords dans le groupe nominal. | non couvert | - | non couverte |
+| FRA-CM2-32 | Accorder le verbe avec son sujet, y compris inversé, et l'attribut avec le sujet. | non couvert | - | non couverte |
+| FRA-CM2-33 | Conjuguer au passé simple et au plus-que-parfait être, avoir, les verbes des premier et deuxième groupes, et faire, aller, dire, venir, pouvoir, voir, vouloir, prendre. | non couvert | - | non couverte |
+| FRA-CM2-34 | Connaître la composition des temps composés (passé composé, plus-que-parfait) et les mettre à la forme négative en plaçant bien la négation. | non couvert | - | non couverte |
+| FRA-CM2-35 | Accorder le participe passé avec le sujet quand l'auxiliaire est être, et avec le complément d'objet direct pour les verbes étudiés quand l'auxiliaire est avoir. | non couvert | - | non couverte |
+| FRA-CM2-36 | Identifier la marque de temps et la marque de personne d'un verbe conjugué, et les variations du radical de certains verbes des premier et troisième groupes. | non couvert | - | non couverte |
+
+## Sciences et technologie CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| SCI-CM2-01 | Distinguer les matériaux fabriqués ou transformés par l'être humain de ceux disponibles dans la nature. | non couvert | - | non couverte |
+| SCI-CM2-02 | Différencier les états solide, liquide et gazeux, les identifier dans la nature, en particulier pour l'eau, et savoir qu'un changement d'état est réversible. | non couvert | - | non couverte |
+| SCI-CM2-03 | Comparer et mesurer des masses, et convertir des unités usuelles (tonne, quintal, kilogramme, gramme, milligramme). | non couvert | - | non couverte |
+| SCI-CM2-04 | Mesurer le volume d'un liquide, et celui d'un solide par déplacement de liquide. | non couvert | - | non couverte |
+| SCI-CM2-05 | Séparer les constituants d'un mélange par tamisage, décantation ou filtration. | non couvert | - | non couverte |
+| SCI-CM2-06 | Savoir qu'un solide peut se dissoudre dans l'eau, se récupérer par évaporation, et que la masse totale se conserve. | non couvert | - | non couverte |
+| SCI-CM2-07 | Identifier le mouvement rectiligne ou circulaire d'un objet, en précisant le point de vue. | non couvert | - | non couverte |
+| SCI-CM2-08 | Mesurer une distance et une durée lors d'un déplacement, et convertir des unités de distance et de temps. | non couvert | - | non couverte |
+| SCI-CM2-09 | Identifier l'énergie de pesanteur, l'énergie cinétique et l'énergie électrique, par exemple dans une éolienne ou une centrale hydro-électrique. | non couvert | - | non couverte |
+| SCI-CM2-10 | Réaliser un dispositif de conversion d'énergie. | non couvrable | - | non couverte |
+| SCI-CM2-11 | Classer des objets transparents, translucides ou opaques, distinguer ombre propre et ombre portée, et relier la position d'une ombre à celle de la source. | non couvert | - | non couverte |
+| SCI-CM2-12 | Nommer les phases de la Lune. | non couvert | - | non couverte |
+| SCI-CM2-13 | Réaliser un circuit électrique à une boucle avec une pile, un interrupteur et une ou deux lampes, et mettre en évidence la circulation du courant. | non couvert | - | non couverte |
+| SCI-CM2-14 | Connaître des règles de sécurité électrique. | non couvert | - | non couverte |
+| SCI-CM2-15 | Distinguer les niveaux d'organisation d'un être vivant : organisme, appareil, organe. | non couvert | - | non couverte |
+| SCI-CM2-16 | Classer quelques espèces en groupes emboîtés d'après leurs attributs, pour montrer des liens de parenté. | non couvert | - | non couverte |
+| SCI-CM2-17 | Déterminer une espèce avec une clé de détermination. | non couvert | - | non couverte |
+| SCI-CM2-18 | Savoir que la biodiversité a changé, d'après les fossiles, et placer des espèces sur une échelle des temps. | non couvert | - | non couverte |
+| SCI-CM2-19 | Expliquer le besoin de matière pour grandir et la variation des besoins alimentaires selon la croissance et l'activité. | non couvert | - | non couverte |
+| SCI-CM2-20 | Localiser la transformation des aliments dans l'appareil digestif et identifier le rôle du sang dans l'approvisionnement des organes. | non couvert | - | non couverte |
+| SCI-CM2-21 | Citer des comportements alimentaires et des règles d'hygiène favorables à la santé. | non couvert | - | non couverte |
+| SCI-CM2-22 | Identifier l'origine biologique d'une transformation alimentaire (pain, yaourt) et les étapes de la production d'un aliment. | non couvert | - | non couverte |
+| SCI-CM2-23 | Identifier les étapes du cycle de vie d'une plante à fleurs et d'un animal, et les formes associées. | non couvert | - | non couverte |
+| SCI-CM2-24 | Nommer des organes reproducteurs et identifier les changements du corps à la puberté, en lien avec la capacité à se reproduire. | non couvert | - | non couverte |
+| SCI-CM2-25 | Relier des besoins à des objets techniques, repérer l'évolution d'un objet selon les contextes et citer des détournements d'usage. | non couvert | - | non couverte |
+| SCI-CM2-26 | Distinguer un besoin des fonctions techniques, associer une solution à une fonction et identifier les sous-ensembles d'un objet. | non couvert | - | non couverte |
+| SCI-CM2-27 | Identifier les matériaux d'un objet et choisir un matériau selon ses propriétés et une contrainte. | non couvert | - | non couverte |
+| SCI-CM2-28 | Représenter un objet par un croquis et décrire son fonctionnement par un schéma. | non couvrable | - | non couverte |
+| SCI-CM2-29 | Rechercher des solutions à un problème technique et les comparer, en tenant compte d'une contrainte et des énergies disponibles. | non couvert | - | non couverte |
+| SCI-CM2-30 | Identifier les étapes du cycle de vie d'un objet technique et raisonner sur leurs conséquences pour l'environnement. | non couvert | - | non couverte |
+| SCI-CM2-31 | Organiser en équipe la réalisation d'une maquette et vérifier qu'elle répond au problème. | non couvrable | - | non couverte |
+| SCI-CM2-32 | Identifier la chaîne d'information et la chaîne d'action d'un objet programmable, ses capteurs et ses actionneurs. | non couvert | - | non couverte |
+| SCI-CM2-33 | Coder un algorithme simple, comprendre un programme et le critiquer d'après le comportement de l'objet. | non couvert | - | non couverte |
+| SCI-CM2-34 | Situer la Terre dans le système solaire. | non couvert | - | non couverte |
+| SCI-CM2-35 | Distinguer la météorologie du climat et exploiter des mesures météorologiques. | non couvert | - | non couverte |
+| SCI-CM2-36 | Identifier des indices de l'activité interne ou externe de la Terre, et des ressources naturelles liées à cette activité. | non couvert | - | non couverte |
+| SCI-CM2-37 | Identifier un risque naturel et les modalités de prévention associées. | non couvert | - | non couverte |
+| SCI-CM2-38 | Caractériser un écosystème : milieu, êtres vivants, relations entre espèces, et facteurs qui expliquent leur répartition. | non couvert | - | non couverte |
+| SCI-CM2-39 | Représenter les liens alimentaires par des chaînes formant un réseau, et savoir la place des végétaux, leurs besoins et l'origine de la matière des animaux. | non couvert | - | non couverte |
+| SCI-CM2-40 | Identifier des répercussions positives et négatives des actions humaines sur l'environnement proche. | non couvert | - | non couverte |
+| SCI-CM2-41 | S'impliquer dans un projet d'éducation au développement durable. | non couvrable | - | non couverte |
+| SCI-CM2-42 | Mener une démarche scientifique : question, hypothèse, expérience, interprétation, compte rendu. | non couvrable | - | non couverte |
+| SCI-CM2-43 | Exploiter un document constitué de divers supports et passer d'une représentation à une autre. | non couvert | - | non couverte |
+| SCI-CM2-44 | Identifier une source fiable, chercher une preuve et distinguer une croyance d'un savoir scientifique. | non couvert | - | non couverte |
+
+## Histoire-géographie CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| HG-CM2-01 | Situer chronologiquement de grandes périodes historiques, ordonner des faits et les situer dans une époque ou une période donnée. | non couvert | - | non couverte |
+| HG-CM2-02 | Situer les régimes et les changements politiques entre la Révolution et le centenaire de la République fêté en 1892 (1830, 1848, 1870) et reconnaître les symboles républicains mis en scène. | non couvert | - | non couverte |
+| HG-CM2-03 | Savoir ce que change l'école primaire au temps de Jules Ferry : gratuite, laïque et obligatoire. | non couvert | - | non couverte |
+| HG-CM2-04 | Savoir que les libertés et les droits d'aujourd'hui (expression, culte, vote, droits des femmes) ont été conquis peu à peu, et identifier des devoirs du citoyen. | non couvert | - | non couverte |
+| HG-CM2-05 | Savoir qu'un nouveau processus de colonisation s'engage au XIXe siècle. | non couvert | - | non couverte |
+| HG-CM2-06 | Identifier les énergies majeures de l'âge industriel, le charbon puis le pétrole, et le rôle des machines. | non couvert | - | non couverte |
+| HG-CM2-07 | Décrire le travail à la mine, à l'usine, à l'atelier et au grand magasin. | non couvert | - | non couverte |
+| HG-CM2-08 | Décrire la ville industrielle et ce que l'industrialisation y change. | non couvert | - | non couverte |
+| HG-CM2-09 | Décrire le monde rural à l'âge industriel et ce qui y change. | non couvert | - | non couverte |
+| HG-CM2-10 | Situer les deux guerres mondiales dans le temps, en Europe et dans le monde, et identifier les traces qu'elles ont laissées (lieux de mémoire, commémorations). | non couvert | - | non couverte |
+| HG-CM2-11 | Savoir ce que sont la Résistance, la France combattante et la collaboration, et connaître le génocide des Juifs et les persécutions d'autres populations. | non couvert | - | non couverte |
+| HG-CM2-12 | Savoir que des pays européens autrefois en guerre sont rassemblés dans l'Union européenne, et ordonner quelques étapes de sa construction. | non couvert | - | non couverte |
+| HG-CM2-13 | Nommer et localiser de grands repères géographiques, situer des lieux les uns par rapport aux autres et à différentes échelles. | non couvert | - | non couverte |
+| HG-CM2-14 | Identifier les modes et les réseaux de transport des déplacements quotidiens, en France et dans un autre lieu du monde. | non couvert | - | non couverte |
+| HG-CM2-15 | Distinguer des types de mobilités de ville en ville, en France, en Europe et dans le monde, et reconnaître les aménagements qu'elles demandent. | non couvert | - | non couverte |
+| HG-CM2-16 | Relier les déplacements au développement durable : pollution, moyens de transport, nouvelles mobilités. | non couvert | - | non couverte |
+| HG-CM2-17 | Identifier les infrastructures matérielles qui font fonctionner l'Internet et comprendre qu'il est un réseau. | non couvert | - | non couverte |
+| HG-CM2-18 | Identifier des usages de l'Internet et constater que l'accès est inégal en France et dans le monde. | non couvert | - | non couverte |
+| HG-CM2-19 | Identifier ce qui favorise la place de la nature en ville : espaces verts, circulations douces, berges, corridors verts, biodiversité. | non couvert | - | non couverte |
+| HG-CM2-20 | Savoir ce que devient un déchet recyclé, au-delà du tri. | non couvert | - | non couverte |
+| HG-CM2-21 | Reconnaître les caractéristiques d'un écoquartier et les acteurs qui décident de son aménagement. | non couvert | - | non couverte |
+| HG-CM2-22 | Comprendre le sens général d'un document, l'identifier et en extraire une information pour répondre à une question. | non couvert | - | non couverte |
+| HG-CM2-23 | Connaître et employer un lexique historique et géographique approprié. | non couvert | - | non couverte |
+| HG-CM2-24 | Poser des questions, formuler des hypothèses, vérifier et justifier. | non couvrable | - | non couverte |
+| HG-CM2-25 | Trouver, sélectionner et exploiter des informations dans une ressource numérique, et identifier cette ressource. | non couvrable | - | non couverte |
+| HG-CM2-26 | Écrire, s'exprimer à l'oral et réaliser des productions graphiques en histoire et en géographie. | non couvrable | - | non couverte |
+| HG-CM2-27 | Coopérer dans un groupe pour une production commune. | non couvrable | - | non couverte |
+
+## Langues vivantes CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| LVE-CM2-01 | Comprendre à l'oral des mots familiers, les consignes de classe, un message court et le fil d'une histoire simple. | non couvrable | - | non couverte |
+| LVE-CM2-02 | Comprendre des mots familiers et des phrases très simples. | non couvert | - | non couverte |
+| LVE-CM2-03 | Comprendre des textes courts et simples accompagnés d'un document visuel (consigne, correspondance, recette, texte informatif, fiction) et y prélever une information. | non couvert | - | non couverte |
+| LVE-CM2-04 | Reproduire un modèle oral, lire un texte bref à voix haute, se présenter, décrire, raconter une histoire courte. | non couvrable | - | non couverte |
+| LVE-CM2-05 | Écrire des mots et des expressions mémorisés, et renseigner un questionnaire simple. | non couvert | - | non couverte |
+| LVE-CM2-06 | Copier des mots et des textes courts, et écrire sous la dictée des expressions connues. | non couvrable | - | non couverte |
+| LVE-CM2-07 | Produire quelques phrases sur soi, les autres ou un personnage, et rédiger un courrier court d'après un modèle. | non couvrable | - | non couverte |
+| LVE-CM2-08 | Établir un contact social, demander et donner un renseignement, dialoguer sur des sujets familiers. | non couvrable | - | non couverte |
+| LVE-CM2-09 | Posséder un répertoire de mots sur la personne et la vie quotidienne : corps, vêtements, portrait, environnement urbain, développement durable. | non couvert | - | non couverte |
+| LVE-CM2-10 | Connaître des repères géographiques, historiques et culturels des pays ou régions de la langue étudiée. | non couvert | - | non couverte |
+| LVE-CM2-11 | Connaître des contes, des légendes, des héroïnes et des héros de la langue étudiée. | non couvert | - | non couverte |
+| LVE-CM2-12 | Reconnaître et employer quelques structures simples mémorisées : verbe et sujet, temps, articles, possessifs, pluriel, prépositions, ordre des mots, question et négation. | non couvert | - | non couverte |
+| LVE-CM2-13 | Percevoir et reproduire les sons, l'accent, le rythme et l'intonation, et les relier à la graphie. | non couvrable | - | non couverte |
+
+## Arts plastiques CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| ART-CM2-01 | Choisir, organiser et mobiliser des gestes, des outils et des matériaux selon les effets qu'ils produisent. | non couvrable | - | non couverte |
+| ART-CM2-02 | Représenter le monde environnant ou donner forme à son imaginaire dans divers domaines (dessin, collage, modelage, sculpture, photographie, vidéo). | non couvrable | - | non couverte |
+| ART-CM2-03 | Rechercher une expression personnelle en s'éloignant des stéréotypes. | non couvrable | - | non couverte |
+| ART-CM2-04 | Utiliser des outils informatiques de travail de l'image et de recherche d'information au service de sa pratique. | non couvrable | - | non couverte |
+| ART-CM2-05 | Raconter ou témoigner par des images fixes ou animées, en deux ou trois dimensions. | non couvrable | - | non couverte |
+| ART-CM2-06 | Inventer, fabriquer, transformer ou détourner un objet, et travailler en volume. | non couvrable | - | non couverte |
+| ART-CM2-07 | Mener un projet, seul ou en groupe : étapes, outils, contraintes, part de chacun, place du spectateur. | non couvrable | - | non couverte |
+| ART-CM2-08 | Décrire une œuvre d'art étudiée avec un vocabulaire spécifique. | non couvert | - | non couverte |
+| ART-CM2-09 | Justifier les choix qui mènent de son intention à sa réalisation. | non couvrable | - | non couverte |
+| ART-CM2-10 | Exprimer avec justesse ses émotions devant une réalisation ou une œuvre. | non couvrable | - | non couverte |
+| ART-CM2-11 | Repérer des a priori et des stéréotypes culturels et artistiques pour les dépasser. | non couvrable | - | non couverte |
+| ART-CM2-12 | Identifier quelques caractéristiques qui inscrivent une œuvre dans une aire géographique ou culturelle et dans un temps. | non couvert | - | non couverte |
+| ART-CM2-13 | Proposer d'une œuvre une compréhension personnelle argumentée. | non couvrable | - | non couverte |
+| ART-CM2-14 | Distinguer des catégories d'images et leurs procédés : dessinée, peinte, photographiée, filmée ; artistique, scientifique ou documentaire. | non couvert | - | non couverte |
+| ART-CM2-15 | Reconnaître des modalités de présentation d'une œuvre (cadre, socle, lieu, place du spectateur) et leur effet. | non couvert | - | non couverte |
+| ART-CM2-16 | Repérer dans une œuvre le rôle de la matière, du geste, de l'outil et de la couleur. | non couvert | - | non couverte |
+
+## Éducation musicale CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| MUS-CM2-01 | Reproduire et interpréter un modèle mélodique et rythmique, avec une intonation juste. | non couvrable | - | non couverte |
+| MUS-CM2-02 | Mémoriser un chant, le chanter par cœur et soutenir un bref moment en solo. | non couvrable | - | non couverte |
+| MUS-CM2-03 | Interpréter un chant avec expressivité, en mobilisant son corps ou des instruments, et identifier ses difficultés. | non couvrable | - | non couverte |
+| MUS-CM2-04 | Tenir sa partie dans un bref moment de polyphonie. | non couvrable | - | non couverte |
+| MUS-CM2-05 | Décrire et comparer des éléments sonores de contextes, d'aires et de temps différents. | non couvrable | - | non couverte |
+| MUS-CM2-06 | Identifier et nommer des ressemblances et des différences dans deux extraits musicaux. | non couvrable | - | non couverte |
+| MUS-CM2-07 | Repérer une organisation simple dans un extrait (répétition, thème) et en déduire une forme : couplet et refrain, ABA. | non couvrable | - | non couverte |
+| MUS-CM2-08 | Associer une œuvre écoutée à des connaissances d'autres domaines, et la situer dans une aire et un temps. | non couvrable | - | non couverte |
+| MUS-CM2-09 | Connaître les principales caractéristiques de l'orchestre symphonique. | non couvert | - | non couverte |
+| MUS-CM2-10 | Expérimenter les paramètres du son et en imaginer des utilisations. | non couvrable | - | non couverte |
+| MUS-CM2-11 | Imaginer des représentations graphiques pour organiser une succession de sons. | non couvrable | - | non couverte |
+| MUS-CM2-12 | Inventer une organisation simple à partir de sources sonores et l'interpréter. | non couvrable | - | non couverte |
+| MUS-CM2-13 | Exprimer ses goûts au-delà du ressenti immédiat, écouter et respecter le point de vue des autres. | non couvrable | - | non couverte |
+| MUS-CM2-14 | Argumenter un jugement sur une musique ou un choix d'interprétation collective. | non couvrable | - | non couverte |
+
+## Éducation physique et sportive CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| EPS-CM2-01 | Réaliser des efforts et enchaîner des actions motrices pour aller plus vite, plus longtemps, plus haut, plus loin. | non couvrable | - | non couverte |
+| EPS-CM2-02 | Combiner une course, un saut et un lancer pour la meilleure performance cumulée. | non couvrable | - | non couverte |
+| EPS-CM2-03 | Mesurer, enregistrer, comparer et classer des performances, et les représenter par un graphique. | non couvrable | - | non couverte |
+| EPS-CM2-04 | Assumer les rôles de chronométreur et d'observateur. | non couvrable | - | non couverte |
+| EPS-CM2-05 | Réaliser un parcours dans plusieurs environnements inhabituels. | non couvrable | - | non couverte |
+| EPS-CM2-06 | Connaître et respecter les règles de sécurité propres à chaque environnement. | non couvert | - | non couverte |
+| EPS-CM2-07 | Identifier la personne à alerter ou la procédure à suivre en cas de problème. | non couvert | - | non couverte |
+| EPS-CM2-08 | Valider l'attestation du savoir-nager en sécurité (ASNS). | non couvrable | - | non couverte |
+| EPS-CM2-09 | Réaliser en petit groupe une séquence acrobatique et une séquence artistique. | non couvrable | - | non couverte |
+| EPS-CM2-10 | Filmer une prestation pour la faire évoluer, respecter celles des autres et accepter de se produire. | non couvrable | - | non couverte |
+| EPS-CM2-11 | S'organiser tactiquement pour gagner le duel ou le match et maintenir son engagement. | non couvrable | - | non couverte |
+| EPS-CM2-12 | Comprendre, respecter et faire respecter des règles et des règlements. | non couvert | - | non couverte |
+| EPS-CM2-13 | Tenir les rôles de joueur, d'arbitre et d'observateur, respecter chacun et accepter le résultat. | non couvrable | - | non couverte |
+| EPS-CM2-14 | Apprendre par l'action, l'observation et la répétition, avec des outils numériques pour modifier ses actions. | non couvrable | - | non couverte |
+| EPS-CM2-15 | Connaître des principes d'une bonne hygiène de vie. | non couvert | - | non couverte |
+| EPS-CM2-16 | Évaluer son activité physique quotidienne et adapter l'intensité de son effort à ses possibilités. | non couvrable | - | non couverte |
+| EPS-CM2-17 | Situer des performances à l'échelle de la performance humaine. | non couvert | - | non couverte |
+| EPS-CM2-18 | Comprendre et respecter l'environnement des pratiques physiques et sportives. | non couvert | - | non couverte |
+
+## Enseignement moral et civique CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| EMC-CM2-01 | Connaître les conditions d'acquisition de la nationalité française et le lien entre nationalité et citoyenneté. | non couvert | - | non couverte |
+| EMC-CM2-02 | Distinguer les droits civils, dont bénéficie toute personne, des droits politiques du citoyen majeur. | non couvert | - | non couverte |
+| EMC-CM2-03 | Connaître le rôle politique des citoyennes et des citoyens et les grandes étapes de l'élaboration d'une loi. | non couvert | - | non couverte |
+| EMC-CM2-04 | Connaître les devoirs du citoyen et de toute personne résidant en France : respecter les lois, contribuer aux dépenses publiques, respecter les droits des autres. | non couvert | - | non couverte |
+| EMC-CM2-05 | Comprendre qu'un devoir peut être moral : voter, prendre soin de l'espace public et de l'environnement. | non couvert | - | non couverte |
+| EMC-CM2-06 | Connaître et comprendre les symboles républicains (drapeau, hymne, devise, Marianne) et la fête nationale du 14 juillet. | non couvert | - | non couverte |
+| EMC-CM2-07 | Savoir que la République française est membre de l'Union européenne, et reconnaître le drapeau et l'hymne européens. | non couvert | - | non couverte |
+| EMC-CM2-08 | Connaître des droits fondamentaux et les textes qui les instituent : Déclaration de 1789, Déclaration universelle de 1948, Charte de l'Union européenne de 2000. | non couvert | - | non couverte |
+| EMC-CM2-09 | Identifier des droits politiques, économiques et sociaux : suffrage universel, emploi, santé, enseignement public gratuit, culture. | non couvert | - | non couverte |
+| EMC-CM2-10 | Comprendre que les droits fondamentaux s'exercent dans le cadre de la loi, par l'exemple de la liberté d'expression. | non couvert | - | non couverte |
+| EMC-CM2-11 | Connaître le droit de vivre dans un environnement équilibré et respectueux de la santé, et la Charte de l'environnement. | non couvert | - | non couverte |
+| EMC-CM2-12 | Comprendre pourquoi une information fiable et vérifiée compte en démocratie, et reconnaître une désinformation. | non couvert | - | non couverte |
+| EMC-CM2-13 | Comprendre qu'un préjugé ou un stéréotype nourrit les discriminations. | non couvert | - | non couverte |
+| EMC-CM2-14 | Reconnaître les atteintes aux personnes (racisme, antisémitisme, sexisme, xénophobie, homophobie, harcèlement), savoir que la loi les sanctionne et qu'un témoin peut les signaler. | non couvert | - | non couverte |
+| EMC-CM2-15 | Comprendre que le respect des croyances est assuré, que leur expression est limitée par la loi et que l'école protège la liberté de conscience des élèves. | non couvert | - | non couverte |
+| EMC-CM2-16 | Savoir que nul ne peut être discriminé pour ses croyances ou ses convictions, ni les imposer aux autres. | non couvert | - | non couverte |
+| EMC-CM2-17 | Participer à un débat réglé, argumenter et coopérer à un projet. | non couvrable | - | non couverte |
+
+## Histoire des arts CM2
+
+| Identifiant | Compétence | état initial | Paquets sources | round-three |
+|---|---|---|---|---|
+| HDA-CM2-01 | Décrire une œuvre en identifiant ses principales caractéristiques techniques et formelles avec un lexique simple et adapté. | non couvert | - | non couverte |
+| HDA-CM2-02 | Identifier les matériaux d'une œuvre et la manière dont l'artiste leur a donné forme. | non couvert | - | non couverte |
+| HDA-CM2-03 | Retrouver des formes géométriques et comprendre leur agencement dans une façade, un tableau, un pavement ou un tapis. | non couvert | - | non couverte |
+| HDA-CM2-04 | Observer et identifier dans une œuvre des personnages mythologiques ou religieux, des objets, des types d'espaces, des éclairages. | non couvert | - | non couverte |
+| HDA-CM2-05 | Lire la fiche signalétique ou le cartel d'une œuvre pour l'identifier. | non couvert | - | non couverte |
+| HDA-CM2-06 | Situer une œuvre dans une période et une aire géographique à partir de quelques grandes caractéristiques. | non couvert | - | non couverte |
+| HDA-CM2-07 | Mettre en relation des œuvres entre elles et avec un fait historique, une époque, une aire géographique ou un texte étudiés. | non couvert | - | non couverte |
+| HDA-CM2-08 | Mettre en relation un texte connu et ses illustrations ou transpositions de diverses époques. | non couvert | - | non couverte |
+| HDA-CM2-09 | Mettre en relation des œuvres ou des objets mobiliers avec des usages et des modes de vie. | non couvert | - | non couverte |
+| HDA-CM2-10 | Identifier la marque des arts du passé et du présent dans son environnement. | non couvrable | - | non couverte |
+| HDA-CM2-11 | Exprimer un ressenti et un avis devant une œuvre, étayés par une première analyse. | non couvrable | - | non couverte |
+| HDA-CM2-12 | Résumer une action représentée en image, sur scène ou à l'écran, et en caractériser les personnages. | non couvrable | - | non couverte |
+| HDA-CM2-13 | Dégager d'une forme artistique des éléments de sens. | non couvrable | - | non couverte |
+| HDA-CM2-14 | Caractériser un morceau de musique en termes simples. | non couvrable | - | non couverte |
+| HDA-CM2-15 | Se repérer dans un musée ou un lieu d'art en lisant un plan et des indications. | non couvert | - | non couverte |
+| HDA-CM2-16 | Savoir quel comportement demande un lieu d'art et quelle est la fonction de ses principaux acteurs. | non couvert | - | non couverte |
+| HDA-CM2-17 | Connaître des métiers de la conservation, de la restauration et de la diffusion, et savoir que le patrimoine est fragile. | non couvert | - | non couverte |
+| HDA-CM2-18 | Effectuer une recherche pour préparer une sortie culturelle. | non couvrable | - | non couverte |

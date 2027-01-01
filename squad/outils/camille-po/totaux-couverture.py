@@ -1,4 +1,4 @@
-"""Totaux de la couverture CP et CM1, et coherence matrice / referentiels / paquets.
+"""Totaux de la couverture CP, CM1 et CM2, et coherence matrice / referentiels / paquets.
 
 Usage : python squad/outils/camille-po/totaux-couverture.py [dossier squad/programme]
 Sort en erreur si les trois sources se contredisent.
@@ -11,7 +11,7 @@ from pathlib import Path
 ROUND_TWO = ["validé", "validé sous réserve", "en cours", "non couvert", "non couvrable"]
 ROUND_THREE = ["non couverte", "en cours", "couverte"]
 VERDICTS = ["validé", "validé sous réserve", "non validé"]
-CODE = r"[A-Z]+-(?:CP|CM1)-\d+"
+CODE = r"[A-Z]+-(?:CP|CM1|CM2)-\d+"
 
 
 def lignes_de_table(fichier, motif):
@@ -22,7 +22,7 @@ def lignes_de_table(fichier, motif):
 
 
 def niveau(code):
-    return "CM1" if "-CM1-" in code else "CP"
+    return code.split("-")[1]
 
 
 def analyser(dossier):
@@ -37,7 +37,7 @@ def analyser(dossier):
             matrice[cellules[0]] = cellules
         elif len(cellules) == 2:
             restantes.add(cellules[0])
-    paquets = {c[0]: c for c in lignes_de_table(dossier / "paquets.md", r"c(?:p|m1)-[a-z0-9-]+")}
+    paquets = {c[0]: c for c in lignes_de_table(dossier / "paquets.md", r"c(?:p|m1|m2)-[a-z0-9-]+")}
 
     if not referentiel or not paquets:
         erreurs.append("referentiel ou liste des paquets vide")
@@ -58,7 +58,7 @@ def analyser(dossier):
         for code in codes.split(", "):
             if code not in matrice:
                 erreurs.append(f"{nom} : ligne inconnue {code}")
-    a_couvrir = {code for code, c in matrice.items() if c[2] in ("en cours", "non couvert")}
+    a_couvrir = {code for code, c in matrice.items() if niveau(code) != "CM2" and c[2] in ("en cours", "non couvert")}
     for code in sorted(a_couvrir ^ restantes):
         erreurs.append(f"{code} : la table des lignes restantes ne suit pas la matrice")
     return matrice, paquets, erreurs
@@ -77,7 +77,12 @@ def rapport(matrice, paquets):
         yield "  round-three : " + ", ".join(f"{s} {trois[s]}" for s in ROUND_THREE)
         restantes = [code for code, c in lignes.items() if c[2] in ("en cours", "non couvert")]
         yield f"  restantes ({len(restantes)}) : " + ", ".join(sorted(restantes))
-    for nom_niveau, prefixe in (("CP", "cp-"), ("CM1", "cm1-"), ("CP+CM1", "c")):
+    lignes = [c for code, c in matrice.items() if niveau(code) == "CM2"]
+    initial = Counter(c[2] for c in lignes)
+    trois = Counter(c[4] for c in lignes)
+    yield f"CM2 : {len(lignes)} lignes, {len(lignes) - initial['non couvrable']} atteignables"
+    yield "  round-three : " + ", ".join(f"{s} {trois[s]}" for s in ROUND_THREE)
+    for nom_niveau, prefixe in (("CP", "cp-"), ("CM1", "cm1-"), ("CP+CM1", ("cp-", "cm1-")), ("CM2", "cm2-")):
         lot = [p for nom, p in paquets.items() if nom.startswith(prefixe)]
         compte = Counter(p[2] for p in lot)
         absents = sum(p[4] == "non" for p in lot)

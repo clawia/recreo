@@ -41,7 +41,7 @@ dans `catalogue.yaml` avec S5-1 ; `relecteur-pedagogique` les relit, `nadia-prof
 | `bandit-manchot-ranger-nombres-cp` | Range les nombres | Trouve la bonne liste |
 | `glisser-qlm-saisons-cp` | Les mois et les saisons | Range les mois et les saisons |
 | `associer-nature-mot-cp` | Nom ou verbe | Range les noms et les verbes |
-| `associer-pluriel-cp` | Un ou plusieurs | Range : un ou plusieurs |
+| `associer-pluriel-cp` | Un ou plusieurs | Range : un ou plusieurs |
 | `associer-synonymes-cm1` | Les synonymes | Relie les synonymes |
 | `associer-mesures-cm1` | Les mesures | Relie les mesures |
 | `associer-emc-fait-opinion-cm1` | Fait ou opinion | Range les faits et les opinions |
