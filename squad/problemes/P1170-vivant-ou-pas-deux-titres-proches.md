@@ -1,6 +1,6 @@
 # P1170 - Deux titres du CP se confondent : "Vivant ou pas vivant" et "Vivant ou pas"
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5 (audit de l'accueil)
 - Propriétaire : `camille-po`
 
@@ -25,8 +25,7 @@ confondre.
 ## Correction
 
 Proposition : `associer-qlm-vivant-cp` devient "Range : vivant, objet ou matière", qui nomme ses trois catégories. Espace
-insécable avant les deux-points. Retenu par `camille-po`, écrit dans `catalogue.yaml` et `TITRES_ADMIS`. Reste : relecture par
-`relecteur-pedagogique`.
+insécable avant les deux-points. Retenu par `camille-po`, écrit dans `catalogue.yaml` et `TITRES_ADMIS`.
 
 ## Avis de `nadia-prof`
 
@@ -38,3 +37,8 @@ insécable avant les deux-points. Retenu par `camille-po`, écrit dans `catalogu
   "Vivant ou pas vivant" commence autrement, et "Les matières" n'a qu'un mot en commun.
 - **Écran** : deux lignes à 640, 744 et 1024 px de large, "matière" seul sur la seconde, à 24 px, sans débordement, avec ou
   sans la pastille de classe. Mesuré sous Chromium 159 sur une page jetable avec `recreo.css` et Andika, pas sur le jar.
+
+## Relecture de `relecteur-pedagogique`
+
+Rien à changer, titre et consigne lus dans `catalogue.yaml` à `08e54962` : orthographe, accents et espaces insécables
+corrects. La consigne dit le geste et reprend les trois catégories du titre.
