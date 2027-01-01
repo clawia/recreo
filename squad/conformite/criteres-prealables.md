@@ -1059,7 +1059,7 @@ Sources des textes neufs : Chouette hulotte (proies animales seulement), Épervi
 | CA1 | Item 1 : les deux distracteurs changent. Remplacer le mulot seul laisse « le renard », qui est vrai : refusé | Diff du YAML |
 | CA2 | Items 2, 3, 4, 5 et 9 : corrigés aussi. Si un seul reste, le paquet n'est pas VALIDE : R6 interdit de servir un défaut de C1 | Diff du YAML |
 | CA3 | Un autre texte est admis si une source citée dans la fiche montre que la proposition est fausse, et s'il respecte C3. « La mésange » est refusée à l'item 1 : elle mange des graines d'arbres (Mésange charbonnière) | Lecture de la source |
-| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas en S7-1. S7-8 change ensuite quatre champs (section 15) | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
+| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas en S7-1. S7-8 change ensuite six champs, item 10 compris (section 15) | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
 | CA5 | Aucune proposition n'est coupée ni superposée aux trois fenêtres | `ControleDesItemsTest` sur ce paquet |
 | CA6 | Je joue les items modifiés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans `cm1-sciences-chaine-alimentaire.md` |
 
@@ -1240,6 +1240,8 @@ s'appliquent après celles de la section 14 et l'emportent sur elles.
 | `cm1-sciences-chaine-alimentaire` | `P1500` | 4 | `indice` | "Ce prédateur chasse le lapin, et aussi l'écureuil." |
 | `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `indice` | "Sans celui qui les chasse, des animaux peuvent se multiplier davantage." |
 | `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `distracteurs` | "ils resteraient aussi nombreux qu'avant", "ils disparaîtraient à leur tour" |
+| `cm1-sciences-chaine-alimentaire` | `P1404` | 10 | `indice` | "Sans celle qui les chasse la nuit, des animaux peuvent se multiplier davantage." |
+| `cm1-sciences-chaine-alimentaire` | `P1404` | 10 | `distracteurs` | "ils resteraient aussi nombreux qu'avant", "ils quitteraient la forêt à leur tour" |
 
 Relecture de S7-1 (`P1500`), les quatre écarts sont retenus avec le texte du relecteur :
 
