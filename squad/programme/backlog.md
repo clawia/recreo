@@ -992,9 +992,129 @@ En tant que PO, je veux la couverture comptée sur les référentiels neufs. **P
 S6-10 assemble les lots finis et nomme les matières restées sur l'ancien référentiel. Aucun jeu CM2 avant la fin des
 huit lots.
 
-## Sprint 7, première story
+## Sprint 7
 
-#### S7-1 - Aucune réponse juste comptée fausse sur la chaîne alimentaire
+**Objectif** : les premiers jeux du CM2, en mathématiques puis en français (`DEC-0009`), et le million sorti du CM1.
+
+**Hors périmètre** : les lignes neuves du CP et du CM1 (`DEC-0009`) ; les autres jeux de `jeux-a-revoir.md` que ceux de
+S7-8 ; `MAT-CM2-20` à `-48` et les lignes `FRA-CM2` absentes de S7-7 ; les autres matières du CM2, dont
+l'histoire-géographie (`P1230`) et les langues (`P1241`) ; le memory au CM2, dont les paires viennent d'un contenu déjà
+servi au CM2 (M3i) ; toute mécanique neuve ; `P1231`, `P1240`, `P1251`, `P1311`. `P1102` n'a pas de story : au prochain
+dépassement, `lea-dev` recopie le message dans la fiche.
+
+Le choix des matières et des lignes est un arbitrage de `camille-po` : les mathématiques débloquent `P1173` et la droite,
+le français ouvre une deuxième matière.
+
+### Ordre et répartition
+
+| Étape | Travail | Qui | Dépend de | Problèmes |
+|---|---|---|---|---|
+| 1 | Faisabilité | `theo-archi` | | |
+| 2 | S7-2, critères préalables | `nadia-prof` | | `P1400` à `P1409` |
+| 3 | S7-3, `P1173` F1 et F2 | `marc-dev` (ADR : `theo-archi`) | S7-2 | `P1410` à `P1419` |
+| 3 | S7-4, nombres CM2 | `marc-dev` | S7-2 | `P1420` à `P1429` |
+| 3 | S7-7, français CM2 | `lea-dev` | S7-2 | `P1450` à `P1459` |
+| 3 | S7-8, le million | `marc-dev` | S7-2 | `P1460` à `P1469` |
+| 4 | S7-5, droite CM2 | `lea-dev` | S7-3 | `P1430` à `P1439` |
+| 4 | S7-6, calcul CM2 | `lea-dev` | S7-2 | `P1440` à `P1449` |
+| 5 | Relecture des textes | `relecteur-pedagogique` | par story | celle de la story |
+| 5 | Verdicts texte puis écran | `nadia-prof` | relecture | celle de la story |
+| 6 | Tests d'acceptation | `yanis-qa` | fusions | `P1480` à `P1489` |
+| 7 | S7-9, matrice | `camille-po` | verdicts, CI verte | `P1470` à `P1479` |
+
+S7-1 est livrée.
+
+**Repli** si le sprint approche 2 millions de tokens générés : S7-7, puis S7-6, puis S7-8 passent au sprint suivant. Un
+lot commencé se termine ou sort entier : aucun paquet sans verdict au catalogue. `sofia-sm` relève les tokens à chaque
+lot rendu et ne lance pas un lot du repli au-delà de 1,4 million.
+
+Taille visée : une trentaine de paquets. Repère : le sprint 3 a livré 26 paquets neufs et de la mécanique pour
+1 309 751 tokens.
+
+### Critères communs aux stories de contenu (S7-4 à S7-7)
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| C-1. Chaque ligne de la story a au moins un paquet CM2 servi qui la cite | `python squad/outils/camille-po/totaux-couverture.py` | `camille-po` : code 0, aucune ligne de la story sans paquet |
+| C-2. Le paquet exerce ce que la ligne CM2 ajoute au CM1 (NV6) ; chaque part servable de l'intitulé a au moins un item | lecture du YAML, ligne par ligne | `nadia-prof` : verdict par paquet dans `squad/conformite/<paquet>.md`, avec les parts non servies |
+| C-3. Un paquet n'entre au catalogue qu'après un verdict VALIDE ou VALIDE SOUS RESERVE, inscrit dans `paquets.md` | `python squad/outils/marc-dev/comparer-contenu.py` en CI | propriétaire de la story : lien du run vert |
+| C-4. Les textes sont relus avant le verdict | relecture des YAML du lot | `relecteur-pedagogique` : liste des écarts, ou « aucun » |
+| C-5. Bornes de plateau et consigne du CM2 (section 12) | tests génériques au chargement, en CI, sans test par paquet | propriétaire : run vert |
+| C-6. Aux fenêtres d'`ADR-0009`, aucun item coupé ni superposé | `ControleDesItemsTest` | propriétaire : run vert |
+| C-7. Écran jugé pour chaque couple mécanique et type d'item joué pour la première fois au CM2 ; vies jouées sur le premier jeu CM2 (R12) | partie jouée avec erreurs jusqu'à la fin | `nadia-prof` : verdict dans `squad/conformite/ecran-<mecanique>.md` |
+| C-8. Des paquets CM2 du sprint, la moitié au plus est dans la famille « choisir » | `parts-familles.py` au catalogue final | `camille-po` : la ligne CM2 de la sortie |
+
+### S7-2 - Critères préalables des premiers jeux CM2
+
+En tant qu'élève de CM2, je veux que la règle de mes jeux soit fixée avant leur écriture. **Lignes** : `MAT-CM2-01` à
+`-19`, `FRA-CM2` de S7-7, `MAT-CM1-01`. **Mécanique** : aucune.
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| Lecture de `MAT-CM2-04`, `-05`, `-09` et `-10` à la droite : bouts d'une droite en fractions supérieures à 1, part des nombres au-delà de 1, centièmes, millièmes, fractions à pas entier ou non | une règle chiffrée par cas, avec une droite acceptée et une refusée | `nadia-prof` : section neuve de `criteres-prealables.md` ; `marc-dev` confirme que chaque règle se teste |
+| Ce qu'elle acceptera pour S7-4 à S7-7, et pour le remplacement des items de S7-8 | section commitée avant le premier commit de contenu | `camille-po` : ordre des commits par `git log` |
+
+### S7-3 - `P1173` F1 et F2
+
+En tant qu'élève de CM2, je veux placer des fractions supérieures à 1 et des centièmes sur une droite. **Lignes** :
+`MAT-CM2-05`, `MAT-CM2-10`. **Mécanique** : droite graduée, sans niveau ni matière en dur hors des bornes.
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| Chaque règle de S7-2 sur les droites : valeur limite acceptée et première refusée au CM2 (NV2, NV5), refus qui nomme le CM2 (NV4) | tests de `Paquet` et de `CatalogueYamlTest` | `marc-dev` : run vert |
+| Les bornes du CP et du CM1 ne changent pas | leurs tests inchangés ; paquets de droite servis inchangés | `yanis-qa` : diff des tests et des YAML de droite |
+| Une droite limite de chaque forme neuve tient aux fenêtres d'`ADR-0009` | contrôle d'écran sur un paquet fictif | `marc-dev` : run vert |
+| `P1173` résolu | fiche mise à jour avec le run | `marc-dev` |
+
+### S7-4 - Nombres du CM2
+
+En tant qu'élève de CM2, je veux jouer avec les grands nombres, les fractions et les décimaux. **Lignes** :
+`MAT-CM2-01` à `-10`, hors droite graduée. **Mécaniques** : choix, relier, classer, ranger, puzzle, selon la rubrique
+« Atteignable » de chaque ligne. Critères C-1 à C-8. `MAT-CM2-01` et `-02` exercent le million.
+
+### S7-5 - Droite graduée du CM2
+
+En tant qu'élève de CM2, je veux situer des nombres sur une droite. **Lignes** : `MAT-CM2-02`, `-05`, `-10`.
+**Mécanique** : droite graduée. Un paquet par ligne. Critères C-1 à C-7, et :
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| `-05` place des fractions supérieures à 1, `-10` des centièmes, selon S7-2 | lecture du YAML et chargement en CI | `nadia-prof` : verdict ; `lea-dev` : run vert |
+
+### S7-6 - Calcul et opérations du CM2
+
+En tant qu'élève de CM2, je veux m'entraîner au calcul. **Lignes** : `MAT-CM2-11` à `-19`. **Mécaniques** : choix,
+relier. Critères C-1 à C-8. `-18` et `-19` vérifient le résultat, pas la technique posée.
+
+### S7-7 - Grammaire, conjugaison et vocabulaire du CM2
+
+En tant qu'élève de CM2, je veux travailler la phrase, les accords, les temps et les mots. **Lignes** : `FRA-CM2-18`,
+`-19`, `-23`, `-24`, `-25`, `-27`, `-28`, `-30`, `-31`, `-32`, `-33`, `-34`. **Mécaniques** : choix, relier, classer,
+ranger, puzzle, selon la rubrique « Atteignable ». Critères C-1 à C-8.
+
+### S7-8 - Le million sort du CM1
+
+En tant qu'élève de CM1, je veux des nombres de mon programme, jusqu'à 999 999. **Ligne** : `MAT-CM1-01` (`P1175`,
+`P1210`). **Mécaniques** : choix, ranger, droite graduée, inchangées.
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| Les items « un million » à écrire et à lire, la comparaison à 1 000 000, le plateau 4 et la première droite des trois paquets sont remplacés, et eux seuls | diff des trois YAML | `yanis-qa` : diff ; aucun `1 000 000` ni « million » dans les paquets `cm1-grands-nombres*` et `cm1-droite-entiers` |
+| `comparer-contenu.py` admet ces écarts avec round-two et aucun autre | code 0 et test sur cas fautif | `marc-dev` : run vert |
+| Items rejugés, sans item coupé aux trois fenêtres | verdict et `ControleDesItemsTest` | `nadia-prof` : trois fiches ; `marc-dev` : run vert |
+
+### S7-9 - Matrice du CM2
+
+En tant que PO, je veux la couverture CM2 comptée. **Lignes** : celles des stories livrées. **Mécanique** : aucune.
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| `paquets.md` et `matrice.md` portent les paquets CM2 ; une ligne « couverte » exerce toute sa part servable (G8) et cite un run vert et un verdict | `totaux-couverture.py` au code 0 | `camille-po` : sortie et lien du run |
+| `jeux-a-revoir.md` ne liste plus les trois paquets du million ; `P1175` et `P1210` résolus | lecture | `yanis-qa` : les deux fiches et la liste |
+| Le CM2 apparaît après le CM1 dans les parcours par classe et par matière | test d'acceptation sur le catalogue servi | `yanis-qa` : run vert |
+| CI verte de la tête finale de `round-three` | run GitHub | `sofia-sm` : lien dans `s07.md` |
+
+### S7-1 - Aucune réponse juste comptée fausse sur la chaîne alimentaire
 
 Décision de l'utilisatrice du 2027-01-01 : juste après la clôture du sprint 6 (`P1220`). Périmètre étendu aux items
 1, 2, 3, 4, 5 et 9, décision de l'utilisatrice : « oui, corrige les six ».
@@ -1017,7 +1137,8 @@ En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fau
 | 4 | Voir « Sprint 4 » |
 | 5 | Voir « Sprint 5 » |
 | 6 | Voir « Sprint 6 » |
-| 7 et suivants | Les lignes restantes de la matrice issue du sprint 6 et les jeux de `jeux-a-revoir.md` ; ordre avec les jeux CM2 à arrêter avec l'utilisatrice |
+| 7 | Voir « Sprint 7 » |
+| 8 et suivants | Les lignes CM2 restantes, puis les lignes neuves du CP et du CM1 (`DEC-0009`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
 
 ## Questions ouvertes
 
