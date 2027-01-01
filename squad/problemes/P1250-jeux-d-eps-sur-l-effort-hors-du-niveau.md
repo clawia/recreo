@@ -1,6 +1,6 @@
 # P1250 - Deux jeux d'EPS portent sur l'effort, absent du CP et du cours moyen
 
-- Statut : ouvert
+- Statut : abandonné
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 6 (S6-6)
 - Propriétaire : `camille-po`
 
@@ -25,4 +25,5 @@ Les référentiels d'avant ne suivaient pas le texte en vigueur (`P1168`).
 
 ## Correction
 
-Les deux jeux restent servis (G10) et sont listés dans `programme/jeux-a-revoir.md`. Les retirer du catalogue ou les garder est un choix visible de l'enfant : à arrêter avec l'utilisatrice avant la première story du sprint 7 sur ces jeux. La ligne de sciences du CM2 s'écrit avec le référentiel CM2 du texte de 2027.
+Aucune : les deux jeux restent au catalogue (`DEC-0007`). La ligne de sciences du CM2 s'écrit avec le référentiel CM2
+du texte de 2027.

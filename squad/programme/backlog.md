@@ -992,6 +992,22 @@ En tant que PO, je veux la couverture comptée sur les référentiels neufs. **P
 S6-10 assemble les lots finis et nomme les matières restées sur l'ancien référentiel. Aucun jeu CM2 avant la fin des
 huit lots.
 
+## Sprint 7, première story
+
+#### S7-1 - « Le mulot » n'est plus compté faux
+
+Décision de l'utilisatrice du 2027-01-01 : juste après la clôture du sprint 6 (`P1220`).
+
+En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fausse. **Ligne** : `SCI-CM1-17`.
+**Mécanique** : question à choix, inchangée.
+
+| Critère | Vérification |
+|---|---|
+| Item 1 de `cm1-sciences-chaine-alimentaire` : « le mulot » est remplacé par un animal de la forêt qui ne mange pas de glands | diff du YAML, source dans la fiche du jeu |
+| `comparer-contenu.py` admet ce seul écart de plus avec round-two (outil de `marc-dev`) | code 0 |
+| L'item est rejugé | verdict de `nadia-prof` dans `squad/conformite/cm1-sciences-chaine-alimentaire.md` |
+| CI verte | lien du run |
+
 ## Sprints suivants
 
 | Sprint | Contenu |

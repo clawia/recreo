@@ -21,5 +21,7 @@ Le verdict du paquet a jugé les distracteurs trop faciles (`CHA-R1`), pas celui
 
 ## Correction
 
+Décision de l'utilisatrice du 2027-01-01 : à corriger juste après la clôture du sprint 6 (S7-1, `backlog.md`).
+
 Remplacer « le mulot » par un animal de la forêt qui ne mange pas de glands, par exemple « la chouette », puis rejuger
 l'item. Aucun YAML ne change au sprint 6 (G11).
