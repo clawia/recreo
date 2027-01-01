@@ -1,0 +1,23 @@
+# P1443 - L'écran de fin écrit un deux-points entre le calcul et son résultat
+- Statut : ouvert
+- Trouvé par `nadia-prof`, le 2027-01-02, au sprint 7
+- Propriétaire : `sofia-sm`, pour le routage
+
+## Symptôme
+
+À la fin d'un jeu à relier, une paire révélée s'écrit « 24 ÷ 100 : 0,24 » ou « 8,2 × 5 : 41 ». Le deux-points est aussi un
+signe de division : la ligne peut se lire comme un autre calcul.
+
+## Preuve
+
+À `07441886`, en 1024 x 640, fin de `cm2-decimaux-10-100-1000-associer` et de `cm2-double-moitie-associer`, toutes réponses
+fausses. `templates/jeu/associer.html`, fragment `revision`.
+
+## Cause
+
+Le fragment écrit le même séparateur pour toutes les paires.
+
+## Correction
+
+À faire : un séparateur qui n'est pas un signe d'opération. « = » ne convient pas aux paires qui ne sont pas des égalités.
+Ne bloque pas S7-6.
