@@ -19,6 +19,8 @@ Les items 9 et 10 ont le même modèle. La relecture portait sur les items 1, 2,
 
 ## Correction
 
-Aucune au sprint 7 sans accord sur le périmètre : S7-1 a été étendue à six items, sans l'item 10. Ni l'un ni l'autre ne compte
-une réponse juste comme fausse. Textes que j'accepterais : « Sans celle qui les chasse la nuit, des animaux peuvent se
+Décision de `camille-po` : l'item 10 entre dans S7-8, qui modifie déjà ce paquet (critères dans « Sprint 7 » de
+`programme/backlog.md`). Les textes vont dans le tableau « Textes acceptés d'avance, S7-8 » de la section 15 de
+`criteres-prealables.md`, avant le code (`nadia-prof`). Ni l'un ni l'autre défaut ne compte une réponse juste comme fausse.
+Textes que j'accepterais : « Sans celle qui les chasse la nuit, des animaux peuvent se
 multiplier davantage. » et « ils resteraient aussi nombreux qu'avant ».
