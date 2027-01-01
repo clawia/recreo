@@ -1,6 +1,6 @@
 # P1190 - La CI ne vérifie pas la concordance de la matrice
 
-- Statut : résolu
+- Statut : ouvert
 - Trouvé par `camille-po`, 2027-01-01, planning du sprint 6
 - Propriétaire : `sofia-sm`
 
