@@ -23,9 +23,12 @@ class Parts(unittest.TestCase):
         (self.racine / "catalogue.yaml").write_text(
             "jeux:\n" + "".join(f"- {{mecanique: {m}, paquet: {p}}}\n" for m, p in jeux), encoding="utf-8")
 
-    def lancer(self, plafond):
+    def lancer(self, plafond, etat="non couverte"):
+        matrice = self.racine / "matrice.md"
+        matrice.write_text(f"| MAT-CM2-01 | a | non couvert | - | {etat} |\n"
+                           "| MAT-CM2-02 | b | non couvrable | - | non couverte |\n", encoding="utf-8")
         with contextlib.redirect_stdout(io.StringIO()) as sortie:
-            code = parts.principal(self.racine, plafond)
+            code = parts.principal(self.racine, plafond, matrice)
         return code, sortie.getvalue()
 
     def test_parts_par_niveau(self):
@@ -36,6 +39,18 @@ class Parts(unittest.TestCase):
         code, sortie = self.lancer(70)
         self.assertEqual(code, 1)
         self.assertIn("ERREUR : CP : « choisir » au-dessus de 70 %", sortie)
+
+    def test_cm2(self):
+        (self.racine / "contenu" / "d.yaml").write_text("descripteur: {niveau: CM2}\n", encoding="utf-8")
+        with (self.racine / "catalogue.yaml").open("a", encoding="utf-8") as catalogue:
+            catalogue.write("- {mecanique: choix, paquet: d}\n")
+        code, sortie = self.lancer(75)
+        self.assertEqual(code, 0)
+        self.assertIn("CM2 : 1 jeux ; choisir 1 (100.0 %)", sortie)
+        self.assertIn("CM2 : pas de plafond", sortie)
+        code, sortie = self.lancer(75, "couverte")
+        self.assertEqual(code, 1)
+        self.assertIn("ERREUR : CM2 : « choisir » au-dessus de 40 %", sortie)
 
 
 if __name__ == "__main__":

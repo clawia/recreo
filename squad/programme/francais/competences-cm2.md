@@ -11,7 +11,7 @@ des « Objectifs d'apprentissage » du CM2.
 | Publication | Bulletin officiel n° 16 du 17 avril 2025, NOR MENE2504620A |
 | Adresse officielle | https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A (non lue : le site refuse les requêtes automatiques, erreur 403) |
 | Exemplaire lu | [Annexe 1, académie de la Guadeloupe](https://pedagogie.ac-guadeloupe.fr/sites/default/files/2025-04/programmes.pdf), mise en ligne le 2025-04-19, 21 pages, SHA-256 `e7c27f55c212b5ebb92ba8b60b6b1b0761a2301e7c0d0d780171c4cfb6e121ae` |
-| Application au CM2 | Rentrée 2026, d'après [« Programmes de Collège », académie de Nantes](https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/lettres/programmes-de-college), page mise à jour le 2026-12-07. L'arrêté lui-même n'a pas été lu |
+| Application au CM2 | Rentrée 2026 (article 3 de l'arrêté du 10 avril 2025, [Journal officiel n° 0091 du 16 avril 2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051468918)), lu le 2027-01-01 dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les annexes n'y sont pas |
 | Consultation | 2027-01-01 |
 
 Les pages citées sont celles des objectifs dans le PDF lu. Le titre de la partie est parfois sur la page précédente.

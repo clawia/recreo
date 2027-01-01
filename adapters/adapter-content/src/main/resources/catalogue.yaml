@@ -775,7 +775,7 @@ jeux:
     paquet: cp-qlm-matiere-associer
     nombreDeManches: 3
   - id: associer-qlm-vivant-cp
-    titre: "Vivant ou pas"
+    titre: "Range : vivant, objet ou matière"
     consigne: "Range : être vivant, objet ou matière ?"
     mecanique: associer
     paquet: cp-qlm-vivant-associer

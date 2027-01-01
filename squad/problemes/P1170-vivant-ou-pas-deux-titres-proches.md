@@ -25,4 +25,5 @@ confondre.
 ## Correction
 
 Proposition : `associer-qlm-vivant-cp` devient "Range : vivant, objet ou matière", qui nomme ses trois catégories. Espace
-insécable avant les deux-points. À décider par `camille-po`, puis à relire.
+insécable avant les deux-points. Retenu par `camille-po`, écrit dans `catalogue.yaml` et `TITRES_ADMIS`. Reste : relecture par
+`relecteur-pedagogique`, avis de `nadia-prof`.
