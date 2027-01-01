@@ -19,6 +19,30 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 7 : premier passage au CM2 (C-7)
+
+2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CM2 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| paires | `cm2-grands-nombres`, `cm2-fractions-entier`, `cm2-fractions-quantites`, `cm2-fractions-decimales` | **VALIDE** |
+| catégories | `cm2-multiples-diviseurs-classer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Trois de ces textes sont refusés, motifs dans leurs fiches.
+
+- Chaque plateau trouvé du premier coup, après une erreur, après deux erreurs, et révélé. Avec deux ou trois catégories, pas de
+  révélation, et avec deux, pas de seconde erreur (`P0503`).
+- M2d à M2g, M2m, E8 : tenus. Le nombre à replacer est exact, rien ne bouge au choix, un appui sur une cible refusée est sans
+  effet.
+- Plateau vide, bas le plus bas : 911 px sur 1024, 884 sur 1133, 427 sur 551. Verdict : 269, 242 et 215 px.
+- Vies : un cœur perdu à la révélation, aucun rendu.
+- Les noms en lettres (T-4) tiennent sur trois lignes en paysage, sans mot coupé.
+- **Textes de correction** des trois refus, joués de même dans un jar à part : sans défaut. Trois catégories et 8 éléments
+  finissent à 403 px sur 551, plateau vide.
+
+Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `545edc3d` : marque rabaissée (`P0881`)
 
 Les 61 plateaux des 19 jeux aux trois fenêtres, aux échelles 2 et 4. Les sept verdicts sont maintenus.

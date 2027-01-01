@@ -20,6 +20,36 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 7 : premier passage au CM2 (C-7)
+
+2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CM2 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| élément court, trois dispositions | `cm2-grands-nombres`, `cm2-comparer-entiers`, `cm2-multiples-diviseurs`, `cm2-fractions-ecrire`, `cm2-fractions-comparer`, `cm2-fractions-calculer`, `cm2-decimaux-unites`, `cm2-decimaux-comparer` | **VALIDE** |
+| phrase | les mêmes, sauf `cm2-fractions-calculer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des paquets.
+
+- Les 99 items des 8 jeux, chacun trouvé du premier coup, trouvé après chacune des deux erreurs, et révélé, à chaque
+  fenêtre : 187 parties, 4 592 écrans.
+- **Vies, sur `cm2-grands-nombres`, premier jeu du CM2, et sur les sept autres : tenu.** 3 cœurs au départ, un cœur perdu à la révélation et
+  non à l'erreur, aucun cœur rendu, fin après la troisième révélation et « Continuer » (57 parties).
+- `cm2-grands-nombres` : un double appui compte une erreur, recharger la garde, « Entrée » répond et le focus va au verdict.
+  Quitter demande une confirmation, une partie arrêtée mène aux jeux.
+- Bas le plus bas, en px :
+
+  | Bas limite | Propositions et énoncé, arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 477 | 588 | 300 |
+  | 1133 | 351 | 495 | 354 |
+  | 551 | 348 | 408 | 327 |
+
+- L'écran de fin montre chaque réponse révélée, et compte les questions jouées et trouvées.
+
+Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `01bd2df1`
 
 2026-12-31, jar construit depuis `01bd2df1`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.

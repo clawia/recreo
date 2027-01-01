@@ -16,6 +16,26 @@
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
 
+## Sprint 7 : premier passage au CM2 (C-7)
+
+2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CM2 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| ordre, en Rang | `cm2-fractions` | **VALIDE** |
+| ordre, en colonne | `cm2-entiers`, `cm2-decimaux` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Le texte de `cm2-decimaux-glisser` est refusé, motif dans sa fiche.
+
+- Les 12 plateaux, chacun trouvé du premier coup, après une erreur, après deux erreurs, et révélé, à chaque fenêtre.
+- G4 à G8 : tenus. Révélation à la troisième erreur, rien ne bouge au choix, un appui sur une place refusée est sans effet.
+- Plateau vide, bas le plus bas : 803 px sur 1024, 776 sur 1133, 480 sur 551. Verdict : 269, 215 et 215 px.
+- Vies : un cœur perdu à la révélation, aucun rendu.
+- Le texte de correction de `cm2-decimaux-glisser`, joué de même dans un jar à part : sans défaut.
+
+Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 4 à `545edc3d` : réserve levée
 
 Les 64 plateaux des 14 jeux aux trois fenêtres, aux échelles 2 et 4, trois réponses fausses ou jusqu'à la bonne.
