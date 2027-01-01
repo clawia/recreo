@@ -938,6 +938,27 @@ l'accueil, le choix de la classe, le choix de la matière et toute liste de jeux
 Le verdict va dans `ecran-accueil.md`. Je joue les trois parcours aux trois fenêtres, jusqu'à la fin d'une partie et au
 retour à l'accueil.
 
+### Accordéons par matière
+
+Ajouté le 2027-01-01, après lecture du code de `07eedb9a` et avant de jouer. Par décision de l'utilisatrice, `/matieres`
+montre un accordéon fermé par matière et le clic y montre ses jeux. Je juge la réalisation, pas ce principe.
+
+| Critère | Ce que la demande remplace |
+|---|---|
+| AC7 | Dans le parcours par matière seulement : la matière n'est plus le titre de l'écran, son bandeau la porte au-dessus de ses jeux. Le groupement sous le nom de la classe reste exigé. Le parcours par classe ne change pas |
+| AC10 | Depuis les jeux d'une matière, "Retour" mène à l'accueil : il n'y a plus d'écran entre les deux. Depuis "Tous les jeux", il rend `/matieres` |
+
+AC2, AC4 à AC6, AC9, AC11 à AC14 s'appliquent à `/matieres`, accordéons fermés et ouverts. S'y ajoutent :
+
+| N° | Critère | Vérification |
+|---|---|---|
+| AC15 | À l'arrivée, tous les accordéons sont fermés et aucun jeu n'est visible, y compris après une partie | Test et jeu |
+| AC16 | Toucher le bandeau n'importe où l'ouvre, le toucher encore le ferme. Le bandeau touché ne bouge pas, les jeux s'affichent dessous | Jeu |
+| AC17 | Une forme, pas seulement une couleur, dit si l'accordéon est ouvert ou fermé, avec un contraste de 3 au moins. Le lecteur d'écran reçoit cet état | Jeu |
+| AC18 | Accordéon ouvert, chaque jeu est sous le bandeau de sa matière et sous le nom de sa classe, CP avant CM1. Tous les jeux de la matière y sont | Test et jeu |
+
+Défiler reste admis. Un jeu affiché sous le bas de la fenêtre à l'ouverture n'est pas un motif de refus.
+
 ## 12. CM2 (S5-3)
 
 Base : lecture des critères, de `Paquet.java`, `Partie.java` et `JeuxJouablesTest.java` (`945a15cc`). `competences-cm2.md`
