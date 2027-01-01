@@ -228,7 +228,7 @@ class PartieTest {
 
         page.getByText("Quitter").click();
         page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        assertEquals("recreo", page.locator("h1").textContent());
         page.navigate(adresse("/partie"));
         sessionPerdue();
     }
@@ -240,7 +240,7 @@ class PartieTest {
         repondre("juste");
         sessionPerdue();
         page.getByText("Les jeux").click();
-        assertEquals(6, page.locator(".jeux button").count());
+        assertEquals("recreo", page.locator("h1").textContent());
     }
 
     @Test

@@ -2,8 +2,48 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org" th:replace="~{commun/page :: page('recreo', ~{::main})}">
 <body>
   <main id="ecran" class="ecran">
-    <h1>recreo</h1>
-    <a class="bouton bouton--bleu" th:href="@{/jeux}">Les jeux</a>
+    <th:block th:switch="${vue}">
+      <th:block th:case="'accueil'">
+        <!--/* La CI cherche la balise exacte sur le jar. */-->
+        <h1>recreo</h1>
+        <nav class="entrees">
+          <a class="bouton entree" th:href="@{/classes}"><span class="nom">Par classe</span></a>
+          <a class="bouton entree" th:href="@{/matieres}"><span class="nom">Par matière</span></a>
+          <a class="bouton entree" th:href="@{/jeux}"><span class="nom">Tous les jeux</span></a>
+        </nav>
+      </th:block>
+      <th:block th:case="'classes'">
+        <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
+        <h1 class="titre">Choisis ta classe</h1>
+        <ul class="tuiles">
+          <li th:each="c : ${classes}">
+            <a class="tuile tuile--classe" th:href="@{|/classes/${c.name()}|}"><span class="nom" th:text="${c.name()}"></span></a>
+          </li>
+        </ul>
+      </th:block>
+      <th:block th:case="'matieres'">
+        <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
+        <h1 class="titre" th:if="${classe != null}">[[${classe.name()}]]&#160;: choisis une matière</h1>
+        <h1 class="titre" th:if="${classe == null}">Choisis une matière</h1>
+        <ul class="tuiles">
+          <li th:each="m : ${matieres}">
+            <a class="tuile matiere" th:classappend="|matiere--${m.segment()}|" th:href="@{|${ici}/${m.segment()}|}">
+              <img th:if="${!m.pictogramme().isEmpty()}" class="pictogramme" alt="" th:src="@{|/images/matieres/${m.pictogramme()}|}">
+              <span class="nom" th:text="${m.libelle()}"></span>
+            </a>
+          </li>
+        </ul>
+      </th:block>
+      <th:block th:case="'jeux'">
+        <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
+        <h1 class="titre" th:if="${classe != null}" th:text="${classe.name()}"></h1>
+        <div th:replace="~{commun/blocs :: rayon(${matiere}, ${classe == null})}"></div>
+        <th:block th:each="groupe : ${groupes}">
+          <h2 class="titre" th:if="${classe == null}" th:text="${groupe.key.name()}"></h2>
+          <ul th:replace="~{commun/blocs :: cartes(${matiere}, ${groupe.value}, false)}"></ul>
+        </th:block>
+      </th:block>
+    </th:block>
   </main>
 </body>
 </html>

@@ -459,7 +459,7 @@ class AssocierTest {
 
         page.getByText("Quitter").click();
         page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        assertEquals("recreo", page.locator("h1").textContent());
         page.navigate("http://localhost:" + port + "/partie");
         page.getByText("La partie s'est arrêtée.").waitFor();
 
