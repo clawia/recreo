@@ -336,7 +336,7 @@ class DenombrerTest {
 
         page.locator(".quitter").click();
         page.locator("[data-quitter] button.bouton--bleu").click();
-        page.waitForURL("**/jeux");
+        page.waitForURL("http://localhost:" + port + "/");
     }
 
     /** Cas fautif : sans {@code showModal()}, le lien est suivi et les paquets sont perdus. */

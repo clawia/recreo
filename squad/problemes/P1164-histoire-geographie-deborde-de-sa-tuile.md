@@ -1,6 +1,6 @@
 # P1164 - "Histoire-géographie" déborde de sa tuile, neuf titres de jeux sur trois lignes
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5
 - Propriétaire : `lea-dev`, en S5-1
 
@@ -26,5 +26,6 @@ Les colonnes ont été calculées à la main, et le libellé ne se coupe pas.
 
 ## Correction
 
-W1 et W2 de `conformite/design-s05.md` : 2 colonnes sous 900 px, 3 au-delà. À coder en S5-1, avec le cas au contrôle
-d'écran (A-7).
+W1 et W2 de `conformite/design-s05.md` codés en S5-1 : 2 colonnes sous 900 px, 3 au-delà, et libellé « Histoire-géographie »
+insécable. `AccueilTest#aucunEcranDeChoixNEstCoupeNiSuperpose` contrôle chaque écran de choix aux trois fenêtres ;
+`controle-ecran.js` refuse un nom sur plus de deux lignes, avec son cas fautif dans `EcranTest`.

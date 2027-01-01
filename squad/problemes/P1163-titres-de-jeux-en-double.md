@@ -1,6 +1,6 @@
 # P1163 - Des jeux de même classe et même matière ont le même titre
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `ines-design`, 2027-01-01, sprint 5
 - Propriétaire : `camille-po` (titres), `nadia-prof` (avis)
 
@@ -66,3 +66,7 @@ Suite :
 - **R1** retenu, avec « Range les mots par syllabes », qui nomme ce que l'enfant range.
 - **R2** retenu tel que proposé.
 - **R3** retenu tel que proposé.
+
+## Avis de `nadia-prof`
+
+**VALIDE**, les neuf titres du tableau, lus dans `catalogue.yaml` et à l'écran à `be0bd833` : `ecran-accueil.md`, section 3.

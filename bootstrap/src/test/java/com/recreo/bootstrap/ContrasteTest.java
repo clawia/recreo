@@ -3,6 +3,8 @@ package com.recreo.bootstrap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.recreo.adapters.content.MatieresYaml;
+import com.recreo.application.Matiere;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -10,6 +12,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -18,10 +21,16 @@ import org.junit.jupiter.params.provider.MethodSource;
 /** D1 : le texte est à l'encre, sur un fond déclaré ; les bordures et repères atteignent 3. */
 class ContrasteTest {
 
-    static final List<String> FONDS = List.of("creme", "carte", "corail", "vitre", "designe", "bleu", "vert",
-            "orange", "jaune", "paille", "juste-fond", "faux-fond", "revele-fond", "essaye-fond");
+    /** Les teintes des matières : un fond et un contour par segment de matieres.yaml. */
+    static final List<String> TEINTES = MatieresYaml.lire().stream().map(Matiere::segment).toList();
 
-    static final List<String> REPERES = List.of("rouge-fonce", "bleu-fonce", "vert-fonce", "orange-fonce", "gris");
+    static final List<String> FONDS = Stream.concat(Stream.of("creme", "carte", "corail", "vitre", "designe", "bleu",
+            "vert", "orange", "jaune", "paille", "juste-fond", "faux-fond", "revele-fond", "essaye-fond"),
+            TEINTES.stream().map(segment -> "fond-" + segment)).toList();
+
+    static final List<String> REPERES = Stream.concat(
+            Stream.of("rouge-fonce", "bleu-fonce", "vert-fonce", "orange-fonce", "gris"),
+            TEINTES.stream().map(segment -> "contour-" + segment)).toList();
 
     static String regles;
     static final Map<String, String> COULEURS = new HashMap<>();
@@ -58,6 +67,17 @@ class ContrasteTest {
     @MethodSource("reperes")
     void leRepereSeVoitSurLaPageEtSurLaCarte(String repere) {
         assertTrue(contraste(repere, "carte") >= 3 && contraste(repere, "creme") >= 3, repere);
+    }
+
+    static List<String> teintes() {
+        return TEINTES;
+    }
+
+    @ParameterizedTest
+    @MethodSource("teintes")
+    void chaqueMatiereDeclareeASaClasse(String segment) {
+        assertTrue(regles.contains(".matiere--" + segment + " { --fond: var(--fond-" + segment
+                + "); --contour: var(--contour-" + segment + "); }"), segment);
     }
 
     @Test
