@@ -26,6 +26,8 @@ Non établie.
 
 ## Correction
 
-La cause n'est pas établie : le journal ne dit pas quelle requête est restée sans fin, et le délai n'a pas été
-reproduit. Aucun réessai n'est ajouté. Au prochain dépassement, `ControleDesItemsTest.naviguer` nomme les requêtes sans
-fin et les réponses reçues (cas fautif : une feuille de style qui ne répond jamais).
+La cause n'est pas établie : le délai n'a pas été reproduit. Aucun réessai n'est ajouté. Depuis `9c097366` (sprint 4),
+`ControleDesItemsTest.naviguer` nomme les requêtes sans fin et les réponses reçues, avec son cas fautif (une feuille de
+style qui ne répond jamais). Au prochain dépassement, ce message est recopié ici.
+
+Sprint 5 : pas de nouveau dépassement. Le seul run rouge, 53128730380, est `P1171`.

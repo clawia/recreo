@@ -1,6 +1,6 @@
 # P1165 - Deux titres différents demandés pour `/jeux`
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5
 - Propriétaire : `sofia-sm`
 
@@ -20,5 +20,5 @@ Non établie.
 
 ## Correction
 
-Le titre est « Tous les jeux » (W3 de `conformite/design-s05.md`). Reste à corriger la ligne de `sprints/s05.md`. Des tests
-attendent « Les jeux » en `h1` (`AssocierTest`, `ChoixTest`, `MemoryTest`, `PartieParMecaniqueTest`) : ils changent avec S5-1.
+Le titre est « Tous les jeux » (W3 de `conformite/design-s05.md`). La ligne de `sprints/s05.md` le dit,
+`jeu/page.html` le porte en `h1`, `AccueilTest` et `ChoixTest` l'attendent. Run 53141782001 (`40e95e82`) vert.
