@@ -128,7 +128,8 @@ class ControleDesItemsTest {
 
     @Test
     void aucunItemNEstCoupeNiSuperpose() throws Exception {
-        var jeux = catalogue.jeux().stream().filter(jeu -> !jeu.id().endsWith(FAUTIF)).toList();
+        var jeux = choisis(catalogue.jeux().stream().filter(jeu -> !jeu.id().endsWith(FAUTIF)).toList(),
+                System.getProperty("recreo.paquets", ""));
         var affichages = affichages(jeux);
         int attendu = 0;
         for (var jeu : jeux) {
@@ -146,6 +147,29 @@ class ControleDesItemsTest {
 
         assertEquals(attendu, controles.get(), "affichages contrôlés");
         assertEquals(List.of(), defauts.stream().limit(40).toList(), defauts.size() + " défauts");
+    }
+
+    /** En local, -Drecreo.paquets=a,b limite le contrôle à ces paquets. Sans la propriété, tous sont contrôlés. */
+    private static List<Jeu> choisis(List<Jeu> jeux, String paquets) {
+        if (paquets.isBlank()) {
+            return jeux;
+        }
+        var demandes = Stream.of(paquets.split(",")).map(String::strip).collect(Collectors.toSet());
+        var choisis = jeux.stream().filter(jeu -> demandes.contains(jeu.paquet().id())).toList();
+        var inconnus = new LinkedHashSet<>(demandes);
+        choisis.forEach(jeu -> inconnus.remove(jeu.paquet().id()));
+        assertTrue(inconnus.isEmpty(), "paquets absents du catalogue : " + inconnus);
+        return choisis;
+    }
+
+    @Test
+    void seulsLesPaquetsDemandesSontControlesEtUnNomInconnuEstRefuse() {
+        var jeux = catalogue.jeux().stream().filter(jeu -> jeu.id().endsWith(FAUTIF)).toList();
+
+        assertEquals(jeux, choisis(jeux, ""));
+        assertEquals(List.of(MEMORY_FAUTIF),
+                choisis(jeux, " " + MEMORY_FAUTIF).stream().map(Jeu::id).toList());
+        assertThrows(AssertionError.class, () -> choisis(jeux, FAUTIF + ",absent"));
     }
 
     @Test

@@ -35,6 +35,12 @@ Il n'y a pas de `README.md` dans les sous-dossiers de `squad/`, sauf `outils/`.
 2. **Critères préalables** : `nadia-prof` écrit ce qu'elle acceptera **avant** le code.
 3. **Réalisation** : une branche `sNN-<sujet>` et un worktree par développeur, créés depuis
    `round-three`.
+   En local, un développeur ne lance que les tests qui touchent son changement, jamais `mvn verify` en entier, ni
+   après une fusion. La CI rejoue tout : il pousse sa branche et donne le lien du run, sans attendre sa fin.
+   - Tests ciblés : `mvn -B test -pl bootstrap -am "-Dtest=<Classes>" -Dsurefire.failIfNoSpecifiedTests=false`.
+   - Contrôle d'écran des seuls paquets modifiés : la même commande avec
+     `"-Dtest=ControleDesItemsTest#aucunItemNEstCoupeNiSuperpose"` et `"-Drecreo.paquets=<paquet>,<paquet>"`.
+     Après un changement de gabarit ou de style, le contrôle complet est celui de la CI.
 4. **Relecture** par le relecteur, tests d'acceptation par Yanis.
 5. **Done technique**, puis **Done pédagogique**.
 6. **Clôture** : review et rétro dans le même `sNN.md`. Un sprint a un seul fichier.
@@ -47,6 +53,9 @@ Il n'y a pas de `README.md` dans les sous-dossiers de `squad/`, sauf `outils/`.
   `## Effet des corrections` : les mêmes causes avant et après, et la suite donnée aux fiches sans effet.
 
 `verifier-depot.py` refuse un sprint clos sans sa section.
+
+À chaque clôture, `sofia-sm` ajoute une section `## Durées` avec `sofia-sm/mesurer-temps.py` : durée totale, durée
+active, nombre de `verify` locaux et durée des runs CI, comparés au sprint précédent.
 
 Un sprint s'arrête et se découpe à 2 millions de tokens générés.
 
