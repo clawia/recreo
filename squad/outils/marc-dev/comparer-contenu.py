@@ -61,8 +61,10 @@ CONSIGNES_ADMISES = dict.fromkeys(
     "Lis bien, puis choisis la bonne réponse.")
 # P1163 (AC9) : titres changes pour distinguer deux cartes d'une meme classe, par id de jeu.
 TITRES_ADMIS = {
-    "associer-syllabes-cp": "Range les syllabes",
-    "glisser-ranger-nombres-cp": "Les nombres dans l'ordre",
+    "associer-syllabes-cp": "Range les mots par syllabes",
+    "glisser-ranger-nombres-cp": "Range les nombres",
+    "bandit-manchot-ranger-nombres-cp": "Trouve la bonne liste",
+    "memory-pluriel-cp": "Le memory du pluriel",
     "glisser-qlm-saisons-cp": "Range les mois et les saisons",
     "associer-nature-mot-cp": "Range les noms et les verbes",
     "associer-pluriel-cp": "Range\u00a0: un ou plusieurs",

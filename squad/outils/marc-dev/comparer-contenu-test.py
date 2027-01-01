@@ -189,6 +189,11 @@ class Catalogue(unittest.TestCase):
             ecarts = list(outil.ecarts_catalogue(reference, lu, {"cp-a"}, self.VALIDES))
             self.assertEqual(attendus, len(ecarts), ident)
 
+    def test_chaque_titre_admis_est_celui_du_catalogue(self):
+        catalogue = Path(__file__).parents[3] / outil.RESSOURCES / "catalogue.yaml"
+        servis = {jeu["id"]: jeu["titre"] for jeu in outil.yaml.safe_load(catalogue.read_bytes())["jeux"]}
+        self.assertEqual(outil.TITRES_ADMIS, {ident: servis.get(ident) for ident in outil.TITRES_ADMIS})
+
     def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
         self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))
         lu = [{"id": "j", "mecanique": "choix", "paquet": "cp-a"},

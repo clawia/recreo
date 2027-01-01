@@ -151,7 +151,7 @@ jeux:
     paquet: cm1-mots-de-liaison
     nombreDeManches: 10
   - id: bandit-manchot-ranger-nombres-cp
-    titre: "Range les nombres"
+    titre: "Trouve la bonne liste"
     consigne: "Choisis la liste rangée du plus petit au plus grand."
     mecanique: choix
     paquet: cp-ranger-nombres
@@ -781,7 +781,7 @@ jeux:
     paquet: cp-qlm-vivant-associer
     nombreDeManches: 3
   - id: associer-syllabes-cp
-    titre: "Range les syllabes"
+    titre: "Range les mots par syllabes"
     consigne: "Range chaque mot selon son nombre de syllabes."
     mecanique: associer
     paquet: cp-syllabes-associer
@@ -818,7 +818,7 @@ jeux:
     paquet: cp-complements-10-memory
     nombreDeManches: 1
   - id: memory-pluriel-cp
-    titre: "Un et plusieurs"
+    titre: "Le memory du pluriel"
     consigne: "Retrouve le même mot : un seul et plusieurs."
     mecanique: memory
     paquet: cp-pluriel-memory
@@ -842,7 +842,7 @@ jeux:
     paquet: cm1-antonymes-memory
     nombreDeManches: 1
   - id: glisser-ranger-nombres-cp
-    titre: "Les nombres dans l'ordre"
+    titre: "Range les nombres"
     consigne: "Range les nombres du plus petit au plus grand."
     mecanique: glisser-deposer
     paquet: cp-ranger-nombres-glisser
