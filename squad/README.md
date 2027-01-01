@@ -36,7 +36,9 @@ Il n'y a pas de `README.md` dans les sous-dossiers de `squad/`, sauf `outils/`.
 3. **Réalisation** : une branche `sNN-<sujet>` et un worktree par développeur, créés depuis
    `round-three`.
    En local, un développeur ne lance que les tests qui touchent son changement, jamais `mvn verify` en entier, ni
-   après une fusion. La CI rejoue tout : il pousse sa branche et donne le lien du run, sans attendre sa fin.
+   après une fusion. Il commite en local et ne pousse pas sa branche : les worktrees partagent le dépôt, la fusion
+   se fait sans push. La CI rejoue tout sur `round-three`, poussée seulement quand son résultat est exigé (Done,
+   clôture), en regroupant les commits.
    - Tests ciblés : `mvn -B test -pl bootstrap -am "-Dtest=<Classes>" -Dsurefire.failIfNoSpecifiedTests=false`.
    - Contrôle d'écran des seuls paquets modifiés : la même commande avec
      `"-Dtest=ControleDesItemsTest#aucunItemNEstCoupeNiSuperpose"` et `"-Drecreo.paquets=<paquet>,<paquet>"`.
