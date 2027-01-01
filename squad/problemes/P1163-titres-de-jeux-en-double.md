@@ -31,18 +31,38 @@ La carte ne montre que le titre, et le catalogue n'impose pas de titre unique pa
 
 ## Correction
 
-Décision de `camille-po` : un titre change dans chaque paire, sans seconde ligne sur la carte. `marc-dev` les écrit
+Décision de `camille-po` : un titre change dans chaque paire, sans seconde ligne sur la carte, et celui
+du memory du pluriel au CP. `marc-dev` les écrit
 dans `catalogue.yaml` avec S5-1 ; `relecteur-pedagogique` les relit, `nadia-prof` les juge (AC9).
 
 | Jeu | Titre | Nouveau titre |
 |---|---|---|
-| `associer-syllabes-cp` | Les syllabes | Range les syllabes |
-| `glisser-ranger-nombres-cp` | Range les nombres | Les nombres dans l'ordre |
+| `associer-syllabes-cp` | Les syllabes | Range les mots par syllabes |
+| `bandit-manchot-ranger-nombres-cp` | Range les nombres | Trouve la bonne liste |
 | `glisser-qlm-saisons-cp` | Les mois et les saisons | Range les mois et les saisons |
 | `associer-nature-mot-cp` | Nom ou verbe | Range les noms et les verbes |
 | `associer-pluriel-cp` | Un ou plusieurs | Range : un ou plusieurs |
 | `associer-synonymes-cm1` | Les synonymes | Relie les synonymes |
 | `associer-mesures-cm1` | Les mesures | Relie les mesures |
 | `associer-emc-fait-opinion-cm1` | Fait ou opinion | Range les faits et les opinions |
+| `memory-pluriel-cp` | Un et plusieurs | Le memory du pluriel |
 
 Dans « Range : un ou plusieurs », l'espace avant les deux-points est insécable.
+
+## Relecture (`relecteur-pedagogique`)
+
+Orthographe, accents et ponctuation des huit nouveaux titres : rien à corriger. Trois doutes, tranchés par `camille-po` :
+
+- **R1**, `associer-syllabes-cp` : « Range les syllabes » annonce qu'on range des syllabes, or la consigne fait ranger des
+  mots. Proposition : « Range selon les syllabes ».
+- **R2**, paire des nombres : « Range les nombres » reste au jeu où l'on choisit une liste, et le jeu où l'on range perd
+  « Range ». Proposition : `bandit-manchot-ranger-nombres-cp` devient « Trouve la bonne liste », et
+  `glisser-ranger-nombres-cp` garde « Range les nombres ».
+- **R3**, pluriel au CP : « Un ou plusieurs ? » et « Un et plusieurs » se confondent (`design-s05.md`, section 4).
+  Proposition : `memory-pluriel-cp` devient « Le memory du pluriel », sur le modèle de « Le memory des tables ».
+
+Suite :
+
+- **R1** retenu, avec « Range les mots par syllabes », qui nomme ce que l'enfant range.
+- **R2** retenu tel que proposé.
+- **R3** retenu tel que proposé.

@@ -110,7 +110,7 @@ class ChoixTest {
         aller("/");
         page.getByText("Tous les jeux").click();
         assertEquals("Tous les jeux", page.locator("h1").textContent());
-        assertEquals(6, page.locator(".jeux button").count());
+        assertEquals(7, page.locator(".jeux button").count());
     }
 
     @Test

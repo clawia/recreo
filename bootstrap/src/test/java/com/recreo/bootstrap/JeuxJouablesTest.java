@@ -96,25 +96,56 @@ class JeuxJouablesTest {
         assertTrue(lues.size() >= matieres, () -> "matières : " + lues);
     }
 
-    /** C4, sur les consignes neuves : une phrase, 12 mots au plus au CP, 20 au CM1. */
+    /**
+     * C4, sur les consignes neuves : une phrase, 12 mots au plus au CP, 20 au CM1 et au CM2. Sont neuves les consignes
+     * des plateaux et toutes celles du CM2 (NV3).
+     */
     @Test
-    void chaqueConsigneDePlateauEstUnePhraseCourte() {
-        var neufs = new CatalogueYaml("").jeux().stream()
-                .filter(jeu -> jeu.mecanique() == Mecanique.ASSOCIER || jeu.mecanique() == Mecanique.MEMORY)
-                .toList();
-        assertFalse(neufs.isEmpty());
-        for (var jeu : neufs) {
-            var consigne = jeu.consigne();
-            long mots = Stream.of(consigne.split("[\\s\\u00a0]+"))
-                    .filter(mot -> mot.matches(".*[\\p{L}\\p{N}].*")).count();
-            int maximum = jeu.paquet().descripteur().niveau() == Niveau.CP ? 12 : 20;
-            assertTrue(mots <= maximum, jeu.id() + " : " + mots + " mots");
-            assertEquals(1, consigne.split("[.!?]+").length, jeu.id() + " : " + consigne);
+    void chaqueConsigneNeuveEstUnePhraseCourte() {
+        var servis = new CatalogueYaml("").jeux();
+        assertFalse(servis.isEmpty());
+        assertEquals(List.of(), consignesTropLongues(Stream.concat(servis.stream(), FICTIFS.stream()
+                .filter(jeu -> jeu.paquet().descripteur().niveau() == Niveau.CM2)).toList()));
+    }
+
+    /** Cas fautif : 21 mots au CM2 sur un jeu à choix, 20 sont admis. */
+    @Test
+    void uneConsigneDe21MotsAuCm2EstVue() {
+        var cm2 = FICTIFS.stream().filter(jeu -> jeu.id().equals("fictif-cm2")).findFirst().orElseThrow();
+        for (int mots : new int[] {20, 21}) {
+            var jeu = new Jeu("long", "Long", "mot ".repeat(mots).strip() + ".", Optional.empty(), cm2.mecanique(),
+                    cm2.paquet(), 2);
+            assertEquals(mots == 20 ? List.of() : List.of("long : 21 mots"), consignesTropLongues(List.of(jeu)));
         }
     }
 
+    private static List<String> consignesTropLongues(List<Jeu> jeux) {
+        var fautes = new ArrayList<String>();
+        for (var jeu : jeux) {
+            var niveau = jeu.paquet().descripteur().niveau();
+            boolean plateau = jeu.mecanique() == Mecanique.ASSOCIER || jeu.mecanique() == Mecanique.MEMORY;
+            if (!plateau && niveau != Niveau.CM2) {
+                continue;
+            }
+            var consigne = jeu.consigne();
+            long mots = Stream.of(consigne.split("[\\s\\u00a0]+"))
+                    .filter(mot -> mot.matches(".*[\\p{L}\\p{N}].*")).count();
+            int maximum = switch (niveau) {
+                case CP -> 12;
+                case CM1, CM2 -> 20;
+            };
+            if (mots > maximum) {
+                fautes.add(jeu.id() + " : " + mots + " mots");
+            }
+            if (consigne.split("[.!?]+").length != 1) {
+                fautes.add(jeu.id() + " : " + consigne);
+            }
+        }
+        return fautes;
+    }
+
     @Test
-    void lesJeuxFictifsCouvrentLesDeuxNiveaux() {
+    void lesJeuxFictifsCouvrentTousLesNiveaux() {
         assertEquals(EnumSet.allOf(Niveau.class), FICTIFS.stream()
                 .map(jeu -> jeu.paquet().descripteur().niveau()).collect(Collectors.toSet()));
     }

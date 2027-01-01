@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
-/** A-4, avec le catalogue fictif : français et maths au CP, sciences au CM1. */
+/** A-4, avec le catalogue fictif : français et maths au CP, sciences au CM1 et au CM2. */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import(AccueilFictifTest.Jeux.class)
 class AccueilFictifTest {
@@ -47,6 +47,18 @@ class AccueilFictifTest {
             assertEquals(List.of("Français", "Maths", "Sciences"), tuiles(page, "/matieres"));
             page.navigate("http://localhost:" + port + "/jeux");
             assertEquals(List.of("Français", "Maths", "Sciences"), page.locator(".rayon h2").allTextContents());
+        }
+    }
+
+    /** S5-5 : le CM2 vient après le CM1 dans le parcours par classe comme dans le parcours par matière. */
+    @Test
+    void leCm2VientApresLeCm1DansLesDeuxParcours() {
+        try (var playwright = Playwright.create(); var navigateur = playwright.chromium().launch()) {
+            var page = navigateur.newPage();
+            assertEquals(List.of("CP", "CM1", "CM2"), tuiles(page, "/classes"));
+            assertEquals(List.of("Sciences"), tuiles(page, "/classes/CM2"));
+            page.navigate("http://localhost:" + port + "/matieres/sciences");
+            assertEquals(List.of("CM1", "CM2"), page.locator("h2").allTextContents());
         }
     }
 

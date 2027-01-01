@@ -54,7 +54,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
 /**
- * V1 à V7, V9 et E9 à E11 en partie jouée, pour chaque mécanique aux deux niveaux, avec des jeux fictifs ;
+ * V1 à V7, V9 et E9 à E11 en partie jouée, pour chaque mécanique à chaque niveau qui l'ouvre, avec des jeux fictifs ;
  * M10a et M10g sur la désignation.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -68,6 +68,12 @@ class PartieParMecaniqueTest {
     /** Sur la droite, le nombre est à la graduation 4 ou plus loin : les erreurs sont à sa gauche. */
     private static final Map<String, String> FAUX_RANGS = Map.of("faux-a", "1", "faux-b", "2", "faux-c", "3");
 
+    /** La saisie et la désignation sont fermées au CM2. */
+    private static Stream<Niveau> niveaux(Mecanique mecanique) {
+        boolean fermeeAuCm2 = mecanique == Mecanique.SAISIE || mecanique == Mecanique.DESIGNATION;
+        return Stream.of(Niveau.values()).filter(niveau -> !(fermeeAuCm2 && niveau == Niveau.CM2));
+    }
+
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
 
@@ -75,7 +81,7 @@ class PartieParMecaniqueTest {
         @Primary
         Catalogue catalogueParMecanique() {
             var jeux = AVEC_ECRAN.stream()
-                    .flatMap(mecanique -> Stream.of(Niveau.values()).map(niveau -> jeu(mecanique, niveau)))
+                    .flatMap(mecanique -> niveaux(mecanique).map(niveau -> jeu(mecanique, niveau)))
                     .toList();
             return () -> jeux;
         }
@@ -147,7 +153,7 @@ class PartieParMecaniqueTest {
     }
 
     static Stream<Arguments> jeux() {
-        return AVEC_ECRAN.stream().flatMap(mecanique -> Stream.of(Niveau.values())
+        return AVEC_ECRAN.stream().flatMap(mecanique -> niveaux(mecanique)
                 .map(niveau -> Arguments.of(mecanique, niveau)));
     }
 

@@ -19,3 +19,9 @@ jeux:
     mecanique: choix
     paquet: cm1-fictif
     nombreDeManches: 10
+  - id: fictif-cm2
+    titre: "Jeu fictif de CM2"
+    consigne: "Lis la question et choisis la réponse."
+    mecanique: choix
+    paquet: cm2-fictif
+    nombreDeManches: 2

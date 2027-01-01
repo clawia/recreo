@@ -4,8 +4,10 @@ import com.recreo.domain.mechanic.Nombre;
 import com.recreo.domain.mechanic.PlateauMemory;
 import com.recreo.domain.mechanic.QuestionAAssocier;
 import com.recreo.domain.mechanic.QuestionAComposer;
+import com.recreo.domain.mechanic.QuestionADesignation;
 import com.recreo.domain.mechanic.QuestionADenombrer;
 import com.recreo.domain.mechanic.QuestionAOrdonner;
+import com.recreo.domain.mechanic.QuestionASaisir;
 import com.recreo.domain.mechanic.QuestionASituer;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -26,11 +28,21 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
 
     /** Les bornes d'un plateau changent avec le niveau, que la mécanique ignore (ADR-0008). */
     public Paquet {
-        boolean cp = descripteur.niveau() == Niveau.CP;
+        var niveau = descripteur.niveau();
+        // NV1 : chaque niveau est nommé, aucun n'hérite d'une borne parce qu'il n'est pas le CP.
+        boolean cp = switch (niveau) {
+            case CP -> true;
+            case CM1, CM2 -> false;
+        };
         var collections = new ArrayList<QuestionADenombrer>();
         var situations = new ArrayList<QuestionASituer>();
         for (var manche : source.toutes(new Random(0))) {
             String ou = id + " " + manche.id() + " : ";
+            // M9 et M10 sont fermées au CM2.
+            if (niveau == Niveau.CM2
+                    && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
+                throw new IllegalArgumentException(ou + "au CM2, ni saisie ni désignation");
+            }
             if (manche instanceof QuestionAAssocier plateau) {
                 if (plateau.forme() == QuestionAAssocier.Forme.CLASSER) {
                     // M2a
@@ -64,7 +76,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             verifierLesCollections(id + " : ", collections, cp);
         }
         if (!situations.isEmpty()) {
-            verifierLesDroites(id + " : ", situations, cp);
+            verifierLesDroites(id + " : ", situations, niveau);
         }
     }
 
@@ -87,8 +99,8 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
     }
 
     /** M7a, M7b, M7f et M7q sur tout le paquet. */
-    private static void verifierLesDroites(String ou, List<QuestionASituer> situations, boolean cp) {
-        situations.forEach(situation -> verifierLeNiveau(ou + situation.id() + " : ", situation, cp));
+    private static void verifierLesDroites(String ou, List<QuestionASituer> situations, Niveau niveau) {
+        situations.forEach(situation -> verifierLeNiveau(ou + situation.id() + " : ", situation, niveau));
         var valeurs = situations.stream().map(QuestionASituer::valeur).distinct().count();
         if (valeurs < VALEURS_A_PLACER_AU_MOINS) {
             throw new IllegalArgumentException(ou + "valeurs différentes à placer : " + valeurs + ", il en faut "
@@ -112,17 +124,23 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         }
     }
 
-    private static void verifierLeNiveau(String ou, QuestionASituer situation, boolean cp) {
+    private static void verifierLeNiveau(String ou, QuestionASituer situation, Niveau niveau) {
         var debut = Nombre.lire(situation.reperes().getFirst());
         var fin = Nombre.lire(situation.reperes().getLast());
         var pas = Nombre.lire(situation.pas());
-        if (cp) {
-            if (!DROITES_DU_CP.contains(List.of(debut, fin, pas))) {
-                throw new IllegalArgumentException(
-                        ou + "au CP, la droite va de 0 à 10 ou de 10 à 20 de 1 en 1, ou de 0 à 100 de 10 en 10");
+        switch (niveau) {
+            case CP -> {
+                if (!DROITES_DU_CP.contains(List.of(debut, fin, pas))) {
+                    throw new IllegalArgumentException(ou
+                            + "au CP, la droite va de 0 à 10 ou de 10 à 20 de 1 en 1, ou de 0 à 100 de 10 en 10");
+                }
             }
-        } else if (!pas.entier() && !pas.equals(Nombre.lire("0,1")) && !Nombre.ecritEnFraction(situation.pas())) {
-            throw new IllegalArgumentException(ou + "au CM1, le pas est un entier, 0,1 ou une fraction");
+            case CM1, CM2 -> {
+                if (!pas.entier() && !pas.equals(Nombre.lire("0,1")) && !Nombre.ecritEnFraction(situation.pas())) {
+                    throw new IllegalArgumentException(
+                            ou + "au " + niveau + ", le pas est un entier, 0,1 ou une fraction");
+                }
+            }
         }
     }
 

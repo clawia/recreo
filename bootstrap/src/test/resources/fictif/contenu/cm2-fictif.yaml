@@ -1,0 +1,18 @@
+schema: 1
+id: cm2-fictif
+type: question
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM2"
+  domaine: "Un domaine"
+  competence: "Une compétence"
+lignesDeReferentiel: ["XXX-CM2-01"]
+items:
+  - enonce: "Que mange la vache ?"
+    bonneReponse: "de l'herbe"
+    distracteurs: ["de la viande", "du poisson"]
+    indice: "Regarde le pré."
+  - enonce: "Où va Léa ?"
+    bonneReponse: "à l'école"
+    distracteurs: ["au marché", "à la plage"]
+    indice: "Elle prend son cartable."

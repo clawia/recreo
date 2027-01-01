@@ -148,7 +148,7 @@ class PartieAssocierTest {
             partie = reveler(partie).continuer();
         }
         assertEquals(0, partie.coeurs());
-        assertEquals(niveau == Niveau.CM1, partie.finie());
+        assertEquals(niveau != Niveau.CP, partie.finie());
     }
 
     @Test
