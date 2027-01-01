@@ -11,7 +11,7 @@ des « Objectifs d'apprentissage » du CM2. Les bornes de nombres viennent du te
 | Publication | Bulletin officiel n° 16 du 17 avril 2025, NOR MENE2504620A |
 | Adresse officielle | https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A (non lue : le site refuse les requêtes automatiques, erreur 403) |
 | Exemplaire lu | [Annexe 2, version 2, académie de Nantes](https://pedagogie.ac-nantes.fr/medias/fichier/ensel620-annexe2-v2_1745434893693-pdf?ID_FICHE=780808&INLINE=FALSE), 28 pages, SHA-256 `f3f79a75ca8be7f54409b8b7cee3eafd769c23d12e6c822a253454e2c703b508` |
-| Application au CM2 | Rentrée 2026, d'après [« Programmes de Collège », académie de Nantes](https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/lettres/programmes-de-college), page mise à jour le 2026-12-07. L'arrêté lui-même n'a pas été lu |
+| Application au CM2 | Rentrée 2026 (article 3 de l'arrêté du 10 avril 2025, [Journal officiel n° 0091 du 16 avril 2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051468918)), lu le 2027-01-01 dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les annexes n'y sont pas |
 | Consultation | 2027-01-01 |
 
 Les pages citées sont celles des objectifs dans le PDF lu. Le titre de la partie est parfois sur la page précédente.
