@@ -1,6 +1,6 @@
 # P1172 - Des vérifications prévues au sprint 5 n'ont pas été faites
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, 2027-01-01, à la clôture du sprint 5
 - Propriétaire : `sofia-sm`
 
@@ -27,7 +27,7 @@ Les lancements sont lus dans le journal de la session `f36a166e-f8bf-4e06-bb0b-1
 - F1 : fait. Tests d'acceptation ci-dessous ; relecture des textes dans `conformite/ecran-accueil.md`, section 6.
 - F2 : fait. Relevé sous S5-3 dans `programme/backlog.md` ; il a ouvert `P1173`.
 - F3 : l'utilisatrice a ouvert les adresses dans son navigateur le 2027-01-01. Elle a relevé l'article 3 de l'arrêté MENE2504620A (JORFTEXT000051468918) :
-  CM1 à la rentrée 2025, CM2 à la rentrée 2026. Reste à noter le résultat des autres adresses (R-1).
+  CM1 à la rentrée 2025, CM2 à la rentrée 2026. Toutes les pages se sont affichées (R-1).
 
 ## F1, tests d'acceptation de l'accueil
 
