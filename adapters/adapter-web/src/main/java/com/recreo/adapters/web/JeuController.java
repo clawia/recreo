@@ -2,10 +2,12 @@ package com.recreo.adapters.web;
 
 import com.recreo.application.Catalogue;
 import com.recreo.application.Parties;
+import com.recreo.application.Rayons;
 import com.recreo.domain.game.Partie;
 import com.recreo.domain.game.PartieMemory;
 import jakarta.servlet.http.HttpSession;
 import java.util.Random;
+import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,18 +25,24 @@ class JeuController {
     private static final String SESSION = "partie";
     private static final String PAGE = "jeu/page";
 
-    private final Catalogue catalogue;
+    /** Les écrans de choix où « Retour » peut ramener depuis la liste entière. */
+    private static final Pattern ECRAN_DE_CHOIX =
+            Pattern.compile("/(classes|matieres)(/[\\p{L}\\p{N}-]+){0,2}");
+
+    private final Rayons rayons;
     private final Parties parties;
 
-    JeuController(Catalogue catalogue) {
-        this.catalogue = catalogue;
+    JeuController(Catalogue catalogue, Rayons rayons) {
+        this.rayons = rayons;
         this.parties = new Parties(catalogue, new Random());
     }
 
     @GetMapping("/jeux")
-    String jeux(Model modele) {
+    String jeux(@RequestParam(required = false) String depuis, Model modele) {
         modele.addAttribute("vue", "jeux");
-        modele.addAttribute("jeux", catalogue.jeux());
+        modele.addAttribute("groupes", rayons.parMatiere());
+        modele.addAttribute("retour",
+                depuis != null && ECRAN_DE_CHOIX.matcher(depuis).matches() ? depuis : "/");
         return PAGE;
     }
 
@@ -117,7 +125,7 @@ class JeuController {
     @PostMapping("/partie/arret")
     String arreter(HttpSession session) {
         session.removeAttribute(SESSION);
-        return "redirect:/jeux";
+        return "redirect:/";
     }
 
     private static void afficher(PartieEnSession enSession, Model modele) {

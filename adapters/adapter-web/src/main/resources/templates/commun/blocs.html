@@ -11,6 +11,29 @@
   </p>
 </header>
 
+<!-- Écrans de choix. Sans « Tous les jeux » quand depuis est nul : c'est alors le titre de l'écran. -->
+<nav th:fragment="barre(retour, depuis)" class="barre">
+  <a class="bouton retour" th:href="@{${retour}}"><svg th:replace="~{commun/icones :: retour}"></svg>Retour</a>
+  <a th:if="${depuis != null}" class="bouton tous" th:href="@{/jeux(depuis=${depuis})}">Tous les jeux</a>
+</nav>
+
+<div th:fragment="rayon(matiere, principal)" class="rayon matiere" th:classappend="|matiere--${matiere.segment()}|">
+  <img th:if="${!matiere.pictogramme().isEmpty()}" class="pictogramme" alt="" th:src="@{|/images/matieres/${matiere.pictogramme()}|}">
+  <h1 th:if="${principal}" class="nom" th:text="${matiere.libelle()}"></h1>
+  <h2 th:unless="${principal}" class="nom" th:text="${matiere.libelle()}"></h2>
+</div>
+
+<ul th:fragment="cartes(matiere, jeux, avecClasse)" class="jeux">
+  <li th:each="j : ${jeux}">
+    <form method="post" th:action="@{/jeux/{id}(id=${j.id()})}">
+      <button type="submit" class="carte matiere" th:classappend="|matiere--${matiere.segment()}|">
+        <span class="nom" th:text="${j.titre()}">Titre</span>
+        <span th:if="${avecClasse}" class="pastille" th:text="${j.paquet().descripteur().niveau().name()}"></span>
+      </button>
+    </form>
+  </li>
+</ul>
+
 <!-- P0414 : hors de la carte de la question, avec son icône décorative. -->
 <p th:fragment="consigne(texte)" class="consigne">
   <svg th:replace="~{commun/icones :: icone('consigne')}"></svg>

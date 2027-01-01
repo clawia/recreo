@@ -244,7 +244,7 @@ class PartieParMecaniqueTest {
         }
         var ecran = page.locator("#ecran").innerText();
         assertFalse(Pattern.compile("\\d\\s*(/|%|points?)|(?i)\\bnote\\b|score").matcher(ecran).find(), ecran);
-        assertEquals(1, page.locator("#ecran").getByText("Les jeux").count());
+        assertEquals("/", page.locator("#ecran").getByText("Les jeux").getAttribute("href"));
         verifier();
 
         page.getByText("Rejouer").click();
@@ -268,7 +268,7 @@ class PartieParMecaniqueTest {
 
         page.getByText("Quitter").click();
         page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        assertEquals("recreo", page.locator("h1").textContent());
         page.navigate(adresse("/partie"));
         sessionPerdue();
     }
@@ -288,7 +288,7 @@ class PartieParMecaniqueTest {
         continuer();
         sessionPerdue();
         page.getByText("Les jeux").click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        assertEquals("recreo", page.locator("h1").textContent());
     }
 
     /** M10a : un défilement au doigt commencé sur une zone ne répond pas. */

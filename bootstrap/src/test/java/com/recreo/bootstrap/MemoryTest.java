@@ -268,7 +268,7 @@ class MemoryTest {
 
         assertEquals("La partie est finie", page.locator("h1").textContent());
         assertEquals("Tu as trouvé toutes les paires.", page.locator(".fin > p").textContent());
-        assertEquals(1, page.locator(".fin").getByText("Les jeux").count());
+        assertEquals("/", page.locator(".fin").getByText("Les jeux").getAttribute("href"));
         page.getByText("Rejouer").click();
         page.locator("[data-carte]").first().waitFor();
         assertEquals(PAIRES * 2, page.locator("[data-carte]:not([aria-disabled])").count());
@@ -286,7 +286,7 @@ class MemoryTest {
 
         page.getByText("Quitter").click();
         page.locator("button", new Page.LocatorOptions().setHasText("Arrêter la partie")).click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        assertEquals("recreo", page.locator("h1").textContent());
         page.navigate(adresse("/partie"));
         page.getByText("La partie s'est arrêtée.").waitFor();
 

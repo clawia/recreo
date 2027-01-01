@@ -108,8 +108,8 @@ class ChoixTest {
     @Test
     void lAccueilMeneAuxJeux() {
         aller("/");
-        page.getByText("Les jeux").click();
-        assertEquals("Les jeux", page.locator("h1").textContent());
+        page.getByText("Tous les jeux").click();
+        assertEquals("Tous les jeux", page.locator("h1").textContent());
         assertEquals(6, page.locator(".jeux button").count());
     }
 

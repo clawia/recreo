@@ -25,17 +25,15 @@
       </div>
       <div th:case="'perdue'" class="fin">
         <p>La partie s'est arrêtée.</p>
-        <a class="bouton bouton--bleu bouton--large" th:href="@{/jeux}">Les jeux</a>
+        <a class="bouton bouton--bleu bouton--large" th:href="@{/}">Les jeux</a>
       </div>
       <th:block th:case="'jeux'">
-        <h1>Les jeux</h1>
-        <ul class="jeux">
-          <li th:each="j : ${jeux}">
-            <form method="post" th:action="@{/jeux/{id}(id=${j.id()})}">
-              <button type="submit" class="carte" th:text="${j.titre()}">Titre</button>
-            </form>
-          </li>
-        </ul>
+        <nav th:replace="~{commun/blocs :: barre(${retour}, null)}"></nav>
+        <h1 class="titre">Tous les jeux</h1>
+        <th:block th:each="groupe : ${groupes}">
+          <div th:replace="~{commun/blocs :: rayon(${groupe.key}, false)}"></div>
+          <ul th:replace="~{commun/blocs :: cartes(${groupe.key}, ${groupe.value}, true)}"></ul>
+        </th:block>
       </th:block>
     </th:block>
   </main>

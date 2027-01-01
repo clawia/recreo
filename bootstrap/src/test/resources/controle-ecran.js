@@ -179,6 +179,15 @@
             defauts.push(`carte sur ${lignes} lignes : ${nom(texte)}`);
         }
     }
+    // AC12 : le nom d'une entrée, d'une classe, d'une matière ou d'un jeu tient sur deux lignes.
+    for (const texte of document.querySelectorAll('.nom')) {
+        const plage = document.createRange();
+        plage.selectNodeContents(texte);
+        const lignes = new Set([...plage.getClientRects()].map((r) => Math.round(r.top))).size;
+        if (visible(texte) && lignes > 2) {
+            defauts.push(`nom sur ${lignes} lignes : ${nom(texte)}`);
+        }
+    }
     // M3a : le plateau entier du memory se voit sans défiler.
     for (const carte of document.querySelectorAll('[data-carte]')) {
         const bas = carte.getBoundingClientRect().bottom + window.scrollY;

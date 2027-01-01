@@ -7,13 +7,22 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.Route;
+import com.recreo.application.Catalogue;
+import com.recreo.application.Matiere;
+import com.recreo.application.Rayons;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -26,6 +35,12 @@ class AccueilTest {
 
     @LocalServerPort
     int port;
+
+    @Autowired
+    Catalogue catalogue;
+
+    @Autowired
+    Rayons rayons;
 
     Page page;
 
@@ -81,6 +96,167 @@ class AccueilTest {
         });
         page.navigate(accueil());
         assertEquals("undefined", page.evaluate("typeof htmx"));
+    }
+
+    /** A-1 : chacun des trois parcours mène de l'accueil à la première question d'un jeu, au doigt. */
+    @Test
+    void leParcoursParClasseMeneAUnJeu() {
+        toucherDepuisLAccueil("Par classe");
+        toucher(".tuile");
+        toucher(".tuile");
+        toucher(".jeux button");
+        unJeuEstOuvert();
+    }
+
+    @Test
+    void leParcoursParMatiereMeneAUnJeu() {
+        toucherDepuisLAccueil("Par matière");
+        toucher(".tuile");
+        toucher(".jeux button");
+        unJeuEstOuvert();
+    }
+
+    @Test
+    void leParcoursParLaListeEntiereMeneAUnJeu() {
+        toucherDepuisLAccueil("Tous les jeux");
+        toucher(".jeux button");
+        unJeuEstOuvert();
+    }
+
+    /** A-3 : tout jeu du catalogue est atteignable par la classe et par la matière. */
+    @Test
+    void toutJeuEstAtteignableParLesDeuxParcours() {
+        var tous = catalogue.jeux().stream().map(jeu -> "/jeux/" + jeu.id()).collect(Collectors.toSet());
+        ouvrirUnePage(744);
+        assertEquals(tous, atteints("/classes"));
+        assertEquals(tous, atteints("/matieres"));
+    }
+
+    /** A-5, AC10 et W4 : « Tous les jeux » et « Retour » sur chaque écran de choix, le retour à l'écran précédent. */
+    @Test
+    void chaqueEcranDeChoixRamene() {
+        ouvrirUnePage(744);
+        for (var ecran : ecransDeChoix()) {
+            aller(ecran);
+            var parent = ecran.lastIndexOf('/') == 0 ? "/" : ecran.substring(0, ecran.lastIndexOf('/'));
+            assertEquals(parent, page.locator(".barre .retour").getAttribute("href"), ecran);
+            assertEquals("Retour", page.locator(".barre .retour").innerText().strip(), ecran);
+            page.locator(".barre .tous").click();
+            assertEquals("Tous les jeux", page.locator("h1").textContent(), ecran);
+            assertEquals(0, page.locator(".barre .tous").count(), ecran);
+            assertEquals(ecran, page.locator(".barre .retour").getAttribute("href"), ecran);
+        }
+        for (var adresse : List.of("/jeux", "/jeux?depuis=https://example.org/", "/jeux?depuis=//example.org",
+                "/jeux?depuis=/partie")) {
+            aller(adresse);
+            assertEquals("/", page.locator(".barre .retour").getAttribute("href"), adresse);
+        }
+    }
+
+    /** AC2, AC7, AC8 et AC13 : les titres, les groupes de la liste entière, le pictogramme muet. */
+    @Test
+    void lesEcransDisentCeQuiEstChoisi() {
+        ouvrirUnePage(744);
+        aller("/classes");
+        assertEquals("Choisis ta classe", page.locator("h1").textContent());
+        aller("/classes/CP");
+        assertEquals("CP\u00a0: choisis une matière", page.locator("h1").textContent());
+        aller("/classes/CP/maths");
+        assertEquals("CP", page.locator("h1").textContent());
+        assertEquals("Maths", page.locator(".rayon h2").textContent());
+        aller("/matieres");
+        assertEquals("Choisis une matière", page.locator("h1").textContent());
+        assertTrue(page.locator(".tuile img").all().stream().allMatch(image -> image.getAttribute("alt").isEmpty()));
+        aller("/matieres/maths");
+        assertEquals("Maths", page.locator("h1").textContent());
+        assertEquals(List.of("CP", "CM1"), page.locator("h2").allTextContents());
+
+        aller("/jeux");
+        assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
+                page.locator(".rayon h2").allTextContents());
+        assertEquals(rayons.parMatiere().values().stream().flatMap(List::stream)
+                        .map(jeu -> jeu.paquet().descripteur().niveau().name()).toList(),
+                page.locator(".jeux .pastille").allTextContents());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/classes/CE2", "/classes/CP/inconnue", "/matieres/inconnue"})
+    void unChoixInconnuNExistePas(String adresse) {
+        ouvrirUnePage(744);
+        assertEquals(404, aller(adresse));
+    }
+
+    /** A-7, AC12 : chaque écran de choix, aux trois fenêtres d'ADR-0009. */
+    @ParameterizedTest
+    @EnumSource(value = Fenetre.class, names = {"PORTRAIT_ETROIT", "PORTRAIT", "PAYSAGE"})
+    void aucunEcranDeChoixNEstCoupeNiSuperpose(Fenetre fenetre) {
+        page = navigateur.newPage(fenetre.options());
+        var ecrans = new ArrayList<>(ecransDeChoix());
+        ecrans.add("/");
+        ecrans.add("/jeux");
+        var defauts = new ArrayList<String>();
+        for (var ecran : ecrans) {
+            aller(ecran);
+            fenetre.defauts(page).forEach(defaut -> defauts.add(ecran + " : " + defaut));
+        }
+        assertEquals(List.of(), defauts);
+    }
+
+    /** AC1 et AC3 : les trois entrées, puis les classes, sans défiler. */
+    @ParameterizedTest
+    @EnumSource(value = Fenetre.class, names = {"PORTRAIT_ETROIT", "PORTRAIT", "PAYSAGE"})
+    void lesEntreesEtLesClassesSontVisiblesSansDefiler(Fenetre fenetre) {
+        page = navigateur.newPage(fenetre.options());
+        for (var ecran : List.of("/", "/classes")) {
+            aller(ecran);
+            for (var lien : page.locator(".entree, .tuile").all()) {
+                var boite = lien.boundingBox();
+                assertTrue(boite.y + boite.height <= fenetre.basLimite, ecran);
+            }
+        }
+    }
+
+    private void toucherDepuisLAccueil(String entree) {
+        page = navigateur.newPage(Fenetre.PORTRAIT.options().setHasTouch(true));
+        aller("/");
+        page.getByText(entree).tap();
+    }
+
+    private void toucher(String selecteur) {
+        page.locator(selecteur).first().tap();
+    }
+
+    private void unJeuEstOuvert() {
+        page.locator("#ecran .quitter").waitFor();
+    }
+
+    private int aller(String adresse) {
+        return page.navigate("http://localhost:" + port + adresse).status();
+    }
+
+    private List<String> liens() {
+        return page.locator("a.tuile").all().stream().map(lien -> lien.getAttribute("href")).toList();
+    }
+
+    /** Les envois de jeu de tous les écrans qu'on atteint en suivant les tuiles. */
+    private Set<String> atteints(String depart) {
+        aller(depart);
+        var envois = page.locator(".jeux form").all().stream().map(jeu -> jeu.getAttribute("action"))
+                .collect(Collectors.toCollection(HashSet::new));
+        for (var suite : liens()) {
+            envois.addAll(atteints(suite));
+        }
+        return envois;
+    }
+
+    /** Tous les écrans de choix entre l'accueil et la liste entière, trouvés en suivant les tuiles. */
+    private List<String> ecransDeChoix() {
+        var ecrans = new ArrayList<>(List.of("/classes", "/matieres"));
+        for (int rang = 0; rang < ecrans.size(); rang++) {
+            aller(ecrans.get(rang));
+            ecrans.addAll(liens());
+        }
+        return ecrans;
     }
 
     private void ouvrirUnePage(int largeur) {

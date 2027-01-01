@@ -192,6 +192,10 @@ class EcranTest {
                         + "\" style='display:block'></li></ul>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<span class='carte-texte' style='font-size:24px'>loup</span>"),
+                // AC12 et P1164 : un titre sur trois lignes, un libellé plus large que sa tuile.
+                Arguments.of("nom sur 3 lignes", "<span class='nom' style='font-size:24px'>un<br>deux<br>trois</span>"),
+                Arguments.of("texte sorti de son bloc", "<a href='/' style='display:block;width:170px;height:60px;"
+                        + "font-size:24px;font-weight:700;white-space:nowrap'>Histoire-géographie et plus</a>"),
                 Arguments.of("carte sur 3 lignes",
                         "<span class='carte-texte' style='font-size:28px'>un<br>deux<br>trois</span>"),
                 Arguments.of("carte a ", "<button data-carte='0' style='margin-top:520px;width:60px;height:60px'>"
