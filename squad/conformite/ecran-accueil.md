@@ -60,3 +60,17 @@ lignes au plus aux trois fenêtres. La réserve de la section 4 de `design-s05.m
 - Le CM2 dans les deux parcours : couvert par `AccueilFictifTest`, non joué.
 - Les contrastes : non remesurés sur l'écran livré.
 - Le Done technique : le run 53135723130 était en cours à la rédaction.
+
+## 6. Relecture des textes (F1 de `P1172`)
+
+- **Relecteur** : `relecteur-pedagogique`, 2027-01-01, sources à `5612437c`, écrans non joués
+- **Lu** : `accueil.html`, `matieres.yaml`, `jeu/page.html`, et la barre "Retour" / "Tous les jeux" de `commun/blocs.html`.
+  Titres de jeux : section 3 et `P1170`
+- **Constat** : aucune faute d'orthographe, d'accent ou de ponctuation. Aucun texte modifié
+
+Deux doutes de fond, sans correction demandée :
+
+| Code | Texte | Doute |
+|---|---|---|
+| R1 | "Les jeux" (écran de partie arrêtée) | Le lien mène à l'accueil (AC11), qui propose aussi "Tous les jeux" : deux libellés proches, deux destinations |
+| R2 | "recreo" (titre de l'accueil) | Écrit sans majuscule ni accent. À garder si c'est le nom de marque ; la CI cherche cette balise exacte |

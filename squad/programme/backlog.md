@@ -813,6 +813,29 @@ En tant qu'élève de CM2, je veux des règles fixées pour mon âge avant que m
   refusée avec motif), les bornes de plateau, la longueur des consignes, et pour chaque critère qui distingue CP et CM1, la valeur au CM2.
 - **Vérification** : `camille-po` relève chaque critère qui nomme le CM1 et trouve sa valeur CM2.
 
+Relevé du 2027-01-01, par `grep` de « CM1 » dans les sections 1 à 11 de `criteres-prealables.md`. « Section 12 » :
+la valeur CM2 y est écrite.
+
+| Critère qui nomme le CM1 | Valeur au CM2 (section 12) |
+|---|---|
+| V1 à V4, vies | celles du CM1 |
+| C4, consigne | une phrase, 20 mots au plus |
+| M1 à M8, niveaux des mécaniques | ouvertes |
+| M2a, classer | 6 à 8 éléments, 2 à 4 catégories |
+| M2b, relier | 6 paires au plus, au moins une cible en trop |
+| M3a, memory | 6 à 8 paires |
+| M4b, M4e, M4g, puzzle | définition ; 3 à 8 emplacements ; 1 ou 2 tuiles en trop, même son ou accent |
+| M5a, ranger | 4 à 6 éléments ; phrase jusqu'à 7 |
+| M7b, droite | 11 graduations au plus, deux repères au moins ; pas entier, 0,1 ou fraction ; 0,01 selon NV5 |
+| M7p, droite en entiers | celle du CM1 |
+| M7q, droite en fractions | 3 dénominateurs, un tiers hors nombre de parts ; bouts selon NV5 |
+| M8d, support | seuil : le plus long support déjà joué au CM2 |
+| R1, reprise | sans objet |
+| R12, audit | règle des vies jouée aussi sur le premier jeu CM2 |
+
+Aucun critère relevé n'est sans valeur CM2. Les sections 7 à 10 portent sur des lignes du CP et du CM1. M9, M10 et M11
+ne nomment pas le CM1 ; la section 12 les ferme au CM2. Écarts entre la section 12 et le code : `P1173`.
+
 ### S5-4 - Matrice et outils au CM2
 
 En tant que PO, je veux la couverture CM2 comptée avec celles du CP et du CM1.
