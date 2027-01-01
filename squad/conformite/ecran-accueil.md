@@ -8,6 +8,22 @@
 Chromium 159 sans fenêtre, piloté par script, doigt simulé, captures relues en partie. À chaque fenêtre : les 33 écrans de
 choix, puis les trois parcours.
 
+## Rejeu sur `5612437c`
+
+2027-01-01, `nadia-prof`, après `P1167`, `P1169` et `P1170`. **Verdict maintenu : VALIDE SOUS RESERVE**, rien à corriger.
+Jar construit depuis `5612437c` avec le JDK 25, tests non lancés. Chromium 159 sans fenêtre, doigt simulé, un navigateur
+neuf par fenêtre, aux trois fenêtres.
+
+| Point | Constat, aux trois fenêtres |
+|---|---|
+| Trois parcours de la section 1 | Rejoués à l'identique, mêmes sorties vers `/`. Additions : une juste, une corrigée après une erreur, huit révélées. Memory : toutes les paires. Synonymes : ouvert, quitté, repris, arrêté |
+| Premier jeu d'un navigateur neuf (`P1169`) | L'adresse est `/partie`. Aucune adresse ni redirection de la visite ne contient `jsessionid`. Avec `;jsessionid=` d'une partie ouverte et sans cookie, aucune carte ne s'affiche |
+| Carte "Range : vivant, objet ou matière" (`P1170`) | Présente une fois dans la classe CP, dans la matière et dans la liste entière. Deux lignes à 24 px, "matière" seul sur la seconde. L'ancien titre n'y est plus. Elle ouvre le bon plateau, non joué |
+| `Paquet` (`P1167`) | Le jar démarre et la liste entière montre 174 cartes. Aucun jeu de saisie ou de désignation rejoué |
+| `controle-ecran.js` | 21 écrans par fenêtre, aucun défaut. Aucune erreur du navigateur |
+
+Non rejoués : les 33 écrans de choix en entier, le clavier (AC13), la place des boutons (AC10).
+
 ## 1. Parcours joués, à chaque fenêtre
 
 | Parcours | Jeu | Joué | Sortie |
@@ -52,7 +68,7 @@ lignes au plus aux trois fenêtres. La réserve de la section 4 de `design-s05.m
 ## 4. Réserves
 
 1. Levée : "Vivant ou pas", trop proche de "Vivant ou pas vivant" au CP, a changé de titre. Avis et mesure dans `P1170`.
-2. Au premier jeu d'un navigateur, l'adresse contient l'identifiant de session (`P1169`).
+2. Levée : l'identifiant de session n'est plus dans l'adresse au premier jeu (`P1169`), vérifié au rejeu.
 3. Aucun essai sur une vraie tablette ni avec un lecteur d'écran.
 
 ## 5. Ce que ce verdict ne couvre pas
