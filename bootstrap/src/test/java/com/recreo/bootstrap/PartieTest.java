@@ -20,6 +20,7 @@ import com.recreo.domain.content.Paquet;
 import com.recreo.domain.mechanic.Mecanique;
 import com.recreo.domain.mechanic.Question;
 import com.recreo.domain.mechanic.QuestionAChoix;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -116,6 +117,20 @@ class PartieTest {
     @AfterEach
     void fermerLaPage() {
         contexte.close();
+    }
+
+    /** P1169 : une adresse copiée n'ouvre pas la partie d'un autre navigateur. */
+    @Test
+    void lIdentifiantDeSessionNEstJamaisDansLAdresse() {
+        var requete = contexte.request();
+        var reponse = requete.post("http://localhost:" + port + "/jeux/trois-cp",
+                RequestOptions.create().setMaxRedirects(0));
+        assertEquals("/partie", URI.create(reponse.headers().get("location")).getPath());
+
+        var session = contexte.cookies().getFirst().value;
+        contexte.clearCookies();
+        var copiee = requete.get("http://localhost:" + port + "/partie;jsessionid=" + session);
+        assertFalse(copiee.text().contains("Énoncé"), "la partie s'ouvre sans son cookie");
     }
 
     @ParameterizedTest

@@ -1,8 +1,8 @@
 # P1169 - L'identifiant de session est dans l'adresse au premier jeu
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5 (audit de l'accueil)
-- Propriétaire : `theo-archi`
+- Propriétaire : `marc-dev`
 
 ## Symptôme
 
@@ -20,9 +20,11 @@ Jar de `be0bd833` :
 
 ## Cause
 
-Le serveur écrit l'identifiant dans l'adresse tant que le navigateur n'a pas renvoyé le cookie. Le réglage en cause n'a pas
-été cherché.
+Aucun réglage du suivi de session n'existait. Par défaut, Tomcat accepte l'identifiant dans l'adresse et l'y écrit à la
+redirection tant que le navigateur n'a pas renvoyé le cookie.
 
 ## Correction
 
-À décider. Sans effet sur le verdict de l'accueil.
+`server.servlet.session.tracking-modes=cookie` dans `bootstrap/src/main/resources/application.properties`.
+`PartieTest.lIdentifiantDeSessionNEstJamaisDansLAdresse` vérifie la redirection et qu'une adresse avec `;jsessionid=`
+n'ouvre pas la partie sans cookie. Avant la correction, il échouait avec `/partie;jsessionid=...`.
