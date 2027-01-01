@@ -884,13 +884,122 @@ En tant que développeur, je veux que l'application accepte un jeu CM2, afin d'�
 | Lancer un jar par son chemin absolu dans le worktree (`P1081`) | `marc-dev`, `lea-dev` | chaque arrêt filtré sur le worktree |
 | `P0905` et `P1102` | `yanis-qa`, `lea-dev` | S5-6 |
 
+## Sprint 6
+
+**Objectif** : les référentiels CP et CM1 de toutes les matières suivent les textes en vigueur en 2026-2027, et la
+couverture est rejugée ligne par ligne. Demande de l'utilisatrice, avant tout jeu CM2. La couverture affichée baisse.
+
+**Hors périmètre** : les jeux et leur contenu, dont `P1175` ; les référentiels CM2 ; les écrans et les noms de matières
+affichés ; `P1173` F1 et F2, avant le premier paquet de droite CM2.
+
+### Règles communes
+
+| Code | Règle |
+|---|---|
+| G1 | Grain des référentiels CM2 : une ligne regroupe des objectifs du niveau. Chaque objectif du niveau est rattaché à une ligne et une seule. |
+| G2 | Une ligne de l'écart « identique » ou « modifiée » garde son code. Son intitulé se limite à ce que le texte demande au niveau. Ligne scindée : la part déjà jouée garde le code, le reste va dans une ligne neuve. |
+| G3 | Une ligne « déplacée » ou « absente » est retirée. Aucune ligne CE1 ou CE2 n'est créée. Une destination CM2 sans ligne au référentiel CM2 ouvre un problème. |
+| G4 | Une ligne neuve prend le numéro libre suivant. Un code retiré n'est pas réutilisé. |
+| G5 | Format du CM2 : « - [CODE] intitulé », puis « - Source : » (texte, partie, page), puis « - Atteignable : », « - Atteignable en partie : » ou « - Non couvrable : » avec son motif. |
+| G6 | Un texte est lu dans l'exemplaire cité (adresse, SHA-256, date de lecture). Sans texte lu, pas de ligne : le lot le signale. |
+| G7 | Un statut de l'écart est une entrée, pas un acquis : le lot qui s'en écarte écrit pourquoi. |
+| G8 | « couverte » : les paquets validés et servis exercent toute la part de l'intitulé que le produit peut servir ; la part qu'il ne peut pas servir est nommée dans « Couvertures partielles ». « en cours » : une part servable manque. « non couverte » : aucun paquet ne sert l'intitulé. |
+| G9 | Une ligne neuve qu'un paquet servi exerce sans que son YAML la cite est « non couverte » et portée à la liste « à rattacher ». |
+| G10 | Le jeu d'une ligne retirée reste servi. Il est listé. |
+| G11 | `paquets.md` garde les codes des YAML. Aucun YAML de contenu n'est modifié (`comparer-contenu.py`). |
+| G12 | Une ligne partie au CM2 ne rend pas la ligne CM2 couverte. |
+
+### Lots
+
+Un lot par `nadia-prof`, sur sa branche `s06-ref-<lot>`. Les lots sont parallèles : aucun fichier n'est commun à deux
+lots. Aucun lot n'écrit `matrice.md`, `paquets.md` ni `backlog.md`.
+
+Chaque lot écrit ses référentiels, sous `squad/programme/`, et son rejugement
+`squad/conformite/referentiels-s06-<lot>.md`, qui porte quatre tables :
+
+1. « Codes retirés » et codes actifs. Retirés : code, intitulé, statut, destination, texte lu, sans puce
+   « - [CODE] ». Actifs : code, gardé ou neuf, couverture selon G8, paquets, motif ;
+2. objectif du texte, page, code qui le porte ;
+3. « à revoir » (paquets et items à revoir ou à déplacer, avec leur destination) et « à rattacher » (G9) ;
+4. le verdict de `nadia-prof` sur le lot.
+
+| Story | Lot | Fichiers écrits, en plus de la fiche du lot | Lignes actuelles | Objectifs à rattacher |
+|---|---|---|---|---|
+| S6-1 | `francais` | `francais/competences-cp.md`, `francais/competences-cm1.md` | `FRA-CP`, `FRA-CM1` | 70 au CP, 94 au CM1 |
+| S6-2 | `maths` | `mathematiques/competences-cp.md`, `mathematiques/competences-cm1.md` | `MAT-CP`, `MAT-CM1` | 68, 129 |
+| S6-3 | `qlm-sciences` | `questionner-le-monde/competences-cp.md`, `sciences-et-technologie/competences-cm1.md` | `QLM-CP`, `SCI-CM1` | 31 au CP (annexes 1 et 3), 38 au CM1 |
+| S6-4 | `histoire-geo` | `histoire-geographie/competences-cm1.md` | `HG-CM1` | 22 au CM1 |
+| S6-5 | `langues` | `langues-vivantes/competences-cp.md`, `langues-vivantes/competences-cm1.md` | `LVE-CP`, `LVE-CM1` | 35, 75 |
+| S6-6 | `eps` | `education-physique-et-sportive/competences-cp.md`, `education-physique-et-sportive/competences-cm1.md` | `EPS-CP`, `EPS-CM1` | 26, 26 |
+| S6-7 | `emc` | `enseignement-moral-et-civique/competences-cp.md`, `enseignement-moral-et-civique/competences-cm1.md` | `EMC-CP`, `EMC-CM1` | 16, 8 |
+| S6-8 | `arts` | `arts-plastiques/competences-cp.md` et `competences-cm1.md`, `education-musicale/competences-cp.md` et `competences-cm1.md`, `histoire-des-arts/competences-cm1.md` | `ART`, `MUS`, `HDA` | non mesurés : relevés par le lot |
+
+- `QLM` garde son dossier et ses codes. Les lignes neuves du CP, sciences comme espace et temps, sont des `QLM-CP-NN`.
+- Un objectif porté par une ligne d'un autre lot (heure, masses, hygiène) est rattaché à ce code dans la table 2.
+- S6-6 et S6-8 : le texte du cycle 3 ne sépare pas le CM1 du CM2, les lignes sont des attendus de cycle.
+- S6-8 : aucun écart n'a été mesuré sur ces matières. Le lot lit les textes du cycle 2 et du cycle 3.
+
+#### S6-1 à S6-8 - Référentiel d'un lot
+
+En tant qu'enseignante, je veux les compétences du CP et du CM1 tirées du texte en vigueur, afin de savoir ce que les
+jeux doivent couvrir. **Mécanique** : aucune.
+
+| Critère | Vérification |
+|---|---|
+| R-1. En tête de chaque fichier, le tableau « Source » du CM2 : titre, publication, adresse officielle, exemplaire lu et SHA-256, application au niveau, date de consultation | `camille-po` ouvre chaque adresse d'exemplaire et compare l'empreinte |
+| R-2. Chaque ligne cite un texte lu (G5, G6) | par fichier, autant de « Source : » que de lignes `- [` ; `camille-po` contrôle la page de 5 lignes par fichier, toutes si le fichier en a moins |
+| R-3. Chaque objectif est rattaché à une ligne et une seule (G1) | la table 2 a le nombre de rangs du tableau des lots, sans code vide ni inconnu |
+| R-4. Chaque ligne d'avant est dans la table 1, gardée ou retirée (G2, G3) ; aucun code réutilisé (G4) | `git show 70b5d6df:<ancien fichier>` comparé à la table 1 |
+| R-5. Chaque ligne est dite atteignable ou non, avec son motif | aucune ligne sans cette rubrique |
+| R-6. Chaque ligne gardée ou rattachée à un paquet a sa couverture jugée (G8, G9) | table 1 sans case vide, verdict en table 4 |
+
+#### S6-9 - Outils
+
+En tant que PO, je veux que les outils refusent une matrice qui contredit les référentiels. **Propriétaire** :
+`marc-dev`, en parallèle des lots, avec l'accord de `camille-po` pour son outil. **Lignes** : aucune.
+**Mécanique** : aucune. `theo-archi` écrit un ADR court qui reprend la règle des codes (`ADR-0081` de round-two).
+
+| Critère | Vérification |
+|---|---|
+| T1. `totaux-couverture.py` lit la table « Codes retirés » et la liste « à revoir » ; un code retiré est accepté dans `paquets.md` et refusé dans la matrice ; un trou de numérotation est une erreur | un cas fautif par contrôle dans `totaux-couverture-test.py` |
+| T2. Erreur sur une ligne de référentiel sans source, et sur un statut ou un intitulé de la matrice qui contredit le référentiel | idem |
+| T3. Erreur quand le niveau d'un paquet diffère de celui du code qu'il cite | idem |
+| T4. Les lignes restantes sont calculées ; la table manuelle est supprimée | idem |
+| T5. La CI lance `totaux-couverture.py` sur `squad/programme/` (`P1190`), ajouté à `ci.yml` dans le commit de la matrice | `ci.yml` de ce commit, run vert |
+
+#### S6-10 - Matrice et liste des jeux
+
+En tant que PO, je veux la couverture comptée sur les référentiels neufs. **Propriétaire** : `camille-po`, seule à écrire
+`matrice.md` et `paquets.md`, après la fusion des huit lots et de S6-9. **Lignes** : toutes les lignes CP et CM1.
+**Mécanique** : aucune.
+
+- `matrice.md` : lignes neuves à l'état initial « non couvert » ou « non couvrable » ; colonne round-three selon la
+  table 1 de chaque lot ; table « Codes retirés » réunie ; section « Ce que compte la couverture CP et CM1 »
+  réécrite ; table « Lignes restantes après round-two » supprimée.
+- `squad/programme/jeux-a-revoir.md` : les listes « à revoir » et « à rattacher » réunies, `P1175` compris.
+- `P1166`, `P1168` et `P1190` résolus ; `P1175` renvoie à la liste.
+
+| Critère | Vérification |
+|---|---|
+| M-1. La matrice, les référentiels et les paquets concordent | `python squad/outils/camille-po/totaux-couverture.py` au code 0, en local et en CI |
+| M-2. Les totaux écrits dans la matrice sont ceux de l'outil | comparaison des nombres à la sortie |
+| M-3. Toute « couverte » cite un run de CI vert et un verdict | « Preuves de round-three » : le run de la tête assemblée et les huit fiches |
+| M-4. Tout paquet servi d'une ligne retirée ou réduite est dans la liste | relevé des codes retirés dans `paquets.md`, comparé à la liste |
+| M-5. Aucun jeu ni contenu modifié | `git diff --stat 70b5d6df -- adapters application domain bootstrap` vide |
+| M-6. CI verte | run de la tête finale de `round-three`, lien dans `s06.md` |
+
+**Repli** si le sprint approche 2 millions de tokens générés : les lots S6-8, S6-6 puis S6-5 passent au sprint suivant,
+S6-10 assemble les lots finis et nomme les matières restées sur l'ancien référentiel. Aucun jeu CM2 avant la fin des
+huit lots.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
 |---|---|
 | 4 | Voir « Sprint 4 » |
-| 5 | Voir « Sprint 5 ». Puis les jeux CM2, par matière |
-| 6 et suivants | Les lignes restantes : `MAT-CP-10`, `QLM-CP-12`, `HG-CM1-09`, `HG-CM1-10`, `LVE-CM1-06`, `ART-CM1-07`, `ART-CM1-08`, `HDA-CM1-02`, `HDA-CM1-03`, `HDA-CM1-06`, `HDA-CM1-09`, puis `MAT-CM1-12` si elle est faisable |
+| 5 | Voir « Sprint 5 » |
+| 6 | Voir « Sprint 6 » |
+| 7 et suivants | Les lignes restantes de la matrice issue du sprint 6 et les jeux de `jeux-a-revoir.md` ; ordre avec les jeux CM2 à arrêter avec l'utilisatrice |
 
 ## Questions ouvertes
 
