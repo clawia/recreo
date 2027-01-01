@@ -63,7 +63,7 @@ class PartieTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"CP, 3", "CM1, 2"})
+    @CsvSource({"CP, 3", "CM1, 2", "CM2, 2"})
     void unePremiereReponseJusteRendUnCoeurAuCpSeulement(Niveau niveau, int attendus) {
         var entamee = reveler(partie(niveau)).continuer();
         assertEquals(attendus, entamee.repondre("juste").coeurs());
@@ -93,9 +93,10 @@ class PartieTest {
         assertEquals(1, partie.repondre("juste").coeurs());
     }
 
-    @Test
-    void auCm1LaPartieSArreteApresLaRevelationQuiOteLeDernierCoeur() {
-        var partie = partie(Niveau.CM1);
+    @ParameterizedTest
+    @EnumSource(names = {"CM1", "CM2"})
+    void auCm1EtAuCm2LaPartieSArreteApresLaRevelationQuiOteLeDernierCoeur(Niveau niveau) {
+        var partie = partie(niveau);
         partie = reveler(partie).continuer();
         partie = reveler(partie).continuer();
         partie = reveler(partie);

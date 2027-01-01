@@ -182,7 +182,7 @@ class CatalogueYamlTest {
 
     @ParameterizedTest
     @CsvSource({
-        "CP, 2, 4", "CP, 3, 6", "CM1, 2, 6", "CM1, 4, 8",
+        "CP, 2, 4", "CP, 3, 6", "CM1, 2, 6", "CM1, 4, 8", "CM2, 2, 6", "CM2, 4, 8",
     })
     void lesBornesDUnPlateauAClasserSontAcceptees(String niveau, int categories, int elements) {
         lire(CATALOGUE_ASSOCIER, classer(niveau, categories, elements));
@@ -194,6 +194,8 @@ class CatalogueYamlTest {
         "CP, 1, 4, catégories", "CP, 4, 4, catégories", "CP, 2, 3, éléments à classer",
         "CP, 2, 7, éléments à classer", "CM1, 1, 6, catégories", "CM1, 5, 6, catégories",
         "CM1, 2, 5, éléments à classer", "CM1, 2, 9, éléments à classer",
+        "CM2, 1, 6, catégories", "CM2, 5, 6, catégories", "CM2, 2, 5, éléments à classer",
+        "CM2, 2, 9, éléments à classer",
     })
     void unPlateauAClasserHorsBornesEstRefuse(String niveau, int categories, int elements, String message) {
         refuse(CATALOGUE_ASSOCIER, classer(niveau, categories, elements), message);
@@ -201,7 +203,8 @@ class CatalogueYamlTest {
 
     /** M2b. */
     @ParameterizedTest
-    @CsvSource({"CP, 2, true", "CP, 4, true", "CP, 1, false", "CP, 5, false", "CM1, 6, true", "CM1, 7, false"})
+    @CsvSource({"CP, 2, true", "CP, 4, true", "CP, 1, false", "CP, 5, false", "CM1, 6, true", "CM1, 7, false",
+        "CM2, 6, true", "CM2, 7, false"})
     void lesPairesARelierSontBornees(String niveau, int paires, boolean acceptees) {
         juger(CATALOGUE_ASSOCIER, relier(niveau, paires), acceptees, "paires à relier");
     }
@@ -217,7 +220,7 @@ class CatalogueYamlTest {
     /** M3a. */
     @ParameterizedTest
     @CsvSource({"CP, 4, true", "CP, 6, true", "CP, 3, false", "CP, 7, false", "CM1, 6, true", "CM1, 8, true",
-        "CM1, 5, false", "CM1, 9, false"})
+        "CM1, 5, false", "CM1, 9, false", "CM2, 6, true", "CM2, 8, true", "CM2, 5, false", "CM2, 9, false"})
     void lesPairesDUnMemorySontBornees(String niveau, int paires, boolean acceptees) {
         juger(CATALOGUE_MEMORY, memory(niveau, paires), acceptees, "paires d'un memory");
     }
@@ -256,6 +259,9 @@ class CatalogueYamlTest {
         "rangement, CM1, 3, 0, false", "rangement, CM1, 7, 0, false", "phrase, CP, 3, 0, true",
         "phrase, CP, 5, 1, true", "phrase, CP, 2, 0, false", "phrase, CP, 6, 1, false", "phrase, CM1, 4, 0, true",
         "phrase, CM1, 6, 1, true", "phrase, CM1, 3, 0, false", "phrase, CM1, 7, 1, false",
+        "rangement, CM2, 4, 0, true", "rangement, CM2, 6, 0, true", "rangement, CM2, 3, 0, false",
+        "rangement, CM2, 7, 0, false", "phrase, CM2, 4, 0, true", "phrase, CM2, 6, 1, true",
+        "phrase, CM2, 3, 0, false", "phrase, CM2, 7, 1, false",
     })
     void lesElementsDUneSuiteSontBornes(String type, String niveau, int aPlacer, int enTrop, boolean acceptes) {
         juger(catalogueDe("glisser-deposer"), suites(type, niveau, aPlacer, enTrop), acceptes,
@@ -270,6 +276,8 @@ class CatalogueYamlTest {
         "CP, 6, 0, false, tuiles du mot", "CP, 5, 1, false, tuiles du mot", "CP, 3, 2, false, tuiles en trop",
         "CM1, 3, 1, true, ''", "CM1, 8, 2, true, ''", "CM1, 2, 1, false, tuiles du mot",
         "CM1, 9, 1, false, tuiles du mot", "CM1, 4, 0, false, tuiles en trop", "CM1, 4, 3, false, tuiles en trop",
+        "CM2, 3, 1, true, ''", "CM2, 8, 2, true, ''", "CM2, 2, 1, false, tuiles du mot",
+        "CM2, 9, 1, false, tuiles du mot", "CM2, 4, 0, false, tuiles en trop", "CM2, 4, 3, false, tuiles en trop",
     })
     void lesTuilesDUnPuzzleSontBornees(String niveau, int aPlacer, int enTrop, boolean acceptees, String message) {
         juger(catalogueDe("puzzle"), suites("tuiles", niveau, aPlacer, enTrop), acceptees, message);
@@ -279,6 +287,7 @@ class CatalogueYamlTest {
     @Test
     void unePhraseADeuxElementsEnTropEstRefusee() {
         refuse(catalogueDe("glisser-deposer"), suites("phrase", "CP", 3, 2), "élément en trop");
+        refuse(catalogueDe("glisser-deposer"), suites("phrase", "CM2", 4, 2), "élément en trop");
     }
 
     @ParameterizedTest
@@ -331,6 +340,8 @@ class CatalogueYamlTest {
         refuse(catalogue, remplacer(cm1, "indice: \"i\"", "indice: \"Le mot.\""), "l'indice répète l'énoncé");
         refuse(catalogue, remplacer(cp, "[\"a\", \"b\", \"c\"]", "[\"a\", \"a\", \"a\"]"),
                 "toutes les tuiles sont identiques");
+        refuse(catalogue, remplacer(suites("tuiles", "CM2", 3, 1), "enonce: \"Le mot.\"", "texteAVoixHaute: \"v\""),
+                "par un énoncé");
         // Le mot entier : "abcd" n'écrit pas "abc".
         lire(catalogue, remplacer(cm1, "Le mot.", "Un abcd ici."));
     }
@@ -468,6 +479,7 @@ class CatalogueYamlTest {
         "CP  | 79:78:69 70:71:60 30:31:20 22:23:12          | false | objets en tout",
         "CP  | 61:62:51 21:22:11 23:22:13                   | false | au moins une fois",
         "CM1 | 61:62:51 21:22:12 23:22:13                   | false | qu'au CP",
+        "CM2 | 61:62:51 21:22:12 23:22:13                   | false | qu'au CP",
     })
     void lesCollectionsSontBornees(String niveau, String lues, boolean acceptees, String message) {
         var collections = lues.trim().split(" ");
@@ -547,6 +559,16 @@ class CatalogueYamlTest {
         "CM1 ; 0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2          ; un tiers",
         "CM1 ; 0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10      ; va de 0 à 1",
         "CM1 ; 0 1|1/4|1/4 1/2 3/4+0 1|0,1|0,1 1/5 3/5 4/5        ; que des fractions",
+        "CM2 ; 0 10|1|1 2 3 4 5 6 7                                 ; ''",
+        "CM2 ; 0 10|1|1 2 3 4 5 6                                   ; il en faut 7",
+        "CM2 ; 0 1|0,1|0,1 0,2 0,3 0,4 0,5 0,6 0,7                  ; ''",
+        "CM2 ; 0 1|0,2|0,2 0,4+100 200|10|110 120 130 140 150       ; au CM2, le pas",
+        "CM2 ; 0 11|1|1 2 3 4 5 6 7                                 ; plus de 11 graduations",
+        "CM2 ; 0|1|1                                                ; deux ou trois repères",
+        "CM2 ; 0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; ''",
+        "CM2 ; 0 1|1/10|1/10 3/10 7/10 9/10 1/5 2/5 3/5             ; au moins 3 dénominateurs",
+        "CM2 ; 0 1|1/10|1/10 3/10 7/10 9/10 6/10 1/5 1/2            ; un tiers",
+        "CM2 ; 0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10        ; va de 0 à 1",
     })
     void lesDroitesSontBornees(String niveau, String lues, String message) {
         juger(CATALOGUE_DROITE, droites(niveau, lues.split("\\+")), message.isEmpty(), message);

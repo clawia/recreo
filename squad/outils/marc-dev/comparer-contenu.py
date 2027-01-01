@@ -77,7 +77,7 @@ def paquets_valides(texte):
     verdicts = {}
     for ligne in texte.splitlines():
         cellules = [c.strip() for c in ligne.split("|")[1:-1]]
-        if len(cellules) == 5 and re.fullmatch(r"c(?:p|m1)-[a-z0-9-]+", cellules[0]):
+        if len(cellules) == 5 and re.fullmatch(r"c(?:p|m1|m2)-[a-z0-9-]+", cellules[0]):
             verdicts[cellules[0]] = cellules[2] in ("validé", "validé sous réserve")
     return verdicts
 

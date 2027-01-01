@@ -232,6 +232,10 @@ class PaquetsNeufs(unittest.TestCase):
         self.assertEqual([], self.ecarts({"cp-repris": self.REPRIS, "cp-neuf-associer": collections}))
         self.assertEqual(set(), outil.images_nommees(collections))
 
+    def test_une_ligne_cm2_de_paquets_md_est_lue(self):
+        lignes = "| cm2-a | X | validé | p | oui |\n| cm2-b | X | non validé | p | non |"
+        self.assertEqual({"cm2-a": True, "cm2-b": False}, outil.paquets_valides(lignes))
+
     def test_un_paquet_sans_verdict_est_refuse(self):
         for nom in ("cp-inconnu-associer", "cp-refuse-associer"):
             servis = {"cp-repris": self.REPRIS, "cp-neuf-associer": self.NEUF, nom: self.NEUF}

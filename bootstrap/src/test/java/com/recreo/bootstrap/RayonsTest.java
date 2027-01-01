@@ -11,6 +11,7 @@ import com.recreo.adapters.content.MatieresYaml;
 import com.recreo.application.Matiere;
 import com.recreo.application.Rayons;
 import com.recreo.domain.content.Jeu;
+import com.recreo.domain.content.Niveau;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -42,6 +43,17 @@ class RayonsTest {
         }
         var tous = rayons.parMatiere().values().stream().flatMap(List::stream).map(Jeu::id).sorted().toList();
         assertEquals(servis.stream().map(Jeu::id).sorted().toList(), tous);
+    }
+
+    /** S5-5, avec les jeux fictifs : le CM2 est après le CM1 dans les deux parcours. */
+    @Test
+    void leCm2VientApresLeCm1() {
+        var fictifs = new CatalogueYaml("/fictif").jeux();
+        var rayonsFictifs = new Rayons(() -> fictifs, MatieresYaml.lire());
+
+        assertEquals(List.of(Niveau.CP, Niveau.CM1, Niveau.CM2), rayonsFictifs.classes());
+        var matiere = rayonsFictifs.matieres(Niveau.CM2).getFirst();
+        assertEquals(List.of(Niveau.CM1, Niveau.CM2), List.copyOf(rayonsFictifs.parClasse(matiere).keySet()));
     }
 
     @Test
