@@ -11,6 +11,7 @@ import com.recreo.application.Catalogue;
 import com.recreo.application.Matiere;
 import com.recreo.application.Rayons;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -129,6 +130,29 @@ class AccueilTest {
         toucherDepuisLAccueil("Tous les jeux");
         toucher(".jeux button");
         unJeuEstOuvert();
+    }
+
+    /** A-2 à l'écran : chaque liste filtrée montre ses jeux et eux seuls, la liste entière tout le catalogue. */
+    @Test
+    void chaqueListeServieMontreSesJeuxEtEuxSeuls() {
+        ouvrirUnePage(744);
+        var couples = new HashMap<String, List<String>>();
+        var parMatiere = new HashMap<String, List<String>>();
+        for (var jeu : catalogue.jeux()) {
+            var descripteur = jeu.paquet().descripteur();
+            var segment = rayons.matieres().stream().filter(m -> m.nom().equals(descripteur.matiere()))
+                    .findFirst().orElseThrow().segment();
+            couples.computeIfAbsent("/classes/" + descripteur.niveau() + "/" + segment, a -> new ArrayList<>())
+                    .add("/jeux/" + jeu.id());
+            parMatiere.computeIfAbsent("/matieres/" + segment, a -> new ArrayList<>()).add("/jeux/" + jeu.id());
+        }
+        couples.putAll(parMatiere);
+        couples.put("/jeux", catalogue.jeux().stream().map(jeu -> "/jeux/" + jeu.id()).toList());
+        couples.forEach((adresse, attendus) -> {
+            assertEquals(200, aller(adresse), adresse);
+            var affiches = page.locator(".jeux form").all().stream().map(jeu -> jeu.getAttribute("action"));
+            assertEquals(attendus.stream().sorted().toList(), affiches.sorted().toList(), adresse);
+        });
     }
 
     /** A-3 : tout jeu du catalogue est atteignable par la classe et par la matière. */
