@@ -4,10 +4,8 @@ Réunion des listes des huit fiches `squad/conformite/referentiels-s06-<lot>.md`
 numérotés dans l'ordre du YAML. Tous ces jeux restent servis (G10), sauf ceux que
 [`paquets.md`](paquets.md) dit absents du catalogue. Aucun YAML n'est modifié au sprint 6 (G11).
 
-- 95 paquets à revoir, dont 40 citent un code retiré (36 au catalogue).
+- 94 paquets à revoir, dont 40 citent un code retiré (36 au catalogue).
 - 33 paquets à rattacher, 41 couples paquet et ligne.
-- À corriger en premier : `cm1-sciences-chaine-alimentaire`, item 1, compte fausse une réponse juste
-  (`P1220`).
 - `P1175` et `P1210` (un million au CM1) sont les rangées `cm1-grands-nombres`, `cm1-grands-nombres-glisser` et
   `cm1-droite-entiers`.
 
@@ -115,7 +113,6 @@ numérotés dans l'ordre du YAML. Tous ces jeux restent servis (G10), sauf ceux 
 | cm1-phrase-ponctuee-glisser | francais | plateau 3 | FRA-CM1-10 | majuscule du nom propre, notion du CE1 (cycle 2, p. 21) | aucune au CP ni au CM1 |
 | cm1-reperes | francais | 1 à 6 | FRA-CM1-10 | majuscule initiale et point final, notions du CP (p. 20) | FRA-CP-34, à réécrire au niveau du CP |
 | cm1-reperes | francais | 7 à 9 | FRA-CM1-10 | majuscule du nom propre, notion du CE1 (cycle 2, p. 21) | aucune au CP ni au CM1 |
-| cm1-sciences-chaine-alimentaire | qlm-sciences | 1 | SCI-CM1-17 | **Erreur de fait** : le mulot mange aussi des glands (`P1220`) | À corriger en premier |
 | cm1-sciences-chaine-glisser | qlm-sciences | tous | SCI-CM1-17 | Chaîne simple | CE2 (annexe 1, p. 7), ou à étendre en réseau |
 | cm1-sciences-classer-etres-vivants | qlm-sciences | 3, 6, 8, 9 et 11 | SCI-CM1-06 | Milieu de vie ou vol, pas un attribut du corps | À remplacer par un attribut |
 | cm1-sciences-corps | qlm-sciences | tous | SCI-CM1-10, retirée | Hygiène de vie et apports des aliments | `QLM-CP-04`, CE1 (annexe 1, p. 9), `SCI-CM2-21` |
