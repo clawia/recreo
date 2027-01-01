@@ -1,6 +1,6 @@
 # P1290 - Deux contrôles de codes n'ont pas de cas fautif
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, 2027-01-01, sprint 6 (`ADR-0017`)
 - Propriétaire : `marc-dev`, avec T1 à T4 de S6-9
 
@@ -19,8 +19,9 @@ temporaire de `squad/programme`, l'outil refuse pourtant les deux :
 
 ## Cause
 
-Non établie.
+`test_contradictions` n'exigeait qu'une erreur, quelle qu'elle soit, et n'avait pas de cas pour ces deux contrôles.
 
 ## Correction
 
-Un cas fautif par contrôle dans `totaux-couverture-test.py`, qui cherche le message attendu et pas seulement une erreur.
+S6-9, `marc-dev` : `test_contradictions` a un cas par contrôle et cherche son message. Les deux cas manquants sont
+ajoutés. Vérifié en retirant chaque `erreurs.append` de l'outil à tour de rôle : le test échoue à chaque fois.
