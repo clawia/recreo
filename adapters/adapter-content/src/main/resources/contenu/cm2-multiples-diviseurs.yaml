@@ -1,0 +1,91 @@
+schema: 1
+id: cm2-multiples-diviseurs
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Trouver des multiples et des diviseurs d'un nombre entier"
+lignesDeReferentiel: ["MAT-CM2-03"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-multiples-diviseurs.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # multiple pris pour un diviseur / reste oublié
+  - enonce: "Quel nombre est un diviseur de 84 ?"
+    bonneReponse: "12"
+    distracteurs: ["168", "8"]
+    indice: "Un diviseur partage le nombre sans reste."
+    explication: "84 = 12 × 7."
+  # multiple pris pour un diviseur / reste oublié
+  - enonce: "Quel nombre est un diviseur de 96 ?"
+    bonneReponse: "16"
+    distracteurs: ["192", "18"]
+    indice: "Un diviseur partage le nombre sans reste."
+    explication: "96 = 16 × 6."
+  # 1 et le nombre oubliés / le nombre lui-même oublié
+  - enonce: "Quelle liste donne tous les diviseurs de 28 ?"
+    bonneReponse: "1, 2, 4, 7, 14, 28"
+    distracteurs: ["2, 4, 7, 14", "1, 2, 4, 7, 14"]
+    indice: "Cherche les produits qui donnent ce nombre, en partant de 1 fois le nombre."
+    explication: "28 = 1 × 28 = 2 × 14 = 4 × 7."
+  # produit 3 × 15 oublié / 1 et le nombre oubliés
+  - enonce: "Quelle liste donne tous les diviseurs de 45 ?"
+    bonneReponse: "1, 3, 5, 9, 15, 45"
+    distracteurs: ["1, 5, 9, 45", "3, 5, 9, 15"]
+    indice: "Cherche les produits qui donnent ce nombre, en partant de 1 fois le nombre."
+    explication: "45 = 1 × 45 = 3 × 15 = 5 × 9."
+  # 6 compté deux fois / 1 et 36 oubliés
+  - enonce: "Combien de diviseurs le nombre 36 a-t-il ?"
+    bonneReponse: "9"
+    distracteurs: ["10", "7"]
+    indice: "Cherche les produits qui donnent ce nombre, en partant de 1 fois le nombre."
+    explication: "Les diviseurs sont 1, 2, 3, 4, 6, 9, 12, 18 et 36."
+  # diviseur de 18 seulement / diviseur de 30 seulement
+  - enonce: "Quel nombre est un diviseur commun à 18 et 30 ?"
+    bonneReponse: "6"
+    distracteurs: ["9", "10"]
+    indice: "Le nombre doit diviser les deux, sans reste."
+    explication: "18 = 6 × 3 et 30 = 6 × 5."
+  # diviseur de 24 seulement / diviseur commun, mais pas le plus grand
+  - enonce: "Quel est le plus grand diviseur commun à 24 et 30 ?"
+    bonneReponse: "6"
+    distracteurs: ["12", "3"]
+    indice: "Le nombre doit diviser les deux, sans reste."
+    explication: "Les diviseurs communs sont 1, 2, 3 et 6."
+  # diviseur de 21 seulement / diviseur de 28 seulement
+  - enonce: "Quel nombre est un diviseur commun à 21 et 28 ?"
+    bonneReponse: "7"
+    distracteurs: ["3", "4"]
+    indice: "Le nombre doit diviser les deux, sans reste."
+    explication: "21 = 7 × 3 et 28 = 7 × 4."
+  # multiple de 4 seulement / multiple de 6 seulement
+  - enonce: "Quel nombre est un multiple commun à 4 et 6 ?"
+    bonneReponse: "24"
+    distracteurs: ["20", "18"]
+    indice: "Le nombre doit être dans les deux tables."
+    explication: "24 = 4 × 6 : il est dans les deux tables."
+  # produit des deux nombres / somme des deux nombres
+  - enonce: "Quel est le plus petit multiple commun à 6 et 8, après 0 ?"
+    bonneReponse: "24"
+    distracteurs: ["48", "14"]
+    indice: "Le nombre doit être dans les deux tables."
+    explication: "La table de 8 donne 8, 16, puis 24, qui est aussi dans la table de 6."
+  # multiple de 9 seulement / multiple de 12 seulement
+  - enonce: "Quel nombre est un multiple commun à 9 et 12 ?"
+    bonneReponse: "36"
+    distracteurs: ["27", "24"]
+    indice: "Le nombre doit être dans les deux tables."
+    explication: "36 = 9 × 4 = 12 × 3."
+  # multiple de 10 seulement / multiple de 14 seulement
+  - enonce: "Quel nombre est un multiple commun à 10 et 14 ?"
+    bonneReponse: "70"
+    distracteurs: ["40", "56"]
+    indice: "Le nombre doit être dans les deux tables."
+    explication: "70 = 10 × 7 = 14 × 5."
+  # erreur de table / chiffre des unités 3 pris pour preuve
+  - enonce: "Quel nombre est un multiple de 13 ?"
+    bonneReponse: "91"
+    distracteurs: ["93", "103"]
+    indice: "Récite la table de 13 : 13, 26, 39."
+    explication: "91 = 13 × 7."

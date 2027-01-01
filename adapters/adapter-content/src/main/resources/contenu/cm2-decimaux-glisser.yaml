@@ -1,0 +1,32 @@
+schema: 1
+id: cm2-decimaux-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux"
+lignesDeReferentiel: ["MAT-CM2-10"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-decimaux-glisser.md.
+plateaux:
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["3,09", "3,125", "3,2", "3,45", "3,8"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "Avec la même partie entière, les dixièmes décident d'abord."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["0,007", "0,07", "0,7", "0,707", "0,77"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "0,707 a 0 centième et 0,77 en a 7."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["12,005", "12,05", "12,104", "12,4", "12,45"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "12,4 est plus grand que 12,104 : 4 dixièmes contre 1."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["9/1 000", "0,02", "3/10", "0,305", "31/100"]
+    indice: "Écris chaque fraction avec une virgule."
+    explication: "Les nombres valent 0,009, 0,02, 0,3, 0,305 et 0,31."

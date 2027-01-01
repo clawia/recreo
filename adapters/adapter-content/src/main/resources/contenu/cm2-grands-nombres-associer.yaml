@@ -1,0 +1,49 @@
+schema: 1
+id: cm2-grands-nombres-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Lire, écrire et décomposer les nombres entiers jusqu'à 999 999 999, et connaître la valeur de chaque chiffre"
+lignesDeReferentiel: ["MAT-CM2-01"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-grands-nombres-associer.md.
+# 4 paires au plus avec des noms en lettres (T-4).
+plateaux:
+  - indice: "Lis le nombre par classes : les millions, puis les mille, puis les unités."
+    explication: "Le mot million désigne la première classe, le mot mille la suivante."
+    paires:
+      - element: "30 005 000"
+        cible: "trente millions cinq mille"
+      - element: "3 500 000"
+        cible: "trois millions cinq cent mille"
+      - element: "30 500 000"
+        cible: "trente millions cinq cent mille"
+      - element: "35 000 000"
+        cible: "trente-cinq millions"
+    cibleEnTrop: "trois cent cinq millions"
+  - indice: "Lis le nombre par classes : les millions, puis les mille, puis les unités."
+    explication: "Le mot million désigne la première classe, le mot mille la suivante."
+    paires:
+      - element: "200 000 080"
+        cible: "deux cents millions quatre-vingts"
+      - element: "80 000 200"
+        cible: "quatre-vingts millions deux cents"
+      - element: "200 080 000"
+        cible: "deux cents millions quatre-vingt mille"
+      - element: "80 200 000"
+        cible: "quatre-vingts millions deux cent mille"
+    cibleEnTrop: "deux cent mille quatre-vingts"
+  - indice: "Lis le nombre par classes : les millions, puis les mille, puis les unités."
+    explication: "Le mot million désigne la première classe, le mot mille la suivante."
+    paires:
+      - element: "7 006 000"
+        cible: "sept millions six mille"
+      - element: "7 000 600"
+        cible: "sept millions six cents"
+      - element: "7 600 000"
+        cible: "sept millions six cent mille"
+      - element: "706 000 000"
+        cible: "sept cent six millions"
+    cibleEnTrop: "sept millions soixante mille"

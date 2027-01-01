@@ -1,0 +1,35 @@
+schema: 1
+id: cm2-multiples-diviseurs-classer
+type: categories
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Trouver des multiples et des diviseurs d'un nombre entier"
+lignesDeReferentiel: ["MAT-CM2-03"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-multiples-diviseurs-classer.md.
+plateaux:
+  - indice: "Un diviseur de 24 partage 24 sans reste. Un multiple de 24 est dans sa table."
+    explication: "24 = 3 × 8 : 3 et 8 le divisent. 72 = 24 × 3 : c'est un multiple."
+    categories:
+      - nom: "Diviseur de 24"
+        elements: ["2", "3", "6", "8"]
+      - nom: "Multiple de 24"
+        elements: ["48", "72", "96", "120"]
+  - indice: "Un diviseur de 60 partage 60 sans reste. Un multiple de 60 est dans sa table."
+    explication: "60 = 5 × 12 = 15 × 4. 180 = 60 × 3."
+    categories:
+      - nom: "Diviseur de 60"
+        elements: ["5", "12", "15", "20"]
+      - nom: "Multiple de 60"
+        elements: ["120", "180", "240", "300"]
+  - indice: "Regarde le chiffre des unités."
+    explication: "Un multiple de 10 finit par 0, un multiple de 5 par 0 ou 5, un multiple de 2 par un chiffre pair."
+    categories:
+      - nom: "Multiple de 10"
+        elements: ["70", "240"]
+      - nom: "De 5, pas de 10"
+        elements: ["35", "185"]
+      - nom: "De 2, pas de 10"
+        elements: ["48", "126"]

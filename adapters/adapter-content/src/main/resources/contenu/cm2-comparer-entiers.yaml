@@ -1,0 +1,85 @@
+schema: 1
+id: cm2-comparer-entiers
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer, encadrer, intercaler et ordonner des nombres entiers jusqu'à 999 999 999"
+lignesDeReferentiel: ["MAT-CM2-02"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-comparer-entiers.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # chiffres comparés sans tenir compte du rang / le nombre rempli de 9 jugé le plus grand
+  - enonce: "Quel est le plus grand de ces nombres ?"
+    bonneReponse: "45 900 000"
+    distracteurs: ["45 090 000", "9 999 999"]
+    indice: "Compte d'abord les chiffres, puis compare à partir de la gauche."
+    explication: "45 900 000 a huit chiffres, et 9 centaines de mille contre 0 pour 45 090 000."
+  # premier chiffre comparé sans compter les chiffres / zéros comptés comme petits
+  - enonce: "Quel est le plus petit de ces nombres ?"
+    bonneReponse: "8 999 999"
+    distracteurs: ["10 000 000", "80 000 009"]
+    indice: "Compte d'abord les chiffres, puis compare à partir de la gauche."
+    explication: "8 999 999 est le seul à sept chiffres."
+  # sens du signe inversé / mêmes chiffres jugés égaux
+  - enonce: "Quel signe faut-il entre 305 600 000 et 305 060 000 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Le signe < veut dire plus petit que, le signe > plus grand que."
+    explication: "Aux centaines de mille, 6 est plus grand que 0."
+  # encadrement aux centaines de mille / million précédent
+  - enonce: "Encadre 46 280 000 entre deux millions qui se suivent."
+    bonneReponse: "entre 46 000 000 et 47 000 000"
+    distracteurs: ["entre 46 200 000 et 46 300 000", "entre 45 000 000 et 46 000 000"]
+    indice: "Garde les chiffres jusqu'au rang demandé, puis ajoute une unité de ce rang."
+    explication: "46 280 000 contient 46 millions, et pas encore 47."
+  # encadrement aux millions / arrondi puis encadré
+  - enonce: "Encadre 799 950 000 entre deux dizaines de millions qui se suivent."
+    bonneReponse: "entre 790 000 000 et 800 000 000"
+    distracteurs: ["entre 799 000 000 et 800 000 000", "entre 800 000 000 et 810 000 000"]
+    indice: "Garde les chiffres jusqu'au rang demandé, puis ajoute une unité de ce rang."
+    explication: "799 950 000 contient 79 dizaines de millions, et pas encore 80."
+  # encadrement aux millions / encadrement aux milliers
+  - enonce: "Encadre 3 409 512 entre deux centaines de mille qui se suivent."
+    bonneReponse: "entre 3 400 000 et 3 500 000"
+    distracteurs: ["entre 3 000 000 et 4 000 000", "entre 3 409 000 et 3 410 000"]
+    indice: "Garde les chiffres jusqu'au rang demandé, puis ajoute une unité de ce rang."
+    explication: "3 409 512 contient 34 centaines de mille, et pas encore 35."
+  # encadrement aux millions / millier précédent
+  - enonce: "Encadre 205 000 999 entre deux milliers qui se suivent."
+    bonneReponse: "entre 205 000 000 et 205 001 000"
+    distracteurs: ["entre 205 000 000 et 206 000 000", "entre 204 999 000 et 205 000 000"]
+    indice: "Garde les chiffres jusqu'au rang demandé, puis ajoute une unité de ce rang."
+    explication: "205 000 999 est juste avant 205 001 000."
+  # chiffres des centaines et dizaines de mille échangés / nombre juste après la borne
+  - enonce: "Quel nombre se trouve entre 12 500 000 et 12 600 000 ?"
+    bonneReponse: "12 540 000"
+    distracteurs: ["12 450 000", "12 605 000"]
+    indice: "Compte d'abord les chiffres, puis compare à partir de la gauche."
+    explication: "12 540 000 est plus grand que 12 500 000 et plus petit que 12 600 000."
+  # nombre avant la première borne / zéro mal placé
+  - enonce: "Quel nombre se trouve entre 99 999 999 et 100 000 002 ?"
+    bonneReponse: "100 000 001"
+    distracteurs: ["99 999 998", "100 000 020"]
+    indice: "Compte d'abord les chiffres, puis compare à partir de la gauche."
+    explication: "Après 99 999 999 viennent 100 000 000, puis 100 000 001."
+  # nombre précédent / retenue perdue
+  - enonce: "Quel nombre vient juste après 39 999 999 ?"
+    bonneReponse: "40 000 000"
+    distracteurs: ["39 999 998", "30 000 000"]
+    indice: "Ajoute 1 aux unités et reporte chaque retenue."
+    explication: "La retenue passe de rang en rang jusqu'aux dizaines de millions."
+  # nombre suivant / retenue mal reportée
+  - enonce: "Quel nombre vient juste avant 70 000 000 ?"
+    bonneReponse: "69 999 999"
+    distracteurs: ["70 000 001", "60 999 999"]
+    indice: "Enlève 1 : le rang des unités emprunte aux rangs de gauche."
+    explication: "69 999 999 + 1 = 70 000 000."
+  # nombre de chiffres ignoré / deux derniers non comparés au rang des millions
+  - enonce: "Quelle liste va du plus petit au plus grand ?"
+    bonneReponse: "4 500 000 ; 40 500 000 ; 45 000 000"
+    distracteurs: ["40 500 000 ; 4 500 000 ; 45 000 000", "4 500 000 ; 45 000 000 ; 40 500 000"]
+    indice: "Compte d'abord les chiffres, puis compare à partir de la gauche."
+    explication: "4 500 000 a sept chiffres. Ensuite 40 millions est plus petit que 45 millions."

@@ -1,0 +1,91 @@
+schema: 1
+id: cm2-decimaux-comparer
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux"
+lignesDeReferentiel: ["MAT-CM2-10"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-decimaux-comparer.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # le plus de chiffres jugé le plus grand / 09 lu comme 9
+  - enonce: "Quel est le plus grand de ces nombres ?"
+    bonneReponse: "3,8"
+    distracteurs: ["3,125", "3,09"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "3,8 a 8 dixièmes, les autres en ont 1 et 0."
+  # le moins de chiffres jugé le plus petit / rang des dixièmes ignoré
+  - enonce: "Quel est le plus petit de ces nombres ?"
+    bonneReponse: "0,09"
+    distracteurs: ["0,6", "0,125"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "0,09 a 0 dixième."
+  # 645 jugé plus grand que 7 / mêmes unités jugées égales
+  - enonce: "Quel signe faut-il entre 2,7 et 2,645 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Le signe < veut dire plus petit que, le signe > plus grand que."
+    explication: "7 dixièmes dépassent 6 dixièmes."
+  # 45 jugé plus grand que 5 / 45 centièmes pris pour la moitié
+  - enonce: "Quel signe faut-il entre 45/100 et 0,5 ?"
+    bonneReponse: "<"
+    distracteurs: [">", "="]
+    indice: "Écris la fraction décimale avec une virgule."
+    explication: "45/100 s'écrit 0,45, et 4 dixièmes sont moins que 5."
+  # zéro placé au mauvais rang / mêmes chiffres jugés égaux
+  - enonce: "Quel signe faut-il entre 308/1 000 et 0,038 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Écris la fraction décimale avec une virgule."
+    explication: "308/1 000 s'écrit 0,308, et 3 dixièmes sont plus que 0."
+  # 12 jugé plus grand que 1,2 / mêmes chiffres jugés égaux
+  - enonce: "Quel signe faut-il entre 1,2 et 12/100 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Écris la fraction décimale avec une virgule."
+    explication: "12/100 s'écrit 0,12, plus petit que 1."
+  # encadrement aux centièmes / encadrement aux unités
+  - enonce: "Encadre 5,284 entre deux dixièmes qui se suivent."
+    bonneReponse: "entre 5,2 et 5,3"
+    distracteurs: ["entre 5,28 et 5,29", "entre 5 et 6"]
+    indice: "Garde un seul chiffre après la virgule, puis ajoute un dixième."
+    explication: "5,284 a dépassé 5,2 et n'atteint pas 5,3."
+  # encadrement aux dixièmes / centième précédent
+  - enonce: "Encadre 0,907 entre deux centièmes qui se suivent."
+    bonneReponse: "entre 0,9 et 0,91"
+    distracteurs: ["entre 0,9 et 1", "entre 0,89 et 0,9"]
+    indice: "Garde deux chiffres après la virgule, puis ajoute un centième."
+    explication: "0,9 vaut 0,90, et 0,907 est entre 0,90 et 0,91."
+  # zéro intercalé ignoré / nombre après la borne
+  - enonce: "Quel nombre se trouve entre 4,3 et 4,4 ?"
+    bonneReponse: "4,35"
+    distracteurs: ["4,045", "4,41"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "4,3 vaut 4,30 et 4,4 vaut 4,40."
+  # nombre court jugé entre les deux / centièmes oubliés
+  - enonce: "Quel nombre se trouve entre 7,25 et 7,26 ?"
+    bonneReponse: "7,253"
+    distracteurs: ["7,3", "7,2"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "7,253 est entre 7,250 et 7,260."
+  # le plus de chiffres jugé le plus grand / rang du 5 mal comparé
+  - enonce: "Quelle liste va du plus petit au plus grand ?"
+    bonneReponse: "1,005 ; 1,05 ; 1,5"
+    distracteurs: ["1,5 ; 1,05 ; 1,005", "1,05 ; 1,005 ; 1,5"]
+    indice: "Compare la partie entière, puis les dixièmes, les centièmes et les millièmes."
+    explication: "Le 5 est aux millièmes, puis aux centièmes, puis aux dixièmes."
+  # plus grand numérateur jugé le plus grand / dénominateur ignoré
+  - enonce: "Quel est le plus grand de ces nombres ?"
+    bonneReponse: "8/10"
+    distracteurs: ["799/1 000", "75/100"]
+    indice: "Écris la fraction décimale avec une virgule."
+    explication: "8/10 vaut 800/1 000."
+  # numérateur pris pour un entier / fraction jugée plus petite que 1
+  - enonce: "Entre quels entiers qui se suivent se trouve 63/10 ?"
+    bonneReponse: "entre 6 et 7"
+    distracteurs: ["entre 63 et 64", "entre 0 et 1"]
+    indice: "Écris la fraction décimale avec une virgule."
+    explication: "63/10 s'écrit 6,3."

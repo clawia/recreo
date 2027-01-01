@@ -1057,3 +1057,99 @@ jeux:
     mecanique: droite-graduee
     paquet: cm1-droite-fractions
     nombreDeManches: 10
+  - id: grands-nombres-cm2
+    titre: "Les nombres en millions"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-grands-nombres
+    nombreDeManches: 10
+  - id: associer-grands-nombres-cm2
+    titre: "Les millions en lettres"
+    consigne: "Relie chaque nombre à son écriture en lettres."
+    mecanique: associer
+    paquet: cm2-grands-nombres-associer
+    nombreDeManches: 3
+  - id: comparer-entiers-cm2
+    titre: "Compare les grands nombres"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-comparer-entiers
+    nombreDeManches: 10
+  - id: glisser-entiers-cm2
+    titre: "Range les millions"
+    consigne: "Range les nombres du plus petit au plus grand."
+    mecanique: glisser-deposer
+    paquet: cm2-entiers-glisser
+    nombreDeManches: 3
+  - id: associer-multiples-cm2
+    titre: "Multiple ou diviseur"
+    consigne: "Classe chaque nombre."
+    mecanique: associer
+    paquet: cm2-multiples-diviseurs-classer
+    nombreDeManches: 3
+  - id: multiples-diviseurs-cm2
+    titre: "Multiples et diviseurs"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-multiples-diviseurs
+    nombreDeManches: 10
+  - id: associer-fractions-entier-cm2
+    titre: "Fractions et entiers"
+    consigne: "Relie les écritures de même valeur."
+    mecanique: associer
+    paquet: cm2-fractions-entier-associer
+    nombreDeManches: 3
+  - id: fractions-ecrire-cm2
+    titre: "Lire les fractions"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-fractions-ecrire
+    nombreDeManches: 10
+  - id: fractions-comparer-cm2
+    titre: "Compare les fractions"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-fractions-comparer
+    nombreDeManches: 10
+  - id: glisser-fractions-cm2
+    titre: "Range les fractions"
+    consigne: "Range les fractions de la plus petite à la plus grande."
+    mecanique: glisser-deposer
+    paquet: cm2-fractions-glisser
+    nombreDeManches: 3
+  - id: fractions-calculer-cm2
+    titre: "Ajouter et retirer des fractions"
+    consigne: "Calcule, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-fractions-calculer
+    nombreDeManches: 10
+  - id: associer-fractions-quantites-cm2
+    titre: "Prendre une fraction"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm2-fractions-quantites-associer
+    nombreDeManches: 3
+  - id: associer-fractions-decimales-cm2
+    titre: "Fractions décimales"
+    consigne: "Relie les écritures de même valeur."
+    mecanique: associer
+    paquet: cm2-fractions-decimales-associer
+    nombreDeManches: 3
+  - id: decimaux-unites-cm2
+    titre: "Dixièmes, centièmes, millièmes"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-decimaux-unites
+    nombreDeManches: 10
+  - id: decimaux-comparer-cm2
+    titre: "Compare les décimaux"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-decimaux-comparer
+    nombreDeManches: 10
+  - id: glisser-decimaux-cm2
+    titre: "Range les décimaux"
+    consigne: "Range les nombres du plus petit au plus grand."
+    mecanique: glisser-deposer
+    paquet: cm2-decimaux-glisser
+    nombreDeManches: 3

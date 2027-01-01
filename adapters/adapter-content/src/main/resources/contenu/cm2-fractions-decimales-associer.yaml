@@ -1,0 +1,49 @@
+schema: 1
+id: cm2-fractions-decimales-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre"
+lignesDeReferentiel: ["MAT-CM2-08"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-decimales-associer.md.
+# Cibles en trop : zéro intercalé oublié ou rang décalé.
+plateaux:
+  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
+    explication: "7/100 : le 7 est au rang des centièmes, le rang des dixièmes vaut 0."
+    paires:
+      - element: "7/100"
+        cible: "0,07"
+      - element: "7/10"
+        cible: "0,7"
+      - element: "7/1 000"
+        cible: "0,007"
+      - element: "705/1 000"
+        cible: "0,705"
+    cibleEnTrop: "0,75"
+  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes, centièmes ou millièmes."
+    explication: "2,04, c'est 2 unités et 4 centièmes, soit 204 centièmes."
+    paires:
+      - element: "2,04"
+        cible: "204/100"
+      - element: "2,4"
+        cible: "24/10"
+      - element: "2,004"
+        cible: "2 004/1 000"
+      - element: "0,024"
+        cible: "24/1 000"
+    cibleEnTrop: "204/10"
+  - indice: "Cherche le rang nommé : il reçoit le dernier chiffre."
+    explication: "Le dernier chiffre se place au rang que le mot désigne."
+    paires:
+      - element: "trois millièmes"
+        cible: "0,003"
+      - element: "trois centièmes"
+        cible: "0,03"
+      - element: "trois unités et cinq millièmes"
+        cible: "3,005"
+      - element: "trente-cinq centièmes"
+        cible: "0,35"
+    cibleEnTrop: "0,3"
