@@ -721,15 +721,147 @@ La source donne la matière première, pas un verdict.
 
 Total : 9 entrées, 5 au CP et 4 au CM1.
 
+## Sprint 5
+
+**Objectif** :
+
+- une page d'accueil qui mène à chaque jeu par la classe, par la matière ou par la liste de tous les jeux ;
+- le CM2 ouvert (`DEC-0006`) : référentiel, matrice, critères et niveau dans le code, sans jeu CM2.
+
+Aucune ligne nouvelle : la couverture reste à 127 sur 138 au CP et au CM1. Les jeux CM2 viennent plus tard, par
+matière.
+
+### Ordre et répartition
+
+| Étape | Travail | Qui | Dépend de |
+|---|---|---|---|
+| 1 | Critères de l'accueil (S5-1) | `nadia-prof` | |
+| 1 | Référentiel CM2 (S5-2) | `nadia-prof` | |
+| 2 | Design de l'accueil, jugé par `nadia-prof` avant le code | `ines-design` | 1 |
+| 3 | S5-1, accueil | `lea-dev` (parcours, écrans, style), `marc-dev` (données des matières, pictogrammes) | 2 |
+| 3 | Critères du CM2 (S5-3) | `nadia-prof` | S5-2 |
+| 3 | S5-4, matrice et outils | `camille-po` | S5-2 |
+| 4 | S5-5, niveau CM2 dans le code, en parallèle de S5-1 | `marc-dev` | S5-3 |
+| 4 | S5-6, problèmes ouverts | `yanis-qa`, `lea-dev` | S5-1 |
+
+**Repli** si le sprint approche 2 millions de tokens générés : S5-5 puis S5-6 passent au sprint suivant. S5-1 et S5-2
+restent.
+
+### S5-1 - Page d'accueil
+
+En tant qu'élève, je veux trouver un jeu par ma classe ou par la matière, afin de ne pas le chercher dans la liste
+entière. Transverse.
+
+- **Lignes** : aucune. **Mécanique** : aucune, les jeux ne changent pas.
+- **Parcours** : l'accueil propose trois entrées.
+  - Par classe : classe, puis matière, puis jeu.
+  - Par matière : matière, puis jeux groupés par classe, puis jeu.
+  - Tous les jeux : la liste entière. Chaque jeu y montre sa classe.
+- « Tous les jeux » est présent sur chaque écran de choix, et retire les filtres. Chaque écran de choix après l'accueil
+  a aussi un retour à l'écran précédent.
+- Une classe ou une matière sans jeu n'est pas affichée, dans les deux parcours.
+- **Repris de round-two** (`templates/accueil.html`, `matieres.yaml`, `static/images/matieres/`) : le bandeau par
+  matière (pictogramme, mot, couleur), les libellés, leur ordre, et les jeux en cartes. Le parcours par matière est à
+  créer.
+- **Hors périmètre** : recherche, mémorisation du dernier choix, changement dans un jeu.
+
+| Critère | Vérification |
+|---|---|
+| A-1. Chacun des trois parcours mène de `/` à la première question d'un jeu, au doigt | un test Playwright par parcours |
+| A-2. Pour chaque couple (classe, matière) du catalogue, l'écran filtré liste ses jeux et eux seuls ; « Tous les jeux » liste tout le catalogue et rien d'autre | test sur le catalogue servi |
+| A-3. Tout jeu du catalogue est atteignable par le parcours par classe et par le parcours par matière | test générique, sans identifiant de jeu, de classe ni de matière écrit en dur |
+| A-4. Une classe sans jeu et une matière sans jeu dans une classe ne sont pas affichées | tests avec un catalogue fictif |
+| A-5. « Tous les jeux » est sur chaque écran de choix, le retour sur chacun après l'accueil | test qui parcourt tous les écrans de choix |
+| A-6. Une matière d'un paquet servi qui n'a pas de bandeau déclaré fait échouer le démarrage | test avec un paquet fictif |
+| A-7. Aux fenêtres d'`ADR-0009`, aucun texte, pictogramme ou bouton coupé ni superposé, aucun débordement horizontal, sur tous les écrans de choix | contrôle d'écran en CI, avec son cas fautif dans le même commit |
+| A-8. Done pédagogique | verdict de `nadia-prof` dans `squad/conformite/ecran-accueil.md` |
+
+### S5-2 - Référentiel CM2
+
+En tant qu'enseignante, je veux les compétences du CM2 avec leur source, afin de savoir ce que les jeux devront
+couvrir.
+
+- **Lignes** : il les crée. **Propriétaire** : `nadia-prof`.
+- Avant d'écrire une ligne, elle vérifie sur les sites officiels quel texte est en vigueur pour le CM2 à l'année
+  scolaire 2026-2027, matière par matière. Rien n'est cité de mémoire, ni repris des référentiels CM1 sans lecture du
+  texte.
+- Si un texte officiel est inaccessible, ou si sa date d'application au CM2 n'est pas établie, elle le dit, et la
+  matière reste sans référentiel.
+
+| Critère | Vérification |
+|---|---|
+| R-1. Un tableau par matière : titre du texte, référence de publication, adresse officielle, date d'application au CM2, date de consultation | lecture par `camille-po`, qui ouvre chaque adresse |
+| R-2. Chaque ligne cite sa source : texte et partie ou page | relevé des lignes sans source : 0 |
+| R-3. Un fichier `squad/programme/<matiere>/competences-cm2.md` par matière, codes `<PREFIXE>-CM2-NN` uniques | `totaux-couverture.py` (S5-4) |
+| R-4. Chaque ligne est dite atteignable ou non couvrable, avec son motif | colonne remplie sur toutes les lignes |
+| R-5. Si un texte trouvé change aussi le programme du CP ou du CM1, un problème est ouvert ; leurs référentiels ne changent pas dans ce sprint | `squad/problemes/` |
+
+### S5-3 - Critères du CM2
+
+En tant qu'élève de CM2, je veux des règles fixées pour mon âge avant que mes jeux soient écrits.
+
+- **Lignes** : aucune. **Propriétaire** : `nadia-prof`.
+- `criteres-prealables.md` dit pour le CM2 : la règle des vies (proposition de `DEC-0006` : celle du CM1, confirmée ou
+  refusée avec motif), les bornes de plateau, la longueur des consignes, et pour chaque critère qui distingue CP et CM1, la valeur au CM2.
+- **Vérification** : `camille-po` relève chaque critère qui nomme le CM1 et trouve sa valeur CM2.
+
+### S5-4 - Matrice et outils au CM2
+
+En tant que PO, je veux la couverture CM2 comptée avec celles du CP et du CM1.
+
+- **Lignes** : toutes les lignes CM2, au statut « non couverte ». **Propriétaire** : `camille-po`.
+- `matrice.md` porte chaque ligne du référentiel CM2, « non couvert » ou « non couvrable » dans la colonne d'état
+  initial.
+- `totaux-couverture.py` compte le CM2 à part et sort en erreur sur une ligne CM2 absente de la matrice ou du
+  référentiel. Son test le vérifie avec des lignes CM2 fictives.
+- `parts-familles.py` affiche les parts du CM2 sans leur appliquer de plafond tant que toutes les lignes CM2
+  atteignables ne sont pas couvertes (`DEC-0006`). Son test le vérifie.
+- **Vérification** : les deux tests, et les deux outils au code 0.
+
+### S5-5 - Niveau CM2 dans le code
+
+En tant que développeur, je veux que l'application accepte un jeu CM2, afin d'écrire les contenus sans toucher au code.
+
+- **Lignes** : aucune. **Propriétaire** : `marc-dev`.
+- Un paquet CM2 fictif se charge et se joue jusqu'à la fin, avec la règle des vies retenue en S5-3 : tests serveur.
+- Avec un jeu CM2 fictif, le CM2 apparaît dans les deux parcours, après le CM1 ; au catalogue servi, il n'apparaît pas.
+- Chaque endroit qui distingue les niveaux traite le CM2 selon S5-3. La liste de ces endroits est donnée avec la
+  commande qui la produit.
+- `comparer-contenu.py` traite le niveau CM2 ; son test le vérifie et l'outil sort au code 0.
+- **Vérification** : run de CI vert.
+
+### S5-6 - Problèmes ouverts
+
+- **Lignes** : aucune.
+- `P0905` (`yanis-qa`) : le test d'acceptation échoue quand la flèche droite est retirée de `recreo.js`, ou la mesure
+  montre que le code est inutile. La fiche est résolue avec le test ou la mesure.
+- `P1102` (`lea-dev`) : `ControleDesItemsTest.naviguer` nomme les requêtes sans fin et les réponses reçues, avec un cas
+  fautif (feuille de style qui ne répond jamais). La cause reste à établir au dépassement suivant.
+
+### Actions de la rétro S4
+
+| Action | Propriétaire | Preuve attendue |
+|---|---|---|
+| Relire `powercfg` avant de lancer les agents ; ne lancer qu'avec le secteur à « jamais » ou un refus de l'utilisatrice | `sofia-sm` | la sortie dans `s05.md` |
+| Sur un rouge intermittent, demander le rerun à l'utilisatrice et ne rien pousser d'autre que la correction | `sofia-sm` | la liste des runs, chaque rouge suivi d'un rerun ou de sa seule correction |
+| Mettre dans chaque lancement de développeur : commiter avant toute vérification longue | `sofia-sm` | aucun agent arrêté avec des modifications non commitées |
+| Lancer un jar par son chemin absolu dans le worktree (`P1081`) | `marc-dev`, `lea-dev` | chaque arrêt filtré sur le worktree |
+| `P0905` et `P1102` | `yanis-qa`, `lea-dev` | S5-6 |
+
 ## Sprints suivants
 
 | Sprint | Contenu |
 |---|---|
 | 4 | Voir « Sprint 4 » |
-| 5 et suivants | Les lignes restantes : `MAT-CP-10`, `QLM-CP-12`, `HG-CM1-09`, `HG-CM1-10`, `LVE-CM1-06`, `ART-CM1-07`, `ART-CM1-08`, `HDA-CM1-02`, `HDA-CM1-03`, `HDA-CM1-06`, `HDA-CM1-09`, puis `MAT-CM1-12` si elle est faisable |
+| 5 | Voir « Sprint 5 ». Puis les jeux CM2, par matière |
+| 6 et suivants | Les lignes restantes : `MAT-CP-10`, `QLM-CP-12`, `HG-CM1-09`, `HG-CM1-10`, `LVE-CM1-06`, `ART-CM1-07`, `ART-CM1-08`, `HDA-CM1-02`, `HDA-CM1-03`, `HDA-CM1-06`, `HDA-CM1-09`, puis `MAT-CM1-12` si elle est faisable |
 
 ## Questions ouvertes
 
 | Question | Pour | Avant |
 |---|---|---|
-| `MAT-CM1-12` : une mécanique peut-elle faire poser au moins 3 éléments sur un quadrillage, à axes verticaux et horizontaux, en tenant L1 et L4 ? | `theo-archi` | le planning du sprint 5 |
+| `MAT-CM1-12` : le tiers de reconnaissance de L3 peut-il être un second paquet à choix ? Un jeu n'a qu'une mécanique | `nadia-prof` | la story de `MAT-CM1-12` |
+| `MAT-CM1-12` : quelle famille de `DEC-0002` ? | `camille-po` | la story de `MAT-CM1-12` |
+
+`theo-archi`, au planning du sprint 5 : `MAT-CM1-12` est faisable avec 6 rangs au plus (8 rangs donnent 606 px en
+paysage pour une limite de 551). Elle n'est pas prévue au sprint 5.

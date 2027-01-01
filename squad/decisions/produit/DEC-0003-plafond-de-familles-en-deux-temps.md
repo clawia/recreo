@@ -3,7 +3,7 @@
 - **Type** : décision de produit
 - **Date** : 2026-12-28
 - **Auteur** : l'utilisatrice, sur la proposition de `P0104` ; rédigé par l'agent principal
-- **Statut** : Acceptée
+- **Statut** : Acceptée, complétée par `DEC-0006` pour le CM2
 - **Remplace** : le seuil de 40 % de `DEC-0001` et la section 3 de `DEC-0002`. Le reste des deux est
   inchangé, dont la définition des familles et le mode de calcul.
 

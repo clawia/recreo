@@ -3,7 +3,7 @@
 - **Type** : décision de produit et de process
 - **Date** : 2026-12-27
 - **Auteur** : session de cadrage avec l'utilisatrice, qui a tranché ; rédigé par l'agent principal
-- **Statut** : **Acceptée**, plafond de 40 % remplacé par `DEC-0003`, largeur de 360 px remplacée par `DEC-0005`. Round lancé par l'utilisatrice le 2026-12-27.
+- **Statut** : **Acceptée**, plafond de 40 % remplacé par `DEC-0003`, largeur de 360 px remplacée par `DEC-0005`, ordre des niveaux remplacé par `DEC-0006`. Round lancé par l'utilisatrice le 2026-12-27.
 - **Origine** : `DEC-0126` de `round-two`.
 
 ## But
