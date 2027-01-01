@@ -417,7 +417,10 @@ class AcceptationTest {
             }
             page.keyboard().press("Tab");
         }
+        // M7n : la première flèche coche la graduation qui a le focus, le navigateur cocherait la suivante (P0905).
+        var focalisee = (String) page.evaluate("document.activeElement.value");
         page.keyboard().press("ArrowRight");
+        assertEquals(focalisee, page.locator("input[type=radio]:checked").getAttribute("value"), "M7n");
         focusVisible();
         for (int i = 0; i < 2 * radios.count(); i++) {
             var coche = Integer.parseInt(page.locator("input[type=radio]:checked").getAttribute("value"));
