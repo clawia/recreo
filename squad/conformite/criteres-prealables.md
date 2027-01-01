@@ -6,6 +6,7 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 2026-12-29, avant le code du sprint 2. G3 à G9, M4e à M4j, M5e à M5j, M6d à M6h, M11 et la section 9 sont ajoutés le
 2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
 code du sprint 4. Les sections 11 et 12 et la précision de L3 sont ajoutées le 2027-01-01, avant le code du sprint 5.
+La section 14 est ajoutée le 2027-01-01, avant la correction de S7-1.
 
 Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en section 12.
 
@@ -1021,3 +1022,44 @@ Aucun élève de CM2 n'a joué. La longueur de 20 mots et l'arrêt à 0 cœur so
 
 Aucun critère n'est ajouté après coup et les huit verdicts ne changent pas. Ils ont été rendus sans critères préalables
 de ma part.
+
+## 14. S7-1 : réponses justes comptées fausses dans `cm1-sciences-chaine-alimentaire`
+
+Écrit le 2027-01-01, avant toute correction du YAML. Base : lecture des 11 items à `297d96c6` et pages de Wikipédia lues
+le même jour, en français sauf mention « en ». Critère en cause : C1.
+
+| Item | Proposition comptée fausse | Constat | Page |
+|---|---|---|---|
+| 1 | « le mulot » | vraie : graines « d'arbres comme le chêne » | Apodemus sylvaticus |
+| 1 | « le renard » | vraie : les glands sont cités parmi les fruits qu'il consomme | Renard roux |
+| 2 | « la chouette » | vraie : prédateurs de l'écureuil, « rapaces diurnes et nocturnes » ; « owls » | Écureuil roux ; Red squirrel (en) |
+| 3 | « des glands » | vraie : les léporidés sont cités parmi les prédateurs des glands. Le lapin n'est pas nommé | Gland (fruit) |
+| 4 | « la chouette » | vraie : « Sa plus grosse proie est le lapin de garenne, le plus souvent juvénile » | Chouette hulotte ; Lapin de garenne |
+| 5 | « l'écureuil » | vraie : même relation qu'à l'item 2 | Écureuil roux ; Red squirrel (en) |
+| 9 | « ils risqueraient de manquer de nourriture » | défendable : plus nombreux, les lapins peuvent manquer d'herbe. Raisonnement de ma part, sans page | |
+| 6, 7, 8, 10, 11 | toutes | aucune réponse juste comptée fausse | |
+
+**Textes acceptés d'avance.** Le texte remplace le champ entier, mot pour mot. Un champ absent ne change pas.
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 1 | `distracteurs` | "la chouette", "l'épervier" |
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 2 | `distracteurs` | "le lapin", "le chevreuil" |
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 3 | `distracteurs` | "des vers de terre", "des chenilles" |
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 4 | `distracteurs` | "le chevreuil", "la mésange" |
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 5 | `distracteurs` | "le renard", "les glands" |
+| `cm1-sciences-chaine-alimentaire` | `P1220` | 9 | `distracteurs` | "ils resteraient aussi peu nombreux qu'avant", "ils disparaîtraient à leur tour" |
+
+Sources des textes neufs : Chouette hulotte (proies animales seulement), Épervier d'Europe (oiseaux), Chevreuil d'Europe
+(« mammifère herbivore »), Lapin de garenne (« herbivore »). Item 9 : jugement de ma part.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| CA1 | Item 1 : les deux distracteurs changent. Remplacer le mulot seul laisse « le renard », qui est vrai : refusé | Diff du YAML |
+| CA2 | Items 2, 3, 4, 5 et 9 : corrigés aussi. Si un seul reste, le paquet n'est pas VALIDE : R6 interdit de servir un défaut de C1 | Diff du YAML |
+| CA3 | Un autre texte est admis si une source citée dans la fiche montre que la proposition est fausse, et s'il respecte C3. « La mésange » est refusée à l'item 1 : elle mange des graines d'arbres (Mésange charbonnière) | Lecture de la source |
+| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
+| CA5 | Aucune proposition n'est coupée ni superposée aux trois fenêtres | `ControleDesItemsTest` sur ce paquet |
+| CA6 | Je joue les items modifiés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans `cm1-sciences-chaine-alimentaire.md` |
+
+`CHA-R1` (distracteurs trop faciles, item 6 d'abord) reste ouverte et ne bloque pas S7-1.

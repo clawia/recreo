@@ -14,6 +14,8 @@ Dans le jeu de la chaîne alimentaire du CM1, l'enfant qui répond « le mulot �
   renard » et « le mulot ».
 - Wikipédia, [Apodemus sylvaticus](https://fr.wikipedia.org/wiki/Apodemus_sylvaticus), « Alimentation » : les mulots
   consomment principalement des graines, « en particulier des graines d'arbres comme le chêne ». Lu le 2027-01-01.
+- « Le renard », l'autre distracteur de l'item 1, est vrai aussi, et les items 2, 3, 4, 5 et 9 ont le même défaut :
+  relevé et sources dans `squad/conformite/criteres-prealables.md`, section 14.
 
 ## Cause
 
@@ -23,5 +25,6 @@ Le verdict du paquet a jugé les distracteurs trop faciles (`CHA-R1`), pas celui
 
 Décision de l'utilisatrice du 2027-01-01 : à corriger juste après la clôture du sprint 6 (S7-1, `backlog.md`).
 
-Remplacer « le mulot » par un animal de la forêt qui ne mange pas de glands, par exemple « la chouette », puis rejuger
-l'item. Aucun YAML ne change au sprint 6 (G11).
+Appliquer les textes acceptés de la section 14, puis rejuger les items. Remplacer « le mulot » seul ne suffit pas.
+S7-1 ne prévoit que l'item 1 : l'étendre aux items 2, 3, 4, 5 et 9 revient à `camille-po`.
+Aucun YAML ne change au sprint 6 (G11).
