@@ -1,6 +1,6 @@
 # P0904 - Les appels d'outil en erreur des sprints 0 à 3
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par l'agent principal, le 2026-12-31, avant le sprint s04
 - Propriétaire : `sofia-sm`
 
@@ -125,4 +125,5 @@ Une cause par erreur shell, la première reconnue dans l'ordre de `analyser-sess
 
 ## Correction
 
-Causes retenues et non retenues, actions et preuves attendues : `squad/sprints/s04.md`.
+Causes retenues et non retenues, actions et preuves attendues : `squad/sprints/s04.md`. Résultats : même
+fichier, « Effet des corrections ».

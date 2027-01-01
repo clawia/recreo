@@ -29,4 +29,4 @@ Journaux des sessions Claude Code du worktree et de leurs sous-agents.
 
 ## Correction
 
-Section « Shell sous Windows » de `CLAUDE.md`. Effet non mesuré : à comparer à la clôture du sprint 4.
+Section « Shell sous Windows » de `CLAUDE.md`. Effet mesuré au sprint 4 : `squad/sprints/s04.md`, « Effet des corrections ».

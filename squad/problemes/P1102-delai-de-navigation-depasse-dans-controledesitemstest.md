@@ -18,6 +18,8 @@ Le run précédent, 52967133054, est vert. La vérification locale de `e19dacaf`
 
 Le run 52984929030 (`e389a029`, même code que `74e37563`) est vert : le délai est intermittent.
 
+Pas de nouveau dépassement sur les 8 runs suivants du sprint 4, jusqu'à 53055002216.
+
 ## Cause
 
 Non établie.
