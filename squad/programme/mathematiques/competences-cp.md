@@ -15,7 +15,7 @@ Réécrit par `nadia-prof` le 2027-01-01 (S6-2), d'après la lecture du programm
 | Application au CP | Rentrée 2025 (article 3 de l'arrêté du 22 octobre 2024, [Journal officiel n° 0254 du 25 octobre 2024](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050395251)), lu dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les annexes n'y sont pas |
 | Consultation | 2027-01-01 |
 
-`MAT-CP-09` vient d'un second texte : [annexe 3, programme d'histoire-géographie du cycle 2](https://www.education.gouv.fr/sites/default/files/document/annexe-3-programme-d-histoire-geographie-cycle-2-516776.pdf),
+Les outils de mesure du temps de `MAT-CP-09` viennent d'un second texte : [annexe 3, programme d'histoire-géographie du cycle 2](https://www.education.gouv.fr/sites/default/files/document/annexe-3-programme-d-histoire-geographie-cycle-2-516776.pdf),
 arrêté du 22 avril 2026 (NOR MENE2608631A), 8 pages, SHA-256
 `4aa0fe43808a5e4da8304135eb3bdc2ea638d759bb8c9932cf1f99287f500762`, appliquée au CP à la rentrée 2026 (`P1168`), lue le
 2027-01-01.
@@ -109,31 +109,28 @@ Nombres jusqu'à cent, sauf borne écrite dans la ligne (p. 9).
 - [MAT-CP-07] Utiliser le lexique de la monnaie, déterminer et comparer la valeur d'ensembles de pièces et de billets, constituer une somme, simuler un achat et rendre la monnaie.
   - Source : « La monnaie », p. 26. Montants entiers, jusqu'à cent euros.
   - Atteignable en partie : choix, relier. Manipuler des pièces et des billets n'est pas servi.
-- [MAT-CP-09] Nommer et ordonner les jours de la semaine, et situer les moments de la journée les uns par rapport aux autres.
-  - Source : programme d'histoire-géographie du cycle 2, « Les représentations humaines du temps », p. 3 (jours de la semaine, emploi du temps de la journée). Le programme de mathématiques n'en fait pas un objectif.
-  - Atteignable : choix, ranger.
-- [MAT-CP-24] Lire sur une horloge à aiguilles une heure entière, positionner les aiguilles, et associer une heure à un moment de la journée.
-  - Source : « Le repérage dans le temps », p. 26. Heures entières seulement.
-  - Atteignable en partie : choix, relier. Positionner les aiguilles n'est pas servi : aucune mécanique ne déplace une aiguille.
+- [MAT-CP-09] Se repérer dans les moments de la journée, leur associer une heure, lire sur une horloge à aiguilles une heure entière et positionner les aiguilles, et connaitre des outils de mesure du temps (sablier, pendule, montre, réveil).
+  - Source : « Le repérage dans le temps », p. 26 (heures entières seulement) ; programme d'histoire-géographie du cycle 2, « Les représentations humaines du temps », p. 3 (outils de mesure du temps).
+  - Atteignable en partie : choix, relier, ranger. Positionner les aiguilles n'est pas servi : aucune mécanique ne déplace une aiguille.
 
 ## Espace et géométrie
 
-- [MAT-CP-25] Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé.
+- [MAT-CP-24] Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé.
   - Source : « Les solides », p. 32.
   - Atteignable : choix, relier, classer.
-- [MAT-CP-26] Construire des cubes, des pavés et des assemblages de solides, d'après un modèle ou une représentation.
+- [MAT-CP-25] Construire des cubes, des pavés et des assemblages de solides, d'après un modèle ou une représentation.
   - Source : « Les solides », p. 32 ; « Le repérage dans l'espace », p. 33.
   - Non couvrable : manipulation d'objets en trois dimensions.
 - [MAT-CP-11] Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer.
   - Source : « La géométrie plane », p. 32.
   - Atteignable : choix, puzzle, désignation.
-- [MAT-CP-27] Décrire un carré, un rectangle ou un triangle avec les mots « sommet » et « côté ».
+- [MAT-CP-26] Décrire un carré, un rectangle ou un triangle avec les mots « sommet » et « côté ».
   - Source : « La géométrie plane », p. 32.
   - Atteignable : choix, relier.
-- [MAT-CP-28] Repérer des alignements à l'œil, et les repérer ou les vérifier à la règle.
+- [MAT-CP-27] Repérer des alignements à l'œil, et les repérer ou les vérifier à la règle.
   - Source : « La géométrie plane », p. 32.
   - Atteignable en partie : choix, désignation. Poser la règle n'est pas servi.
-- [MAT-CP-29] Tracer à la règle, et construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur papier quadrillé ou pointé.
+- [MAT-CP-28] Tracer à la règle, et construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur papier quadrillé ou pointé.
   - Source : « La géométrie plane », p. 32.
   - Non couvrable : aucune mécanique ne fait tracer.
 - [MAT-CP-10] Se déplacer et décrire des déplacements dans la classe, avec des repères, un plan et une suite d'instructions.
@@ -142,10 +139,10 @@ Nombres jusqu'à cent, sauf borne écrite dans la ligne (p. 9).
 
 ## Organisation et gestion de données
 
-- [MAT-CP-30] Collecter des données et les présenter dans un tableau ou un diagramme en barres.
+- [MAT-CP-29] Collecter des données et les présenter dans un tableau ou un diagramme en barres.
   - Source : « Organisation et gestion de données », p. 37.
   - Non couvrable : aucune mécanique ne fait mener une enquête ni construire un diagramme.
-- [MAT-CP-31] Construire et compléter un tableau à double entrée.
+- [MAT-CP-30] Construire et compléter un tableau à double entrée.
   - Source : « Organisation et gestion de données », p. 37.
   - Atteignable en partie : choix. L'enfant trouve le contenu d'une case vide. Il ne construit pas le tableau.
 

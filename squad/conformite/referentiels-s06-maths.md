@@ -10,7 +10,7 @@
 
 | Niveau | Avant | Gardées | Retirées | Neuves | Lignes | Couverte | En cours | Non couverte | dont non couvrables |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CP | 11 | 11 | 0 | 20 | 31 | 2 | 9 | 20 | 3 |
+| CP | 11 | 11 | 0 | 19 | 30 | 1 | 10 | 19 | 3 |
 | CM1 | 12 | 12 | 0 | 38 | 50 | 3 | 7 | 40 | 4 |
 
 ## 1. Codes
@@ -31,7 +31,7 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 | MAT-CP-06 | gardé | en cours | cp-problemes-additifs | servis : ajout et retrait, nombres jusqu'à 10, on cherche toujours ce qu'il y a à la fin. Manquent les nombres au-delà de 10 et la recherche d'une partie ou de la quantité de départ (exemples de la p. 9) |
 | MAT-CP-07 | gardé | en cours | cp-monnaie | servis : valeur d'un ensemble et somme à constituer, jusqu'à 20 euros. Manquent comparer deux ensembles, plus cher et moins cher, rendre la monnaie |
 | MAT-CP-08 | gardé | couverte | cp-comparer | 12 items sur 18 : longueurs et masses. Près et loin sont exercés par cp-qlm-position-associer (table 3). Les 6 items de contenance sont hors du niveau. Part non servable : superposer, soupeser, peser |
-| MAT-CP-09 | gardé | couverte | cp-semaine, cp-semaine-glisser | les sept jours dans l'ordre, avant, après, entre ; cinq moments de la journée |
+| MAT-CP-09 | gardé | en cours | cp-semaine, cp-semaine-glisser | servi : l'ordre des moments de la journée, 8 items sur 20 de cp-semaine. Manquent l'heure, l'horloge et les outils de mesure du temps. Les jours de la semaine relèvent de `QLM-CP-26` (table 3) |
 | MAT-CP-10 | gardé | en cours | cp-deplacements-quadrillage | servi : avancer, reculer, aller à gauche ou à droite d'une case, sur une file de cases numérotées. Manquent le plan de la classe, tourner, et la suite de plusieurs instructions |
 | MAT-CP-11 | gardé | en cours | cp-figures-planes, cp-figures-puzzle | servi : nommer une figure seule, tournée ou non. Manquent la figure dans un assemblage, l'objet de l'environnement et le mot disque |
 | MAT-CP-12 | neuf | non couverte | - | aucun paquet |
@@ -46,14 +46,13 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 | MAT-CP-21 | neuf | non couverte | - | aucun paquet |
 | MAT-CP-22 | neuf | non couverte | - | aucun paquet |
 | MAT-CP-23 | neuf | non couverte | - | aucun paquet |
-| MAT-CP-24 | neuf | non couverte | - | aucun paquet ne montre une horloge ni ne donne une heure |
-| MAT-CP-25 | neuf | non couverte | - | aucun paquet |
-| MAT-CP-26 | neuf | non couverte | - | non couvrable |
+| MAT-CP-24 | neuf | non couverte | - | aucun paquet |
+| MAT-CP-25 | neuf | non couverte | - | non couvrable |
+| MAT-CP-26 | neuf | non couverte | - | aucun paquet |
 | MAT-CP-27 | neuf | non couverte | - | aucun paquet |
-| MAT-CP-28 | neuf | non couverte | - | aucun paquet |
+| MAT-CP-28 | neuf | non couverte | - | non couvrable |
 | MAT-CP-29 | neuf | non couverte | - | non couvrable |
-| MAT-CP-30 | neuf | non couverte | - | non couvrable |
-| MAT-CP-31 | neuf | non couverte | - | aucun paquet |
+| MAT-CP-30 | neuf | non couverte | - | aucun paquet |
 
 ### Codes actifs, CM1
 
@@ -124,7 +123,7 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 | MAT-CP-01 | identique | en cours | le texte demande aussi de comparer des collections |
 | MAT-CP-06 | identique | en cours | le texte va jusqu'à cent (p. 9), nos problèmes s'arrêtent à 10 |
 | MAT-CP-07 | identique | en cours | comparer deux ensembles et rendre la monnaie sont des objectifs (p. 26) |
-| MAT-CP-09 | identique | scindée | la part jouée, jours et moments, garde le code (G2). L'heure passe à `MAT-CP-24` |
+| MAT-CP-09 | identique | en cours | ni l'heure ni l'horloge ne sont jouées. Les jours de la semaine quittent la ligne : S6-3 les porte à `QLM-CP-26`, d'après l'histoire-géographie |
 | MAT-CM1-02 | identique | en cours | les faits numériques comprennent les tables d'addition (p. 7, et exemples de réussite du CM1) |
 | MAT-CM1-08 | identique | en cours | onze unités du texte ne sont dans aucun item |
 | MAT-CM1-10 | identique | en cours | le texte demande aussi de comparer des durées et de partir d'une horloge |
@@ -134,10 +133,10 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 ### Ce qui dépend d'un autre lot
 
 - Trois objectifs du CP (n° 60 à 62) sont rattachés à `QLM-CP-10` et `QLM-CP-11` : ces lignes doivent rester au lot S6-3.
-- L'objectif « Connaitre des outils de mesure du temps » (histoire-géographie, cycle 2, p. 3) était porté par `MAT-CP-09`
-  dans l'écart. L'heure étant passée à `MAT-CP-24`, c'est ce code que S6-3 peut citer. Les jours de la semaine restent à
-  `MAT-CP-09`.
-- Les masses du programme de sciences du CP (annexe 1, p. 3) recoupent `MAT-CP-08`.
+- Réserve QS-R1 du lot S6-3 : les deux textes la permettent, aucune ligne `QLM-CP-31` n'est nécessaire.
+  - `MAT-CP-08` nomme la comparaison des masses et les mots lourd et léger. Les deux objectifs de masse du programme de
+    sciences (cycle 2, annexe 1, p. 3) y sont rattachables.
+  - `MAT-CP-09` nomme les outils de mesure du temps : sablier, pendule, montre, réveil (histoire-géographie, cycle 2, p. 3).
 
 ## 2. Objectifs rattachés
 
@@ -193,29 +192,29 @@ Objectifs dans l'ordre du texte, apostrophes et points de suspension normalisés
 | 43 | Déterminer la valeur en euro d'un ensemble constitué de pièces et de billets | p. 26 | MAT-CP-07 |
 | 44 | Constituer une somme d'argent donnée avec des pièces et des billets | p. 26 | MAT-CP-07 |
 | 45 | Simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie | p. 26 | MAT-CP-07 |
-| 46 | Lire sur une horloge à aiguilles une heure donnée en heures entières | p. 26 | MAT-CP-24 |
-| 47 | Positionner les aiguilles d'une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze) | p. 26 | MAT-CP-24 |
-| 48 | Associer une heure à un moment de la journée | p. 26 | MAT-CP-24 |
-| 49 | Reconnaitre les solides usuels suivants : cube, boule, cône, cylindre, pavé | p. 32 | MAT-CP-25 |
-| 50 | Nommer un cube, un pavé et une boule | p. 32 | MAT-CP-25 |
-| 51 | Décrire un cube ou un pavé en utilisant le terme « face ». Connaitre le nombre et la nature des faces d'un cube et d'un pavé | p. 32 | MAT-CP-25 |
-| 52 | Construire des cubes et des pavés | p. 32 | MAT-CP-26 |
+| 46 | Lire sur une horloge à aiguilles une heure donnée en heures entières | p. 26 | MAT-CP-09 |
+| 47 | Positionner les aiguilles d'une horloge correspondant à une heure donnée (uniquement des heures entières inférieures ou égales à douze) | p. 26 | MAT-CP-09 |
+| 48 | Associer une heure à un moment de la journée | p. 26 | MAT-CP-09 |
+| 49 | Reconnaitre les solides usuels suivants : cube, boule, cône, cylindre, pavé | p. 32 | MAT-CP-24 |
+| 50 | Nommer un cube, un pavé et une boule | p. 32 | MAT-CP-24 |
+| 51 | Décrire un cube ou un pavé en utilisant le terme « face ». Connaitre le nombre et la nature des faces d'un cube et d'un pavé | p. 32 | MAT-CP-24 |
+| 52 | Construire des cubes et des pavés | p. 32 | MAT-CP-25 |
 | 53 | Reconnaitre des formes planes (disque, carré, rectangle et triangle) dans un assemblage et dans son environnement proche | p. 32 | MAT-CP-11 |
 | 54 | Nommer le disque, le carré, le rectangle et le triangle | p. 32 | MAT-CP-11 |
-| 55 | Donner une première description du carré, du rectangle, du triangle en utilisant les termes « sommet » et « côté » | p. 32 | MAT-CP-27 |
-| 56 | Repérer visuellement des alignements | p. 32 | MAT-CP-28 |
-| 57 | Utiliser la règle pour repérer ou vérifier des alignements | p. 32 | MAT-CP-28 |
-| 58 | Utiliser la règle comme instrument de tracé | p. 32 | MAT-CP-29 |
-| 59 | Construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur du papier quadrillé ou pointé | p. 32 | MAT-CP-29 |
+| 55 | Donner une première description du carré, du rectangle, du triangle en utilisant les termes « sommet » et « côté » | p. 32 | MAT-CP-26 |
+| 56 | Repérer visuellement des alignements | p. 32 | MAT-CP-27 |
+| 57 | Utiliser la règle pour repérer ou vérifier des alignements | p. 32 | MAT-CP-27 |
+| 58 | Utiliser la règle comme instrument de tracé | p. 32 | MAT-CP-28 |
+| 59 | Construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur du papier quadrillé ou pointé | p. 32 | MAT-CP-28 |
 | 60 | Connaitre et utiliser le vocabulaire lié aux positions relatives | p. 33 | QLM-CP-10 |
 | 61 | Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d'autres repères dans la classe | p. 33 | QLM-CP-10 |
 | 62 | Construire et utiliser des représentations de la classe pour localiser, mémoriser et communiquer un emplacement | p. 33 | QLM-CP-11 |
-| 63 | Construire et reproduire des assemblages de solides à partir d'un modèle en trois dimensions ou de représentations planes | p. 33 | MAT-CP-26 |
+| 63 | Construire et reproduire des assemblages de solides à partir d'un modèle en trois dimensions ou de représentations planes | p. 33 | MAT-CP-25 |
 | 64 | Se déplacer et décrire des déplacements dans la classe en s'orientant et en utilisant des repères | p. 33 | MAT-CP-10 |
 | 65 | Construire et utiliser un plan de la classe pour communiquer un déplacement | p. 33 | MAT-CP-10 |
 | 66 | Utiliser et produire une suite d'instructions qui codent un déplacement en utilisant un vocabulaire spatial précis | p. 33 | MAT-CP-10 |
-| 67 | Collecter des données et présenter ces données sous forme d'un tableau ou d'un diagramme en barres | p. 37 | MAT-CP-30 |
-| 68 | Construire et compléter un tableau à double entrée | p. 37 | MAT-CP-31 |
+| 67 | Collecter des données et présenter ces données sous forme d'un tableau ou d'un diagramme en barres | p. 37 | MAT-CP-29 |
+| 68 | Construire et compléter un tableau à double entrée | p. 37 | MAT-CP-30 |
 
 ### CM1
 
@@ -380,6 +379,8 @@ Le paquet exerce la ligne sans que son YAML la cite (G9).
 | cp-additions-jusqu-a-10 | tous | MAT-CP-15 | lire le signe « + ». Le sens du signe « = » n'est pas exercé |
 | cp-soustractions | tous | MAT-CP-15 | lire le signe « - » |
 | cp-qlm-position-associer | le plateau près de la tente, loin de la tente | MAT-CP-08 | les mots près et loin |
+| cp-semaine | 12 items sur les jours : 1 à 4, 6 à 9 et 13 à 16 | QLM-CP-26 | nommer et ordonner les jours de la semaine |
+| cp-semaine-glisser | les 5 plateaux | QLM-CP-26 | ordonner les jours de la semaine |
 | cm1-fractions | « Une ficelle est partagée en 10 parts égales » (7/10) et « Dans 7/10 » | MAT-CM1-18 | interpréter une fraction décimale |
 | cm1-fractions-associer | 4/10, quatre dixièmes | MAT-CM1-18 | lire une fraction décimale |
 | cm1-fractions-glisser | plateau de 1/10 à 9/10 | MAT-CM1-20 | ordonner des fractions décimales |
