@@ -27,7 +27,6 @@ Réserves ouvertes sur les textes lus :
 
 - Mathématiques du CP : exemplaire non authentifié (`P1211`, réserve `RMA-R1`).
 - Français : les pages citées n'ont pas été comparées au Bulletin officiel (fiche `francais`, verdict).
-- Éducation physique et sportive : annexes lues dans une copie académique (réserve `EPS-S06-R1`).
 
 ## Preuves de round-three
 
@@ -57,6 +56,7 @@ Lignes « couverte » dont une part n'est pas servie (G8).
 
 | Identifiant | Mention |
 |---|---|
+| `FRA-CP-01` | le nombre de syllabes atteste le découpage ; le découpage dit à voix haute n'est pas entendu |
 | `FRA-CP-12` | mot juste à choisir dans une phrase ; le réemploi à l'oral et à l'écrit n'est pas servi |
 | `ART-CP-10` | comparaison par le geste, le trait et la lumière, entre images ; dire la comparaison n'est pas servi |
 | `EPS-CP-04` | connaissance de la règle de sécurité et de sa raison seule ; son respect en situation n'est pas servi |
@@ -123,7 +123,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 
 | Identifiant | Compétence | round-two | Paquets sources | round-three |
 |---|---|---|---|---|
-| FRA-CP-01 | Segmenter un mot en syllabes orales et les dénombrer. | validé sous réserve | cp-syllabes, cp-syllabes-associer | couverte |
+| FRA-CP-01 | Segmenter un mot en syllabes orales. | validé sous réserve | cp-syllabes, cp-syllabes-associer | couverte |
 | FRA-CP-03 | Identifier un son (phonème) dans un mot entendu. | validé | cp-son-dans-mot | couverte |
 | FRA-CP-04 | Décoder et encoder les correspondances entre graphèmes et phonèmes étudiées : 12 à 15 en fin de période 1, 25 à 30 en milieu d'année. | validé sous réserve | cp-digraphe-du-son, cp-le-bon-son, cp-lettre-du-son, cp-voyelle-du-son, cp-digraphes-puzzle | en cours |
 | FRA-CP-05 | Déchiffrer des syllabes, des mots puis des phrases, selon les correspondances étudiées. | non couvert | cp-assemblage-syllabique, cp-mot-image-choix | en cours |

@@ -10,15 +10,12 @@ propres au CP.
 | Titre | Programme d'éducation physique et sportive du cycle 2 (annexe 1 de l'arrêté), partie « Cours préparatoire » |
 | Publication | Arrêté du 22 avril 2026 (NOR MENE2608631A), [Journal officiel n° 0108 du 8 mai 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054048160). Bulletin officiel n° 22 du 28 mai 2026 |
 | Adresse officielle | https://www.education.gouv.fr/sites/default/files/document/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf |
-| Exemplaire lu | [Copie publiée par l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf), 16 pages, SHA-256 `fca8461058d25e7a50a6e0e909acc4e66189b89fcdd00dc0b39555842cf61259` |
+| Exemplaire lu | PDF de l'adresse officielle, 16 pages, SHA-256 `fca8461058d25e7a50a6e0e909acc4e66189b89fcdd00dc0b39555842cf61259`. La [copie de l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf) a la même empreinte |
 | Application au CP | Rentrée 2026 (article 3 de l'arrêté) |
 | Consultation | 2027-01-01 |
 
-L'adresse officielle est celle que donne le
-[Café pédagogique du 29 mai 2026](https://www.cafepedagogique.net/2026/05/29/nouveaux-programmes-dhistoire-geographie-et-deps-aux-cycles-2-et-3/).
-Elle n'a pas été ouverte, et la copie n'a pas été comparée au fichier du ministère. L'article 3 a été lu dans les
-[données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les pages citées sont celles du PDF
-lu.
+L'article 3 a été lu dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les
+pages citées sont celles du PDF lu.
 
 **Codes de ligne.** Un code est alloué une fois et jamais réutilisé. Reformuler un intitulé ne change pas son code. Une
 ligne ajoutée prend le numéro libre suivant. `EPS-CP-10` et `EPS-CP-11` sont

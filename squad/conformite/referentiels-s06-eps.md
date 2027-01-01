@@ -147,9 +147,9 @@ Ces jeux restent servis (G10). Le motif est le niveau ou le rôle, pas l'exactit
 
 ## Verdict
 
-**VALIDE SOUS RÉSERVE** pour le lot `eps`.
+**VALIDE** pour le lot `eps`, réserve `EPS-S06-R1` levée le 2027-01-01.
 
 - Les 52 objectifs, 26 par niveau, sont rattachés à un code et un seul.
-- **Réserve EPS-S06-R1** : les annexes ont été lues dans la copie de l'académie d'Amiens, non comparée au fichier du
-  ministère. Levée quand l'empreinte ou le texte du fichier officiel est comparé.
+- **EPS-S06-R1, levée** : les deux annexes téléchargées à l'adresse officielle ont l'empreinte de la copie lue
+  (`P1316`).
 - `EPS-CM1-10` perd « couverte ». Deux lignes « couverte » du CP sont retirées.

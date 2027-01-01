@@ -27,7 +27,7 @@
 
 | Code | Gardé ou neuf | Couverture | Paquets | Motif |
 |---|---|---|---|---|
-| FRA-CP-01 | gardé | couverte | cp-syllabes, cp-syllabes-associer | mots d'une à trois syllabes, à dénombrer et à classer |
+| FRA-CP-01 | gardé | couverte | cp-syllabes, cp-syllabes-associer | mots d'une à trois syllabes, que l'enfant découpe pour trouver leur nombre ou les classer. Part non servable : le découpage dit à voix haute |
 | FRA-CP-03 | gardé | couverte | cp-son-dans-mot | présence ou absence de six sons |
 | FRA-CP-04 | gardé | en cours | cp-digraphe-du-son, cp-le-bon-son, cp-lettre-du-son, cp-voyelle-du-son, cp-digraphes-puzzle | servis : a, i, o, u, p, m, t, r, l, s, ou, oi, ch, an (en), on (om), in (im, un). Manquent les autres correspondances, dont f, n, b, d, j, é |
 | FRA-CP-05 | gardé | en cours | cp-mot-image-choix | dix mots servis ; les syllabes et les phrases manquent |
@@ -115,6 +115,9 @@
 
 - `FRA-CP-01`, `FRA-CP-03` et `FRA-CM1-03` sont gardées selon G2 : l'écart les classe « modifiée ». Aucun objectif du
   niveau ne les porte, donc aucune n'est dans la table 2. Leur source est un principe ou un exemple de réussite.
+- `FRA-CP-01` se limite à segmenter (`P1317`). Dénombrer les syllabes est au cycle 1 (p. 8) et n'est pas écrit au CP. Dans
+  `cp-syllabes` et `cp-syllabes-associer`, le nombre est la réponse qui atteste le découpage : la ligne reste
+  « couverte », et les deux jeux, qui consolident la conscience phonologique (p. 4), ne sont pas à revoir.
 - `FRA-CM1-18` n'a pas non plus d'objectif : le texte décrit la culture littéraire sans en lister, comme pour
   `FRA-CM2-07`.
 - Lignes scindées (G2), la part jouée gardant le code : `FRA-CP-04` (reste : `-33`), `FRA-CP-10` (`-36`, `-37`),

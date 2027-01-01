@@ -26,9 +26,9 @@ permet, motif à l'appui.
 
 ## Conscience phonologique
 
-- [FRA-CP-01] Segmenter un mot en syllabes orales et les dénombrer.
+- [FRA-CP-01] Segmenter un mot en syllabes orales.
   - Source : « Lecture », points de vigilance, p. 4 (consolider la conscience phonologique) ; « Encoder puis écrire sous dictée », exemple de réussite, p. 10. Le texte n'en fait pas un objectif du CP.
-  - Atteignable : choix, classer.
+  - Atteignable en partie : choix, classer, par le nombre de syllabes. Le découpage dit à voix haute n'est pas entendu.
 - [FRA-CP-03] Identifier un son (phonème) dans un mot entendu.
   - Source : « Lecture », points de vigilance, p. 4 (consolider la conscience phonologique) ; « Encoder puis écrire sous dictée », exemple de réussite, p. 10. Le texte n'en fait pas un objectif du CP.
   - Atteignable : choix, le mot étant lu par l'adulte.

@@ -18,7 +18,7 @@ Objectifs du texte lu : 26 au CP, dont 15 recoupent au moins une de nos lignes e
 | Annexe 1, éducation physique et sportive, cycle 2 | Arrêté du 22 avril 2026 (NOR MENE2608631A), BO n° 22 du 28 mai 2026 | [copie publiée par l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf), 16 pages, SHA-256 `fca8461058d25e7a50a6e0e909acc4e66189b89fcdd00dc0b39555842cf61259` |
 | Annexe 2, éducation physique et sportive, cycle 3 | Arrêté du 22 avril 2026 (NOR MENE2608631A), BO n° 22 du 28 mai 2026 | [copie publiée par l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf), 10 pages, SHA-256 `5231ddd3bed80cb78cc0489e9d003b746b734dae4a55bd4a5f05973317ff49ed` |
 
-Aucune seconde copie n'a été trouvée pour les comparer. Les noms des deux fichiers sont ceux des adresses officielles données par le [Café pédagogique du 29 mai 2026](https://www.cafepedagogique.net/2026/05/29/nouveaux-programmes-dhistoire-geographie-et-deps-aux-cycles-2-et-3/). La [page de l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/ancien-nouveau-programme-eps-pour-le-cycle-2/) présente l'annexe 1 comme le texte du BO n° 22.
+Les fichiers des adresses officielles ont la même empreinte (`P1316`). Ces adresses sont données par le [Café pédagogique du 29 mai 2026](https://www.cafepedagogique.net/2026/05/29/nouveaux-programmes-dhistoire-geographie-et-deps-aux-cycles-2-et-3/). La [page de l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/ancien-nouveau-programme-eps-pour-le-cycle-2/) présente l'annexe 1 comme le texte du BO n° 22.
 
 ## Règles de classement
 

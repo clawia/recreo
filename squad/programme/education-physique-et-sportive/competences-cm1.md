@@ -10,15 +10,12 @@ pour le cours moyen et ne sépare pas le CM1 du CM2 : les lignes sont des attend
 | Titre | Programme d'éducation physique et sportive du cycle 3 (annexe 2 de l'arrêté), partie « Cours moyen » |
 | Publication | Arrêté du 22 avril 2026 (NOR MENE2608631A), [Journal officiel n° 0108 du 8 mai 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054048160). Bulletin officiel n° 22 du 28 mai 2026 |
 | Adresse officielle | https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf |
-| Exemplaire lu | [Copie publiée par l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf), 10 pages, SHA-256 `5231ddd3bed80cb78cc0489e9d003b746b734dae4a55bd4a5f05973317ff49ed` |
+| Exemplaire lu | PDF de l'adresse officielle, 10 pages, SHA-256 `5231ddd3bed80cb78cc0489e9d003b746b734dae4a55bd4a5f05973317ff49ed`. La [copie de l'académie d'Amiens](https://pedagogie.ac-amiens.fr/eps/wp-content/uploads/sites/21/2021/10/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf) a la même empreinte |
 | Application au CM1 | Rentrée 2026 (article 3 de l'arrêté) |
 | Consultation | 2027-01-01 |
 
-L'adresse officielle est celle que donne le
-[Café pédagogique du 29 mai 2026](https://www.cafepedagogique.net/2026/05/29/nouveaux-programmes-dhistoire-geographie-et-deps-aux-cycles-2-et-3/).
-Elle n'a pas été ouverte, et la copie n'a pas été comparée au fichier du ministère. L'article 3 a été lu dans les
-[données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les pages citées sont celles du PDF
-lu.
+L'article 3 a été lu dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les
+pages citées sont celles du PDF lu.
 
 **Codes de ligne.** Un code est alloué une fois et jamais réutilisé. Reformuler un intitulé ne change pas son code. Une
 ligne ajoutée prend le numéro libre suivant.
