@@ -25,7 +25,6 @@ neuve y a son état initial. Les lignes restantes sont calculées par `totaux-co
 
 Réserves ouvertes sur les textes lus :
 
-- Mathématiques du CP : exemplaire non authentifié (`P1211`, réserve `RMA-R1`).
 - Français : les pages citées n'ont pas été comparées au Bulletin officiel (fiche `francais`, verdict).
 
 ## Preuves de round-three

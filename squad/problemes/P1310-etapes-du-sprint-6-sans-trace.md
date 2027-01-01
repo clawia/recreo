@@ -1,12 +1,12 @@
 # P1310 - Des étapes et des vérifications du sprint 6 n'ont pas de trace
 
-- Statut : ouvert
+- Statut : résolu (F2 à F6 faits ; F1 reste non fait, non rattrapable)
 - Trouvé par `sofia-sm`, 2027-01-01, clôture du sprint 6
 - Propriétaire : `sofia-sm`
 
 ## Symptôme
 
-Le sprint 6 ne peut pas être déclaré clos.
+À la première clôture, le sprint 6 ne pouvait pas être déclaré clos.
 
 ## Preuve
 
@@ -60,4 +60,4 @@ l'étape 4, non rendus. F6 : l'ADR précède la livraison.
 
 ## Correction
 
-À faire par chaque propriétaire, ou dire pourquoi l'étape est sans objet pour un sprint de référentiels.
+F2 à F6 faits par leurs propriétaires. F1 reste non fait. Prévention : les deux actions de la rétro S6 pour le sprint 7.
