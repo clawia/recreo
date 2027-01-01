@@ -19,7 +19,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 /** Les mécaniques qu'un niveau n'ouvre pas. */
 class PaquetTest {
 
-    static Stream<Question> fermeesAuCm2() {
+    static Stream<Question> fermeesApresLeCp() {
         return Stream.of(
                 new QuestionASaisir("s", "Énoncé", "mot", List.of(), Optional.of("i"), Optional.empty(),
                         Optional.empty()),
@@ -31,11 +31,13 @@ class PaquetTest {
     }
 
     @ParameterizedTest
-    @MethodSource("fermeesAuCm2")
-    void laSaisieEtLaDesignationSontRefuseesAuCm2(Question question) {
+    @MethodSource("fermeesApresLeCp")
+    void laSaisieEtLaDesignationSontRefuseesApresLeCp(Question question) {
         assertDoesNotThrow(() -> paquet(Niveau.CP, question));
-        var erreur = assertThrows(IllegalArgumentException.class, () -> paquet(Niveau.CM2, question));
-        assertTrue(erreur.getMessage().contains("au CM2"), erreur.getMessage());
+        for (var niveau : List.of(Niveau.CM1, Niveau.CM2)) {
+            var erreur = assertThrows(IllegalArgumentException.class, () -> paquet(niveau, question));
+            assertTrue(erreur.getMessage().contains("au " + niveau), erreur.getMessage());
+        }
     }
 
     private static Paquet paquet(Niveau niveau, Question question) {

@@ -38,10 +38,9 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         var situations = new ArrayList<QuestionASituer>();
         for (var manche : source.toutes(new Random(0))) {
             String ou = id + " " + manche.id() + " : ";
-            // M9 et M10 sont fermées au CM2.
-            if (niveau == Niveau.CM2
-                    && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
-                throw new IllegalArgumentException(ou + "au CM2, ni saisie ni désignation");
+            // M9 et M10 ne sont ouvertes qu'au CP.
+            if (!cp && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
+                throw new IllegalArgumentException(ou + "au " + niveau + ", ni saisie ni désignation");
             }
             if (manche instanceof QuestionAAssocier plateau) {
                 if (plateau.forme() == QuestionAAssocier.Forme.CLASSER) {
