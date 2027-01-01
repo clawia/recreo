@@ -36,4 +36,5 @@ faute de langue. Items 1, 3 et 5 : aucun écart.
 
 Les indices (F1 à F3) ne sont pas modifiés par S7-1. Le texte de F4 est fixé par la section 14 de
 `criteres-prealables.md` : le changer revient à `nadia-prof`. Toute correction demande un écart admis de plus dans
-`comparer-contenu.py`. Restent à faire : suite de F1 à F4, tests d'acceptation.
+`comparer-contenu.py`. F1 à F4 sont retenus en section 15 des critères, à appliquer en S7-8. Restent à faire : leur application, les tests
+d'acceptation.
