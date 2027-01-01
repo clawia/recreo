@@ -1052,14 +1052,14 @@ le même jour, en français sauf mention « en ». Critère en cause : C1.
 | `cm1-sciences-chaine-alimentaire` | `P1220` | 9 | `distracteurs` | "ils resteraient aussi peu nombreux qu'avant", "ils disparaîtraient à leur tour" |
 
 Sources des textes neufs : Chouette hulotte (proies animales seulement), Épervier d'Europe (oiseaux), Chevreuil d'Europe
-(« mammifère herbivore »), Lapin de garenne (« herbivore »). Item 9 : jugement de ma part.
+(« mammifère herbivore »), Lapin de garenne (« herbivore »). Item 9 : jugement de ma part, remplacé par F4 en section 15.
 
 | N° | Critère | Vérification |
 |---|---|---|
 | CA1 | Item 1 : les deux distracteurs changent. Remplacer le mulot seul laisse « le renard », qui est vrai : refusé | Diff du YAML |
 | CA2 | Items 2, 3, 4, 5 et 9 : corrigés aussi. Si un seul reste, le paquet n'est pas VALIDE : R6 interdit de servir un défaut de C1 | Diff du YAML |
 | CA3 | Un autre texte est admis si une source citée dans la fiche montre que la proposition est fausse, et s'il respecte C3. « La mésange » est refusée à l'item 1 : elle mange des graines d'arbres (Mésange charbonnière) | Lecture de la source |
-| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
+| CA4 | Énoncés, bonnes réponses, indices et items 6, 7, 8, 10 et 11 ne changent pas en S7-1. S7-8 change ensuite quatre champs (section 15) | `comparer-contenu.py` au code 0, avec ces seuls écarts de plus |
 | CA5 | Aucune proposition n'est coupée ni superposée aux trois fenêtres | `ControleDesItemsTest` sur ce paquet |
 | CA6 | Je joue les items modifiés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans `cm1-sciences-chaine-alimentaire.md` |
 
@@ -1109,7 +1109,7 @@ compléter par d'autres droites justes, pour que seule la règle citée soit en 
 | DC4 | Pas en fraction : tous les nombres s'écrivent en fractions | 0 à 2, pas 1/2, placer 3/2 | 0 à 2, pas 1/2, placer 1,5 |
 | DC5 | Parmi les questions des droites à pas en fraction du paquet, un tiers au moins place un nombre strictement supérieur à 1 | 3 questions sur 9 | 3 questions sur 10 |
 | DC6 | Parmi les mêmes questions, 3 dénominateurs écrits au moins, et un tiers au moins où le dénominateur n'est pas le nombre de parts de **l'unité**, le b de DC2 (`P1491`) | 3 questions sur 9 | 3 questions sur 10 |
-| DC7 | Pas à virgule : 0,1, 0,01 ou 0,001, et aucun autre | 12,34 à 12,35, pas 0,001, placer 12,347 | 12,34 à 12,341, pas 0,0001, placer 12,3407 ; 0 à 0,2, pas 0,02, placer 0,06 |
+| DC7 | Pas à virgule : 0,1, 0,01 ou 0,001, et aucun autre. Le pas se compare par sa valeur : `0,10` est accepté comme `0,1`, car l'enfant ne le voit jamais | 12,34 à 12,35, pas 0,001, placer 12,347 | 12,34 à 12,341, pas 0,0001, placer 12,3407 ; 0 à 0,2, pas 0,02, placer 0,06 |
 | DC8 | Pas à virgule : les repères s'écrivent en entiers ou à virgule, et les nombres en entiers, à virgule ou en fraction de dénominateur 10, 100 ou 1 000. Ces fractions ne comptent ni dans DC5 ni dans DC6, et la droite n'a pas à partir de 0 | 0,3 à 0,4, pas 0,01, placer 37/100 et 0,32 | 0,2 à 0,3, pas 0,01, placer 1/4 ; et 3/10 à 4/10, pas 0,01, placer 0,37 |
 
 Paquets entiers pour les limites de DC5 et DC6, à recopier dans le test. Seule la règle citée refuse.
@@ -1118,6 +1118,7 @@ Paquets entiers pour les limites de DC5 et DC6, à recopier dans le test. Seule 
 |---|---|---|
 | DC5 | `0 2\|1/4\|1/4 1/2 3/4 3/2 7/4+0 1\|1/10\|1/5 3/5+0 3\|1/3\|2/3 4/3` | la même, 9/10 ajouté à la droite de 0 à 1 |
 | DC6, le tiers | `0 2\|1/4\|1/4 3/4 5/4 7/4 3/2+0 2\|1/3\|1/3 4/3+0 1\|1/10\|1/5 3/5` | la même, 2/3 ajouté à la droite de 0 à 2 en tiers |
+| DC6, les 3 dénominateurs | `0 2\|1/4\|1/4 1/2 3/4 5/4 3/2 7/4+0 5\|1/2\|10/4 7/2+0 3\|1/3\|4/3` | `0 2\|1/4\|1/4 1/2 3/4 5/4 3/2 7/4+0 5\|1/2\|10/4 7/2` |
 | DC6, `P1491` | | `0 2\|1/4\|1/4 3/4 5/4 7/4+0 2\|1/3\|2/3 4/3+0 2\|1/5\|3/5 7/5` |
 
 **Limites T-2 et T-3.** Trois droites restent refusées par des règles existantes : 0 à 3 par 1/4 (13 graduations), 2,3 à 2,5
@@ -1127,8 +1128,13 @@ centième au plus. Une droite peut passer un dixième : 2,35 à 2,45 par 0,01 es
 par 100 000 en a 11 avec un repère de 10 caractères et est refusée.
 
 **Tests CM2 actuels à changer en S7-3.** Le paquet `0 1|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10`, accepté aujourd'hui au CM2,
-est refusé par DC5. Celui qui attend « va de 0 à 1 » pour `0 2` n'a plus lieu d'être au CM2. Ceux qui attendent « au moins 3
-dénominateurs » et « un tiers » n'ont aucun nombre supérieur à 1 : ils tombent aussi sous DC5.
+est refusé par DC5. Les refus ci-dessous restent des refus, mais par DC5 : aucun de ces paquets ne place un nombre supérieur à 1.
+Ils sont dans `lesDroitesSontBornees` et dans `unRefusDeBornesDeDroitesOuDeDenombrementNommeLeNiveau`, qui attendent :
+
+- « va de 0 à 1 » et « au CM2, une droite en fractions » pour `0 2|1/4|1/4 1/2 3/4+0 1|1/10|1/5 3/5 4/5 9/10` : DC3 accepte
+  désormais la droite de 0 à 2, le message attendu devient celui de DC5 ;
+- « au moins 3 dénominateurs » et « un tiers », deux paquets sur la seule droite de 0 à 1 par 1/10 : ils enfreignent aussi DC6.
+  Pour tester DC6 seule, prendre les paquets du tableau ci-dessus.
 
 ### Règles de droite vérifiées à la lecture
 
@@ -1215,7 +1221,8 @@ passé avec avoir relève de `-35` : aucun item n'en dépend. Avec être, l'acco
 Les textes ci-dessous remplacent le champ entier, mot pour mot. Les espaces des milliers et celle du deux-points sont
 insécables. Un champ absent ne change pas. Un autre texte repasse devant moi avant le code.
 
-**Textes acceptés d'avance, S7-8** : `cm1-grands-nombres`, comparé à round-two.
+**Textes acceptés d'avance, S7-8** : `cm1-grands-nombres` et `cm1-sciences-chaine-alimentaire`, comparés à round-two. Ces lignes
+s'appliquent après celles de la section 14 et l'emportent sur elles.
 
 | Paquet | Réserve | Item | Champ | Texte accepté |
 |---|---|---|---|---|
@@ -1229,8 +1236,21 @@ insécables. Un champ absent ne change pas. Un autre texte repasse devant moi av
 | `cm1-grands-nombres` | `P1175` | 14 | `indice` | "Lis d'abord la classe des mille, puis les trois derniers chiffres ensemble." |
 | `cm1-grands-nombres` | `P1210` | 23 | `enonce` | "Compare 99 999 et 100 000." |
 | `cm1-grands-nombres` | `P1210` | 23 | `indice` | "Compte d'abord les chiffres de chaque nombre." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 2 | `indice` | "Ce prédateur chasse au sol, dans la forêt." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 4 | `indice` | "Ce prédateur chasse le lapin, et aussi l'écureuil." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `indice` | "Sans celui qui les chasse, des animaux peuvent se multiplier davantage." |
+| `cm1-sciences-chaine-alimentaire` | `P1500` | 9 | `distracteurs` | "ils resteraient aussi nombreux qu'avant", "ils disparaîtraient à leur tour" |
 
-Les deux autres paquets, neufs, ne sont pas comparés à round-two :
+Relecture de S7-1 (`P1500`), les quatre écarts sont retenus avec le texte du relecteur :
+
+| Écart | Motif |
+|---|---|
+| F1, item 4 | Les items sont tirés au hasard : un indice ne renvoie pas à un autre item |
+| F2, item 9 | « ce qui » ne désigne pas un animal |
+| F3, item 2 | Le pied d'un arbre est au sol : l'opposition n'aide pas à chercher |
+| F4, item 9 | L'énoncé ne dit pas que les lapins sont peu nombreux. Le distracteur neuf vise l'erreur « rien ne change » et reste faux (C1) |
+
+`cm1-grands-nombres-glisser` et `cm1-droite-entiers`, neufs, ne sont pas comparés à round-two :
 
 | Paquet | Ce qui change | Valeur acceptée |
 |---|---|---|
@@ -1240,15 +1260,15 @@ Les deux autres paquets, neufs, ne sont pas comparés à round-two :
 | `cm1-droite-entiers` | première droite, troisième nombre | "800 000", à la place de 900 000 |
 | `cm1-droite-entiers` | son `explication` | "800 000 est à 1 saut de 100 000 avant 900 000." |
 
-Dans les trois paquets, `competence` devient "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999 999".
+Dans les trois paquets du million, `competence` devient "Lire, écrire, décomposer et comparer les nombres entiers jusqu'à 999 999".
 
 | N° | Critère | Vérification |
 |---|---|---|
-| MI1 | Aucun autre champ ne change dans les trois paquets | Diff des YAML |
-| MI2 | Ni « million » ni `1 000 000` dans ces paquets, quelle que soit l'espace | Recherche |
+| MI1 | Aucun autre champ ne change dans les quatre paquets | Diff des YAML |
+| MI2 | Ni « million » ni `1 000 000` dans les trois paquets du million, quelle que soit l'espace | Recherche |
 | MI3 | La droite a 10 graduations, 10 valeurs différentes restent dans le paquet, trois droites sur quatre ne partent pas de 0 | Calcul et chargement |
-| MI4 | Aucun item coupé ni superposé, aux trois fenêtres | `ControleDesItemsTest` sur les trois paquets |
-| MI5 | Je rejoue les items changés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans les trois fiches |
+| MI4 | Aucun item coupé ni superposé, aux trois fenêtres | `ControleDesItemsTest` sur les quatre paquets |
+| MI5 | Je rejoue les items changés, avec erreurs, jusqu'à la révélation et à la fin de partie | Verdict dans les quatre fiches |
 
 Aucun élève de CM2 n'a joué. Les seuils de cette section (moitié, quart, tiers, deux items, 3 fois l'écart) sont des
 jugements d'enseignante, pas des mesures.
