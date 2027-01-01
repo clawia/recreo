@@ -1153,3 +1153,21 @@ jeux:
     mecanique: glisser-deposer
     paquet: cm2-decimaux-glisser
     nombreDeManches: 3
+  - id: droite-grands-nombres-cm2
+    titre: "Les grands nombres sur la droite"
+    consigne: "Place le nombre sur la droite graduée."
+    mecanique: droite-graduee
+    paquet: cm2-droite-grands-nombres
+    nombreDeManches: 10
+  - id: droite-fractions-cm2
+    titre: "Les fractions avant et après 1 sur la droite"
+    consigne: "Place la fraction sur la droite graduée."
+    mecanique: droite-graduee
+    paquet: cm2-droite-fractions
+    nombreDeManches: 10
+  - id: droite-decimaux-cm2
+    titre: "Jusqu'aux millièmes sur la droite"
+    consigne: "Place le nombre sur la droite graduée."
+    mecanique: droite-graduee
+    paquet: cm2-droite-decimaux
+    nombreDeManches: 10
