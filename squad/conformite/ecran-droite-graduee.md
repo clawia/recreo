@@ -22,8 +22,8 @@ Verdict maintenu.
 ## S7-5 à `55a93e5e` : premiers jeux de droite du CM2
 
 2027-01-02, jar construit depuis `55a93e5e`, aux trois fenêtres d'`ADR-0009`. Verdict d'écran : **VALIDE** pour le couple droite au
-CM2, avec `cm2-droite-grands-nombres`, `cm2-droite-fractions` et `cm2-droite-decimaux`. Le refus de `cm2-droite-fractions` porte sur
-son texte seul. « 2/3 » a autant de caractères que « 1/3 » : la correction DRF2-1 ne demande pas de rejouer l'écran.
+CM2, avec `cm2-droite-grands-nombres`, `cm2-droite-fractions` et `cm2-droite-decimaux`. Le refus de `cm2-droite-fractions`, levé
+depuis, portait sur son texte seul. « 2/3 » a autant de caractères que « 1/3 » : la correction DRF2-1 ne demande pas de rejouer l'écran.
 
 - **Joué** : 86 parties, 2 880 écrans passés à `controle-ecran.js`, aucun défaut. À chaque fenêtre, chacune des 35 questions est
   trouvée du premier coup, essayée sur chacune de ses mauvaises graduations et révélée à la troisième erreur. Un texte élargi
