@@ -1013,14 +1013,14 @@ le français ouvre une deuxième matière.
 | 2 | S7-2, critères préalables | `nadia-prof` | | `P1400` à `P1409` |
 | 3 | S7-3, `P1173` F1 et F2 | `marc-dev` (ADR : `theo-archi`) | S7-2 | `P1410` à `P1419` |
 | 3 | S7-4, nombres CM2 | `marc-dev` | S7-2 | `P1420` à `P1429` |
-| 3 | S7-7, français CM2 | `lea-dev` | S7-2 | `P1450` à `P1459` |
 | 3 | S7-8, le million | `marc-dev` | S7-2 | `P1460` à `P1469` |
+| 3 | S7-6, calcul CM2 | `lea-dev` | S7-2 | `P1440` à `P1449` |
 | 4 | S7-5, droite CM2 | `lea-dev` | S7-3 | `P1430` à `P1439` |
-| 4 | S7-6, calcul CM2 | `lea-dev` | S7-2 | `P1440` à `P1449` |
-| 5 | Relecture des textes | `relecteur-pedagogique` | par story | celle de la story |
-| 5 | Verdicts texte puis écran | `nadia-prof` | relecture | celle de la story |
-| 6 | Tests d'acceptation | `yanis-qa` | fusions | `P1480` à `P1489` |
-| 7 | S7-9, matrice | `camille-po` | verdicts, CI verte | `P1470` à `P1479` |
+| 5 | S7-7, français CM2 | `lea-dev` | S7-5 rendue, moins de 1,4 million de tokens | `P1450` à `P1459` |
+| 6 | Relecture des textes | `relecteur-pedagogique` | par story | celle de la story |
+| 6 | Verdicts texte puis écran | `nadia-prof` | relecture | celle de la story |
+| 7 | Tests d'acceptation | `yanis-qa` | fusions | `P1480` à `P1489` |
+| 8 | S7-9, matrice | `camille-po` | verdicts, CI verte | `P1470` à `P1479` |
 
 S7-1 est livrée.
 
@@ -1054,7 +1054,7 @@ de plus si toute la durée suit le nombre de jeux. `ci.yml` ne fixe pas de déla
 dans 5 040 ordres : 57 s en local pour un paquet de 3 plateaux, 21 s à 4 paires. `P1102` est intermittent et sa cause n'est
 pas établie : plus de navigations l'exposent davantage. Un run rouge de ce seul fait est relancé, après copie du message.
 
-**Fusions**, une à la fois, dans cet ordre : S7-8, S7-3, S7-4, S7-5, S7-6. S7-7 ne partage aucune ligne de la matrice et se
+**Fusions**, une à la fois, dans cet ordre : S7-8, S7-3, S7-4, S7-5, S7-6. S7-6, écrite avant S7-5, attend sa fusion. S7-7 ne partage aucune ligne de la matrice et se
 fusionne dès qu'elle est prête. S7-5 suit S7-4 : elles citent toutes deux `MAT-CM2-02`, `-05` et `-10`.
 
 - Une fusion porte ensemble le YAML, son jeu en fin de `catalogue.yaml`, sa ligne dans `paquets.md` avec le verdict, et la
