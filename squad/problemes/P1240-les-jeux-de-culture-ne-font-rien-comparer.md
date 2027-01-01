@@ -21,5 +21,4 @@ Les lignes `LVE-CP-06` et `LVE-CM1-07` demandaient de « découvrir quelques asp
 
 ## Correction
 
-À faire, hors périmètre du sprint 6 : voir `conformite/referentiels-s06-langues.md`, « À revoir ». D'ici là, les deux
-lignes sont « en cours ».
+`LVE-CP-06` et `LVE-CM1-07` sont « en cours » dans la matrice. Les items à reprendre sont dans `programme/jeux-a-revoir.md`. Story de contenu au sprint 7 ou suivant.

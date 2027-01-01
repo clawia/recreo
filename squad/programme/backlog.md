@@ -925,7 +925,7 @@ Chaque lot écrit ses référentiels, sous `squad/programme/`, et son rejugement
 
 | Story | Lot | Fichiers écrits, en plus de la fiche du lot | Lignes actuelles | Objectifs à rattacher |
 |---|---|---|---|---|
-| S6-1 | `francais` | `francais/competences-cp.md`, `francais/competences-cm1.md` | `FRA-CP`, `FRA-CM1` | 70 au CP, 94 au CM1 |
+| S6-1 | `francais` | `francais/competences-cp.md`, `francais/competences-cm1.md` | `FRA-CP`, `FRA-CM1` | 69 au CP, 94 au CM1 (la table 2 du CP a un rang de plus, un exemple de réussite signalé : `P1200`) |
 | S6-2 | `maths` | `mathematiques/competences-cp.md`, `mathematiques/competences-cm1.md` | `MAT-CP`, `MAT-CM1` | 68, 129 |
 | S6-3 | `qlm-sciences` | `questionner-le-monde/competences-cp.md`, `sciences-et-technologie/competences-cm1.md` | `QLM-CP`, `SCI-CM1` | 31 au CP (annexes 1 et 3), 38 au CM1 |
 | S6-4 | `histoire-geo` | `histoire-geographie/competences-cm1.md` | `HG-CM1` | 22 au CM1 |
@@ -985,7 +985,7 @@ En tant que PO, je veux la couverture comptée sur les référentiels neufs. **P
 | M-2. Les totaux écrits dans la matrice sont ceux de l'outil | comparaison des nombres à la sortie |
 | M-3. Toute « couverte » cite un run de CI vert et un verdict | « Preuves de round-three » : le run de la tête assemblée et les huit fiches |
 | M-4. Tout paquet servi d'une ligne retirée ou réduite est dans la liste | relevé des codes retirés dans `paquets.md`, comparé à la liste |
-| M-5. Aucun jeu ni contenu modifié | `git diff --stat 70b5d6df -- adapters application domain bootstrap` vide |
+| M-5. Aucun jeu ni contenu modifié | `git diff --stat 0933860b -- adapters application domain bootstrap` vide (`P1176`) |
 | M-6. CI verte | run de la tête finale de `round-three`, lien dans `s06.md` |
 
 **Repli** si le sprint approche 2 millions de tokens générés : les lots S6-8, S6-6 puis S6-5 passent au sprint suivant,

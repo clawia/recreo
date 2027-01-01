@@ -30,6 +30,8 @@ jobs:
             echo "--- $t"
             case "$t" in *.py) python3 "$t" ;; *) bash "$t" ;; esac
           done
+      - name: Verifier la matrice
+        run: python3 squad/outils/camille-po/totaux-couverture.py
       - name: Verifier le depot
         run: python3 squad/outils/commun/verifier-depot.py
       # Lit 69d13a14, sur round-two : le fetch-depth 0 de ce job amene toutes les branches.

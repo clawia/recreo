@@ -1,6 +1,6 @@
 # P1166 - Le programme de français et de mathématiques du CM1 a changé à la rentrée 2025
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5 (S5-2, critère R-5)
 - Propriétaire : `camille-po`
 
@@ -27,5 +27,4 @@ Les deux référentiels CM1 se déclarent eux-mêmes « non exhaustif et non off
 
 ## Correction
 
-La couverture annoncée est qualifiée dans `programme/matrice.md`, « Ce que compte la couverture CP et CM1 ». Reste
-ouvert : réécrire les référentiels d'après les textes, non planifié. Les référentiels CM1 ne changent pas dans ce sprint (R-5).
+Référentiels CM1 de français et de mathématiques réécrits d'après les textes au sprint 6 (S6-1, S6-2), matrice recomptée (S6-10). Les jeux qui ne sont plus à leur niveau sont dans `programme/jeux-a-revoir.md`.

@@ -1,6 +1,6 @@
 # P1176 - M-5 compare à un commit antérieur à la fusion des accordéons
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, 2027-01-01, planning du sprint 6
 - Propriétaire : `camille-po`
 
@@ -19,4 +19,4 @@ La commande, sur `0933860b` : 9 fichiers, 89 insertions, 41 suppressions.
 
 ## Correction
 
-Proposée : M-5 compare à `0933860b`. À confirmer par `camille-po` avant la clôture.
+Confirmée par `camille-po` : M-5 compare à `0933860b` dans `programme/backlog.md`. La commande est vide sur `s06-matrice` au 2027-01-01.
