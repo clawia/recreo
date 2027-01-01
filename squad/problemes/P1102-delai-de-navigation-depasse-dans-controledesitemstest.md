@@ -31,3 +31,12 @@ La cause n'est pas établie : le délai n'a pas été reproduit. Aucun réessai 
 style qui ne répond jamais). Au prochain dépassement, ce message est recopié ici.
 
 Sprint 5 : pas de nouveau dépassement. Le seul run rouge, 53128730380, est `P1171`.
+
+Sprint 6 : nouveau dépassement sur le run 53177500520 (`32c3470c`, qui ne diffère de `0933860b`, vert, que par des
+fichiers de `squad/`). 28 tests dans `ControleDesItemsTest`, 1 erreur :
+
+    navigation vers http://localhost:36171/controle/bandit-manchot-cycle-de-vie-cp/4/REVELATION ;
+    requêtes sans fin : [http://localhost:36171/controle/bandit-manchot-cycle-de-vie-cp/4/REVELATION] ;
+    réponses reçues : [200 http://localhost:36171/controle/bandit-manchot-cycle-de-vie-cp/4/REVELATION]
+
+La requête sans fin est le document lui-même, dont la réponse 200 est reçue.
