@@ -752,18 +752,24 @@ restent.
 En tant qu'élève, je veux trouver un jeu par ma classe ou par la matière, afin de ne pas le chercher dans la liste
 entière. Transverse.
 
-- **Lignes** : aucune. **Mécanique** : aucune, les jeux ne changent pas.
+- **Lignes** : aucune. **Mécanique** : aucune.
+- **Critères de `nadia-prof`** : AC1 à AC14 (`criteres-prealables.md`, section 11), en plus du tableau ci-dessous.
 - **Parcours** : l'accueil propose trois entrées.
   - Par classe : classe, puis matière, puis jeu.
   - Par matière : matière, puis jeux groupés par classe, puis jeu.
   - Tous les jeux : la liste entière. Chaque jeu y montre sa classe.
 - « Tous les jeux » est présent sur chaque écran de choix, et retire les filtres. Chaque écran de choix après l'accueil
-  a aussi un retour à l'écran précédent.
+  a aussi un retour à l'écran précédent. La liste entière n'a pas de bouton « Tous les jeux » : c'est son titre
+  (AC10).
+- Après une partie finie, arrêtée ou perdue, memory compris, « Les jeux » et « Arrêter la partie » mènent à `/`
+  (AC11).
+- **Titres** : les huit jeux de `P1163` changent de titre (AC9).
 - Une classe ou une matière sans jeu n'est pas affichée, dans les deux parcours.
 - **Repris de round-two** (`templates/accueil.html`, `matieres.yaml`, `static/images/matieres/`) : le bandeau par
   matière (pictogramme, mot, couleur), les libellés, leur ordre, et les jeux en cartes. Le parcours par matière est à
   créer.
-- **Hors périmètre** : recherche, mémorisation du dernier choix, changement dans un jeu.
+- **Hors périmètre** : recherche, mémorisation du dernier choix, changement dans un jeu autre que la destination de
+  ses liens de sortie (AC11) et les titres de `P1163`.
 
 | Critère | Vérification |
 |---|---|
@@ -771,10 +777,12 @@ entière. Transverse.
 | A-2. Pour chaque couple (classe, matière) du catalogue, l'écran filtré liste ses jeux et eux seuls ; « Tous les jeux » liste tout le catalogue et rien d'autre | test sur le catalogue servi |
 | A-3. Tout jeu du catalogue est atteignable par le parcours par classe et par le parcours par matière | test générique, sans identifiant de jeu, de classe ni de matière écrit en dur |
 | A-4. Une classe sans jeu et une matière sans jeu dans une classe ne sont pas affichées | tests avec un catalogue fictif |
-| A-5. « Tous les jeux » est sur chaque écran de choix, le retour sur chacun après l'accueil | test qui parcourt tous les écrans de choix |
+| A-5. « Tous les jeux » est sur chaque écran de choix sauf la liste entière, le retour sur chacun après l'accueil | test qui parcourt tous les écrans de choix |
 | A-6. Une matière d'un paquet servi qui n'a pas de bandeau déclaré fait échouer le démarrage | test avec un paquet fictif |
 | A-7. Aux fenêtres d'`ADR-0009`, aucun texte, pictogramme ou bouton coupé ni superposé, aucun débordement horizontal, sur tous les écrans de choix | contrôle d'écran en CI, avec son cas fautif dans le même commit |
 | A-8. Done pédagogique | verdict de `nadia-prof` dans `squad/conformite/ecran-accueil.md` |
+| A-9. Les titres de deux jeux d'une même classe diffèrent par un mot au moins, ponctuation et majuscules ignorées | test sur le catalogue servi |
+| A-10. « Les jeux » de fin de partie, de partie perdue et de fin de memory, et « Arrêter la partie », mènent à `/` | test d'acceptation |
 
 ### S5-2 - Référentiel CM2
 
