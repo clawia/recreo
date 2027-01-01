@@ -36,9 +36,9 @@ aucun outil ne la lit.
 | Code retiré accepté dans `paquets.md`, refusé dans la matrice ; trou de numérotation ; liste « à revoir » | 2 à 4 | en place (T1, `f9e99e04`) |
 | Ligne sans source ; statut ou intitulé de la matrice contraire au référentiel | 6 | en place (T2, `f9e99e04`) |
 | Niveau du paquet différent de celui du code | 5 | en place (T3, `f9e99e04`) |
-| Lancement par la CI sur `squad/programme/` | toutes | présent dans `ci.yml` (T5, `e74e06a8`), pas encore exécuté en CI (`P1190`) |
+| Lancement par la CI sur `squad/programme/` | toutes | exécuté en CI (T5, `e74e06a8`, run 53190629646) |
 
-Tant que T5 n'a pas de run de CI, ces contrôles ne sont constatés que par un lancement local.
+La CI lance ces contrôles à chaque push.
 
 ## Conséquences
 
