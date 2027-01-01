@@ -27,7 +27,7 @@ choix, puis les trois parcours.
 | AC4, AC5 | Tenus : libellés et ordre demandés, mot et pictogramme ensemble, 11 pictogrammes identiques à ceux de `round-two` (`69d13a14`) |
 | AC6 | Tenu : aucune teinte grise, aucune teinte de matière dans le jeu de choix joué |
 | AC8 | Tenu : groupes par matière, CP avant CM1, classe écrite sur chaque carte |
-| AC9 | Tenu : aucun doublon sur un même écran, ponctuation et majuscules ignorées. Réserve 1 |
+| AC9 | Tenu : aucun doublon sur un même écran, ponctuation et majuscules ignorées |
 | AC10 | Tenu : "Retour" et "Tous les jeux" à la même place sur tous les écrans d'une fenêtre, bas à 68 px. Depuis la liste entière, le retour rend l'écran d'où l'on vient |
 | AC11 | Tenu pour les quatre sorties du tableau. Après une partie, la liste entière est complète et son retour mène à l'accueil |
 | AC12 | Tenu : tous les noms à 24 px au moins, sur deux lignes au plus. `controle-ecran.js` sans défaut sur les écrans de choix |
@@ -51,8 +51,7 @@ lignes au plus aux trois fenêtres. La réserve de la section 4 de `design-s05.m
 
 ## 4. Réserves
 
-1. "Vivant ou pas vivant" et "Vivant ou pas", au CP, sont sur le même écran. AC9 est tenu, mais un lecteur débutant peut
-   les confondre (`P1170`).
+1. Levée : "Vivant ou pas", trop proche de "Vivant ou pas vivant" au CP, a changé de titre. Avis et mesure dans `P1170`.
 2. Au premier jeu d'un navigateur, l'adresse contient l'identifiant de session (`P1169`).
 3. Aucun essai sur une vraie tablette ni avec un lecteur d'écran.
 

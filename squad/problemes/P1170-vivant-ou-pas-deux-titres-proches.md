@@ -26,4 +26,15 @@ confondre.
 
 Proposition : `associer-qlm-vivant-cp` devient "Range : vivant, objet ou matière", qui nomme ses trois catégories. Espace
 insécable avant les deux-points. Retenu par `camille-po`, écrit dans `catalogue.yaml` et `TITRES_ADMIS`. Reste : relecture par
-`relecteur-pedagogique`, avis de `nadia-prof`.
+`relecteur-pedagogique`.
+
+## Avis de `nadia-prof`
+
+**VALIDE**, lu dans `catalogue.yaml` à `40e95e82`.
+
+- **Langue et clarté** : français correct, espace insécable présente. Le titre dit le geste et nomme les trois cases du
+  plateau, en accord avec la consigne. "vivant" y abrège "Être vivant", sans ambiguïté.
+- **Distinction** : aucun autre jeu du catalogue ne porte ce titre. Parmi les 21 cartes de "Questionner le monde" au CP,
+  "Vivant ou pas vivant" commence autrement, et "Les matières" n'a qu'un mot en commun.
+- **Écran** : deux lignes à 640, 744 et 1024 px de large, "matière" seul sur la seconde, à 24 px, sans débordement, avec ou
+  sans la pastille de classe. Mesuré sous Chromium 159 sur une page jetable avec `recreo.css` et Andika, pas sur le jar.
