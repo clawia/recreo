@@ -17,10 +17,28 @@ Aucun commit, aucune fiche de `squad/conformite/` et aucune section de `s06.md` 
 |---|---|---|
 | F1 | Critères préalables de `nadia-prof` (process, étape 2) : non écrits avant les lots, non rattrapables. Constat et portée de R-1 à R-6 : `criteres-prealables.md`, section 13 | constat fait, `nadia-prof` |
 | F2 | Fait : référentiels CP et CM1, huit fiches, `matrice.md` et `jeux-a-revoir.md` relus ; fautes corrigées, un doute de fond en `P1312` | `relecteur-pedagogique` |
-| F3 | Tests d'acceptation (process, étape 4) | `yanis-qa` |
+| F3 | Fait : critères vérifiables en local rejoués, sans écart ; T5 et M-6 attendent le run de CI | `yanis-qa` |
 | F4 | R-1 : adresses ouvertes et empreintes comparées | `camille-po` |
 | F5 | R-2 : page de 5 lignes par fichier | `camille-po` |
 | F6 | Fait : le tableau d'état d'`ADR-0017` dit T1 à T3 en place, et T5 présent dans `ci.yml` sans run de CI | `theo-archi` |
+
+F3, rejeu du 2027-01-01 à `8cb5b220`, sans `mvn verify` :
+
+| Critère | Résultat |
+|---|---|
+| R-2, compte | 18 fichiers : autant de lignes que de « Source : » et de rubriques d'atteinte ; pages non contrôlées (F5) |
+| R-3 | aucun rang de table 2 sans code ni à code inconnu ; 70 rangs au français CP pour 69 (`P1200`) |
+| R-4 | 209 codes à `70b5d6df`, tous actifs ou parmi les 38 retirés ; réutilisation de sens non contrôlée |
+| R-5, R-6 | tenus ; aucune case vide en table 1 |
+| T1 à T4 | 8 tests passés ; chacun des 20 contrôles de l'outil, neutralisé seul, fait échouer les tests |
+| M-1, M-2 | `totaux-couverture.py` au code 0 ; totaux de la matrice et de `s06.md` égaux à sa sortie |
+| M-4 | 38 codes retirés, 40 paquets les citant, aucun absent de `jeux-a-revoir.md` ; lignes réduites non rejouées |
+| M-5 | `git diff --stat 0933860b -- adapters application domain bootstrap` vide |
+| Outils de la CI | 8 fichiers de test, 78 tests passés ; `verifier-depot.py` et `comparer-contenu.py` au code 0 |
+
+Des fautes injectées dans une copie de `squad/programme` (source, intitulé, trou, niveau, statut, table des lignes
+restantes) font sortir l'outil au code 1. Playwright sans objet : aucun écran ni geste modifié (M-5). R-1 : F4.
+T5 : l'étape est dans `ci.yml`, run non constaté. M-3 : non rejoué.
 
 F6 : `totaux-couverture-test.py` a ses cas pour T1 à T4 et sort au code 0. T4 n'a pas de ligne dans l'ADR, aucune clause
 ne le porte. T5 est dans `ci.yml`, run à constater au push (`P1190`).
