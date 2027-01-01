@@ -5,7 +5,9 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 2026-12-28, avant leur code. Les fenêtres de tablette, M2d à M2n, M3f à M3m et la section 8 sont ajoutés le
 2026-12-29, avant le code du sprint 2. G3 à G9, M4e à M4j, M5e à M5j, M6d à M6h, M11 et la section 9 sont ajoutés le
 2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
-code du sprint 4.
+code du sprint 4. Les sections 11 et 12 et la précision de L3 sont ajoutées le 2027-01-01, avant le code du sprint 5.
+
+Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en section 12.
 
 **Base de l'avis : lecture, pas jeu.** J'ai lu dans `main` le moteur (`GameSession`, `SessionEngine`), les
 huit mécaniques, leurs gabarits, `app.css`, les scripts et quelques contenus. Je n'ai lancé ni `main` ni
@@ -613,7 +615,9 @@ Pour `MAT-CM1-12`, qui peut alors être couverte en entier :
 - **L2** Les axes verticaux et horizontaux sont tous deux présents, et des éléments sont à des distances
   différentes de l'axe.
 - **L3** Au moins un tiers des questions porte sur la reconnaissance : dire si une droite est un axe de
-  symétrie, avec des contre-exemples comme la diagonale d'un rectangle.
+  symétrie, avec des contre-exemples comme la diagonale d'un rectangle. Ces questions peuvent former un second paquet,
+  servi par le jeu à choix. Le tiers se compte alors sur les questions des deux paquets réunis, et la ligne n'est
+  couverte que quand les deux sont validés et au catalogue.
 - **L4** Le quadrillage respecte D4 et D5 aux trois fenêtres, et les gestes G1 et G2. Un élément posé par glissement au
   lieu de symétrie reçoit un indice sur la distance à l'axe.
 
@@ -901,3 +905,81 @@ de `DEC-0003`.
 
 **Points du relecteur sur des paquets servis**. Avis dans les fiches `cm1-mesures-glisser`, `cm1-mesures-associer`,
 `cp-semaine-glisser` et `cp-qlm-saisons-glisser`.
+
+## 11. Page d'accueil (S5-1)
+
+Base : lecture de la section « Sprint 5 » de `backlog.md`, des écrans actuels (`945a15cc`) et de mes verdicts de `round-two`
+(`ARBITRAGE-PREALABLE-accueil-par-matiere.md`, `FICHE-accueil-par-matiere.md`). Rien n'est joué. « Écran de choix » désigne
+l'accueil, le choix de la classe, le choix de la matière et toute liste de jeux. Les critères D1 à D9 s'y appliquent, D6 excepté.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| AC1 | L'accueil montre trois entrées : "Par classe", "Par matière", "Tous les jeux". Elles sont visibles ensemble sans défiler aux trois fenêtres (F1). Aucune n'est déjà choisie. Un pictogramme n'est pas exigé | Test d'écran |
+| AC2 | Le choix de la classe dit "Choisis ta classe.", celui de la matière "Choisis une matière.". Le mot "niveau" n'est écrit nulle part : pour un enfant, c'est le facile et le difficile | Test |
+| AC3 | Les classes vont de la plus petite à la plus grande, sans mot ni signe de difficulté. Elles sont visibles ensemble sans défiler, comme AC1 | Test et test d'écran |
+| AC4 | Libellés des matières : Français, Maths, Questionner le monde, Sciences, Histoire-géographie, Vivre ensemble, Anglais, Arts plastiques, Musique, Histoire des arts, Sport. Cet ordre est le même partout, une matière absente est sautée | Test |
+| AC5 | Chaque matière a son mot écrit et son pictogramme. La couleur ne la désigne jamais seule. Les 11 pictogrammes de `round-two` sont acceptés. Un dessin modifié repasse devant moi avant le code | Test pour la présence, jeu |
+| AC6 | Aucune teinte de matière n'est grise, car elle paraîtrait inactive. Aucune n'entre dans un écran de jeu, où la couleur sert au juste et au faux | Jeu |
+| AC7 | Une liste filtrée écrit en titre la classe ou la matière choisie, les deux dans le parcours par classe. Dans le parcours par matière, les jeux sont groupés sous le nom de leur classe | Test et jeu |
+| AC8 | "Tous les jeux" groupe les jeux par classe ou par matière, dans les ordres d'AC3 et d'AC4, avec le nom de chaque groupe écrit. Chaque carte porte sa classe en texte | Test |
+| AC9 | Deux cartes d'un même écran ne se confondent pas : leurs textes diffèrent par un mot au moins, pas seulement par la ponctuation | Test sur le catalogue servi |
+| AC10 | Le retour mène à l'écran de choix précédent et porte un mot, pas une flèche seule. Le retour et "Tous les jeux" sont visibles à l'arrivée sans défiler, toujours à la même place. La liste entière peut se passer du second, qui est son titre | Test et jeu |
+| AC11 | Après une partie finie, arrêtée ou perdue, "Les jeux" et "Arrêter la partie" mènent à l'accueil, pas à la liste entière. La classe et la matière ne sont pas retenues : l'enfant suivant ne doit pas trouver une liste déjà filtrée | Test et jeu |
+| AC12 | Le nom d'une entrée, d'une classe, d'une matière ou d'un jeu est à 24 px au moins, entier, sur deux lignes au plus, sans mot coupé | Test d'écran |
+| AC13 | Au clavier, l'ordre de parcours est celui de la lecture, et la carte qui a le focus n'est jamais cachée, par exemple par un bandeau fixe. Le pictogramme est muet pour le lecteur d'écran, car le mot le dit déjà | Jeu |
+| AC14 | Aucun texte ne compare l'enfant, sa classe ou ses résultats. Ni score, ni étoile, ni jeu "recommandé" | Lecture et jeu |
+
+- **AC9.** Six paires sont dans `P1163`. Deux autres, au CP, ne diffèrent que par le point d'interrogation : "Nom ou verbe"
+  et "Un ou plusieurs". Dans chaque paire, les deux mécaniques diffèrent. J'accepte une seconde ligne sur la carte qui dit ce
+  que l'enfant fait, ou un titre changé. Un titre changé est un écart admis pour R1 et passe par `relecteur-pedagogique`.
+- **Défiler** est admis pour le choix de la matière et pour les listes de jeux. Ce n'est pas un motif de refus.
+- **CP** : l'adulte peut lire "Questionner le monde". Le pictogramme porte la reconnaissance.
+
+Le verdict va dans `ecran-accueil.md`. Je joue les trois parcours aux trois fenêtres, jusqu'à la fin d'une partie et au
+retour à l'accueil.
+
+## 12. CM2 (S5-3)
+
+Base : lecture des critères, de `Paquet.java`, `Partie.java` et `JeuxJouablesTest.java` (`945a15cc`). `competences-cm2.md`
+n'existe pas encore : ce qui dépend du programme est écrit comme une condition.
+
+**Vies : la règle du CM1 est confirmée.** V1 : 3 cœurs. V2 : un cœur perdu à la révélation. V3 : aucun cœur rendu. V4 : la
+partie s'arrête à 0 cœur, après la révélation et son bouton "Continuer". Le motif de la section 1 vaut au CM2 : trois réponses
+révélées malgré l'aide disent qu'il faut les revoir et recommencer. Une règle plus dure réduirait l'entraînement de ceux qui en
+ont le plus besoin. V5 à V9 ne changent pas.
+
+**Valeurs au CM2**, pour chaque critère des sections 1 à 6 qui distingue les niveaux :
+
+| Critère | Valeur au CM2 |
+|---|---|
+| V1 à V4 | Celles du CM1 |
+| C4, consigne | Une phrase, 20 mots au plus. Aucune consigne du CM2 n'est reprise de `round-two` : toutes sont concernées, quelle que soit la mécanique |
+| M1 à M8, niveaux | Ouvertes au CM2 |
+| M9 saisie, M10 désignation, M11 dénombrer | Fermées au CM2. M9 et M10 s'ouvrent si une ligne le demande, après mes critères et avant le code : M9a accepte "velo" pour "vélo", ce qui ne convient pas à l'orthographe du CM2. M11 reste au CP |
+| M2a, classer | 6 à 8 éléments, 2 à 4 catégories |
+| M2b, relier | 6 paires au plus, avec une cible en trop au moins |
+| M2f | Inchangé |
+| M3a, memory | 6 à 8 paires |
+| M3i | Les paires viennent d'un contenu déjà validé et servi au CM2. Le premier jeu du CM2 ne peut donc pas être un memory |
+| M4b, M4e, M4g, puzzle | Une définition ; 3 à 8 emplacements ; 1 ou 2 tuiles en trop, qui portent une graphie de même son ou un accent |
+| M5a, ranger | 4 à 6 éléments. Une phrase va jusqu'à 7, l'élément en trop compris |
+| M7b, droite | 11 graduations au plus, deux repères au moins. Pas entier, de 0,1 ou en fraction |
+| M7p, entiers | Celle du CM1 |
+| M7q, fractions | 3 dénominateurs au moins, et un tiers des questions au moins où le dénominateur n'est pas le nombre de parts. Bouts : voir NV5 |
+| M8d, support | Le premier support du CM2 fait rejouer le couple. Ensuite, tout support plus long que le plus long déjà joué au CM2 |
+| R1, reprise | Sans objet : tout contenu du CM2 est neuf et relu en entier (R9) |
+| R12 | Je joue aussi la règle des vies sur le premier jeu du CM2 |
+
+Les bornes de plateau restent celles du CM1 : la difficulté du CM2 vient du contenu, et un plateau plus grand tiendrait moins
+bien dans les 551 px de F1. Les sections 7 à 10 portent sur des lignes du CP et du CM1 et ne s'appliquent pas au CM2.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| NV1 | Le CM2 est nommé dans le code partout où le niveau change une règle. Il n'hérite pas d'une valeur parce qu'il n'est pas le CP, comme le ferait aujourd'hui `boolean cp` dans `Paquet.java` | Lecture de la liste donnée par S5-5 |
+| NV2 | Chaque borne du tableau a un test au CM2 : la valeur limite acceptée et la première refusée. Un dénombrement au CM2 est refusé | Test |
+| NV3 | C4 est vérifié sur les consignes du CM2 pour toutes les mécaniques. `JeuxJouablesTest` ne le fait aujourd'hui que pour associer et memory | Test, avec un cas fautif de 21 mots au CM2 |
+| NV4 | Un message d'erreur sur un paquet du CM2 dit "CM2", pas "CM1" | Test |
+| NV5 | Droites qui dépendent du programme. Si une ligne du CM2 porte sur des fractions supérieures à 1, une droite en fractions va de 0 à un entier, et un tiers des nombres à placer au moins dépasse 1. Si une ligne porte sur les centièmes, le pas de 0,01 est admis. Sans ligne, les bornes du CM1 restent | Test une fois la ligne écrite. Aucun paquet de droite du CM2 avant |
+| NV6 | C2 au CM2 : l'item travaille ce que la ligne du CM2 ajoute au CM1. Un paquet du CM1 dont seul le niveau change est refusé | Lecture |
+
+Aucun élève de CM2 n'a joué. La longueur de 20 mots et l'arrêt à 0 cœur sont un jugement d'enseignante, pas une mesure.
