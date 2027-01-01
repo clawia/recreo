@@ -10,8 +10,9 @@ Réécrit par `nadia-prof` le 2027-01-01 (S6-2), d'après la lecture du programm
 |---|---|
 | Titre | Programme de mathématiques du cycle 2 |
 | Publication | Bulletin officiel n° 41 du 31 octobre 2024, NOR MENE2415135A |
-| Adresse officielle | https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A (non lue : le site refuse les requêtes automatiques) |
-| Exemplaire lu | [Copie de l'espace Mathématiques 79](https://digipad.s3.sbg.io.cloud.ovh.net/1233648/programme-c2-2025_pb2542cyln.pdf), 38 pages, SHA-256 `0fe8dfba39f78215e4d44f0dc871df80d7c9530267d6de40b49d205d3506caed`. Hors d'un site académique, sans NOR imprimé et sans seconde copie pour comparer (`P1211`) |
+| Adresse officielle | https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A (page non lue : le site refuse les requêtes automatiques) |
+| Exemplaire lu | [Annexe 4, Programme de mathématiques du cycle 2](https://www.education.gouv.fr/sites/default/files/document/Annexe%204%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20du%20cycle%202-403821.pdf), education.gouv.fr, 38 pages, SHA-256 `0fe8dfba39f78215e4d44f0dc871df80d7c9530267d6de40b49d205d3506caed` |
+| Contrôle | [Bulletin officiel n° 41 complet](https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2041%20du%2031%20octobre%202024-403824.pdf), SHA-256 `0294633a70340404d623e79aa4b3b5dd3f34b4218fcb2b700c1267b2186fb153` : arrêté et NOR p. 44, annexe 4 p. 95 à 132, même texte (`P1211`) |
 | Application au CP | Rentrée 2025 (article 3 de l'arrêté du 22 octobre 2024, [Journal officiel n° 0254 du 25 octobre 2024](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050395251)), lu dans les [données ouvertes du Journal officiel](https://echanges.dila.gouv.fr/OPENDATA/JORF/). Les annexes n'y sont pas |
 | Consultation | 2027-01-01 |
 

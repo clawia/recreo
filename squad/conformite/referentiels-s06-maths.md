@@ -391,11 +391,11 @@ Le paquet exerce la ligne sans que son YAML la cite (G9).
 
 ## 4. Verdict
 
-**VALIDE SOUS RESERVE**, pour les deux référentiels et le rejugement des lignes.
+**VALIDE**, pour les deux référentiels et le rejugement des lignes.
 
-- **RMA-R1** : le référentiel du CP repose sur un exemplaire qui n'est pas authentifié (`P1211`). Le PDF a été créé avant la
-  signature de l'arrêté. Levée : une copie officielle ou académique comparée à celle-ci, page par page pour les pages 3 à
-  9, 25, 26, 31 à 33 et 37.
+- **RMA-R1** : levée le 2027-01-01. L'exemplaire lu pour le CP est, à l'octet près, l'annexe 4 publiée par
+  education.gouv.fr. Son texte est celui du Bulletin officiel n° 41, et les 68 objectifs du CP y sont aux pages citées.
+  Aucune ligne ne change. Preuve dans `P1211`.
 
-Le CM1 est sans réserve. Aucun jeu n'est refusé : aucune erreur de fait n'a été trouvée dans les items relus, les motifs
+Aucun jeu n'est refusé : aucune erreur de fait n'a été trouvée dans les items relus, les motifs
 ci-dessus sont des écarts de niveau.
