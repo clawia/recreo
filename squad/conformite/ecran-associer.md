@@ -29,7 +29,7 @@ sans défaut.
 | paires | `cm2-grands-nombres`, `cm2-fractions-entier`, `cm2-fractions-quantites`, `cm2-fractions-decimales` | **VALIDE** |
 | catégories | `cm2-multiples-diviseurs-classer` | **VALIDE** |
 
-Ces verdicts portent sur l'écran. Trois de ces textes sont refusés, motifs dans leurs fiches.
+Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des paquets.
 
 - Chaque plateau trouvé du premier coup, après une erreur, après deux erreurs, et révélé. Avec deux ou trois catégories, pas de
   révélation, et avec deux, pas de seconde erreur (`P0503`).
@@ -38,8 +38,8 @@ Ces verdicts portent sur l'écran. Trois de ces textes sont refusés, motifs dan
 - Plateau vide, bas le plus bas : 911 px sur 1024, 884 sur 1133, 427 sur 551. Verdict : 269, 242 et 215 px.
 - Vies : un cœur perdu à la révélation, aucun rendu.
 - Les noms en lettres (T-4) tiennent sur trois lignes en paysage, sans mot coupé.
-- **Textes de correction** des trois refus, joués de même dans un jar à part : sans défaut. Trois catégories et 8 éléments
-  finissent à 403 px sur 551, plateau vide.
+- Les trois paquets corrigés, rejoués en entier à `d1c64cd3` : sans défaut. Trois catégories et 8 éléments finissent à 403 px sur 551,
+  plateau vide.
 
 Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 

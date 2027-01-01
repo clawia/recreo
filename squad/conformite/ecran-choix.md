@@ -47,6 +47,7 @@ Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des pa
   | 551 | 348 | 408 | 327 |
 
 - L'écran de fin montre chaque réponse révélée, et compte les questions jouées et trouvées.
+- `cm2-multiples-diviseurs` et `cm2-fractions-comparer`, rejoués en entier à `d1c64cd3` : 43 parties, sans défaut.
 
 Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 

@@ -26,13 +26,13 @@ sans défaut.
 | ordre, en Rang | `cm2-fractions` | **VALIDE** |
 | ordre, en colonne | `cm2-entiers`, `cm2-decimaux` | **VALIDE** |
 
-Ces verdicts portent sur l'écran. Le texte de `cm2-decimaux-glisser` est refusé, motif dans sa fiche.
+Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des paquets.
 
 - Les 12 plateaux, chacun trouvé du premier coup, après une erreur, après deux erreurs, et révélé, à chaque fenêtre.
 - G4 à G8 : tenus. Révélation à la troisième erreur, rien ne bouge au choix, un appui sur une place refusée est sans effet.
 - Plateau vide, bas le plus bas : 803 px sur 1024, 776 sur 1133, 480 sur 551. Verdict : 269, 215 et 215 px.
 - Vies : un cœur perdu à la révélation, aucun rendu.
-- Le texte de correction de `cm2-decimaux-glisser`, joué de même dans un jar à part : sans défaut.
+- `cm2-decimaux-glisser` corrigé, rejoué en entier à `d1c64cd3` : sans défaut.
 
 Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
 
