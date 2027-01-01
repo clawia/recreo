@@ -18,8 +18,8 @@ Aucun commit, aucune fiche de `squad/conformite/` et aucune section de `s06.md` 
 | F1 | Critères préalables de `nadia-prof` (process, étape 2) : non écrits avant les lots, non rattrapables. Constat et portée de R-1 à R-6 : `criteres-prealables.md`, section 13 | constat fait, `nadia-prof` |
 | F2 | Fait : référentiels CP et CM1, huit fiches, `matrice.md` et `jeux-a-revoir.md` relus ; fautes corrigées, un doute de fond en `P1312` | `relecteur-pedagogique` |
 | F3 | Fait : critères vérifiables en local rejoués, sans écart ; T5 et M-6 attendent le run de CI | `yanis-qa` |
-| F4 | R-1 : adresses ouvertes et empreintes comparées | `camille-po` |
-| F5 | R-2 : page de 5 lignes par fichier | `camille-po` |
+| F4 | Fait le 2027-01-01 : les 18 exemplaires cités en tête des référentiels CP et CM1 ont été retéléchargés et redonnent l'empreinte écrite. Non ouvertes : 7 adresses de Légifrance et 2 du Bulletin officiel (HTTP 403, une requête chacune) | `camille-po` |
+| F5 | Fait, avec les limites ci-dessous : 116 lignes sur 389 lues, intitulé comparé au texte des pages citées ; un écart (`P1317`) | `camille-po` |
 | F6 | Fait : le tableau d'état d'`ADR-0017` dit T1 à T3 en place, et T5 présent dans `ci.yml` sans run de CI | `theo-archi` |
 
 F3, rejeu du 2027-01-01 à `8cb5b220`, sans `mvn verify` :
@@ -39,6 +39,16 @@ F3, rejeu du 2027-01-01 à `8cb5b220`, sans `mvn verify` :
 Des fautes injectées dans une copie de `squad/programme` (source, intitulé, trou, niveau, statut, table des lignes
 restantes) font sortir l'outil au code 1. Playwright sans objet : aucun écran ni geste modifié (M-5). R-1 : F4.
 T5 : l'étape est dans `ci.yml`, run non constaté. M-3 : non rejoué.
+
+F5, ce qui a été lu (texte extrait par `pdftotext`) :
+
+- les 31 lignes dont le script de recherche des titres ne retrouvait pas un titre cité à la page : le contenu est à la
+  page citée ; le titre est sur une page précédente, ou la source n'en cite aucun ;
+- un échantillon de 90 lignes, 5 par fichier, prises dans l'ordre du fichier (première, quart, moitié, trois quarts,
+  dernière).
+
+Non vérifié : le contenu de page des 273 autres lignes. Les PDF officiels de questionner le monde et de sciences
+sont en images : la lecture a porté sur les copies de Vive les SVT, sans comparaison page à page avec l'officiel.
 
 F6 : `totaux-couverture-test.py` a ses cas pour T1 à T4 et sort au code 0. T4 n'a pas de ligne dans l'ADR, aucune clause
 ne le porte. T5 est dans `ci.yml`, run à constater au push (`P1190`).
