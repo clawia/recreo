@@ -38,6 +38,8 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         var situations = new ArrayList<QuestionASituer>();
         for (var manche : source.toutes(new Random(0))) {
             String ou = id + " " + manche.id() + " : ";
+            // NV4 : un refus nomme le niveau du paquet.
+            String auNiveau = ou + "au " + niveau + ", ";
             // M9 et M10 ne sont ouvertes qu'au CP.
             if (!cp && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
                 throw new IllegalArgumentException(ou + "au " + niveau + ", ni saisie ni désignation");
@@ -45,26 +47,26 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             if (manche instanceof QuestionAAssocier plateau) {
                 if (plateau.forme() == QuestionAAssocier.Forme.CLASSER) {
                     // M2a
-                    borner(ou + "catégories", plateau.cibles().size(), 2, cp ? 3 : 4);
-                    borner(ou + "éléments à classer", plateau.elements().size(), cp ? 4 : 6, cp ? 6 : 8);
+                    borner(auNiveau + "catégories", plateau.cibles().size(), 2, cp ? 3 : 4);
+                    borner(auNiveau + "éléments à classer", plateau.elements().size(), cp ? 4 : 6, cp ? 6 : 8);
                 } else {
                     // M2b
-                    borner(ou + "paires à relier", plateau.elements().size(), 2, cp ? 4 : 6);
+                    borner(auNiveau + "paires à relier", plateau.elements().size(), 2, cp ? 4 : 6);
                 }
             } else if (manche instanceof PlateauMemory memory) {
                 // M3a
-                borner(ou + "paires d'un memory", memory.paires().size(), cp ? 4 : 6, cp ? 6 : 8);
+                borner(auNiveau + "paires d'un memory", memory.paires().size(), cp ? 4 : 6, cp ? 6 : 8);
             } else if (manche instanceof QuestionAOrdonner ordre) {
                 // M5a, l'élément en trop d'une phrase compris.
                 int elements = ordre.suite().tuiles().size();
                 if (ordre.type() == QuestionAOrdonner.Type.RANGEMENT) {
-                    borner(ou + "éléments à ranger", elements, cp ? 3 : 4, cp ? 5 : 6);
+                    borner(auNiveau + "éléments à ranger", elements, cp ? 3 : 4, cp ? 5 : 6);
                 } else {
-                    borner(ou + "éléments d'une phrase", elements, cp ? 3 : 4, cp ? 6 : 7);
-                    borner(ou + "élément en trop", elements - ordre.suite().attendue().size(), 0, 1);
+                    borner(auNiveau + "éléments d'une phrase", elements, cp ? 3 : 4, cp ? 6 : 7);
+                    borner(auNiveau + "élément en trop", elements - ordre.suite().attendue().size(), 0, 1);
                 }
             } else if (manche instanceof QuestionAComposer puzzle) {
-                verifierLePuzzle(ou, puzzle, cp);
+                verifierLePuzzle(auNiveau, puzzle, cp);
             } else if (manche instanceof QuestionADenombrer collection) {
                 collections.add(collection);
             } else if (manche instanceof QuestionASituer situation) {
@@ -72,7 +74,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             }
         }
         if (!collections.isEmpty()) {
-            verifierLesCollections(id + " : ", collections, cp);
+            verifierLesCollections(id + " : au " + niveau + ", ", collections, cp);
         }
         if (!situations.isEmpty()) {
             verifierLesDroites(id + " : ", situations, niveau);
@@ -119,7 +121,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             }
         }
         if (!enFractions.isEmpty()) {
-            verifierLesFractions(ou, enFractions);
+            verifierLesFractions(ou, enFractions, niveau);
         }
     }
 
@@ -143,7 +145,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         }
     }
 
-    private static void verifierLesFractions(String ou, List<QuestionASituer> situations) {
+    private static void verifierLesFractions(String ou, List<QuestionASituer> situations, Niveau niveau) {
         var denominateurs = new HashSet<Integer>();
         int autresQueLesParts = 0;
         for (var situation : situations) {
@@ -151,8 +153,8 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
                     Nombre.lire(situation.reperes().getLast()));
             if (!bouts.equals(List.of(Nombre.lire("0"), Nombre.lire("1")))
                     || !Nombre.ecritEnFraction(situation.nombre())) {
-                throw new IllegalArgumentException(ou + situation.id()
-                        + " : une droite en fractions va de 0 à 1 et ne place que des fractions");
+                throw new IllegalArgumentException(ou + situation.id() + " : au " + niveau
+                        + ", une droite en fractions va de 0 à 1 et ne place que des fractions");
             }
             var nombre = situation.nombre();
             int denominateur = Integer.parseInt(nombre.substring(nombre.indexOf('/') + 1));
@@ -162,10 +164,10 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             }
         }
         if (denominateurs.size() < 3) {
-            throw new IllegalArgumentException(ou + "il faut au moins 3 dénominateurs écrits : " + denominateurs);
+            throw new IllegalArgumentException(ou + "au " + niveau + ", il faut au moins 3 dénominateurs écrits : " + denominateurs);
         }
         if (3 * autresQueLesParts < situations.size()) {
-            throw new IllegalArgumentException(ou + "dans un tiers des questions au moins, le dénominateur n'est pas "
+            throw new IllegalArgumentException(ou + "au " + niveau + ", dans un tiers des questions au moins, le dénominateur n'est pas "
                     + "le nombre de parts : " + autresQueLesParts + " sur " + situations.size());
         }
     }
