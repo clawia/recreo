@@ -99,7 +99,7 @@ Nombres jusqu'à cent, sauf borne écrite dans la ligne (p. 9).
 
 - [MAT-CP-08] Comparer des objets selon leur longueur et selon leur masse, avec les mots long, court, près, loin, lourd et léger.
   - Source : « Les longueurs », « Les masses », p. 25 et 26.
-  - Atteignable en partie : choix, ranger, classer. Superposer, soupeser et se servir d'une balance n'est pas servi.
+  - Atteignable en partie : choix, ranger, classer. Superposer, soupeser et se servir d'une balance ne sont pas servis.
 - [MAT-CP-22] Comparer des segments selon leur longueur, et mesurer un segment avec une règle graduée.
   - Source : « Les longueurs », p. 25.
   - Atteignable en partie : choix, sur un segment dessiné le long d'une règle. Poser la règle n'est pas servi.

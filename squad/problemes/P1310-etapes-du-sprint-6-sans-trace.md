@@ -16,7 +16,7 @@ Aucun commit, aucune fiche de `squad/conformite/` et aucune section de `s06.md` 
 | Code | Manque | Doit |
 |---|---|---|
 | F1 | Critères préalables de `nadia-prof` (process, étape 2) : non écrits avant les lots, non rattrapables. Constat et portée de R-1 à R-6 : `criteres-prealables.md`, section 13 | constat fait, `nadia-prof` |
-| F2 | Relecture (process, étape 4) | `relecteur-pedagogique` |
+| F2 | Fait : référentiels CP et CM1, huit fiches, `matrice.md` et `jeux-a-revoir.md` relus ; fautes corrigées, un doute de fond en `P1312` | `relecteur-pedagogique` |
 | F3 | Tests d'acceptation (process, étape 4) | `yanis-qa` |
 | F4 | R-1 : adresses ouvertes et empreintes comparées | `camille-po` |
 | F5 | R-2 : page de 5 lignes par fichier | `camille-po` |

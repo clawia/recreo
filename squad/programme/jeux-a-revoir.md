@@ -154,33 +154,31 @@ YAML ne la cite pas.
 | Paquet | Ligne à rattacher | Items | Part exercée ou manquante | Lot |
 |---|---|---|---|---|
 | cp-arts-oeuvres-familles | ART-CP-15 | - | Statue, tableau, dessin et photographie, par les mots seuls. Aucune œuvre montrée : la part « quelques œuvres » n'est pas servie | arts |
-| cp-emc-differences-choix | EMC-CP-16 | 5 et 8 | reste à servir : D'autres besoins dits par un personnage | emc |
-| cp-emc-alerte | EMC-CP-19 | 5, 6, 7, 9, 11 | reste à servir : Les dangers de la rue et de l'école | emc |
-| cp-eps-regles-de-securite | EMC-CP-19 | 2 et 7, le casque à vélo | reste à servir : Les autres dangers de la rue | emc |
-| cp-emc-regles-de-vie | EMC-CP-20 | 3, 4, 11 | reste à servir : Ce qui est à soi et ce qui est à tous, hors de la classe | emc |
+| cp-emc-differences-choix | EMC-CP-16 | 5 et 8 | reste à servir : d'autres besoins dits par un personnage | emc |
+| cp-emc-alerte | EMC-CP-19 | 5, 6, 7, 9, 11 | reste à servir : les dangers de la rue et de l'école | emc |
+| cp-eps-regles-de-securite | EMC-CP-19 | 2 et 7, le casque à vélo | reste à servir : les autres dangers de la rue | emc |
+| cp-emc-regles-de-vie | EMC-CP-20 | 3, 4, 11 | reste à servir : ce qui est à soi et ce qui est à tous, hors de la classe | emc |
 | cp-plan-de-la-classe | EPS-CP-12 | 1 à 6 | Retrouver un élément sur le plan de la classe. La photographie n'est pas servie. | eps |
 | cp-le-bon-son | FRA-CP-33 | 9, 10, 14 | om et im devant b (ombre, nombre, timbre) | francais |
 | cp-pluriel | FRA-CP-37 | 21 items, tous | accord du déterminant et du nom en nombre ; ni l'adjectif, ni le genre | francais |
 | cp-qlm-position-associer | MAT-CP-08 | le plateau près de la tente, loin de la tente | les mots près et loin | maths |
 | cp-additions-jusqu-a-10 | MAT-CP-15 | tous | lire le signe « + ». Le sens du signe « = » n'est pas exercé | maths |
 | cp-soustractions | MAT-CP-15 | tous | lire le signe « - » | maths |
-| cp-semaine | QLM-CP-26 | 12 items sur les jours : 1 à 4, 6 à 9 et 13 à 16 | nommer et ordonner les jours de la semaine | maths |
-| cp-semaine | QLM-CP-26 | - | Jours de la semaine, items 1 à 4, 6 à 9 et 13 à 16 | qlm-sciences |
-| cp-semaine-glisser | QLM-CP-26 | les 5 plateaux | ordonner les jours de la semaine | maths |
-| cp-semaine-glisser | QLM-CP-26 | - | Jours de la semaine, tous les plateaux | qlm-sciences |
-| cp-qlm-cycle-de-vie-glisser | QLM-CP-27 | - | Âges de la vie, plateaux 1 et 5 | qlm-sciences |
-| cm1-emc-principes-puzzle | EMC-CM1-03 | plateau 5 | reste à servir : Rien, ligne déjà couverte | emc |
-| cm1-emc-principes-republique | EMC-CM1-03 | 5 et 10 | reste à servir : Rien, ligne déjà couverte | emc |
-| cm1-emc-regles-vie-collective | EMC-CM1-13 | 1, 3, 6, 7, 9, 11 | reste à servir : La définition du civisme, les exemples en ligne et pour l'environnement | emc |
-| cm1-emc-respect-differences | EMC-CM1-14 | 8 | reste à servir : Le mot « dignité » et ce qu'il implique | emc |
+| cp-semaine | QLM-CP-26 | 12 items sur les jours : 1 à 4, 6 à 9 et 13 à 16 | nommer et ordonner les jours de la semaine | maths, qlm-sciences |
+| cp-semaine-glisser | QLM-CP-26 | les 5 plateaux | ordonner les jours de la semaine | maths, qlm-sciences |
+| cp-qlm-cycle-de-vie-glisser | QLM-CP-27 | plateaux 1 et 5 | âges de la vie | qlm-sciences |
+| cm1-emc-principes-puzzle | EMC-CM1-03 | plateau 5 | reste à servir : rien, ligne déjà couverte | emc |
+| cm1-emc-principes-republique | EMC-CM1-03 | 5 et 10 | reste à servir : rien, ligne déjà couverte | emc |
+| cm1-emc-regles-vie-collective | EMC-CM1-13 | 1, 3, 6, 7, 9, 11 | reste à servir : la définition du civisme, les exemples en ligne et pour l'environnement | emc |
+| cm1-emc-respect-differences | EMC-CM1-14 | 8 | reste à servir : le mot « dignité » et ce qu'il implique | emc |
 | cm1-histoire-geographie-lire-un-document | FRA-CM1-02 | les questions « D'après ce texte » | information explicite dans un document simple | francais |
 | cm1-sciences-extraire-information | FRA-CM1-02 | 12 items, tous | information explicite dans un tableau ou un texte documentaire | francais |
 | cm1-histoire-geographie-lire-un-document | FRA-CM1-16 | les questions sur le type et l'auteur du document | nature et source ; pas le document composite | francais |
 | cm1-phrase-ponctuee-glisser | FRA-CM1-30 | plateaux 2 et 5 | point d'interrogation | francais |
 | cm1-reperes | FRA-CM1-30 | 10 à 12 | point d'interrogation | francais |
 | cm1-accords-groupe-nominal | FRA-CM1-37 | 1 à 8 | choix de l'article, du possessif ou du démonstratif | francais |
-| cm1-histoire-des-arts-relier-contexte | HDA-CM1-13 | - | Items 1, 3, 5, 7, 9 et 11 : époque ou civilisation. Ni image, ni œuvres comparées entre elles | arts |
-| cm1-histoire-des-arts-relier-contexte | HDA-CM1-15 | - | Items 2, 6, 8 et 10 : usage d'un bâtiment. Aucun objet mobilier | arts |
+| cm1-histoire-des-arts-relier-contexte | HDA-CM1-13 | 1, 3, 5, 7, 9 et 11 | époque ou civilisation. Ni image, ni œuvres comparées entre elles | arts |
+| cm1-histoire-des-arts-relier-contexte | HDA-CM1-15 | 2, 6, 8 et 10 | usage d'un bâtiment. Aucun objet mobilier | arts |
 | cm1-histoire-des-arts-relier-contexte | HG-CM1-01 | 11 | Le château fort est du Moyen Âge | histoire-geo |
 | cm1-histoire-geographie-nommer-en-geographie | HG-CM1-12 | 5 | La voiture pour aller travailler en ville, item déclaré sur `HG-CM1-11` | histoire-geo |
 | cm1-histoire-des-arts-relier-contexte | HG-CM1-15 | 10 | La fonction de défense d'un château | histoire-geo |
@@ -194,5 +192,5 @@ YAML ne la cite pas.
 | cm1-fractions-glisser | MAT-CM1-20 | plateau de 1/10 à 9/10 | ordonner des fractions décimales | maths |
 | cm1-droite-fractions | MAT-CM1-21 | 1/2 sur les quarts, 1/5 et 4/5 sur les dixièmes, 1/3 sur les sixièmes | relations entre des fractions usuelles | maths |
 | cm1-sciences-extraire-information | MAT-CM1-47 | les 6 items avec un tableau | lire un tableau à simple entrée. Ni tableau à double entrée, ni diagramme, ni courbe | maths |
-| cm1-sciences-melanges | SCI-CM1-22 | - | Le sel dissous passe à travers le filtre, item 8 | qlm-sciences |
-| cm1-problemes-durees | SCI-CM1-23 | - | Durée d'un trajet entre deux instants, items 5 et 11 | qlm-sciences |
+| cm1-sciences-melanges | SCI-CM1-22 | 8 | le sel dissous passe à travers le filtre | qlm-sciences |
+| cm1-problemes-durees | SCI-CM1-23 | 5 et 11 | durée d'un trajet entre deux instants | qlm-sciences |
