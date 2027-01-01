@@ -1064,13 +1064,13 @@ jeux:
     paquet: cm2-droite-grands-nombres
     nombreDeManches: 10
   - id: droite-fractions-cm2
-    titre: "Les fractions au-delà de 1 sur la droite"
+    titre: "Les fractions avant et après 1 sur la droite"
     consigne: "Place la fraction sur la droite graduée."
     mecanique: droite-graduee
     paquet: cm2-droite-fractions
     nombreDeManches: 10
   - id: droite-decimaux-cm2
-    titre: "Les millièmes sur la droite"
+    titre: "Jusqu'aux millièmes sur la droite"
     consigne: "Place le nombre sur la droite graduée."
     mecanique: droite-graduee
     paquet: cm2-droite-decimaux

@@ -1,5 +1,5 @@
 # P1431 - Relecture de la droite du CM2 : trois formulations
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 7 (S7-5)
 - Propriétaire : `lea-dev`
 
@@ -25,4 +25,4 @@ E1 : DL6 appliquée au pas de 1. E2 et E3 : le titre décrit une partie du paque
 
 ## Correction
 
-À faire par `lea-dev`.
+`lea-dev`, le 2027-01-02 : E1 à E3 appliqués. Tests ciblés et contrôle d'écran des trois paquets verts en local, pas de run CI.
