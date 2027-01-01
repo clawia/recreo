@@ -4,7 +4,8 @@
   <main id="ecran" class="ecran">
     <th:block th:switch="${vue}">
       <th:block th:case="'accueil'">
-        <h1 class="titre">recreo</h1>
+        <!--/* La CI cherche la balise exacte sur le jar. */-->
+        <h1>recreo</h1>
         <nav class="entrees">
           <a class="bouton entree" th:href="@{/classes}"><span class="nom">Par classe</span></a>
           <a class="bouton entree" th:href="@{/matieres}"><span class="nom">Par matière</span></a>

@@ -672,7 +672,7 @@ summary { list-style: none; cursor: pointer; }
 @keyframes apparaitre { from { transform: scale(0.8); } }
 
 /* ---- Écrans de choix : deux colonnes, trois à partir de 900 px (W1, W2) ---- */
-.titre { text-align: center; }
+.titre, h1:has(+ .entrees) { text-align: center; }
 .barre { display: flex; justify-content: space-between; gap: 8px; }
 .barre .bouton { gap: 4px; }
 .entrees { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 480px; margin: 0 auto; }

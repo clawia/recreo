@@ -77,6 +77,14 @@ class AccueilTest {
         assertEquals(1, debordementHorizontal());
     }
 
+    /** La CI cherche cette chaîne, telle quelle, sur le jar démarré. */
+    @Test
+    void leHtmlServiPorteLeTitreExact() {
+        ouvrirUnePage(640);
+        var html = page.request().get(accueil()).text();
+        assertTrue(html.contains("<h1>recreo</h1>"), html);
+    }
+
     @Test
     void htmxEstServiParRecreo() {
         ouvrirUnePage(640);
