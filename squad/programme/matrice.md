@@ -16,7 +16,7 @@ Les paquets et leurs verdicts sont dans [`paquets.md`](paquets.md). Les totaux s
 ## Ce que compte la couverture CP et CM1
 
 Elle est comptée sur les référentiels du projet, qui ne citent aucun texte officiel. Les programmes de la plupart des
-matières ont été remplacés (`P1166`, `P1168`, arrêtés cités là). L'écart avec nos lignes n'est pas mesuré : « couverte »
+matières ont été remplacés (`P1166`, `P1168`, arrêtés cités là). L'écart avec nos lignes est mesuré dans `ecarts/synthese.md` : « couverte »
 ne dit pas que la ligne figure au programme en vigueur, ni que ce programme est couvert.
 
 | Niveau | Lignes « couverte » d'une matière au programme remplacé | Lignes « couverte » d'une matière sans remplacement connu |
