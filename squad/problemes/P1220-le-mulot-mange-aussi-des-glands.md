@@ -1,6 +1,6 @@
 # P1220 - « Qui mange les glands du chêne ? » refuse « le mulot », qui en mange
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 6 (S6-3)
 - Propriétaire : `camille-po`
 
@@ -23,8 +23,8 @@ Le verdict du paquet a jugé les distracteurs trop faciles (`CHA-R1`), pas celui
 
 ## Correction
 
-Décision de l'utilisatrice du 2027-01-01 : à corriger juste après la clôture du sprint 6 (S7-1, `backlog.md`).
+Décisions de l'utilisatrice du 2027-01-01 : corriger juste après la clôture du sprint 6 (S7-1, `backlog.md`), puis étendre
+aux six items, « oui, corrige les six ».
 
-Appliquer les textes acceptés de la section 14, puis rejuger les items. Remplacer « le mulot » seul ne suffit pas.
-S7-1 ne prévoit que l'item 1 : l'étendre aux items 2, 3, 4, 5 et 9 revient à `camille-po`.
-Aucun YAML ne change au sprint 6 (G11).
+Les distracteurs des items 1, 2, 3, 4, 5 et 9 sont remplacés par les textes de la section 14 dans `5bca34f2`. Items rejoués
+et rejugés : `squad/conformite/cm1-sciences-chaine-alimentaire.md`.
