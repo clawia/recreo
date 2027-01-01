@@ -1,6 +1,6 @@
 # P1190 - La CI ne vérifie pas la concordance de la matrice
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, 2027-01-01, planning du sprint 6
 - Propriétaire : `sofia-sm`
 
@@ -20,4 +20,4 @@ Non établie.
 
 ## Correction
 
-Au sprint 6 : S6-9, critère T5.
+S6-9, critère T5 : le job `depot` de `ci.yml` lance `totaux-couverture.py`. Le run de CI de ce commit reste à constater au push.

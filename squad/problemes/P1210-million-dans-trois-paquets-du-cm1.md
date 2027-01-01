@@ -25,5 +25,4 @@ La mesure d'écart n'a cherché que les mots « un million » dans un seul paque
 
 ## Correction
 
-Les cinq cas sont dans la liste « À revoir » de `conformite/referentiels-s06-maths.md`. Reste à faire : les corriger avec
-`P1175`.
+Les cinq cas sont dans `programme/jeux-a-revoir.md`. Arbitrage `camille-po` : ils se corrigent avec `P1175`, dans une story de contenu du sprint 7 ou suivant. Aucun YAML ne change au sprint 6 (G11).

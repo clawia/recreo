@@ -4,12 +4,12 @@ Mesuré par `nadia-prof` le 2027-01-01 pour `P1166` et `P1168`. Le référentiel
 
 | Niveau | Lignes | Total | Identique | Modifiée | Absente | Déplacée | Objectifs nouveaux |
 |---|---|---:|---:|---:|---:|---:|---:|
-| CP | toutes | 12 | 1 | 10 | 0 | 1 | 44 |
+| CP | toutes | 12 | 1 | 10 | 0 | 1 | 43 |
 | CP | « couverte » dans la matrice | 10 | 1 | 8 | 0 | 1 | - |
 | CM1 | toutes | 12 | 3 | 7 | 1 | 1 | 65 |
 | CM1 | « couverte » dans la matrice | 10 | 3 | 5 | 1 | 1 | - |
 
-Le programme a 70 objectifs au CP dans cette matière : 26 recoupent au moins une de nos lignes, 44 n'en recoupent aucune.
+Le programme a 69 objectifs au CP dans cette matière : 26 recoupent au moins une de nos lignes, 43 n'en recoupent aucune.
 
 Le programme a 94 objectifs au CM1 dans cette matière : 29 recoupent au moins une de nos lignes, 65 n'en recoupent aucune.
 
@@ -102,25 +102,24 @@ Les pages du BO sur education.gouv.fr n'ont pas été lues. Les exemplaires du c
 | 23 | Mener une brève production orale pour rapporter, raconter, décrire ou expliquer, en utilisant quelques organisateurs du discours et en mobilisant le lexique appris | p. 14 |
 | 24 | S'écouter pour progresser et proposer des reformulations | p. 14 |
 | 25 | Oraliser un texte mémorisé ou préparé en tenant compte de son auditoire | p. 14 |
-| 26 | En groupe restreint, l'élève est capable de prendre la parole en regardant ses camarades et en veillant à se faire comprendre d'eux | p. 14 |
-| 27 | Participer aux échanges en respectant les règles, en écoutant les autres et en donnant son avis | p. 14 |
-| 28 | Prendre conscience des écarts de niveau de langue selon les situations de communication | p. 14 |
-| 29 | Être sensible, sans en apprendre les concepts, à la polysémie et à la différence entre sens propre et sens figuré | p. 16 |
-| 30 | Commencer à mobiliser l'ordre alphabétique pour utiliser un dictionnaire adapté (papier ou numérique) | p. 16 |
-| 31 | Constituer des répertoires de mots par thème, par classe grammaticale, par famille de mots, par analogies morphologiques | p. 16 |
-| 32 | Savoir proposer et justifier une catégorisation du corpus de mots étudié | p. 16 |
-| 33 | Savoir trouver des synonymes et des antonymes | p. 16 |
-| 34 | Percevoir la différence entre deux niveaux de langue et choisir le plus adapté à la situation | p. 16 |
-| 35 | Identifier et nommer les accents | p. 17 |
-| 36 | Être capable de comprendre la présence d'une lettre muette finale à l'aide d'un mot de la même famille : chat/chaton, gros/grossir, etc. | p. 17 |
-| 37 | S'approprier progressivement la notion de phrase simple et ses trois marqueurs essentiels : majuscule initiale, ponctuation finale forte et sens | p. 20 |
-| 38 | Comprendre que certains éléments (sujet/verbe et déterminants/noms/adjectifs) fonctionnent ensemble et constituent un système | p. 20 |
-| 39 | S'appuyer sur la ponctuation pour reconnaitre les trois types de phrases (déclarative, interrogative et impérative) | p. 20 |
-| 40 | Reconnaitre les formes négative et exclamative | p. 20 |
-| 41 | Comprendre les notions de masculin et de féminin | p. 20 |
-| 42 | S'initier à l'identification de la relation sujet-verbe à partir du sens et de l'observation des effets des transformations liées aux temps et aux personnes | p. 20 |
-| 43 | Observer les différentes formes verbales fréquentes et régulières | p. 20 |
-| 44 | Apprendre à conjuguer être et avoir au présent de l'indicatif et commencer à les mobiliser à l'écrit | p. 20 |
+| 26 | Participer aux échanges en respectant les règles, en écoutant les autres et en donnant son avis | p. 14 |
+| 27 | Prendre conscience des écarts de niveau de langue selon les situations de communication | p. 14 |
+| 28 | Être sensible, sans en apprendre les concepts, à la polysémie et à la différence entre sens propre et sens figuré | p. 16 |
+| 29 | Commencer à mobiliser l'ordre alphabétique pour utiliser un dictionnaire adapté (papier ou numérique) | p. 16 |
+| 30 | Constituer des répertoires de mots par thème, par classe grammaticale, par famille de mots, par analogies morphologiques | p. 16 |
+| 31 | Savoir proposer et justifier une catégorisation du corpus de mots étudié | p. 16 |
+| 32 | Savoir trouver des synonymes et des antonymes | p. 16 |
+| 33 | Percevoir la différence entre deux niveaux de langue et choisir le plus adapté à la situation | p. 16 |
+| 34 | Identifier et nommer les accents | p. 17 |
+| 35 | Être capable de comprendre la présence d'une lettre muette finale à l'aide d'un mot de la même famille : chat/chaton, gros/grossir, etc. | p. 17 |
+| 36 | S'approprier progressivement la notion de phrase simple et ses trois marqueurs essentiels : majuscule initiale, ponctuation finale forte et sens | p. 20 |
+| 37 | Comprendre que certains éléments (sujet/verbe et déterminants/noms/adjectifs) fonctionnent ensemble et constituent un système | p. 20 |
+| 38 | S'appuyer sur la ponctuation pour reconnaitre les trois types de phrases (déclarative, interrogative et impérative) | p. 20 |
+| 39 | Reconnaitre les formes négative et exclamative | p. 20 |
+| 40 | Comprendre les notions de masculin et de féminin | p. 20 |
+| 41 | S'initier à l'identification de la relation sujet-verbe à partir du sens et de l'observation des effets des transformations liées aux temps et aux personnes | p. 20 |
+| 42 | Observer les différentes formes verbales fréquentes et régulières | p. 20 |
+| 43 | Apprendre à conjuguer être et avoir au présent de l'indicatif et commencer à les mobiliser à l'écrit | p. 20 |
 
 ### CM1
 

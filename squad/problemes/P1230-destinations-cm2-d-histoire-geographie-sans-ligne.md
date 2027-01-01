@@ -27,5 +27,4 @@ Le référentiel CM2 suit le texte de 2020, en vigueur au CM2 jusqu'à l'été 2
 
 ## Correction
 
-Proposée : écrire ces lignes avec le référentiel CM2 de la rentrée 2027. D'ici là, les items concernés n'ont pas de
-ligne CM2 à rejoindre.
+Arbitrage `camille-po` : la proposition est retenue. Ces trois lignes s'écrivent avec le référentiel CM2 du texte de 2026, avant la rentrée 2027. D'ici là, les items concernés restent servis et listés dans `programme/jeux-a-revoir.md`, sans ligne CM2 à rejoindre.

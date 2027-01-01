@@ -25,5 +25,4 @@ Les référentiels d'avant ne suivaient pas le texte en vigueur (`P1168`).
 
 ## Correction
 
-À faire : décider du sort des deux jeux à partir de la liste « À revoir » de la fiche, et ajouter la ligne de sciences au
-CM2 quand son référentiel passera au texte de 2027.
+Les deux jeux restent servis (G10) et sont listés dans `programme/jeux-a-revoir.md`. Les retirer du catalogue ou les garder est un choix visible de l'enfant : à arrêter avec l'utilisatrice avant la première story du sprint 7 sur ces jeux. La ligne de sciences du CM2 s'écrit avec le référentiel CM2 du texte de 2027.

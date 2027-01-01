@@ -20,3 +20,5 @@ Le référentiel CM1 suit un texte remplacé (`P1166`).
 ## Correction
 
 À faire avec la réécriture du référentiel CM1.
+
+Renvoi : les items sont dans `programme/jeux-a-revoir.md` (`cm1-grands-nombres`, `cm1-grands-nombres-glisser`, `cm1-droite-entiers`, voir `P1210`).

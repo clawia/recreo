@@ -1,6 +1,6 @@
 # P1168 - Les programmes du CP et du CM1 ont été remplacés entre 2023 et 2026
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 5 (S5-2, critère R-5)
 - Propriétaire : `camille-po`
 
@@ -35,5 +35,4 @@ citent ni arrêté ni date d'application.
 
 ## Correction
 
-La couverture annoncée est qualifiée dans `programme/matrice.md`, « Ce que compte la couverture CP et CM1 ». Reste
-ouvert : lire les textes et réécrire les référentiels, non planifié. Les référentiels du CP et du CM1 ne changent pas dans ce sprint (R-5).
+Les référentiels CP et CM1 de toutes les matières ont été réécrits d'après les textes lus, cités en tête de chaque fichier (S6-1 à S6-8), et la matrice recomptée (S6-10). Réserves restantes sur les exemplaires : `programme/matrice.md`, « Ce que compte la couverture CP et CM1 ».

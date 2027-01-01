@@ -26,4 +26,4 @@ Le référentiel du CM2 (S5-2) n'a pas de table qui rattache chaque objectif du 
 
 ## Correction
 
-À faire hors du sprint 6, dont le périmètre exclut le CM2 : ajouter deux lignes, aux numéros libres suivants.
+Arbitrage `camille-po` : les deux lignes s'ajoutent, aux numéros libres suivants, à la prochaine réécriture des référentiels CM2, hors du sprint 6. D'ici là, la couverture CM2 de ces deux matières ne les compte pas.

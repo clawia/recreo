@@ -1,6 +1,6 @@
 # P1200 - L'écart de français compte un exemple de réussite comme objectif du CP
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 6 (S6-1)
 - Propriétaire : `camille-po`
 
@@ -21,5 +21,4 @@ pris la ligne pour un objectif.
 
 ## Correction
 
-Le rang reste dans la table 2 de `conformite/referentiels-s06-francais.md`, signalé, rattaché à `FRA-CP-26`, parce que R-3
-demande 70 rangs. À faire : ramener à 69 le nombre du backlog et ceux de l'écart (70, 44 et le rang 26).
+69 objectifs au CP dans `programme/backlog.md` et `programme/ecarts/francais.md`, dont la liste perd le rang de l'exemple. La table 2 de `conformite/referentiels-s06-francais.md` garde son rang 44, signalé : elle en a 70.
