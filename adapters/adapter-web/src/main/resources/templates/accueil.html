@@ -23,8 +23,7 @@
       </th:block>
       <th:block th:case="'matieres'">
         <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
-        <h1 class="titre" th:if="${classe != null}">[[${classe.name()}]]&#160;: choisis une matière</h1>
-        <h1 class="titre" th:if="${classe == null}">Choisis une matière</h1>
+        <h1 class="titre">[[${classe.name()}]]&#160;: choisis une matière</h1>
         <ul class="tuiles">
           <li th:each="m : ${matieres}">
             <a class="tuile matiere" th:classappend="|matiere--${m.segment()}|" th:href="@{|${ici}/${m.segment()}|}">
@@ -34,14 +33,25 @@
           </li>
         </ul>
       </th:block>
+      <th:block th:case="'accordeons'">
+        <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
+        <h1 class="titre">Choisis une matière</h1>
+        <details class="accordeon" th:each="rayon : ${rayonnages}">
+          <summary class="rayon matiere" th:classappend="|matiere--${rayon.key.segment()}|">
+            <img th:if="${!rayon.key.pictogramme().isEmpty()}" class="pictogramme" alt="" th:src="@{|/images/matieres/${rayon.key.pictogramme()}|}">
+            <span class="nom" th:text="${rayon.key.libelle()}"></span>
+          </summary>
+          <th:block th:each="groupe : ${rayon.value}">
+            <h2 class="titre" th:text="${groupe.key.name()}"></h2>
+            <ul th:replace="~{commun/blocs :: cartes(${rayon.key}, ${groupe.value}, false)}"></ul>
+          </th:block>
+        </details>
+      </th:block>
       <th:block th:case="'jeux'">
         <nav th:replace="~{commun/blocs :: barre(${retour}, ${ici})}"></nav>
-        <h1 class="titre" th:if="${classe != null}" th:text="${classe.name()}"></h1>
-        <div th:replace="~{commun/blocs :: rayon(${matiere}, ${classe == null})}"></div>
-        <th:block th:each="groupe : ${groupes}">
-          <h2 class="titre" th:if="${classe == null}" th:text="${groupe.key.name()}"></h2>
-          <ul th:replace="~{commun/blocs :: cartes(${matiere}, ${groupe.value}, false)}"></ul>
-        </th:block>
+        <h1 class="titre" th:text="${classe.name()}"></h1>
+        <div th:replace="~{commun/blocs :: rayon(${matiere})}"></div>
+        <ul th:replace="~{commun/blocs :: cartes(${matiere}, ${jeux}, false)}"></ul>
       </th:block>
     </th:block>
   </main>

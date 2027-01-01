@@ -4,9 +4,47 @@
 - **Objet** : `bootstrap/target/recreo.jar`, construit depuis `be0bd833` avec le JDK 25
 - **Critères** : AC1 à AC14 (`criteres-prealables.md`, section 11), W1 à W7 (`design-s05.md`), aux trois fenêtres d'`ADR-0009`
 - **Verdict** : **VALIDE SOUS RESERVE**. Rien à corriger avant le Done. Les réserves sont en section 4
+- **Dernier rejeu** : `07eedb9a`, accordéons par matière, ci-dessous. Il remplace ce que les sections suivantes disent du
+  parcours par matière
 
 Chromium 159 sans fenêtre, piloté par script, doigt simulé, captures relues en partie. À chaque fenêtre : les 33 écrans de
 choix, puis les trois parcours.
+
+## Rejeu sur `07eedb9a` : accordéons par matière
+
+2027-01-01, `nadia-prof`. **Verdict : VALIDE SOUS RESERVE**, rien à corriger avant le Done. Les accordéons fermés sont une
+décision de l'utilisatrice, je juge leur réalisation. Critères : `criteres-prealables.md`, section 11, « Accordéons par
+matière », commités (`de823905`) avant de jouer et après lecture du code. Ils disent ce que la demande remplace d'AC7 et
+d'AC10.
+
+Jar construit depuis `07eedb9a` avec le JDK 25, tests non lancés. Chromium 159 sans fenêtre, doigt simulé, un navigateur
+neuf par fenêtre.
+
+| Critère | Constat, aux trois fenêtres |
+|---|---|
+| AC2, AC4, AC5 | Tenus : "Choisis une matière", 11 bandeaux dans l'ordre, mot et pictogramme ensemble |
+| AC7 remplacé, AC18 | Tenus : 174 jeux, sous leur bandeau et sous "CP" puis "CM1" |
+| AC9 | **Non tenu pour une paire** quand deux accordéons sont ouverts (`P1174`). Aucun doublon dans une même matière |
+| AC10 remplacé | Tenu : "Retour" mène à l'accueil, et depuis "Tous les jeux" à `/matieres` |
+| AC11, AC15 | Tenus : fin de partie et "Arrêter la partie" mènent à `/`. Tout est fermé à l'arrivée, après une partie, après un arrêt et après le bouton précédent du navigateur |
+| AC12 | Tenu : `controle-ecran.js` sans défaut, tout fermé, chaque accordéon ouvert seul, tous ouverts |
+| AC13 | Tenu : Tab suit la lecture et saute les jeux fermés, Entrée ouvre, focus de 4 px visible |
+| AC14 | Tenu |
+| AC16 | Tenu : les 11 bandeaux s'ouvrent et se ferment au bord gauche, au milieu et au bord droit, sans bouger |
+| AC17 | Tenu : chevron vers le bas fermé, vers le haut ouvert, contraste de 8,37 au moins. Chromium expose l'état ouvert ou fermé |
+
+**Partie jouée** à chaque fenêtre, depuis l'accordéon Maths : "Les petites additions", 10 questions, une juste, une corrigée
+après une erreur, huit révélées, écran de fin. Un jeu de Français a été ouvert, quitté, repris, arrêté, non joué. Aucune
+erreur du navigateur, sauf le 404 attendu de `/matieres/maths`.
+
+Réserves :
+
+1. `P1174` : "Décrire une œuvre" est écrit sur deux cartes, en Arts plastiques (CP) et en Histoire des arts (CM1). Non
+   bloquant : il faut ouvrir les deux matières pour les voir ensemble, et chacune est sous son bandeau et sa classe.
+2. En paysage, à partir d'"Histoire-géographie", la première carte finit sous 551 px à l'ouverture : l'enfant doit défiler
+   pour la voir en entier. Le chevron montre que le toucher a agi. Admis par les critères.
+
+Non rejoués : le parcours par classe, les autres jeux, un lecteur d'écran et une vraie tablette. La CI n'est pas consultée.
 
 ## Rejeu sur `5612437c`
 
