@@ -26,7 +26,8 @@ Les lancements sont lus dans le journal de la session `f36a166e-f8bf-4e06-bb0b-1
 
 - F1 : fait. Tests d'acceptation ci-dessous ; relecture des textes dans `conformite/ecran-accueil.md`, section 6.
 - F2 : fait. Relevé sous S5-3 dans `programme/backlog.md` ; il a ouvert `P1173`.
-- F3 : reste à faire par l'utilisatrice, dans un navigateur.
+- F3 : l'utilisatrice a ouvert les adresses dans son navigateur le 2027-01-01. Reste à noter si chaque page s'affiche
+  et confirme le texte et sa date (R-1).
 
 ## F1, tests d'acceptation de l'accueil
 

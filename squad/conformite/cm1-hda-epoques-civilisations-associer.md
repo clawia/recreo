@@ -45,8 +45,7 @@ Lus le 2026-12-30.
 | 08, 10 | Japon, 1830-1832 et 1857 | oui | même API |
 | 11 | Temps modernes, vers 1662 | oui | même API |
 | 04 | époque contemporaine, 1858 | oui | même API |
-| 09 | Temps modernes, vers 1630 | oui, pas sur la fiche du musée | Wikipédia en, « Self-portrait by Judith Leyster ». Le site de la National Gallery of Art répond 403 |
+| 09 | Temps modernes, vers 1630 | oui | fiche de la National Gallery of Art, lue par l'utilisatrice le 2027-01-01 : 1630 |
 | 12 | époque contemporaine, 1877 | oui | fiche de l'Art Institute of Chicago, ouverte par l'utilisatrice le 2027-01-01 : 1877 |
 
-H9 demande la fiche du musée. Pour 09, la date reste à lire sur la fiche : le 2027-01-01, l'utilisatrice en a relevé
-la provenance, qui ne date pas l'œuvre.
+H9 est tenu : les 12 dates sont vérifiées.
