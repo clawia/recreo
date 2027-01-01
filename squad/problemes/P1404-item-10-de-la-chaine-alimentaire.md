@@ -20,5 +20,5 @@ Les items 9 et 10 ont le même modèle. La relecture portait sur les items 1, 2,
 ## Correction
 
 `camille-po` fait entrer l'item 10 dans S7-8 (`53443fc8`). Les textes acceptés, indice et distracteurs, sont dans « Textes acceptés
-d'avance, S7-8 », section 15 de `conformite/criteres-prealables.md`. Reste à faire : le YAML et l'outil par `marc-dev`, puis mon
+d'avance, S7-8 », section 15 de `conformite/criteres-prealables.md`. YAML et outil faits en S7-8 par `marc-dev`. Reste à faire : mon
 verdict.

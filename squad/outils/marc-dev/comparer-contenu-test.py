@@ -122,6 +122,52 @@ class EcartsDeS71(unittest.TestCase):
                          self.ecarts(["c", "d"], ["c", "d"]))
 
 
+class EcartsDeS78(unittest.TestCase):
+
+    CRITERES = EcartsDeS71.CRITERES + """
+## 15. S7
+
+**Textes acceptés d'avance, S7-8** : ces lignes l'emportent.
+
+| Paquet | Réserve | Item | Champ | Texte accepté |
+|---|---|---|---|---|
+| `cm1-fictif` | `P1500` | 1 | `distracteurs` | "e", "f" |
+| `cm1-fictif` | `P1500` | 2 | `enonce` | "Neuf\u00a0: 1\u00a0000." |
+
+| Paquet | Ce qui change | Valeur acceptée |
+|---|---|---|
+| `cm1-neuf` | plateau 4 | "z" |
+"""
+
+    def attendu(self):
+        admises = (outil.corrections(self.CRITERES, outil.TABLEAU_DE_S7_1)
+                   + outil.corrections(self.CRITERES, outil.TABLEAU_DE_S7_8))
+        return outil.attendu("cm1-fictif", EcartsDeS71.REFERENCE, admises)
+
+    def test_la_section_15_l_emporte_sur_la_section_14(self):
+        self.assertEqual(["e", "f"], self.attendu()["items"][0]["distracteurs"])
+
+    def test_une_espace_secable_ou_le_texte_de_la_section_14_est_un_ecart(self):
+        lu = self.attendu()
+        lu["items"][0]["distracteurs"] = ["c", "d"]
+        lu["items"][1]["enonce"] = "Neuf : 1 000."
+        self.assertEqual(3, len(list(outil.differences("cm1-fictif", self.attendu(), lu))))
+
+    def test_seule_la_competence_des_paquets_nommes_change_et_avec_ce_texte(self):
+        nom, competence = next(iter(outil.COMPETENCES_ADMISES.items()))
+        reference = {"descripteur": {"niveau": "CM1", "competence": "ancienne"}, "items": []}
+
+        def ecarts(paquet, lue):
+            lu = {"descripteur": {"niveau": "CM1", "competence": lue}, "items": []}
+            return len(list(outil.differences("p", outil.attendu(paquet, reference, []), lu)))
+
+        self.assertEqual(0, ecarts(nom, competence))
+        self.assertEqual(1, ecarts(nom, "ancienne"))
+        self.assertEqual(1, ecarts(nom, "autre"))
+        self.assertEqual(1, ecarts("cm1-fictif", competence))
+        self.assertEqual("ancienne", reference["descripteur"]["competence"])
+
+
 class Designation(unittest.TestCase):
 
     SECTION = """
