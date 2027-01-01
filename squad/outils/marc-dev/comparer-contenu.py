@@ -4,7 +4,7 @@ Usage : python squad/outils/marc-dev/comparer-contenu.py
 Les seuls ecarts admis sont les tableaux "Textes corriges avant de servir (R6)" de la section 6 de
 squad/conformite/criteres-prealables.md, le retrait d'indicesNommentLaReponse (P0003), la valeur
 "choix" de la mecanique au catalogue ("texte-a-trou" pour A_TROU) et, pour la designation (P0201), le tableau "Textes de la
-designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411.
+designation" de la section 5 et les cadres des zones, sur lesquels R1 ne porte pas (M10c). S'y ajoutent les consignes de P0411 et les titres de P1163.
 Un paquet neuf, absent de round-two, est admis avec ses jeux et les images qu'il nomme quand paquets.md le dit valide
 (ligne a 5 colonnes comme les autres). Il n'est compare a rien. Un paquet sans verdict est refuse.
 Une image neuve de oeuvres/ inscrite au registre des droits est admise avant le paquet qui la nommera.
@@ -59,6 +59,17 @@ DESSINS_CORRIGES = frozenset({f"{STATIQUE}illustrations/frise-soir-routine.svg"}
 CONSIGNES_ADMISES = dict.fromkeys(
     ("bandit-manchot-nombres-jusqu-a-100-cp", "bandit-manchot-grands-nombres-cm1"),
     "Lis bien, puis choisis la bonne réponse.")
+# P1163 (AC9) : titres changes pour distinguer deux cartes d'une meme classe, par id de jeu.
+TITRES_ADMIS = {
+    "associer-syllabes-cp": "Range les syllabes",
+    "glisser-ranger-nombres-cp": "Les nombres dans l'ordre",
+    "glisser-qlm-saisons-cp": "Range les mois et les saisons",
+    "associer-nature-mot-cp": "Range les noms et les verbes",
+    "associer-pluriel-cp": "Range\u00a0: un ou plusieurs",
+    "associer-synonymes-cm1": "Relie les synonymes",
+    "associer-mesures-cm1": "Relie les mesures",
+    "associer-emc-fait-opinion-cm1": "Range les faits et les opinions",
+}
 
 
 def paquets_valides(texte):
@@ -238,6 +249,8 @@ def ecarts_catalogue(reference, lu, a_choix, valides, autres=frozenset(), neufs=
                for jeu in reference if jeu["paquet"] in servables}
     for jeu_id in voulues.keys() & CONSIGNES_ADMISES.keys():
         voulues[jeu_id]["consigne"] = CONSIGNES_ADMISES[jeu_id]
+    for jeu_id in voulues.keys() & TITRES_ADMIS.keys():
+        voulues[jeu_id]["titre"] = TITRES_ADMIS[jeu_id]
     lues = {jeu["id"]: jeu for jeu in lu if jeu["paquet"] in servables}
     yield from differences("catalogue.jeux", voulues, lues)
     ids = [jeu["id"] for jeu in lu]

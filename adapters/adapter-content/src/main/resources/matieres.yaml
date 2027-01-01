@@ -1,0 +1,48 @@
+schema: 1
+# Une ligne par matière servie, dans l'ordre d'affichage (AC4). "matiere" est la valeur exacte du descripteur
+# des paquets. Pictogrammes : adapter-web, static/images/matieres/. Teintes : :root de recreo.css.
+matieres:
+  - matiere: "Français"
+    libelle: "Français"
+    pictogramme: francais.svg
+    segment: francais
+  - matiere: "Mathématiques"
+    libelle: "Maths"
+    pictogramme: mathematiques.svg
+    segment: maths
+  - matiere: "Questionner le monde"
+    libelle: "Questionner le monde"
+    pictogramme: questionner-le-monde.svg
+    segment: questionner-le-monde
+  - matiere: "Sciences et technologie"
+    libelle: "Sciences"
+    pictogramme: sciences.svg
+    segment: sciences
+  - matiere: "Histoire-géographie"
+    libelle: "Histoire-géographie"
+    pictogramme: histoire-geographie.svg
+    segment: histoire-geographie
+  - matiere: "Enseignement moral et civique"
+    libelle: "Vivre ensemble"
+    pictogramme: emc.svg
+    segment: vivre-ensemble
+  - matiere: "Langues vivantes (anglais)"
+    libelle: "Anglais"
+    pictogramme: langues-vivantes.svg
+    segment: anglais
+  - matiere: "Arts plastiques"
+    libelle: "Arts plastiques"
+    pictogramme: arts-plastiques.svg
+    segment: arts-plastiques
+  - matiere: "Éducation musicale"
+    libelle: "Musique"
+    pictogramme: education-musicale.svg
+    segment: musique
+  - matiere: "Histoire des arts"
+    libelle: "Histoire des arts"
+    pictogramme: histoire-des-arts.svg
+    segment: histoire-des-arts
+  - matiere: "Éducation physique et sportive"
+    libelle: "Sport"
+    pictogramme: eps.svg
+    segment: sport

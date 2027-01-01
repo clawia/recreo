@@ -88,11 +88,15 @@ public final class CatalogueYaml implements Catalogue {
     }
 
     private Champs document(String chemin) {
+        return document(chemin, textes.apply(chemin));
+    }
+
+    static Champs document(String chemin, String texte) {
         var options = new LoaderOptions();
         options.setAllowDuplicateKeys(false);
         Object brut;
         try {
-            brut = new Yaml(new SafeConstructor(options)).load(textes.apply(chemin));
+            brut = new Yaml(new SafeConstructor(options)).load(texte);
         } catch (YAMLException e) {
             throw new IllegalArgumentException(chemin + " : " + e.getMessage(), e);
         }
@@ -103,7 +107,7 @@ public final class CatalogueYaml implements Catalogue {
         return document;
     }
 
-    private static String ressource(String chemin) {
+    static String ressource(String chemin) {
         try (var flux = CatalogueYaml.class.getResourceAsStream(chemin)) {
             if (flux == null) {
                 throw new IllegalArgumentException(chemin + " : fichier introuvable");

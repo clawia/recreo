@@ -181,6 +181,14 @@ class Catalogue(unittest.TestCase):
             ecarts = list(outil.ecarts_catalogue(reference, lu, {"cp-a"}, self.VALIDES))
             self.assertEqual(attendus, len(ecarts), ident)
 
+    def test_seuls_les_jeux_de_p1163_changent_de_titre(self):
+        jeu_id, titre = next(iter(outil.TITRES_ADMIS.items()))
+        for ident, attendus in [(jeu_id, 0), ("autre", 1)]:
+            reference = [{"id": ident, "mecanique": "bandit-manchot", "paquet": "cp-a", "titre": "Ancien"}]
+            lu = [{**reference[0], "mecanique": "choix", "titre": titre}]
+            ecarts = list(outil.ecarts_catalogue(reference, lu, {"cp-a"}, self.VALIDES))
+            self.assertEqual(attendus, len(ecarts), ident)
+
     def test_un_jeu_absent_ou_non_valide_est_un_ecart(self):
         self.assertTrue(any("aucun jeu pour cp-a" in e for e in self.ecarts([])))
         lu = [{"id": "j", "mecanique": "choix", "paquet": "cp-a"},

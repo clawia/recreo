@@ -709,7 +709,7 @@ jeux:
     nombreDeManches: 7
     consigneAdulte: "Dites le mot autant de fois qu'il le demande, mais ne l'épelez jamais. Ne montrez pas cette ligne à l'enfant."
   - id: associer-emc-fait-opinion-cm1
-    titre: "Fait ou opinion"
+    titre: "Range les faits et les opinions"
     consigne: "Range chaque phrase : est-ce un fait ou une opinion ?"
     mecanique: associer
     paquet: cm1-emc-fait-opinion-associer
@@ -739,7 +739,7 @@ jeux:
     paquet: cm1-sciences-regimes-associer
     nombreDeManches: 3
   - id: associer-synonymes-cm1
-    titre: "Les synonymes"
+    titre: "Relie les synonymes"
     consigne: "Relie chaque mot au mot qui veut dire presque la même chose."
     mecanique: associer
     paquet: cm1-synonymes-associer
@@ -751,7 +751,7 @@ jeux:
     paquet: cp-complements-10-associer
     nombreDeManches: 3
   - id: associer-nature-mot-cp
-    titre: "Nom ou verbe"
+    titre: "Range les noms et les verbes"
     consigne: "Le mot entre guillemets est-il un nom ou un verbe ?"
     mecanique: associer
     paquet: cp-nature-mot-associer
@@ -763,7 +763,7 @@ jeux:
     paquet: cp-nombres-collections-associer
     nombreDeManches: 4
   - id: associer-pluriel-cp
-    titre: "Un ou plusieurs"
+    titre: "Range\u00a0: un ou plusieurs"
     consigne: "Range : un seul, ou plusieurs ?"
     mecanique: associer
     paquet: cp-pluriel-associer
@@ -781,7 +781,7 @@ jeux:
     paquet: cp-qlm-vivant-associer
     nombreDeManches: 3
   - id: associer-syllabes-cp
-    titre: "Les syllabes"
+    titre: "Range les syllabes"
     consigne: "Range chaque mot selon son nombre de syllabes."
     mecanique: associer
     paquet: cp-syllabes-associer
@@ -806,7 +806,7 @@ jeux:
     paquet: cm1-histoire-traces-associer
     nombreDeManches: 3
   - id: associer-mesures-cm1
-    titre: "Les mesures"
+    titre: "Relie les mesures"
     consigne: "Relie les deux écritures d'une même mesure."
     mecanique: associer
     paquet: cm1-mesures-associer
@@ -842,7 +842,7 @@ jeux:
     paquet: cm1-antonymes-memory
     nombreDeManches: 1
   - id: glisser-ranger-nombres-cp
-    titre: "Range les nombres"
+    titre: "Les nombres dans l'ordre"
     consigne: "Range les nombres du plus petit au plus grand."
     mecanique: glisser-deposer
     paquet: cp-ranger-nombres-glisser
@@ -854,7 +854,7 @@ jeux:
     paquet: cp-semaine-glisser
     nombreDeManches: 3
   - id: glisser-qlm-saisons-cp
-    titre: "Les mois et les saisons"
+    titre: "Range les mois et les saisons"
     consigne: "Range les mois ou les saisons."
     mecanique: glisser-deposer
     paquet: cp-qlm-saisons-glisser
