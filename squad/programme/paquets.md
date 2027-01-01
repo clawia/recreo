@@ -263,3 +263,26 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | cp-droite-dizaines | MAT-CP-02 | validé | cp-droite-dizaines.md:7 | oui |
 | cm1-droite-entiers | MAT-CM1-01 | validé | cm1-droite-entiers.md:7 | oui |
 | cm1-droite-fractions | MAT-CM1-06 | validé | cm1-droite-fractions.md:7 | oui |
+
+## Paquets neufs de round-three, CM2 nombres (S7-4)
+
+Mêmes règles que les paquets à associer. Un paquet refusé est « non validé ».
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm2-grands-nombres | MAT-CM2-01 | validé | cm2-grands-nombres.md:7 | oui |
+| cm2-grands-nombres-associer | MAT-CM2-01 | validé | cm2-grands-nombres-associer.md:7 | oui |
+| cm2-comparer-entiers | MAT-CM2-02 | validé | cm2-comparer-entiers.md:7 | oui |
+| cm2-entiers-glisser | MAT-CM2-02 | validé | cm2-entiers-glisser.md:7 | oui |
+| cm2-multiples-diviseurs | MAT-CM2-03 | validé | cm2-multiples-diviseurs.md:7 | oui |
+| cm2-multiples-diviseurs-classer | MAT-CM2-03 | validé | cm2-multiples-diviseurs-classer.md:7 | oui |
+| cm2-fractions-ecrire | MAT-CM2-04 | validé | cm2-fractions-ecrire.md:7 | oui |
+| cm2-fractions-entier-associer | MAT-CM2-04 | validé | cm2-fractions-entier-associer.md:7 | oui |
+| cm2-fractions-comparer | MAT-CM2-05 | validé | cm2-fractions-comparer.md:7 | oui |
+| cm2-fractions-glisser | MAT-CM2-05 | validé | cm2-fractions-glisser.md:7 | oui |
+| cm2-fractions-calculer | MAT-CM2-06 | validé | cm2-fractions-calculer.md:7 | oui |
+| cm2-fractions-quantites-associer | MAT-CM2-07 | validé | cm2-fractions-quantites-associer.md:7 | oui |
+| cm2-fractions-decimales-associer | MAT-CM2-08 | validé | cm2-fractions-decimales-associer.md:7 | oui |
+| cm2-decimaux-unites | MAT-CM2-09 | validé | cm2-decimaux-unites.md:7 | oui |
+| cm2-decimaux-comparer | MAT-CM2-10 | validé | cm2-decimaux-comparer.md:7 | oui |
+| cm2-decimaux-glisser | MAT-CM2-10 | validé | cm2-decimaux-glisser.md:7 | oui |

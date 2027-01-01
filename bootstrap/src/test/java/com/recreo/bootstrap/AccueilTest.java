@@ -224,7 +224,7 @@ class AccueilTest {
         assertTrue(page.locator("summary img").all().stream().allMatch(image -> image.getAttribute("alt").isEmpty()));
         assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
                 page.locator("summary .nom").allTextContents());
-        assertEquals(List.of("CP", "CM1"), accordeon("maths").locator("h2").allTextContents());
+        assertEquals(List.of("CP", "CM1", "CM2"), accordeon("maths").locator("h2").allTextContents());
 
         aller("/jeux");
         assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),

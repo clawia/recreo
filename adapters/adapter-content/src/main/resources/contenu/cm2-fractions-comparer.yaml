@@ -1,0 +1,85 @@
+schema: 1
+id: cm2-fractions-comparer
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer des fractions et les encadrer entre deux entiers consécutifs"
+lignesDeReferentiel: ["MAT-CM2-05"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-comparer.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # sens de la comparaison / sens inversé
+  - enonce: "Quelle est la plus grande fraction ?"
+    bonneReponse: "17/24"
+    distracteurs: ["11/24", "9/24"]
+    indice: "Les parts ont la même taille : compare leur nombre."
+    explication: "Les parts ont la même taille : 17 parts, c'est le plus grand nombre de parts."
+  # le plus grand dénominateur jugé le plus grand / même erreur, à moitié
+  - enonce: "Quelle est la plus grande fraction ?"
+    bonneReponse: "7/23"
+    distracteurs: ["7/45", "7/32"]
+    indice: "On prend 7 parts chaque fois : compare la taille des parts."
+    explication: "Avec 7 parts chaque fois, les vingt-troisièmes sont les plus grandes parts."
+  # 13 jugé plus grand que 1 / moitié mal calculée
+  - enonce: "Quel signe faut-il entre 13/30 et 1/2 ?"
+    bonneReponse: "<"
+    distracteurs: [">", "="]
+    indice: "Le signe < veut dire plus petit que, le signe > plus grand que."
+    explication: "1/2 vaut 15/30, et 13 est plus petit que 15."
+  # 50 jugé plus grand que 2 / 27 pris pour la moitié de 50
+  - enonce: "Quel signe faut-il entre 27/50 et 1/2 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Le signe < veut dire plus petit que, le signe > plus grand que."
+    explication: "1/2 vaut 25/50, et 27 est plus grand que 25."
+  # numérateurs comparés seuls / une part manquante dans les deux
+  - enonce: "Quel signe faut-il entre 3/4 et 29/40 ?"
+    bonneReponse: ">"
+    distracteurs: ["<", "="]
+    indice: "Écris 3/4 en quarantièmes."
+    explication: "3/4 vaut 30/40, et 30 est plus grand que 29."
+  # dénominateurs comparés seuls / une part manquante dans les deux
+  - enonce: "Quel signe faut-il entre 5/6 et 31/36 ?"
+    bonneReponse: "<"
+    distracteurs: [">", "="]
+    indice: "Écris 5/6 en trente-sixièmes."
+    explication: "5/6 vaut 30/36, et 30 est plus petit que 31."
+  # une part manquante prise pour une de plus / numérateur et dénominateur inversés
+  - enonce: "Quelle fraction est plus grande que 1 ?"
+    bonneReponse: "41/40"
+    distracteurs: ["39/40", "40/41"]
+    indice: "Une fraction dépasse 1 quand le numérateur dépasse le dénominateur."
+    explication: "41/40, c'est 1 et 1/40."
+  # une unité oubliée / numérateur pris pour un entier
+  - enonce: "Entre quels entiers qui se suivent se trouve 57/25 ?"
+    bonneReponse: "entre 2 et 3"
+    distracteurs: ["entre 1 et 2", "entre 57 et 58"]
+    indice: "Cherche combien de fois le dénominateur tient dans le numérateur."
+    explication: "2 unités font 50/25 et 3 unités font 75/25."
+  # 99/33 pris pour 2 unités / dénominateur pris pour un entier
+  - enonce: "Entre quels entiers qui se suivent se trouve 100/33 ?"
+    bonneReponse: "entre 3 et 4"
+    distracteurs: ["entre 2 et 3", "entre 33 et 34"]
+    indice: "Cherche combien de fois le dénominateur tient dans le numérateur."
+    explication: "3 unités font 99/33 et 4 unités font 132/33."
+  # arrondi à l'unité proche / une unité oubliée
+  - enonce: "Entre quels entiers qui se suivent se trouve 65/22 ?"
+    bonneReponse: "entre 2 et 3"
+    distracteurs: ["entre 3 et 4", "entre 1 et 2"]
+    indice: "Cherche combien de fois le dénominateur tient dans le numérateur."
+    explication: "2 unités font 44/22 et 3 unités font 66/22."
+  # fraction jugée plus grande que 1 / numérateur pris pour un entier
+  - enonce: "Entre quels entiers qui se suivent se trouve 21/40 ?"
+    bonneReponse: "entre 0 et 1"
+    distracteurs: ["entre 1 et 2", "entre 21 et 22"]
+    indice: "Cherche combien de fois le dénominateur tient dans le numérateur."
+    explication: "21 est plus petit que 40 : la fraction est plus petite que 1."
+  # fraction plus petite que 1 / fraction plus grande que 2
+  - enonce: "Quelle fraction se trouve entre 1 et 2 ?"
+    bonneReponse: "37/28"
+    distracteurs: ["27/28", "57/28"]
+    indice: "1 vaut 28/28 et 2 vaut 56/28."
+    explication: "37 est entre 28 et 56."
