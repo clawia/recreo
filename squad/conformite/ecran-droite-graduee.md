@@ -11,6 +11,14 @@
 
 Les textes ont leur fiche. `MAT-CM1-06` : la moitié « droite numérique » a son verdict de texte et d'écran.
 
+## S7-8 à `c06df2dc`
+
+2027-01-02, jar construit depuis `c06df2dc`, aux trois fenêtres d'`ADR-0009` : `cm1-droite-entiers`, dont la première droite a 10
+graduations de 0 à 900 000. Arrivée, chaque mauvaise graduation de ses trois nombres, révélation et fin. `controle-ecran.js` sans
+défaut. « 800 000 » placé ne touche pas « 900 000 » (M7m), et « 900 000 » tient dans la carte à 640 px. 7 captures relues. Bas de la
+droite et de « Valider » au plus, arrivée puis erreur : 499 et 621 px sur 1024, 472 et 567 sur 1133, 422 et 517 sur 551.
+Verdict maintenu.
+
 ## Tenu
 
 - M7c, M7g : aucun curseur à l'arrivée ni après une erreur, « Valider » inactif. Un appui à 20 px du centre d'une colonne choisit
