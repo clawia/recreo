@@ -1004,3 +1004,20 @@ bien dans les 551 px de F1. Les sections 7 à 10 portent sur des lignes du CP et
 | NV6 | C2 au CM2 : l'item travaille ce que la ligne du CM2 ajoute au CM1. Un paquet du CM1 dont seul le niveau change est refusé | Lecture |
 
 Aucun élève de CM2 n'a joué. La longueur de 20 mots et l'arrêt à 0 cœur sont un jugement d'enseignante, pas une mesure.
+
+## 13. Référentiels du sprint 6 : critères non écrits
+
+Écrit le 2027-01-01 **après** la réécriture des référentiels (`P1310`, F1). Ce n'est pas un critère préalable.
+
+- **Étape non faite.** Je n'ai écrit aucun critère avant les lots S6-1 à S6-8. Elle n'était pas sans objet : le process
+  ne dispense pas un sprint de référentiels.
+- **Ce qui existait avant les lots** : R-1 à R-6 et G1 à G12 de [`backlog.md`](../programme/backlog.md), commit `32c3470c`
+  à 19:02:54 ; premier commit d'un lot, `b6c2b468`, à 19:14:28. Ce sont les critères du planning, pas les miens.
+- **Ils ne remplacent cette étape qu'en partie.** Ils portent sur la source, le rattachement, les codes et la présence
+  d'une couverture jugée. Aucun ne demande de vérifier que l'intitulé est fidèle au texte, ni que le motif
+  « atteignable » ou « non couvrable » est juste.
+- **Usage dans les fiches** : `emc`, `francais`, `histoire-geo` et `maths` citent R-1 à R-6 ; `arts`, `eps`, `langues` et
+  `qlm-sciences` ne les citent pas.
+
+Aucun critère n'est ajouté après coup et les huit verdicts ne changent pas. Ils ont été rendus sans critères préalables
+de ma part.
