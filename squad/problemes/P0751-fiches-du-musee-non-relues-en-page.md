@@ -1,6 +1,6 @@
 # P0751 - Licence des six images vérifiée sur l'API du musée, pas sur la page de la fiche
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `marc-dev`, le 2026-12-30, sprint s03
 - Propriétaire : `marc-dev`
 
@@ -21,3 +21,5 @@ Limitation du site. Je ne l'ai pas contournée.
 ## Correction
 
 Ouvrir les six adresses du registre dans un navigateur et constater la mention "Public Domain".
+
+Fait par l'utilisatrice le 2027-01-01 : la mention figure sur les six fiches.
