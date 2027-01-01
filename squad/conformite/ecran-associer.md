@@ -1,7 +1,7 @@
 # Audit d'écran : associer
 
 - **Juge** : `nadia-prof`, 2026-12-30. Sprint s02 à `8bab0018`, rejoué au sprint s03 à `f50f3ff9`, puis, pour
-  les trois couples à images, à `9a60ee68`
+  les trois couples à images, à `9a60ee68`. Sprint s04 à `01bd2df1` et `545edc3d`
 - **Objet** : jars construits depuis `round-three` à `f50f3ff9` et `9a60ee68`
 - **Critères** : `criteres-prealables.md` (R11 à R14, M2, sections 1, 2 et 4), `design-s02.md` (B4 à B8), fenêtres
   d'`ADR-0009`
@@ -18,6 +18,17 @@
 | catégories + image, scène dessinée | `cp-qlm-position` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
+
+## Sprint 4 à `545edc3d` : marque rabaissée (`P0881`)
+
+Les 61 plateaux des 19 jeux aux trois fenêtres, aux échelles 2 et 4. Les sept verdicts sont maintenus.
+
+- 1,5 px vide au moins entre le mot et sa marque. Avec le style d'avant, l'encre de "courageux" recouvrait celle de la marque de
+  0,5 px : `P0642` est tenu sans l'exception acceptée au sprint 3.
+- "À replacer" et "Réponse" restent à 1,8 px au moins de la bordure (`P0612`).
+- Aux paires de mots, rien ne bouge au choix ni à la pose. Aux catégories et aux paires à images, rien ne bouge au choix, et la case
+  s'agrandit à la pose.
+- `controle-ecran.js` après chaque réponse, sans défaut.
 
 ## Sprint 4 à `01bd2df1`
 

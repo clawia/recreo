@@ -1,6 +1,6 @@
 # P0881 - « À replacer » touche une lettre du mot dans les jeux à ordonner
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2026-12-30, sprint s03
 - Propriétaire : `lea-dev`, routage par `sofia-sm`
 
@@ -45,6 +45,18 @@ Les 14 jeux à ordonner et les 10 puzzles, réserve après une erreur, aux trois
 
 L'échelle 1 arrondit l'encre à la rangée entière et cache l'écart. À l'échelle 2, il reste une seule rangée de l'écran.
 
+**Rejoué à `545edc3d`, après la troisième correction : critère tenu.** Les 14 jeux à ordonner, les 10 puzzles et les 19 jeux à
+associer, tous leurs plateaux aux trois fenêtres, après chaque erreur, à la pose, au choix et à la révélation. De la dernière
+rangée d'encre du mot à la première de la marque :
+
+| Échelle | À ordonner | Puzzle | À associer | Écart minimal | Sous 1 px |
+|---|---|---|---|---|---|
+| 2 | 2 079 mesures | 2 240 | 3 198 | 1,5 px | 0 |
+| 4 | 2 079 mesures | 2 244 | 3 198 | 1,5 px | 0 |
+
+Témoin, le même jar avec la feuille de style d'avant `003e2d17`, à l'échelle 2 : 0,5 px sous "jeudi" et "j", encres qui se
+recouvrent de 0,5 px sous "courageux". Les marques placées à côté du mot ou sans mot sous lui ne sont pas comptées.
+
 ## Cause
 
 `recreo.css` : `.suite .element .element-texte + .marques` mettait 2 px entre le mot et sa marque, à la place des 5 px de la
@@ -61,4 +73,7 @@ Contrôle : `Encre` photographie l'écran avec et sans les mots, puis sans les m
 soit 2 rangées, entre les deux encres. Une page à l'échelle 1 est refusée. Cas fautif à 0,5 px et cas admis à 1 px dans
 `EcranTest`. `mvn -B clean verify`, JDK 25 : 1 768 tests, 0 échec.
 
-Reste : rejeu par `nadia-prof`, qui lève la réserve. L'échelle 4 n'est pas mesurée par le contrôle.
+Effet relevé par `nadia-prof` : au puzzle et en Rang, le "p" de « À replacer » finit à 1,25 px de la bordure, 2,25 avant. Il ne
+la touche pas : accepté. À associer, 1,8 px au moins à l'échelle 4 et 2,1 à l'échelle 2.
+
+L'échelle 4 n'est pas mesurée par le contrôle.

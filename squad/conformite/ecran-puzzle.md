@@ -1,19 +1,27 @@
 # Audit d'écran : puzzle
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03, rejoué le 2026-12-31 au sprint s04
-- **Objet** : jar construit depuis `round-three` à `9a60ee68`, à `18c52de4` pour `cp-figures` seul, puis à `01bd2df1` et
-  `bd84c02c`
+- **Objet** : jar construit depuis `round-three` à `9a60ee68`, à `18c52de4` pour `cp-figures` seul, puis à `01bd2df1`,
+  `bd84c02c` et `545edc3d`
 - **Critères** : `criteres-prealables.md` (R11 à R14, G1 à G9, M4, M9h, sections 1, 2 et 4), `design-s03.md` (T1 à T4, T8,
   T9), fenêtres d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py`
 
 | Couple | Jeux joués (paquet) | Verdict | Problèmes |
 |---|---|---|---|
-| tuiles | `cm1-anglais`, `cm1-emc-principes`, `cm1-geographie`, `cm1-sciences-nutrition`, `cm1-sciences-phenomenes` | **VALIDE SOUS RESERVE** | `P0881` |
-| tuiles + lecture par l'adulte | `cp-mot-dicte`, `cp-digraphes`, `cp-qlm-corps`, `cp-musique-instruments` | **VALIDE SOUS RESERVE** | `P0881` |
-| tuiles + image + lecture par l'adulte | `cp-figures` | **VALIDE SOUS RESERVE** | `P0881` |
+| tuiles | `cm1-anglais`, `cm1-emc-principes`, `cm1-geographie`, `cm1-sciences-nutrition`, `cm1-sciences-phenomenes` | **VALIDE** | |
+| tuiles + lecture par l'adulte | `cp-mot-dicte`, `cp-digraphes`, `cp-qlm-corps`, `cp-musique-instruments` | **VALIDE** | |
+| tuiles + image + lecture par l'adulte | `cp-figures` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-puzzle`.
+
+## Sprint 4 à `545edc3d` : réserve levée
+
+Les 46 plateaux des 10 jeux aux trois fenêtres, aux échelles 2 et 4.
+
+- **`P0881`, levé** : 1,5 px vide au moins entre la tuile et sa marque, "j", "g", "p", "dys" et "gle" compris.
+- "À replacer" finit à 1,25 px du bas de la tuile, 2,25 avant : accepté, rien ne se touche.
+- G8 : 0 px de mouvement au choix et à la pose. `controle-ecran.js` après chaque réponse, sans défaut.
 
 ## Sprint 4 à `bd84c02c` : refus levé
 
@@ -23,7 +31,7 @@ erreur par plateau, sans faute, mêlées. `controle-ecran.js` à chaque état, s
 - **`P1161`, levé** : contour relevé sur 539 tuiles révélées et 461 tuiles justes, chaque jeu à chaque fenêtre. Révélée : double,
   bleu, comme la légende. Juste : plein, vert. Aucune exception.
 - `P0893` reste tenu : 2 px au moins entre le texte et le contour, et la tuile garde sa taille à la révélation.
-- **`P0881`, réserve** : 0,5 px entre le mot et « À replacer » dans les trois couples, par exemple "j", "dys" et "gle". Voir
+- **`P0881`, réserve, levée depuis** : 0,5 px entre le mot et « À replacer » dans les trois couples, par exemple "j", "dys" et "gle". Voir
   `ecran-glisser-deposer.md`.
 
 ## Sprint 4 à `01bd2df1` : refusé

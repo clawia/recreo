@@ -2,7 +2,7 @@
 
 - **Juge** : `nadia-prof`, 2026-12-30, sprint s03
 - **Objet** : jar construit depuis `round-three` à `f50f3ff9`, puis rejeu complet à `9a60ee68` et
-  rejeu à `4d4cc7e5` pour `P0894`
+  rejeu à `4d4cc7e5` pour `P0894`, puis, au sprint s04, à `01bd2df1`, `bd84c02c` et `545edc3d`
 - **Critères** : `criteres-prealables.md` (R11 à R14, G1 à G9, M5, sections 1, 2 et 4), `design-s03.md` (T1 à T7), fenêtres
   d'`ADR-0009`
 - **Couples** : `python squad/outils/marc-dev/couples-r11.py` donne un seul couple, « ordre ». Je le juge par forme, car le
@@ -11,17 +11,24 @@
 | Couple | Jeux joués (paquet) | Verdict | Problèmes |
 |---|---|---|---|
 | ordre, en Rang | `cp-ranger-nombres`, `cm1-fractions` | **VALIDE** | |
-| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE SOUS RESERVE** | `P0881` |
-| ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE SOUS RESERVE** | `P0881` |
+| ordre, en colonne | `cp-semaine`, `cp-qlm-saisons`, `cp-frise`, `cp-qlm-cycle-de-vie`, `cp-qlm-hygiene`, `cm1-grands-nombres`, `cm1-mesures`, `cm1-periodes`, `cm1-faits-dates`, `cm1-sciences-developpement`, `cm1-sciences-chaine` | **VALIDE** | |
+| ordre, en phrase | `cm1-phrase-ponctuee` | **VALIDE** | |
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
+
+## Sprint 4 à `545edc3d` : réserve levée
+
+Les 64 plateaux des 14 jeux aux trois fenêtres, aux échelles 2 et 4, trois réponses fausses ou jusqu'à la bonne.
+
+- **`P0881`, levé** : 1,5 px vide au moins entre le mot et sa marque, pour 1 px demandé. Mesures dans la fiche du problème.
+- G8 : 0 px de mouvement au choix et à la pose, avant et après une erreur. `controle-ecran.js` après chaque réponse, sans défaut.
 
 ## Sprint 4 à `01bd2df1`
 
 Les 14 jeux aux trois fenêtres, quatre parties chacun : que des réponses fausses, une erreur par plateau, sans faute, mêlées.
 `controle-ecran.js` à chaque état, sans défaut.
 
-- **`P0881`, réserve** : l'accent du "À" ne touche plus aucune lettre, mais le critère du backlog, 1 px vide au moins, n'est pas
+- **`P0881`, réserve, levée depuis** : l'accent du "À" ne touche plus aucune lettre, mais le critère du backlog, 1 px vide au moins, n'est pas
   tenu. Mesure refaite à `bd84c02c` : voir la fiche. J'avais accepté 0,5 px à `01bd2df1` : c'était assouplir un critère écrit.
   Le Rang n'est pas touché.
 - Bouts neufs de `cp-semaine` et `cp-qlm-saisons` (SEM-R1, SAI-R1) : ils tiennent aux trois fenêtres.
