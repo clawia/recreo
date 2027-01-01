@@ -1,8 +1,8 @@
 # P1174 - Deux cartes "Décrire une œuvre" sur l'écran des matières
 
-- **Statut** : ouvert
+- **Statut** : résolu
 - **Trouvé par** : `nadia-prof`, le 2027-01-01, après le sprint 5, au rejeu de `07eedb9a`
-- **Propriétaire** : à désigner par `sofia-sm`
+- **Propriétaire** : `marc-dev`
 
 ## Symptôme
 
@@ -21,5 +21,8 @@ Les deux matières étaient sur deux écrans. Dans "Tous les jeux", la classe é
 
 ## Correction
 
-Non faite, non bloquante. L'une des deux suffit : changer le titre d'un des deux jeux, ou écrire la classe sur les cartes de
-`/matieres`.
+Faite à la demande de l'utilisatrice : `associer-hda-decrire-cm1` a pour titre "Range les mots d'une œuvre" dans
+`catalogue.yaml`. Le paquet est neuf, absent de round-two : `TITRES_ADMIS` ne change pas.
+
+Vérifié : `RayonsTest` (5 tests), `comparer-contenu.py` (0 écart), son test (33 tests), aucun titre en double sur les 174.
+La limite de deux lignes à l'écran n'est pas mesurée au navigateur.

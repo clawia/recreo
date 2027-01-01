@@ -794,7 +794,7 @@ jeux:
     paquet: cp-qlm-modes-de-vie-associer
     nombreDeManches: 3
   - id: associer-hda-decrire-cm1
-    titre: "Décrire une œuvre"
+    titre: "Range les mots d'une œuvre"
     consigne: "Regarde l'œuvre, puis range les mots qui la décrivent."
     mecanique: associer
     paquet: cm1-hda-decrire-associer
