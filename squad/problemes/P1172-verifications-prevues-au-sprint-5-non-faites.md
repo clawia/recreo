@@ -26,3 +26,28 @@ Les lancements sont lus dans le journal de la session `f36a166e-f8bf-4e06-bb0b-1
 
 F1 : `relecteur-pedagogique` et `yanis-qa`, au sprint 6. F2 : `camille-po`, avant le premier jeu CM2. F3 :
 l'utilisatrice, dans un navigateur.
+
+## F1, tests d'acceptation de l'accueil
+
+Joués par `yanis-qa` le 2027-01-01 sur `b53f0f76` (branche `s05-qa`, run
+[53145265616](https://github.com/clawia/recreo/actions/runs/53145265616)). La relecture des textes, second volet de F1,
+reste à faire. En local : `AccueilTest` 25 tests, `AccueilFictifTest` 3, `RayonsTest` 5, `EcranTest#leControleDetecteUneFaute`
+49, 0 échec.
+
+| Critère | Résultat | Test | Vu échouer en retirant le comportement |
+|---|---|---|---|
+| A-1 | tenu | `AccueilTest.leParcoursPar*` | oui : chaque entrée de l'accueil retirée à son tour, le test du parcours échoue |
+| A-2 | tenu | `AccueilTest.chaqueListeServieMontreSesJeuxEtEuxSeuls` (neuf), `RayonsTest` | oui : liste d'une classe élargie aux autres classes. Les tests précédents ne contrôlaient pas le contenu de chaque écran filtré |
+| A-3 | tenu | `AccueilTest.toutJeuEstAtteignableParLesDeuxParcours` | non essayé |
+| A-4 | tenu | `AccueilFictifTest`, `RayonsTest` | oui : matière vide dans une classe affichée (5 méthodes en échec), classe sans jeu affichée (`uneClasseSansJeuNEstPasAffichee`) |
+| A-5 | tenu | `AccueilTest.chaqueEcranDeChoixRamene` | non essayé |
+| A-6 | tenu | `RayonsTest.uneMatiereSansBandeauEstRefusee` | non essayé |
+| A-7 | tenu | `AccueilTest.aucunEcranDeChoixNEstCoupeNiSuperpose` ; cas fautifs dans `EcranTest` | cas fautifs verts |
+| A-8 | verdict présent : `conformite/ecran-accueil.md`, sous réserve, à `be0bd833` | | sans objet |
+| A-9 | tenu | `RayonsTest.lesTitresDUneClasseSontDistincts` | non essayé |
+| A-10 | tenu | `PartieTest`, `PartieParMecaniqueTest`, `MemoryTest`, `AssocierTest` | oui : les sorties renvoyées vers `/jeux`, 8 méthodes en échec |
+
+Rejeu sur le jar construit depuis `b53f0f76`, Chromium au doigt simulé, serveur arrêté par son PID (34240), aux fenêtres
+640x1024 (par classe, CP français), 744x1133 (par matière, maths) et 1024x640 (tous les jeux) : un jeu à choix de 10
+questions jusqu'à l'écran de fin puis « Les jeux », une partie arrêtée, et `/partie` sans partie puis « Les jeux ». Les
+9 sorties mènent à `/`.
