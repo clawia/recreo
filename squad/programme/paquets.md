@@ -263,3 +263,14 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | cp-droite-dizaines | MAT-CP-02 | validé | cp-droite-dizaines.md:7 | oui |
 | cm1-droite-entiers | MAT-CM1-01 | validé | cm1-droite-entiers.md:7 | oui |
 | cm1-droite-fractions | MAT-CM1-06 | validé | cm1-droite-fractions.md:7 | oui |
+
+## Paquets neufs de round-three, droite graduée du CM2 (S7-5)
+
+Mêmes règles que les paquets à associer. Un paquet refusé est « non validé ».
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm2-droite-grands-nombres | MAT-CM2-02 | validé | cm2-droite-grands-nombres.md:7 | oui |
+| cm2-droite-fractions | MAT-CM2-05 | validé | cm2-droite-fractions.md:41 | oui |
+| cm2-droite-decimaux | MAT-CM2-10 | validé | cm2-droite-decimaux.md:7 | oui |
+

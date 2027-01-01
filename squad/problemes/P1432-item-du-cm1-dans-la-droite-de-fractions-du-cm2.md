@@ -1,6 +1,6 @@
 # P1432 - Un item du CM1 dans la droite de fractions du CM2
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 7 (S7-5)
 - Propriétaire : `lea-dev`
 
@@ -18,4 +18,5 @@ Non établie.
 
 ## Correction
 
-Texte accepté dans `squad/conformite/cm2-droite-fractions.md`, DRF2-1.
+Texte accepté dans `squad/conformite/cm2-droite-fractions.md`, DRF2-1, appliqué par `lea-dev` le 2027-01-02.
+Tests ciblés et contrôle d'écran verts en local, pas de run CI.

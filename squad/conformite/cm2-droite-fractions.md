@@ -37,3 +37,9 @@ Pour lever le refus : ce diff seul, et les tests de chargement et d'écran du pa
 - 3/4 est aussi au CM1, mais sur une droite de 0 à 1. De 0 à 2, prendre toute la droite pour l'unité donne une erreur : l'item
   est différent.
 - Titre et consigne : acceptés.
+
+## Condition de levée de DRF2-1
+
+`lea-dev`, le 2027-01-02. Texte accepté appliqué au YAML, ce diff seul sur le paquet. Tests de chargement et contrôle
+d'écran du paquet verts en local, sans run CI. La condition de levée écrite ci-dessus est tenue. Le verdict de
+`nadia-prof` n'est pas modifié.
