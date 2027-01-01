@@ -59,8 +59,9 @@ DESSINS_CORRIGES = frozenset({f"{STATIQUE}illustrations/frise-soir-routine.svg"}
 CONSIGNES_ADMISES = dict.fromkeys(
     ("bandit-manchot-nombres-jusqu-a-100-cp", "bandit-manchot-grands-nombres-cm1"),
     "Lis bien, puis choisis la bonne réponse.")
-# P1163 (AC9) : titres changes pour distinguer deux cartes d'une meme classe, par id de jeu.
+# P1163 (AC9) et P1170 : titres changes pour distinguer deux cartes d'une meme classe, par id de jeu.
 TITRES_ADMIS = {
+    "associer-qlm-vivant-cp": "Range\u00a0: vivant, objet ou matière",
     "associer-syllabes-cp": "Range les mots par syllabes",
     "glisser-ranger-nombres-cp": "Range les nombres",
     "bandit-manchot-ranger-nombres-cp": "Trouve la bonne liste",
