@@ -15,15 +15,15 @@ Aucun commit, aucune fiche de `squad/conformite/` et aucune section de `s06.md` 
 
 | Code | Manque | Doit |
 |---|---|---|
-| F1 | Critères préalables de `nadia-prof` (process, étape 2). Les critères R-1 à R-6 sont ceux du planning | `nadia-prof` |
+| F1 | Critères préalables de `nadia-prof` (process, étape 2) : non écrits avant les lots, non rattrapables. Constat et portée de R-1 à R-6 : `criteres-prealables.md`, section 13 | constat fait, `nadia-prof` |
 | F2 | Relecture (process, étape 4) | `relecteur-pedagogique` |
 | F3 | Tests d'acceptation (process, étape 4) | `yanis-qa` |
 | F4 | R-1 : adresses ouvertes et empreintes comparées | `camille-po` |
 | F5 | R-2 : page de 5 lignes par fichier | `camille-po` |
-| F6 | Tableau d'état d'`ADR-0017` : il ne dit pas T1 à T5 livrés | `theo-archi` |
+| F6 | Fait : le tableau d'état d'`ADR-0017` dit T1 à T3 en place, et T5 présent dans `ci.yml` sans run de CI | `theo-archi` |
 
-F6 : `totaux-couverture-test.py` a ses cas pour T1 à T4 et sort au code 0 ; T5 est dans `ci.yml`, run à constater au
-push.
+F6 : `totaux-couverture-test.py` a ses cas pour T1 à T4 et sort au code 0. T4 n'a pas de ligne dans l'ADR, aucune clause
+ne le porte. T5 est dans `ci.yml`, run à constater au push (`P1190`).
 
 ## Cause
 

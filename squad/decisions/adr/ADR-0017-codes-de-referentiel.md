@@ -33,12 +33,12 @@ aucun outil ne la lit.
 | Contrôle | Clause | État |
 |---|---|---|
 | Code en double dans les référentiels, absent de la matrice ou des référentiels, ou inconnu et cité par `paquets.md` | 1, 3 | en place |
-| Code retiré accepté dans `paquets.md`, refusé dans la matrice ; trou de numérotation ; liste « à revoir » | 2 à 4 | S6-9, T1 |
-| Ligne sans source ; statut ou intitulé de la matrice contraire au référentiel | 6 | S6-9, T2 |
-| Niveau du paquet différent de celui du code | 5 | S6-9, T3 |
-| Lancement par la CI sur `squad/programme/` | toutes | S6-9, T5, avec la matrice (`P1190`) |
+| Code retiré accepté dans `paquets.md`, refusé dans la matrice ; trou de numérotation ; liste « à revoir » | 2 à 4 | en place (T1, `f9e99e04`) |
+| Ligne sans source ; statut ou intitulé de la matrice contraire au référentiel | 6 | en place (T2, `f9e99e04`) |
+| Niveau du paquet différent de celui du code | 5 | en place (T3, `f9e99e04`) |
+| Lancement par la CI sur `squad/programme/` | toutes | présent dans `ci.yml` (T5, `e74e06a8`), pas encore exécuté en CI (`P1190`) |
 
-Tant que T1 à T3 et T5 ne sont pas livrés, seule la première ligne est contrôlée, et seulement à la main.
+Tant que T5 n'a pas de run de CI, ces contrôles ne sont constatés que par un lancement local.
 
 ## Conséquences
 
