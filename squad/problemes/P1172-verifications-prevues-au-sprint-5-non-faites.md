@@ -24,14 +24,14 @@ Les lancements sont lus dans le journal de la session `f36a166e-f8bf-4e06-bb0b-1
 
 ## Correction
 
-F1 : `relecteur-pedagogique` et `yanis-qa`, au sprint 6. F2 : `camille-po`, avant le premier jeu CM2. F3 :
-l'utilisatrice, dans un navigateur.
+- F1 : fait. Tests d'acceptation ci-dessous ; relecture des textes dans `conformite/ecran-accueil.md`, section 6.
+- F2 : fait. Relevé sous S5-3 dans `programme/backlog.md` ; il a ouvert `P1173`.
+- F3 : reste à faire par l'utilisatrice, dans un navigateur.
 
 ## F1, tests d'acceptation de l'accueil
 
 Joués par `yanis-qa` le 2027-01-01 sur `b53f0f76` (branche `s05-qa`, run
-[53145265616](https://github.com/clawia/recreo/actions/runs/53145265616)). La relecture des textes, second volet de F1,
-reste à faire. En local : `AccueilTest` 25 tests, `AccueilFictifTest` 3, `RayonsTest` 5, `EcranTest#leControleDetecteUneFaute`
+[53145265616](https://github.com/clawia/recreo/actions/runs/53145265616)). En local : `AccueilTest` 25 tests, `AccueilFictifTest` 3, `RayonsTest` 5, `EcranTest#leControleDetecteUneFaute`
 49, 0 échec.
 
 | Critère | Résultat | Test | Vu échouer en retirant le comportement |
