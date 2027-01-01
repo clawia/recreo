@@ -16,7 +16,7 @@ Lecture du code et des tests, sans exécution.
 |---|---|---|
 | F1 | NV5, fractions. Condition remplie par `MAT-CM2-04` (fraction supérieure à 1) et `MAT-CM2-05` (demi-droite graduée) | `Paquet.verifierLesFractions` exige une droite de 0 à 1 à tout niveau ; `CatalogueYamlTest.lesDroitesSontBornees` attend le refus de `0 2` au CM2 |
 | F2 | NV5, centièmes. `MAT-CM2-09` porte sur les centièmes ; `MAT-CM2-10` sur les décimaux à la droite graduée | `Paquet.verifierLeNiveau` n'admet au CM2 que le pas entier, 0,1 ou écrit en fraction |
-| F3 | NV4 | corrigé sur `s05-nv4` : les refus de bornes, de fractions et de dénombrement de `Paquet` nomment le niveau ; `CatalogueYamlTest.unRefusDeBornesDeFractionsOuDeDenombrementNommeLeNiveau` |
+| F3 | NV4 | corrigé sur `s05-nv4` : les refus de bornes, de droites (fractions comprises) et de dénombrement de `Paquet` nomment le niveau ; `CatalogueYamlTest.unRefusDeBornesDeDroitesOuDeDenombrementNommeLeNiveau` |
 
 ## Cause
 

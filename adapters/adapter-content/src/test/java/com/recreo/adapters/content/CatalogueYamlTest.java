@@ -718,7 +718,7 @@ class CatalogueYamlTest {
 
     /** NV4 : le refus d'un paquet du CM2 nomme le CM2. */
     @Test
-    void unRefusDeBornesDeFractionsOuDeDenombrementNommeLeNiveau() {
+    void unRefusDeBornesDeDroitesOuDeDenombrementNommeLeNiveau() {
         refuse(CATALOGUE_ASSOCIER, classer("CM2", 5, 6), "au CM2, catégories");
         refuse(CATALOGUE_ASSOCIER, classer("CM2", 2, 9), "au CM2, éléments à classer");
         refuse(CATALOGUE_ASSOCIER, relier("CM2", 7), "au CM2, paires à relier");
@@ -735,6 +735,8 @@ class CatalogueYamlTest {
                 "au CM2, dans un tiers");
         refuse(catalogueDeCollections(3), collections("CM2", "61:62:51", "21:22:12", "23:22:13"),
                 "au CM2, on ne dénombre qu'au CP");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 10|1|1 2 3 4 5 6"), "au CM2, valeurs différentes à placer");
+        refuse(CATALOGUE_DROITE, droites("CM2", "0 10|1|1 2 3 4 5 6 7 7"), "au CM2, deux nombres de même valeur");
     }
 
     private static void juger(String catalogue, String paquet, boolean accepte, String message) {

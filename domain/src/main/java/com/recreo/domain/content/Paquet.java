@@ -104,7 +104,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         situations.forEach(situation -> verifierLeNiveau(ou + situation.id() + " : ", situation, niveau));
         var valeurs = situations.stream().map(QuestionASituer::valeur).distinct().count();
         if (valeurs < VALEURS_A_PLACER_AU_MOINS) {
-            throw new IllegalArgumentException(ou + "valeurs différentes à placer : " + valeurs + ", il en faut "
+            throw new IllegalArgumentException(ou + "au " + niveau + ", valeurs différentes à placer : " + valeurs + ", il en faut "
                     + VALEURS_A_PLACER_AU_MOINS);
         }
         // Une droite se reconnaît à ses repères et à son pas, quelle que soit leur écriture.
@@ -113,7 +113,7 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
         var enFractions = new ArrayList<QuestionASituer>();
         for (var droite : droites.values()) {
             if (droite.stream().map(QuestionASituer::valeur).distinct().count() < droite.size()) {
-                throw new IllegalArgumentException(ou + "deux nombres de même valeur sur une même droite : "
+                throw new IllegalArgumentException(ou + "au " + niveau + ", deux nombres de même valeur sur une même droite : "
                         + droite.stream().map(QuestionASituer::nombre).toList());
             }
             if (droite.stream().anyMatch(s -> Nombre.ecritEnFraction(s.pas()) || Nombre.ecritEnFraction(s.nombre()))) {
