@@ -58,7 +58,6 @@ Lignes « couverte » dont une part n'est pas servie (G8).
 | Identifiant | Mention |
 |---|---|
 | `FRA-CP-12` | mot juste à choisir dans une phrase ; le réemploi à l'oral et à l'écrit n'est pas servi |
-| `MAT-CP-08` | longueurs et masses sur le texte seul ; superposer, soupeser et peser ne sont pas servis |
 | `ART-CP-10` | comparaison par le geste, le trait et la lumière, entre images ; dire la comparaison n'est pas servi |
 | `EPS-CP-04` | connaissance de la règle de sécurité et de sa raison seule ; son respect en situation n'est pas servi |
 | `EPS-CP-08` | exploration des règles seule ; les reformuler avec ses mots et les suivre en jeu ne sont pas servis |
@@ -96,7 +95,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CP-05 | Trouver le complément d'un nombre à la dizaine supérieure, à partir des compléments à 10. | validé | cp-complements-10-saisie, cp-complements-10, cp-complements-10-associer, cp-complements-10-memory | en cours |
 | MAT-CP-06 | Comprendre le sens de l'addition et de la soustraction, et résoudre des problèmes additifs en une étape du type parties-tout. | validé sous réserve | cp-problemes-additifs | en cours |
 | MAT-CP-07 | Utiliser le lexique de la monnaie, déterminer et comparer la valeur d'ensembles de pièces et de billets, constituer une somme, simuler un achat et rendre la monnaie. | validé | cp-monnaie | en cours |
-| MAT-CP-08 | Comparer des objets selon leur longueur et selon leur masse, avec les mots long, court, près, loin, lourd et léger. | validé sous réserve | cp-comparer | couverte |
+| MAT-CP-08 | Comparer des objets selon leur longueur et selon leur masse, avec les mots long, court, près, loin, lourd et léger. | validé sous réserve | cp-comparer | en cours |
 | MAT-CP-09 | Se repérer dans les moments de la journée, leur associer une heure, lire sur une horloge à aiguilles une heure entière et positionner les aiguilles, et connaitre des outils de mesure du temps (sablier, pendule, montre, réveil). | validé sous réserve | cp-semaine, cp-semaine-glisser | en cours |
 | MAT-CP-10 | Se déplacer et décrire des déplacements dans la classe, avec des repères, un plan et une suite d'instructions. | en cours | cp-deplacements-quadrillage | en cours |
 | MAT-CP-11 | Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer. | validé sous réserve | cp-figures-planes, cp-figures-puzzle | en cours |

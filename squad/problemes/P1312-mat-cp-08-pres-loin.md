@@ -1,6 +1,6 @@
 # P1312 - MAT-CP-08 est dite couverte sans item sur près et loin dans son paquet
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, 2027-01-01, relecture du sprint 6
 - Propriétaire : `nadia-prof`
 
@@ -24,4 +24,13 @@ La couverture compte un paquet non rattaché, alors que G8 porte sur les paquets
 
 ## Correction
 
-À juger par `nadia-prof` : « en cours », ou « couverte » avec une mention pour près et loin.
+Jugé par `nadia-prof`, 2027-01-01 : `MAT-CP-08` passe « en cours ».
+
+- G8 : près et loin sont une part que le produit peut servir. Une mention dans « Couvertures partielles » est réservée à
+  la part qu'il ne peut pas servir.
+- `cp-qlm-position-associer` ne cite pas la ligne : il reste « à rattacher » et ne compte pas.
+- Corrigés : `matrice.md` (statut, mention retirée), `referentiels-s06-maths.md`, `jeux-a-revoir.md`, totaux de `s06.md`
+  (CP : 12 couvertes, 33 en cours).
+- Aucune autre ligne « couverte » des huit fiches ne s'appuie sur un paquet « à rattacher ».
+
+Pour la couvrir : citer `MAT-CP-08` dans le YAML de `cp-qlm-position-associer`, hors du sprint 6 (G11).

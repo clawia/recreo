@@ -10,7 +10,7 @@
 
 | Niveau | Avant | Gardées | Retirées | Neuves | Lignes | Couverte | En cours | Non couverte | dont non couvrables |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CP | 11 | 11 | 0 | 19 | 30 | 1 | 10 | 19 | 3 |
+| CP | 11 | 11 | 0 | 19 | 30 | 0 | 11 | 19 | 3 |
 | CM1 | 12 | 12 | 0 | 38 | 50 | 3 | 7 | 40 | 4 |
 
 ## 1. Codes
@@ -30,7 +30,7 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 | MAT-CP-05 | gardé | en cours | cp-complements-10-saisie, cp-complements-10, cp-complements-10-associer, cp-complements-10-memory | servis : les compléments à 10. Manquent les nombres au-delà de 10 (74 et 6 font 80) |
 | MAT-CP-06 | gardé | en cours | cp-problemes-additifs | servis : ajout et retrait, nombres jusqu'à 10, on cherche toujours ce qu'il y a à la fin. Manquent les nombres au-delà de 10 et la recherche d'une partie ou de la quantité de départ (exemples de la p. 9) |
 | MAT-CP-07 | gardé | en cours | cp-monnaie | servis : valeur d'un ensemble et somme à constituer, jusqu'à 20 euros. Manquent comparer deux ensembles, plus cher et moins cher, rendre la monnaie |
-| MAT-CP-08 | gardé | couverte | cp-comparer | 12 items sur 18 : longueurs et masses. Près et loin sont exercés par cp-qlm-position-associer (table 3). Les 6 items de contenance sont hors du niveau. Part non servable : superposer, soupeser, peser |
+| MAT-CP-08 | gardé | en cours | cp-comparer | servies : longueurs et masses, 12 items sur 18. Manquent près et loin, exercés par cp-qlm-position-associer qui ne cite pas la ligne (table 3). Les 6 items de contenance sont hors du niveau. Part non servable : superposer, soupeser, peser |
 | MAT-CP-09 | gardé | en cours | cp-semaine, cp-semaine-glisser | servi : l'ordre des moments de la journée, 8 items sur 20 de cp-semaine. Manquent l'heure, l'horloge et les outils de mesure du temps. Les jours de la semaine relèvent de `QLM-CP-26` (table 3) |
 | MAT-CP-10 | gardé | en cours | cp-deplacements-quadrillage | servi : avancer, reculer, aller à gauche ou à droite d'une case, sur une file de cases numérotées. Manquent le plan de la classe, tourner, et la suite de plusieurs instructions |
 | MAT-CP-11 | gardé | en cours | cp-figures-planes, cp-figures-puzzle | servi : nommer une figure seule, tournée ou non. Manquent la figure dans un assemblage, l'objet de l'environnement et le mot disque |
@@ -113,8 +113,9 @@ Aucun. Les 11 lignes du CP et les 12 du CM1 gardent leur code.
 
 - Un objectif n'est jamais coupé entre deux lignes. Une ligne est « en cours » dès qu'une part servable d'un de ses
   objectifs, ou l'étendue de nombres que le texte fixe, n'est exercée par aucun paquet servi.
-- `MAT-CP-08` et `MAT-CM1-07` sont « couverte » : chaque verbe de l'intitulé est exercé, et le texte du CM1 dit « deux ou
-  trois étapes ».
+- `MAT-CM1-07` est « couverte » : chaque verbe de l'intitulé est exercé, et le texte du CM1 dit « deux ou trois étapes ».
+- `MAT-CP-08` est « en cours » : près et loin sont dans l'intitulé, le produit peut les servir et aucun paquet qui cite la
+  ligne ne les exerce (`P1312`). Un paquet « à rattacher » ne compte pas.
 
 ### Écarts avec la mesure (G7)
 
@@ -378,7 +379,7 @@ Le paquet exerce la ligne sans que son YAML la cite (G9).
 |---|---|---|---|
 | cp-additions-jusqu-a-10 | tous | MAT-CP-15 | lire le signe « + ». Le sens du signe « = » n'est pas exercé |
 | cp-soustractions | tous | MAT-CP-15 | lire le signe « - » |
-| cp-qlm-position-associer | le plateau près de la tente, loin de la tente | MAT-CP-08 | les mots près et loin |
+| cp-qlm-position-associer | le plateau près de la tente, loin de la tente | MAT-CP-08 | les mots près et loin, seule part servable qui manque à la ligne |
 | cp-semaine | 12 items sur les jours : 1 à 4, 6 à 9 et 13 à 16 | QLM-CP-26 | nommer et ordonner les jours de la semaine |
 | cp-semaine-glisser | les 5 plateaux | QLM-CP-26 | ordonner les jours de la semaine |
 | cm1-fractions | « Une ficelle est partagée en 10 parts égales » (7/10) et « Dans 7/10 » | MAT-CM1-18 | interpréter une fraction décimale |

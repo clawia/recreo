@@ -161,7 +161,7 @@ YAML ne la cite pas.
 | cp-plan-de-la-classe | EPS-CP-12 | 1 à 6 | Retrouver un élément sur le plan de la classe. La photographie n'est pas servie. | eps |
 | cp-le-bon-son | FRA-CP-33 | 9, 10, 14 | om et im devant b (ombre, nombre, timbre) | francais |
 | cp-pluriel | FRA-CP-37 | 21 items, tous | accord du déterminant et du nom en nombre ; ni l'adjectif, ni le genre | francais |
-| cp-qlm-position-associer | MAT-CP-08 | le plateau près de la tente, loin de la tente | les mots près et loin | maths |
+| cp-qlm-position-associer | MAT-CP-08 | le plateau près de la tente, loin de la tente | les mots près et loin, seule part servable qui manque à la ligne | maths |
 | cp-additions-jusqu-a-10 | MAT-CP-15 | tous | lire le signe « + ». Le sens du signe « = » n'est pas exercé | maths |
 | cp-soustractions | MAT-CP-15 | tous | lire le signe « - » | maths |
 | cp-semaine | QLM-CP-26 | 12 items sur les jours : 1 à 4, 6 à 9 et 13 à 16 | nommer et ordonner les jours de la semaine | maths, qlm-sciences |

@@ -128,7 +128,7 @@ les questionnements d'arts plastiques au cycle 3. Un objectif répété par le t
 | 5 | Respecter l'espace, les outils et les matériaux partagés. | p. 28 | ART-CP-12 |
 | 6 | Mener à terme une production individuelle dans le cadre d'un projet accompagné. | p. 28 | ART-CP-12 |
 | 7 | Montrer sans réticence ses productions et regarder celles des autres. | p. 28 | ART-CP-12 |
-| 8 | Prendre la parole devant un groupe pour partager ses trouvailles, s'intéresser à celles des œuvres. | p. 28 | ART-CP-13 |
+| 8 | Prendre la parole devant un groupe pour partager ses trouvailles, s'intéresser à celles découvertes dans des œuvres d'art. | p. 28 | ART-CP-13 |
 | 9 | Formuler ses émotions, entendre et respecter celles des autres. | p. 28 | ART-CP-06 |
 | 10 | Repérer les éléments du langage plastique dans une production. | p. 28 | ART-CP-09 |
 | 11 | Effectuer des choix parmi les images rencontrées, relier son univers visuel et la culture artistique. | p. 28 | ART-CP-14 |
