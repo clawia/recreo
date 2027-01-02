@@ -1,5 +1,5 @@
 # P1890 - 22 paquets du sprint 10 modifiés après la dernière relecture
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-02, au sprint 10 (intégration)
 - Propriétaire : `relecteur-pedagogique`
 
@@ -25,4 +25,7 @@ Aucun passage du relecteur n'est lancé entre la correction et le verdict.
 
 ## Correction
 
-À faire : relecture des 22 paquets.
+`relecteur-pedagogique`, le 2027-01-02 : diffs des 22 paquets et du catalogue relus entre les commits du tableau.
+Aucune faute certaine d'orthographe ou de clarté, aucun YAML changé.
+
+La cause reste : aucun passage du relecteur n'est prévu entre la correction et le verdict.

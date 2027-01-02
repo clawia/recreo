@@ -1,6 +1,6 @@
 # P1860 - Trois lignes du sprint 10 ne seraient pas servies en entier comme proposé
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 10 (K-1)
 - Propriétaire : `camille-po`
 
@@ -23,6 +23,5 @@ La même que `P1680` et `P1710` : le tableau est écrit avant la liste des parts
 
 ## Correction
 
-Section 18 de `criteres-prealables.md` : classer pour `MAT-CM1-49` et `QLM-CP-18`, choix pour `QLM-CP-26`. Reste à
-corriger dans `backlog.md` : le tableau et la répartition (choisir 9, classer 18, composer 1 ; « choisir » à 71 sur 121 au
-CP, soit 58,7 %, et à 82 sur 137 au CM1, inchangé).
+Section 18 de `criteres-prealables.md` : classer pour `MAT-CM1-49` et `QLM-CP-18`, choix pour `QLM-CP-26`. Le tableau et
+la répartition de « Sprint 10 » dans `backlog.md` sont corrigés.

@@ -75,6 +75,21 @@ Ligne « en cours » du sprint 9, une part servable de l'intitulé manquant :
 |---|---|
 | `MAT-CM1-18` | représenter par un dessin |
 
+Sprint 10, pour les 27 lignes neuves « couverte » : `MAT-CM1-25`, `-34`, `-48`, `-49`, `FRA-CM1-26`, `-28`, `-33`,
+`-37`, `QLM-CP-18`, `-20`, `-22`, `-24`, `-28`, `EMC-CP-15`, `-16`, `-19`, `-20`, `-21`, `EMC-CM1-13`, `-14`, `-15`,
+`SCI-CM1-22`, `-24`, `-27`, `-29`, `-35` et `MUS-CM1-12` :
+
+- **CI** : [run 53308362134](https://github.com/clawia/recreo/actions/runs/53308362134) sur `20bbf14b`, vert.
+- **Contenu** : verdicts de `nadia-prof` du 2027-01-02, VALIDE, sans réserve, une fiche `squad/conformite/<paquet>.md`
+  par paquet, citée dans [`paquets.md`](paquets.md).
+- **Écran** : verdicts de `nadia-prof`, dans `squad/conformite/ecran-<mecanique>.md`.
+
+Ligne « en cours » du sprint 10, une part servable de l'intitulé manquant :
+
+| Identifiant | Part non servie |
+|---|---|
+| `QLM-CP-26` | la roue des jours dessinée |
+
 Sprint 7, pour toutes les lignes CM2 « couverte » :
 
 - **CI** : [run 53231756129](https://github.com/clawia/recreo/actions/runs/53231756129), vert sur `748afa4b`.
@@ -129,6 +144,18 @@ Lignes « couverte » dont une part n'est pas servie (G8).
 | `MAT-CM2-14` | le résultat atteste le calcul ; l'emploi de la distributivité n'est pas vérifié |
 | `MAT-CM2-18` | le résultat atteste le calcul ; la technique posée n'est ni montrée ni vérifiée |
 | `MAT-CM2-19` | le résultat atteste le calcul ; la technique posée n'est ni montrée ni vérifiée |
+| `QLM-CP-18` | êtres vivants et milieux à classer ; la sortie et le dessin d'observation ne sont pas servis |
+| `QLM-CP-20` | gestes à classer ; le geste réel n'est pas servi |
+| `QLM-CP-24` | journée d'un personnage ; l'observation de sa propre journée n'est pas servie |
+| `QLM-CP-28` | lieux et usages ; les repères réels de l'enfant ne sont pas servis |
+| `EMC-CP-16` | besoin dit par un personnage ; le besoin de l'enfant n'est pas servi |
+| `EMC-CP-19` | situations à classer ; le comportement réel n'est pas servi |
+| `EMC-CP-20` | à une personne ou à tous ; le soin réel n'est pas servi |
+| `EMC-CP-21` | règle, droit de dire non et adulte à qui parler ; la conscience de soi n'est pas servie |
+| `EMC-CM1-15` | empathie d'un personnage ; celle de l'enfant n'est pas servie |
+| `SCI-CM1-22` | dissolution et limite lue dans une mesure ; l'expérience n'est pas servie |
+| `SCI-CM1-24` | matériaux connus ; l'observation réelle n'est pas servie |
+| `MUS-CM1-12` | les huit mots reliés à leur sens ; l'emploi sur un extrait entendu n'est pas servi |
 
 ## Lignes non couvrables en round-two
 
@@ -241,17 +268,17 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | QLM-CP-13 | Nommer et ordonner les mois de l'année et les saisons, et donner des caractéristiques de chaque saison. | validé | cp-qlm-saisons, cp-qlm-saisons-glisser | en cours |
 | QLM-CP-14 | Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps). | validé sous réserve | cp-frise-de-la-journee, cp-frise-glisser | couverte |
 | QLM-CP-17 | Lire une température en degrés Celsius sur un thermomètre à liquide. | non couvert | - | non couverte |
-| QLM-CP-18 | Décrire un environnement proche : nommer des êtres vivants qu'on y trouve et leur milieu de vie (sol, mare). | non couvert | cp-qlm-milieux-classer | non couverte |
+| QLM-CP-18 | Décrire un environnement proche : nommer des êtres vivants qu'on y trouve et leur milieu de vie (sol, mare). | non couvert | cp-qlm-milieux-classer | couverte |
 | QLM-CP-19 | Constater des modifications de l'environnement proche dues à des activités humaines. | non couvert | - | non couverte |
-| QLM-CP-20 | Identifier des gestes simples qui protègent l'environnement proche de l'école, et savoir qu'on peut agir seul ou ensemble. | non couvert | cp-qlm-proteger-nature-classer | non couverte |
+| QLM-CP-20 | Identifier des gestes simples qui protègent l'environnement proche de l'école, et savoir qu'on peut agir seul ou ensemble. | non couvert | cp-qlm-proteger-nature-classer | couverte |
 | QLM-CP-21 | Développer un rapport sensible à la nature. | non couvrable | - | non couverte |
-| QLM-CP-22 | Nommer les catégories d'aliments (fruits et légumes, viandes, poissons et œufs, produits laitiers, féculents et céréales, matières grasses, boissons) et leur origine. | non couvert | cp-qlm-aliments-classer | non couverte |
+| QLM-CP-22 | Nommer les catégories d'aliments (fruits et légumes, viandes, poissons et œufs, produits laitiers, féculents et céréales, matières grasses, boissons) et leur origine. | non couvert | cp-qlm-aliments-classer | couverte |
 | QLM-CP-23 | Repérer ce qui permet un mouvement du corps, et distinguer une articulation qui tourne d'une articulation qui se plie. | non couvert | - | non couverte |
-| QLM-CP-24 | Observer un rythme d'activité quotidien : sommeil, activité physique, activité intellectuelle, repos. | non couvert | cp-qlm-rythme-journee-classer | non couverte |
+| QLM-CP-24 | Observer un rythme d'activité quotidien : sommeil, activité physique, activité intellectuelle, repos. | non couvert | cp-qlm-rythme-journee-classer | couverte |
 | QLM-CP-25 | Expliquer l'alternance du jour et de la nuit par la rotation de la Terre. | non couvert | - | non couverte |
-| QLM-CP-26 | Connaître la structure du calendrier (année, mois, semaine, jour, heure) et se servir de ses représentations (calendrier, emploi du temps, roue des jours). | non couvert | cp-qlm-calendrier-choix | non couverte |
+| QLM-CP-26 | Connaître la structure du calendrier (année, mois, semaine, jour, heure) et se servir de ses représentations (calendrier, emploi du temps, roue des jours). | non couvert | cp-qlm-calendrier-choix | en cours |
 | QLM-CP-27 | Comprendre que le temps passé ne revient pas, et se repérer dans la vie d'une personne et entre les générations. | non couvert | - | non couverte |
-| QLM-CP-28 | Connaître l'usage des lieux de l'école, et identifier des repères de son quartier ou de sa commune. | non couvert | cp-qlm-lieux-relier | non couverte |
+| QLM-CP-28 | Connaître l'usage des lieux de l'école, et identifier des repères de son quartier ou de sa commune. | non couvert | cp-qlm-lieux-relier | couverte |
 | QLM-CP-29 | Comprendre comment et pourquoi passer du globe au planisphère. | non couvert | - | non couverte |
 | QLM-CP-30 | Savoir que le monde est peuplé, et localiser les grands foyers de peuplement. | non couvert | - | non couverte |
 
@@ -331,13 +358,13 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | EMC-CP-10 | Savoir que les enfants ont des droits (Convention internationale des droits de l'enfant, 1989). | validé sous réserve | cp-emc-droits-enfant | couverte |
 | EMC-CP-12 | Participer à une discussion réglée : écouter, poser des questions, distinguer ce qu'un autre dit ou fait de ses propres réactions et jugements. | non couvrable | - | non couverte |
 | EMC-CP-13 | Identifier le rôle des différents adultes de l'école et les respecter. | validé | cp-emc-roles-ecole-commune | en cours |
-| EMC-CP-15 | Savoir que les droits de l'élève à l'école, comme la sécurité physique ou le droit d'apprendre, impliquent des devoirs. | non couvert | cp-emc-droits-devoirs-classer | non couverte |
-| EMC-CP-16 | Trouver une réponse appropriée à un besoin exprimé. | non couvert | cp-emc-besoins-choix | non couverte |
+| EMC-CP-15 | Savoir que les droits de l'élève à l'école, comme la sécurité physique ou le droit d'apprendre, impliquent des devoirs. | non couvert | cp-emc-droits-devoirs-classer | couverte |
+| EMC-CP-16 | Trouver une réponse appropriée à un besoin exprimé. | non couvert | cp-emc-besoins-choix | couverte |
 | EMC-CP-17 | Consolider sa confiance en soi et acquérir une estime de soi. | non couvrable | - | non couverte |
 | EMC-CP-18 | Développer son autonomie, prendre des initiatives et faire des choix sans craindre de se tromper. | non couvrable | - | non couverte |
-| EMC-CP-19 | Identifier les risques et les dangers de son environnement immédiat et adopter un comportement adapté. | non couvert | cp-emc-dangers-classer | non couverte |
-| EMC-CP-20 | Respecter les équipements de la collectivité, condition du partage de biens communs. | non couvert | cp-emc-biens-communs-classer | non couverte |
-| EMC-CP-21 | Avoir conscience de son intégrité, connaître et respecter les règles élémentaires de l'intimité personnelle. | non couvert | cp-emc-intimite-choix | non couverte |
+| EMC-CP-19 | Identifier les risques et les dangers de son environnement immédiat et adopter un comportement adapté. | non couvert | cp-emc-dangers-classer | couverte |
+| EMC-CP-20 | Respecter les équipements de la collectivité, condition du partage de biens communs. | non couvert | cp-emc-biens-communs-classer | couverte |
+| EMC-CP-21 | Avoir conscience de son intégrité, connaître et respecter les règles élémentaires de l'intimité personnelle. | non couvert | cp-emc-intimite-choix | couverte |
 
 ## Mathématiques CM1
 
@@ -367,7 +394,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-22 | Multiplier et diviser un nombre décimal par 10. | non couvert | cm1-decimaux-fois-dix-relier | couverte |
 | MAT-CM1-23 | Ajouter ou soustraire à un nombre décimal des unités, dizaines, centaines, dixièmes ou centièmes sans retenue, et ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre. | non couvert | cm1-calcul-mental-decimaux-choix | couverte |
 | MAT-CM1-24 | Multiplier un nombre entier par 4, par 5 ou par 8, et utiliser la distributivité de la multiplication dans des cas simples. | non couvert | cm1-multiplier-4-5-8-saisie | couverte |
-| MAT-CM1-25 | Estimer le résultat d'une opération. | non couvert | cm1-ordre-grandeur-choix | non couverte |
+| MAT-CM1-25 | Estimer le résultat d'une opération. | non couvert | cm1-ordre-grandeur-choix | couverte |
 | MAT-CM1-26 | Effectuer un calcul contenant des parenthèses. | non couvert | cm1-calculs-parentheses-choix | couverte |
 | MAT-CM1-27 | Poser et effectuer des additions et des soustractions de nombres décimaux, et des multiplications d'un nombre décimal par un entier inférieur à 10. | non couvert | - | non couverte |
 | MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | cm1-problemes-additifs-saisie | couverte |
@@ -376,7 +403,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | cm1-egalites-inconnues-saisie | couverte |
 | MAT-CM1-32 | Exécuter un programme de calcul. | non couvert | cm1-programmes-calcul-saisie | couverte |
 | MAT-CM1-33 | Trouver la règle d'une suite de nombres ou de motifs, et la poursuivre. | non couvert | cm1-suites-regles-choix | couverte |
-| MAT-CM1-34 | Choisir une unité adaptée, connaître quelques longueurs et masses de référence, et estimer une longueur, une distance ou une masse. | non couvert | cm1-longueurs-masses-relier | non couverte |
+| MAT-CM1-34 | Choisir une unité adaptée, connaître quelques longueurs et masses de référence, et estimer une longueur, une distance ou une masse. | non couvert | cm1-longueurs-masses-relier | couverte |
 | MAT-CM1-35 | Comparer et déterminer des aires, et les exprimer en centimètres carrés. | non couvert | - | non couverte |
 | MAT-CM1-36 | Utiliser le lexique et les notations des angles, et comparer des angles. | non couvert | - | non couverte |
 | MAT-CM1-37 | Lire l'heure sur une horloge à aiguilles et positionner les aiguilles, en heures et minutes. | non couvert | - | non couverte |
@@ -390,8 +417,8 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-45 | Résoudre des problèmes portant sur des assemblages de cubes. | non couvert | - | non couverte |
 | MAT-CM1-46 | Recueillir des données et les présenter dans un tableau, un diagramme en barres ou un ensemble de points dans un repère. | non couvrable | - | non couverte |
 | MAT-CM1-47 | Lire et interpréter un tableau à simple ou double entrée, un diagramme en barres ou une courbe, et résoudre des problèmes avec ces données. | non couvert | - | non couverte |
-| MAT-CM1-48 | Identifier une expérience aléatoire et toutes ses issues possibles, et employer les mots impossible, possible, certain, probable, peu probable et une chance sur deux. | non couvert | cm1-hasard-classer | non couverte |
-| MAT-CM1-49 | Comparer des issues ou des évènements selon leur probabilité, reconnaître une situation d'équiprobabilité, et comprendre que deux issues possibles n'ont pas toujours une chance sur deux chacune. | non couvert | cm1-probabilites-comparer-classer | non couverte |
+| MAT-CM1-48 | Identifier une expérience aléatoire et toutes ses issues possibles, et employer les mots impossible, possible, certain, probable, peu probable et une chance sur deux. | non couvert | cm1-hasard-classer | couverte |
+| MAT-CM1-49 | Comparer des issues ou des évènements selon leur probabilité, reconnaître une situation d'équiprobabilité, et comprendre que deux issues possibles n'ont pas toujours une chance sur deux chacune. | non couvert | cm1-probabilites-comparer-classer | couverte |
 | MAT-CM1-50 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs. | non couvert | cm1-proportionnalite-choix | couverte |
 
 ## Français CM1
@@ -421,18 +448,18 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM1-23 | Participer à un échange en respectant les codes de la communication, en ajustant son propos, et porter un regard critique sur l'oral produit. | non couvrable | - | non couverte |
 | FRA-CM1-24 | Approfondir le vocabulaire du cycle 2, mémoriser des mots et des expressions de toutes les disciplines, et les employer à bon escient. | non couvert | - | non couverte |
 | FRA-CM1-25 | Employer à bon escient un mot polysémique dans différentes disciplines. | non couvert | cm1-mots-disciplines-choix | couverte |
-| FRA-CM1-26 | Chercher le sens d'un mot inconnu à l'aide de sa formation et du contexte. | non couvert | cm1-mot-inconnu-choix | non couverte |
+| FRA-CM1-26 | Chercher le sens d'un mot inconnu à l'aide de sa formation et du contexte. | non couvert | cm1-mot-inconnu-choix | couverte |
 | FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | cm1-formation-mots-associer | couverte |
-| FRA-CM1-28 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et sur la formation des mots. | non couvert | cm1-mots-composer-puzzle | non couverte |
+| FRA-CM1-28 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et sur la formation des mots. | non couvert | cm1-mots-composer-puzzle | couverte |
 | FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | cm1-types-phrases-choix | couverte |
 | FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | cm1-interrogation-choix | couverte |
 | FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | cm1-verbe-sujet-choix | couverte |
 | FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | cm1-complements-choix | couverte |
-| FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | cm1-nature-fonction-choix | non couverte |
+| FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | cm1-nature-fonction-choix | couverte |
 | FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | cm1-classes-mots-classer | couverte |
 | FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | cm1-pronoms-choix | couverte |
 | FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | cm1-groupe-nominal-classer | couverte |
-| FRA-CM1-37 | Identifier les classes de mots qui varient, leurs critères de variation (genre, nombre, personne, temps) et les variations des déterminants. | non couvert | cm1-variables-invariables-classer | non couverte |
+| FRA-CM1-37 | Identifier les classes de mots qui varient, leurs critères de variation (genre, nombre, personne, temps) et les variations des déterminants. | non couvert | cm1-variables-invariables-classer | couverte |
 | FRA-CM1-38 | Repérer le nom noyau qui commande l'accord, transformer le genre et le nombre d'un groupe nominal et justifier les variations. | non couvert | cm1-accords-transformer-choix | couverte |
 | FRA-CM1-39 | Distinguer les variations du verbe de celles du nom (tu élèves, des élèves). | non couvert | cm1-nom-ou-verbe-classer | couverte |
 | FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | cm1-participe-etre-puzzle | couverte |
@@ -529,7 +556,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MUS-CM1-09 | Imaginer des représentations graphiques pour organiser une succession de sons. | non couvrable | - | non couverte |
 | MUS-CM1-10 | Exprimer ses goûts au-delà du ressenti immédiat, argumenter un jugement sur une musique, écouter et respecter le point de vue des autres. | non couvrable | - | non couverte |
 | MUS-CM1-11 | Identifier et nommer des ressemblances et des différences dans deux extraits musicaux. | non couvrable | - | non couverte |
-| MUS-CM1-12 | Connaître un vocabulaire simple pour décrire la musique et le son : nuances, tempo, caractère, hauteur, timbre, durée, intensité, interprétation. | non couvert | cm1-musique-vocabulaire-relier | non couverte |
+| MUS-CM1-12 | Connaître un vocabulaire simple pour décrire la musique et le son : nuances, tempo, caractère, hauteur, timbre, durée, intensité, interprétation. | non couvert | cm1-musique-vocabulaire-relier | couverte |
 | MUS-CM1-13 | Argumenter un choix d'interprétation collective et respecter les règles du travail musical collectif. | non couvrable | - | non couverte |
 
 ## Éducation physique et sportive CM1
@@ -560,9 +587,9 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | EMC-CM1-10 | Connaître la signification du mot « démocratie » et le fonctionnement du suffrage direct. | validé | cm1-emc-vote-election | en cours |
 | EMC-CM1-11 | Interroger une information trouvée en ligne : sa source, son émetteur, son récepteur, le lien entre le texte et l'image. | validé sous réserve | cm1-emc-fait-opinion, cm1-emc-fait-opinion-associer | en cours |
 | EMC-CM1-12 | S'engager et prendre en charge une part de la vie collective et de l'environnement. | non couvrable | - | non couverte |
-| EMC-CM1-13 | Définir le civisme comme l'action en fonction du bien public et dans le respect des règles, et en reconnaître des exemples en classe, à l'école, dans la vie quotidienne, en ligne et pour l'environnement. | non couvert | cm1-emc-civisme-classer | non couverte |
-| EMC-CM1-14 | Comprendre ce qu'implique le principe de dignité de la personne humaine. | non couvert | cm1-emc-dignite-choix | non couverte |
-| EMC-CM1-15 | Comprendre ce qu'implique et permet l'empathie. | non couvert | cm1-emc-empathie-choix | non couverte |
+| EMC-CM1-13 | Définir le civisme comme l'action en fonction du bien public et dans le respect des règles, et en reconnaître des exemples en classe, à l'école, dans la vie quotidienne, en ligne et pour l'environnement. | non couvert | cm1-emc-civisme-classer | couverte |
+| EMC-CM1-14 | Comprendre ce qu'implique le principe de dignité de la personne humaine. | non couvert | cm1-emc-dignite-choix | couverte |
+| EMC-CM1-15 | Comprendre ce qu'implique et permet l'empathie. | non couvert | cm1-emc-empathie-choix | couverte |
 
 ## Histoire des arts CM1
 
@@ -605,20 +632,20 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | SCI-CM1-19 | Mener une démarche d'investigation : formuler une hypothèse, proposer une expérience pour la tester, interpréter le résultat et communiquer sa démarche. | non couvrable | - | non couverte |
 | SCI-CM1-20 | Interpréter les données d'un document scientifique (texte, tableau, graphique, diagramme, schéma), et passer d'un mode de représentation à un autre. | validé | cm1-sciences-extraire-information | en cours |
 | SCI-CM1-21 | Comparer et mesurer des masses avec une balance, en tenant compte de la masse du récipient. | non couvert | - | non couverte |
-| SCI-CM1-22 | Savoir que certains solides se dissolvent dans l'eau, et qu'au-delà d'une certaine quantité ils ne se dissolvent plus. | non couvert | cm1-sciences-dissolution-classer | non couverte |
+| SCI-CM1-22 | Savoir que certains solides se dissolvent dans l'eau, et qu'au-delà d'une certaine quantité ils ne se dissolvent plus. | non couvert | cm1-sciences-dissolution-classer | couverte |
 | SCI-CM1-23 | Mesurer la distance et la durée du déplacement d'un objet. | non couvert | - | non couverte |
-| SCI-CM1-24 | Classer des matériaux selon qu'ils sont transparents, translucides ou opaques. | non couvert | cm1-sciences-lumiere-classer | non couverte |
+| SCI-CM1-24 | Classer des matériaux selon qu'ils sont transparents, translucides ou opaques. | non couvert | cm1-sciences-lumiere-classer | couverte |
 | SCI-CM1-25 | Distinguer ombre propre et ombre portée, et relier la position et la taille d'une ombre à celles de la source et de l'objet. | non couvert | - | non couverte |
 | SCI-CM1-26 | Nommer les phases de la Lune. | non couvert | - | non couverte |
-| SCI-CM1-27 | Définir une espèce comme un ensemble d'individus interféconds. | non couvert | cm1-sciences-espece-choix | non couverte |
+| SCI-CM1-27 | Définir une espèce comme un ensemble d'individus interféconds. | non couvert | cm1-sciences-espece-choix | couverte |
 | SCI-CM1-28 | Identifier une espèce avec une clé de détermination. | non couvert | - | non couverte |
-| SCI-CM1-29 | Relier le type de fécondation, interne ou externe, au mode de reproduction ovipare ou vivipare d'un animal. | non couvert | cm1-sciences-reproduction-classer | non couverte |
+| SCI-CM1-29 | Relier le type de fécondation, interne ou externe, au mode de reproduction ovipare ou vivipare d'un animal. | non couvert | cm1-sciences-reproduction-classer | couverte |
 | SCI-CM1-30 | Exploiter des mesures météorologiques (température, pluie, vent), et décrire leurs variations selon le moment et la saison. | non couvert | - | non couverte |
 | SCI-CM1-31 | Localiser le cerveau et savoir qu'il intervient dans la perception, le mouvement, le langage, la mémoire, les émotions et les rêves. | non couvert | - | non couverte |
 | SCI-CM1-32 | Comprendre que notre perception peut être différente de la réalité physique. | non couvert | - | non couverte |
 | SCI-CM1-33 | Connaître des stratégies pour fixer son attention et pour mémoriser. | non couvert | - | non couverte |
 | SCI-CM1-34 | Identifier les changements du corps à la puberté, et savoir qu'ils sont normaux et n'arrivent pas au même âge pour tous. | non couvert | - | non couverte |
-| SCI-CM1-35 | Comparer les réponses à un même besoin dans différents contextes (boire à table, à l'école, en randonnée). | non couvert | cm1-sciences-besoins-relier | non couverte |
+| SCI-CM1-35 | Comparer les réponses à un même besoin dans différents contextes (boire à table, à l'école, en randonnée). | non couvert | cm1-sciences-besoins-relier | couverte |
 | SCI-CM1-36 | Représenter par un croquis les éléments et le fonctionnement d'un objet technique. | non couvrable | - | non couverte |
 | SCI-CM1-37 | Traduire un programme simple en langage naturel. | non couvert | - | non couverte |
 | SCI-CM1-38 | Utiliser un programme pour agir sur le comportement d'un objet technique. | non couvert | - | non couverte |
