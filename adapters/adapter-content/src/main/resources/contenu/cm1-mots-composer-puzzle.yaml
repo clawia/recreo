@@ -1,0 +1,52 @@
+schema: 1
+id: cm1-mots-composer-puzzle
+type: tuiles
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Écrire des mots fréquents en s'appuyant sur les régularités et la formation des mots"
+lignesDeReferentiel: ["FRA-CM1-28"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-mots-composer-puzzle.md.
+plateaux:
+  - enonce: "Qui ne peut pas se briser."
+    tuiles: ["in", "cass", "able"]
+    enTrop: ["ible", "cas"]
+    indice: "Vérifie le milieu et la fin du mot."
+    explication: "C'est « incassable », de la même famille que « casser »."
+  - enonce: "Le moment où un avion quitte le sol."
+    tuiles: ["dé", "coll", "age"]
+    enTrop: ["col", "aje"]
+    indice: "Pense au mot « coller » pour le milieu."
+    explication: "C'est le « décollage », de la même famille que « décoller »."
+  - enonce: "La montée des passagers à bord d'un bateau ou d'un avion."
+    tuiles: ["em", "barque", "ment"]
+    enTrop: ["en", "man"]
+    indice: "Regarde la lettre qui suit la première syllabe."
+    explication: "On écrit « em » devant un « b ». « embarquement » est de la même famille que « barque »."
+  - enonce: "En ayant du mal à attendre."
+    tuiles: ["im", "pati", "emment"]
+    enTrop: ["amment", "in"]
+    indice: "La fin se prononce « a-ment », mais comment s'écrit-elle ici ?"
+    explication: "C'est « impatiemment » : il vient de « impatient », qui finit par « -ent »."
+  - enonce: "Qui a beaucoup de chagrin."
+    tuiles: ["mal", "heur", "eux"]
+    enTrop: ["eur", "euse"]
+    indice: "Une lettre muette se cache au milieu."
+    explication: "C'est « malheureux », de la même famille que « bonheur » et « heureux »."
+  - enonce: "Le mois qui vient après août."
+    tuiles: ["sep", "tem", "bre"]
+    enTrop: ["ten", "cep"]
+    indice: "Regarde la lettre devant le « b »."
+    explication: "C'est « septembre » : devant un « b », on écrit « m »."
+  - enonce: "Un saut dans l'eau, la tête la première."
+    tuiles: ["plon", "ge", "on"]
+    enTrop: ["gon", "plom"]
+    indice: "Quelle lettre faut-il ajouter pour garder le son « j » devant « o » ?"
+    explication: "C'est un « plongeon » : le « e » garde le son du « g ». Même famille que « plonger »."
+  - enonce: "Le plus gros animal qui vit sur la terre ferme."
+    tuiles: ["é", "lé", "phant"]
+    enTrop: ["phan", "fant"]
+    indice: "Vérifie la dernière lettre, qu'on n'entend pas."
+    explication: "C'est l'« éléphant » : le « t » s'entend dans « éléphanteau »."

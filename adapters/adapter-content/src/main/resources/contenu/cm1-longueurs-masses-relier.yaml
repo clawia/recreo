@@ -1,0 +1,82 @@
+schema: 1
+id: cm1-longueurs-masses-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Grandeurs et mesures"
+  competence: "Choisir une unité et estimer une longueur, une distance ou une masse"
+lignesDeReferentiel: ["MAT-CM1-34"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-longueurs-masses-relier.md.
+# Sources (citees de memoire par le developpeur, non consultees) :
+#   pieces de 2 euros (epaisseur 2,20 mm) et de 1 euro (23,25 mm, 7,50 g) : Banque centrale europeenne ;
+#   feuille A4, 210 mm de large : ISO 216 ; porte, 204 cm : dimension courante des blocs-portes ;
+#   Champs-Elysees, 1 910 m : Ville de Paris ; marathon 42,195 km et piste 400 m : World Athletics ;
+#   Paris-Marseille, environ 660 km a vol d'oiseau : IGN ; eau, 1 L pour 1 kg : masse volumique de l'eau ;
+#   balle de ping-pong 40 mm et 2,7 g : ITTF ; balle de tennis 56 a 59,4 g : ITF ; ballon de football
+#   410 a 450 g : IFAB, loi 2 ; boule de petanque 650 a 800 g : FIPJP ; poids masculin 7,26 kg :
+#   World Athletics ; panier 3,05 m : FIBA ; piscine olympique 50 m : World Aquatics.
+plateaux:
+  - indice: "Le nombre est partout le même : c'est l'unité qui décide."
+    explication: "2 mm, c'est très fin. 2 m, la hauteur d'une porte. 2 km, une longue marche. 2 litres d'eau pèsent 2 kg."
+    paires:
+      - element: "L'épaisseur d'une pièce de 2 euros"
+        cible: "2 mm"
+      - element: "La hauteur d'une porte de maison"
+        cible: "2 m"
+      - element: "La longueur des Champs-Élysées, à Paris"
+        cible: "2 km"
+      - element: "La masse de 2 litres d'eau"
+        cible: "2 kg"
+    cibleEnTrop: "2 cm"
+  - indice: "Compare les quantités d'eau : chaque masse a son unité."
+    explication: "1 millilitre d'eau pèse 1 g, 1 litre pèse 1 kg et 1 000 litres pèsent 1 t."
+    paires:
+      - element: "La masse d'un millilitre d'eau"
+        cible: "1 g"
+      - element: "La masse d'un litre d'eau"
+        cible: "1 kg"
+      - element: "La masse de 1 000 litres d'eau"
+        cible: "1 t"
+      - element: "La largeur d'une feuille A4"
+        cible: "21 cm"
+    cibleEnTrop: "1 mm"
+  - indice: "Pense à ce que tu peux parcourir à pied, et à ce qui demande un train."
+    explication: "Un tour de piste fait 400 m, un marathon 42 km. De Paris à Marseille, il y a environ 660 km."
+    paires:
+      - element: "Un tour de piste d'athlétisme"
+        cible: "400 m"
+      - element: "La course du marathon"
+        cible: "42 km"
+      - element: "De Paris à Marseille, en ligne droite"
+        cible: "660 km"
+      - element: "La largeur d'une balle de ping-pong"
+        cible: "40 mm"
+    cibleEnTrop: "40 m"
+  - indice: "Range d'abord ces objets du plus léger au plus lourd."
+    explication: "Ping-pong 3 g, tennis 60 g, football 400 g, pétanque 700 g, poids d'athlétisme 7 kg."
+    paires:
+      - element: "La masse d'une balle de ping-pong"
+        cible: "3 g"
+      - element: "La masse d'une balle de tennis"
+        cible: "60 g"
+      - element: "La masse d'un ballon de football"
+        cible: "400 g"
+      - element: "La masse d'une boule de pétanque"
+        cible: "700 g"
+      - element: "La masse du poids lancé par un athlète homme"
+        cible: "7 kg"
+    cibleEnTrop: "7 t"
+  - indice: "Regarde d'abord l'unité : longueur ou masse ?"
+    explication: "Une pièce de 1 euro mesure 23 mm de large et pèse environ 8 g. Le panier est à 3 m, la piscine fait 50 m."
+    paires:
+      - element: "La largeur d'une pièce de 1 euro"
+        cible: "23 mm"
+      - element: "La masse d'une pièce de 1 euro"
+        cible: "8 g"
+      - element: "La hauteur d'un panier de basket"
+        cible: "3 m"
+      - element: "La longueur d'une piscine olympique"
+        cible: "50 m"
+    cibleEnTrop: "23 m"

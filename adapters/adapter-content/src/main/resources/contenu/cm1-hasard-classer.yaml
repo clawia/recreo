@@ -1,0 +1,65 @@
+schema: 1
+id: cm1-hasard-classer
+type: categories
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Organisation et gestion de données et probabilités"
+  competence: "Identifier une expérience aléatoire et employer le vocabulaire des probabilités"
+lignesDeReferentiel: ["MAT-CM1-48"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-hasard-classer.md.
+plateaux:
+  - indice: "Peut-on connaître le résultat avant de commencer ?"
+    explication: "Au dé, à la pièce et à la carte cachée, on ne peut pas savoir à l'avance. Un calcul ou un choix, si."
+    categories:
+      - nom: "Dû au hasard"
+        elements: ["La face d'un dé lancé", "Le côté d'une pièce lancée", "Une carte tirée sans la voir"]
+      - nom: "Pas dû au hasard"
+        elements: ["Le résultat de 3 + 4", "Le feutre que Léa choisit", "Le jour qui suit lundi"]
+  - support: ["Un sac contient 3 billes rouges, 1 bleue et 2 vertes. On en tire une sans voir."]
+    indice: "Cherche les couleurs qui sont dans le sac."
+    explication: "On ne peut tirer que rouge, bleu ou vert : ce sont les trois issues."
+    categories:
+      - nom: "Issue possible"
+        elements: ["rouge", "bleue", "verte"]
+      - nom: "Pas une issue"
+        elements: ["jaune", "noire", "blanche"]
+  - support: ["On tire sans voir une carte parmi quatre : un as, un roi, une dame et un valet."]
+    indice: "Une issue est une carte que l'on peut vraiment tirer."
+    explication: "Il n'y a que quatre issues : as, roi, dame et valet."
+    categories:
+      - nom: "Issue possible"
+        elements: ["un as", "un roi", "une dame", "un valet"]
+      - nom: "Pas une issue"
+        elements: ["un dix", "un sept", "un joker"]
+  - support: ["On lance un dé dont les six faces vont de 1 à 6."]
+    indice: "Certain : cela arrive à chaque fois. Impossible : cela n'arrive jamais."
+    explication: "Le 7 et le 0 n'existent pas. Tous les nombres du dé sont plus petits que 7."
+    categories:
+      - nom: "Impossible"
+        elements: ["faire 7", "faire 0"]
+      - nom: "Possible, pas certain"
+        elements: ["faire 6", "faire un nombre pair"]
+      - nom: "Certain"
+        elements: ["faire moins de 7", "faire au moins 1"]
+  - support: ["On lance un dé dont les six faces vont de 1 à 6."]
+    indice: "Compte les faces qui réussissent, sur 6."
+    explication: "3 faces sur 6, c'est une chance sur deux. Avec moins de 3, c'est peu probable. Avec plus, c'est probable."
+    categories:
+      - nom: "Peu probable"
+        elements: ["faire 6", "faire 1 ou 2"]
+      - nom: "Une chance sur deux"
+        elements: ["faire un nombre pair", "faire 1, 2 ou 3"]
+      - nom: "Probable"
+        elements: ["faire au moins 2", "faire moins de 6"]
+  - support: ["Un sac contient 5 billes rouges, 4 bleues et 1 verte. On en tire une sans voir."]
+    indice: "Compte les billes qui réussissent, sur 10."
+    explication: "5 billes sur 10, c'est une chance sur deux. Moins de 5, c'est peu probable. Plus, c'est probable."
+    categories:
+      - nom: "Peu probable"
+        elements: ["tirer une verte", "tirer une bleue"]
+      - nom: "Une chance sur deux"
+        elements: ["tirer une rouge", "tirer une bleue ou une verte"]
+      - nom: "Probable"
+        elements: ["tirer une rouge ou une bleue", "ne pas tirer une verte"]
