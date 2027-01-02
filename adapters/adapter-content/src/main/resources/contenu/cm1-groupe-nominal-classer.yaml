@@ -1,0 +1,50 @@
+schema: 1
+id: cm1-groupe-nominal-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer un groupe nominal, nommer ses éléments et son nom noyau, aborder l'épithète"
+lignesDeReferentiel: ["FRA-CM1-36"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-groupe-nominal-classer.md.
+plateaux:
+  - support: ["Le petit chat chasse une souris grise."]
+    indice: "Le déterminant ouvre le groupe, le nom noyau dit de quoi on parle, l'épithète le précise."
+    explication: "« Chat » et « souris » sont les noms noyaux, « petit » et « grise » les précisent."
+    categories:
+      - nom: "Déterminant"
+        elements: ["Le", "une"]
+      - nom: "Nom noyau"
+        elements: ["chat", "souris"]
+      - nom: "Adjectif épithète"
+        elements: ["petit", "grise"]
+  - support: ["Mon vieux vélo a une roue tordue."]
+    indice: "Le déterminant ouvre le groupe, le nom noyau dit de quoi on parle, l'épithète le précise."
+    explication: "« Vélo » et « roue » sont les noms noyaux, « vieux » et « tordue » les précisent."
+    categories:
+      - nom: "Déterminant"
+        elements: ["Mon", "une"]
+      - nom: "Nom noyau"
+        elements: ["vélo", "roue"]
+      - nom: "Adjectif épithète"
+        elements: ["vieux", "tordue"]
+  - support: ["Ces jeunes arbres portent des fruits rouges."]
+    indice: "Le déterminant ouvre le groupe, le nom noyau dit de quoi on parle, l'épithète le précise."
+    explication: "« Arbres » et « fruits » sont les noms noyaux, « jeunes » et « rouges » les précisent."
+    categories:
+      - nom: "Déterminant"
+        elements: ["Ces", "des"]
+      - nom: "Nom noyau"
+        elements: ["arbres", "fruits"]
+      - nom: "Adjectif épithète"
+        elements: ["jeunes", "rouges"]
+  - support: ["Un gros chien poursuit une balle très vite.", "Deux amis préparent joyeusement un bon gâteau."]
+    indice: "Un groupe nominal a un nom et, devant lui, un déterminant."
+    explication: "Les quatre groupes nominaux ont un nom noyau : « chien », « balle », « amis », « gâteau »."
+    categories:
+      - nom: "Groupe nominal"
+        elements: ["Un gros chien", "une balle", "Deux amis", "un bon gâteau"]
+      - nom: "Autre groupe"
+        elements: ["poursuit", "très vite", "préparent", "joyeusement"]

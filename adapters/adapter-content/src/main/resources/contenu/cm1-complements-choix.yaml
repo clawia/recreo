@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-complements-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel"
+lignesDeReferentiel: ["FRA-CM1-32"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-complements-choix.md.
+items:
+  - enonce: "« Il lit le soir. » Que représente « le soir » ?"
+    bonneReponse: "un groupe circonstanciel"
+    distracteurs: ["un complément d'objet"]
+    indice: "Essaie de placer le groupe au début de la phrase."
+    explication: "On peut dire « Le soir, il lit. » : « le soir » ne dit pas ce qu'il lit."
+  - enonce: "« Elle lit un roman. » Que représente « un roman » ?"
+    bonneReponse: "un complément d'objet"
+    distracteurs: ["un groupe circonstanciel"]
+    indice: "Demande « quoi ? » après le verbe."
+    explication: "Elle lit quoi ? Un roman. On peut dire « Elle le lit. »"
+  - enonce: "« Nous partons le samedi matin. » Que représente « le samedi matin » ?"
+    bonneReponse: "un groupe circonstanciel"
+    distracteurs: ["un complément d'objet"]
+    indice: "Essaie de placer le groupe au début de la phrase."
+    explication: "On peut dire « Le samedi matin, nous partons. »"
+  - enonce: "« Le chien ronge son os dans le jardin. » Que représente « son os » ?"
+    bonneReponse: "un complément d'objet"
+    distracteurs: ["un groupe circonstanciel"]
+    indice: "Demande « quoi ? » après le verbe."
+    explication: "Le chien ronge quoi ? Son os. On peut dire « Le chien le ronge. »"
+  - enonce: "« Zoé écrit à sa correspondante. » Quel complément est « à sa correspondante » ?"
+    bonneReponse: "un complément d'objet indirect"
+    distracteurs: ["un complément d'objet direct"]
+    indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
+    explication: "Le groupe est relié au verbe « écrit » par « à » : il est indirect."
+  - enonce: "« Léo arrose les rosiers. » Quel complément est « les rosiers » ?"
+    bonneReponse: "un complément d'objet direct"
+    distracteurs: ["un complément d'objet indirect"]
+    indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
+    explication: "Le groupe suit directement le verbe : Léo arrose quoi ? Les rosiers."
+  - enonce: "« Nous parlons de notre voyage. » Quel complément est « de notre voyage » ?"
+    bonneReponse: "un complément d'objet indirect"
+    distracteurs: ["un complément d'objet direct"]
+    indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
+    explication: "Le groupe est relié au verbe « parlons » par « de » : il est indirect."
+  - enonce: "« J'invite mes voisins. » Quel complément est « mes voisins » ?"
+    bonneReponse: "un complément d'objet direct"
+    distracteurs: ["un complément d'objet indirect"]
+    indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
+    explication: "Le groupe suit directement le verbe : j'invite qui ? Mes voisins."
+  - enonce: "« Lina range ses billes. » Remplace « ses billes » par un pronom."
+    bonneReponse: "Lina les range."
+    distracteurs: ["Lina leur range.", "Lina la range."]
+    indice: "Le pronom se place devant le verbe et garde le nombre du groupe."
+    explication: "« Ses billes » est un complément d'objet direct au pluriel : on le remplace par « les »."
+  - enonce: "« Paul téléphone à son ami. » Remplace « à son ami » par un pronom."
+    bonneReponse: "Paul lui téléphone."
+    distracteurs: ["Paul le téléphone.", "Paul leur téléphone."]
+    indice: "Pense au petit mot « à » placé devant le groupe."
+    explication: "Un complément indirect avec « à » se remplace ici par « lui » : il s'agit d'une seule personne."
+  - enonce: "Quelle phrase déplace seulement « après le repas » : « Nous jouons après le repas. » ?"
+    bonneReponse: "Après le repas, nous jouons."
+    distracteurs: ["Après le jeu, nous mangeons.", "Nous jouons le repas après."]
+    indice: "Déplacer, c'est changer la place du groupe sans changer ses mots."
+    explication: "Le groupe passe au début et ne change pas : c'est un groupe circonstanciel."
+  - enonce: "« Sami mange une pomme chaque matin. » Quel groupe peut-on mettre au début ?"
+    bonneReponse: "chaque matin"
+    distracteurs: ["une pomme", "mange"]
+    indice: "Essaie chaque groupe au début et relis la phrase à voix haute."
+    explication: "« Chaque matin, Sami mange une pomme. » : le groupe circonstanciel se déplace."

@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-accords-transformer-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer le nom noyau et transformer le genre et le nombre d'un groupe nominal"
+lignesDeReferentiel: ["FRA-CM1-38"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-accords-transformer-choix.md.
+items:
+  - enonce: "« Les portes du garage » Quel nom commande l'accord de « Les » ?"
+    bonneReponse: "portes"
+    distracteurs: ["garage", "du"]
+    indice: "Cherche le nom dont parle tout le groupe."
+    explication: "On parle des portes : « portes » est le nom noyau, au pluriel."
+  - enonce: "« La couverture des livres est bleue. » Quel nom commande l'accord de « bleue » ?"
+    bonneReponse: "couverture"
+    distracteurs: ["livres", "des"]
+    indice: "Demande-toi ce qui est bleu."
+    explication: "C'est la couverture qui est bleue : « bleue » est au féminin singulier."
+  - enonce: "« Un panier de pommes mûres » Quel nom commande l'accord de « mûres » ?"
+    bonneReponse: "pommes"
+    distracteurs: ["panier", "Un"]
+    indice: "Demande-toi ce qui est mûr, et regarde la fin de l'adjectif."
+    explication: "Ce sont les pommes qui sont mûres : « mûres » est au féminin pluriel."
+  - enonce: "« Les feuilles de ce chêne sont jaunes. » Quel nom commande l'accord de « jaunes » ?"
+    bonneReponse: "feuilles"
+    distracteurs: ["chêne", "ce"]
+    indice: "Demande-toi ce qui est jaune."
+    explication: "Ce sont les feuilles qui sont jaunes : « jaunes » est au pluriel."
+  - enonce: "Mets au féminin : « un voisin poli »."
+    bonneReponse: "une voisine polie"
+    distracteurs: ["une voisine poli", "une voisin polie"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au féminin : « une », « voisine », « polie »."
+  - enonce: "Mets au féminin : « un ami content »."
+    bonneReponse: "une amie contente"
+    distracteurs: ["une amie content", "une ami contente"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au féminin : « une », « amie », « contente »."
+  - enonce: "Mets au féminin : « un cousin absent »."
+    bonneReponse: "une cousine absente"
+    distracteurs: ["une cousine absent", "un cousine absente"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au féminin : « une », « cousine », « absente »."
+  - enonce: "Mets au pluriel : « le joli dessin »."
+    bonneReponse: "les jolis dessins"
+    distracteurs: ["les joli dessins", "les jolis dessin"]
+    indice: "Tous les mots du groupe prennent la marque du pluriel."
+    explication: "Le déterminant, l'adjectif et le nom passent au pluriel."
+  - enonce: "Mets au pluriel : « la grande fenêtre ouverte »."
+    bonneReponse: "les grandes fenêtres ouvertes"
+    distracteurs: ["les grandes fenêtres ouverte", "les grande fenêtres ouvertes"]
+    indice: "N'oublie aucun des adjectifs, avant et après le nom."
+    explication: "Les deux adjectifs prennent un « s », comme le nom."
+  - enonce: "Mets au pluriel : « un journal illustré »."
+    bonneReponse: "des journaux illustrés"
+    distracteurs: ["des journal illustrés", "des journaux illustré"]
+    indice: "Certains noms en « -al » changent de fin au pluriel."
+    explication: "« Journal » devient « journaux », et l'adjectif prend un « s »."
+  - enonce: "Mets au pluriel : « Le petit chien court. »"
+    bonneReponse: "Les petits chiens courent."
+    distracteurs: ["Les petits chiens court.", "Les petit chiens courent."]
+    indice: "Le verbe change aussi, avec le sujet."
+    explication: "Le sujet est au pluriel : le verbe prend « -ent »."
+  - enonce: "Mets au pluriel : « La fleur blanche tombe. »"
+    bonneReponse: "Les fleurs blanches tombent."
+    distracteurs: ["Les fleurs blanches tombe.", "Les fleurs blanche tombent."]
+    indice: "Le verbe change aussi, avec le sujet."
+    explication: "Le sujet est au pluriel : le verbe prend « -ent »."
