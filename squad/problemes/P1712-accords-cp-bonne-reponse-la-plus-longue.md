@@ -1,6 +1,6 @@
 # P1712 - cp-accords-choix : la bonne réponse est toujours la plus longue
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, sprint 9
 - Propriétaire : `nadia-prof`
 
@@ -18,4 +18,6 @@ La section 17 exige que chaque distracteur oublie une marque, ce qui contredit C
 
 ## Correction
 
-À arbitrer : admettre une marque en trop. Exemple, item 5 : distracteurs `une petit maison` et `une petitee maison` ; item 10 : `Les filles chante.` et `Les filles chantents.`
+Arbitrage de `nadia-prof`, appliqué dans `51029d79` : six items sur douze passent au singulier ou au masculin, et leurs
+distracteurs ont une marque en trop (« mon jolis dessin », « La fille chantent. »). Les formes inventées « petitee » et
+« chantents » ne sont pas retenues. Le critère de `FRA-CP-37` (section 17) admet la marque en trop.

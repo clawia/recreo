@@ -1,6 +1,6 @@
 # P1713 - Deux formulations difficiles pour un CP dans S9-1
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, sprint 9
 - Propriétaire : `lea-dev`
 
@@ -18,4 +18,6 @@ Vocabulaire de l'explication au-dessus du niveau visé.
 
 ## Correction
 
-Proposé, item 8 : bonneReponse `Sa voix est cassée.` ; explication `Un chat dans la gorge : la voix est cassée.` Proposé, plateau 1 : support `Ici, range les animaux et les habits.`
+Appliqué par `nadia-prof` dans `51029d79`. Item 8 : bonne réponse proposée retenue, explication « Avoir un chat dans la gorge :
+avoir la voix cassée. », et indice remplacé, car il disait « voix ». Plateau 1 : support proposé retenu, explication
+« On met ensemble les animaux, puis les habits. ».

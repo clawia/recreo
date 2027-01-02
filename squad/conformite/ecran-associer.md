@@ -19,6 +19,26 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 9 à `51029d79` : français du CP (S9-1)
+
+2027-01-02, jar construit depuis `51029d79`, aux trois fenêtres d'`ADR-0009`. **VALIDE** pour `cp-regrouper-classer` (catégories + texte support)
+et `cp-sujet-verbe-associer` (paires). Les textes sont jugés dans les fiches.
+
+- Les 8 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles (`P0503`).
+- `controle-ecran.js` à chaque état et à la fin : aucun défaut.
+- Bas le plus bas, « Valider » compris :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 779 | 909 | 269 |
+  | 1133 | 752 | 882 | 215 |
+  | 551 | 602 | 732 | 215 |
+
+- En paysage, le plateau 2 de `cp-regrouper-classer` dépasse de 51 px à l'arrivée : admis, il a un support (M2m). « Valider » reste en haut.
+  `cp-sujet-verbe-associer` finit à 403 px.
+- Vies et fin de partie : tenues. Les 13 paires révélées s'écrivent avec une flèche.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier, glissement.
+
 ## Sprint 8 à `6a96fb05` : français du CP (S8-5)
 
 2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
