@@ -25,7 +25,7 @@ plateaux:
     categories:
       - {nom: "Masculin", elements: ["sac", "jardin", "sable"]}
       - {nom: "Féminin", elements: ["chaise", "rivière", "fenêtre"]}
-  - indice: "« Un sac » : masculin. « Une table » : féminin. Essaie."
+  - indice: "Avec « un sac » : masculin. Avec « une table » : féminin."
     explication: "On dit : « un petit sac ». On dit : « une petite table »."
     categories:
       - {nom: "Masculin", elements: ["petit", "grand", "vert"]}

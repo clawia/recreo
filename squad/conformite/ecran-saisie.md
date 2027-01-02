@@ -10,6 +10,27 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Sprint 9 : problèmes et mesures
+
+2027-01-02, jar construit depuis le contenu de `6fda0ade`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. Chromium sans fenêtre, piloté par
+script, une partie des captures relue. `controle-ecran.js` à chaque état joué et à la fin : aucun défaut.
+
+| Jeu (paquet) | Verdict |
+|---|---|
+| `cp-problemes-multiplicatifs-saisie` | **VALIDE** |
+| `cm1-problemes-additifs-saisie` | **VALIDE** |
+| `cm1-egalites-inconnues-saisie` | **VALIDE** |
+
+- 78 parties, 1 982 écrans. Les 36 items sont trouvés du premier coup, corrigés après une erreur et révélés, à chacune des quatre fenêtres.
+- Verdict, bas le plus bas : 331 px sur 1024, 304 sur 1133 et sur 551.
+- M9l à 1024 x 360, deux refus de 20 chiffres : 268 px au plus du haut de l'énoncé au bas du champ. La réserve F2 reste ouverte.
+- Après une erreur en paysage, « Valider » finit à 561 px pour 551. Accepté : E7 vise le verdict et l'indice.
+- Les 5 égalités à trou sont complétées, à l'écran de fin aussi. Le « ? » d'une question reste en place (CT4).
+- Champ vide et réponse répétée ne comptent pas. Espaces et point final acceptés. Clavier numérique demandé.
+- Cœurs : rendus au CP, fin après la troisième révélation au CM1.
+
+Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 : nombres et calcul du CP
 
 2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
@@ -49,6 +70,22 @@ Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enf
   réponse répétée ne compte pas. « 0700 » est refusé : CS6 l'admet.
 - M9f : l'énoncé est une phrase, le « ? » n'y est pas remplacé. La bonne réponse et les étapes s'écrivent dans le verdict. Accepté.
 - Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 9 à `d229a4fc` : un nombre au CM1 (S9-2)
+
+2027-01-02, jar construit depuis `d229a4fc`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. **Saisie d'un nombre au CM1 : VALIDE**, avec
+`cm1-fraction-quantite-saisie` et `cm1-multiplier-4-5-8-saisie`.
+
+- De 15 à 27 parties par jeu et par fenêtre. Les 27 questions sont trouvées du premier coup, corrigées après une erreur et révélées à la
+  troisième, à chaque fenêtre. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+- À l'arrivée, « Valider » finit à 361 px au plus sur 1024, 334 sur 1133 et 334 sur 551. Après une erreur : 518, 491 et 491. Verdict :
+  304, 277 et 277 px.
+- M9l à 1024 x 360, deux refus affichés : l'énoncé reste visible, le champ finit à 248 px au plus. La réserve F2 reste ouverte.
+- M9f : « 7 × 12 = (7 × 10) + 14 » et les autres égalités sont complétées à la confirmation et à la révélation.
+- Dans `cm1-multiplier-4-5-8-saisie` : un champ vide ou une réponse répétée ne compte pas. « 92. » et « 2 40 » sont acceptés, « 17+1 »,
+  « 96,0 » et « 0612 » refusés, comme au sprint 8.
+- Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- Une partie des captures relue. Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
 
 ## Sprint 4 à `01bd2df1`
 

@@ -1,0 +1,72 @@
+schema: 1
+id: cp-lettre-muette-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Lecture et compréhension de l'écrit"
+  competence: "Trouver une lettre finale muette avec un mot de la même famille"
+lignesDeReferentiel: ["FRA-CP-13"]
+# S9-1, section 17. Items 1 a 6 : la lettre ; 7 a 10 : le mot qui l'explique ; 11 et 12 : le mot dans la phrase.
+# Non servi : la lecture a voix haute.
+items:
+  - enonce: "Quelle lettre finit « gro... » ? Pense à « grossir »."
+    bonneReponse: "s"
+    distracteurs: ["t", "d"]
+    indice: "Dis « grossir ». Qu'entends-tu après « gro » ?"
+    explication: "Gros prend un s : on l'entend dans « grossir »."
+  - enonce: "Quelle lettre finit « cha... » ? Pense à « chaton »."
+    bonneReponse: "t"
+    distracteurs: ["s", "p"]
+    indice: "Dis « chaton ». Qu'entends-tu après « cha » ?"
+    explication: "Chat prend un t : on l'entend dans « chaton »."
+  - enonce: "Quelle lettre finit « ron... » ? Pense à « ronde »."
+    bonneReponse: "d"
+    distracteurs: ["t", "g"]
+    indice: "Dis « ronde ». Qu'entends-tu après « ron » ?"
+    explication: "Rond prend un d : on l'entend dans « ronde »."
+  - enonce: "Quelle lettre finit « lon... » ? Pense à « longue »."
+    bonneReponse: "g"
+    distracteurs: ["d", "s"]
+    indice: "Dis « longue ». Qu'entends-tu après « lon » ?"
+    explication: "Long prend un g : on l'entend dans « longue »."
+  - enonce: "Quelle lettre finit « dra... » ? Pense à « drapeau »."
+    bonneReponse: "p"
+    distracteurs: ["t", "s"]
+    indice: "Dis « drapeau ». Qu'entends-tu après « dra » ?"
+    explication: "Drap prend un p : on l'entend dans « drapeau »."
+  - enonce: "Quelle lettre finit « lai... » ? Pense à « laitier »."
+    bonneReponse: "t"
+    distracteurs: ["d", "p"]
+    indice: "Dis « laitier ». Qu'entends-tu après « lai » ?"
+    explication: "Lait prend un t : on l'entend dans « laitier »."
+  - enonce: "Quel mot explique le « t » de « lent » ?"
+    bonneReponse: "lente"
+    distracteurs: ["lentille", "lampe"]
+    indice: "Cherche un mot pour dire : pas rapide."
+    explication: "Il est lent, elle est lente : on entend le t."
+  - enonce: "Quel mot explique le « t » de « chant » ?"
+    bonneReponse: "chanter"
+    distracteurs: ["chantier", "chapeau"]
+    indice: "Cherche ce qu'on fait avec une chanson."
+    explication: "Chanter et chant sont de la même famille."
+  - enonce: "Quel mot explique le « t » de « saut » ?"
+    bonneReponse: "sauter"
+    distracteurs: ["sauce", "sac"]
+    indice: "Cherche un mot qui veut dire : faire un bond."
+    explication: "Quand on fait un saut, on saute."
+  - enonce: "Quel mot explique le « s » de « gris » ?"
+    bonneReponse: "grise"
+    distracteurs: ["grimace", "grillon"]
+    indice: "Pense à la couleur d'une souris."
+    explication: "Un chat gris, une souris grise."
+  - enonce: "Quel mot complète « Le chat dort sur le ___ » ?"
+    bonneReponse: "toit"
+    distracteurs: ["toi", "tôt"]
+    indice: "C'est le dessus de la maison."
+    explication: "Le toit finit par t, comme dans « toiture »."
+  - enonce: "Quel mot complète « La barque rentre au ___ » ?"
+    bonneReponse: "port"
+    distracteurs: ["porc", "pot"]
+    indice: "C'est l'endroit où dorment les bateaux."
+    explication: "Le port abrite les bateaux. « Port » finit par t."

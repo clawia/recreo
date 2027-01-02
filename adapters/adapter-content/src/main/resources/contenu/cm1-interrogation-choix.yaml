@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-interrogation-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer et produire des tournures de l'interrogation"
+lignesDeReferentiel: ["FRA-CM1-30"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-interrogation-choix.md.
+items:
+  - enonce: "« Est-ce que la porte est ouverte ? » Comment la question est-elle posée ?"
+    bonneReponse: "avec « est-ce que »"
+    distracteurs: ["avec le sujet après le verbe", "avec le seul point d'interrogation"]
+    indice: "Cherche les mots placés au début, puis la place du sujet."
+    explication: "La question commence par « est-ce que »."
+  - enonce: "« As-tu fini ton dessin ? » Comment la question est-elle posée ?"
+    bonneReponse: "avec le sujet après le verbe"
+    distracteurs: ["avec « est-ce que »", "avec le seul point d'interrogation"]
+    indice: "Cherche les mots placés au début, puis la place du sujet."
+    explication: "Le sujet « tu » est placé après le verbe « as »."
+  - enonce: "« Tu prends le bus ? » Comment la question est-elle posée ?"
+    bonneReponse: "avec le seul point d'interrogation"
+    distracteurs: ["avec le sujet après le verbe", "avec « est-ce que »"]
+    indice: "Cherche les mots placés au début, puis la place du sujet."
+    explication: "Les mots gardent l'ordre d'une phrase qui raconte : seul le « ? » pose la question."
+  - enonce: "« Pourquoi ris-tu ? » Comment la question est-elle posée ?"
+    bonneReponse: "avec le sujet après le verbe"
+    distracteurs: ["avec « est-ce que »", "avec le seul point d'interrogation"]
+    indice: "Cherche les mots placés au début, puis la place du sujet."
+    explication: "Le sujet « tu » est placé après le verbe « ris »."
+  - enonce: "« Tu aimes la soupe ? » Pose la question avec le sujet après le verbe."
+    bonneReponse: "Aimes-tu la soupe ?"
+    distracteurs: ["Aimais-tu la soupe ?", "Tu aimes la soupe."]
+    indice: "Déplace le sujet sans changer le temps du verbe."
+    explication: "« Tu » passe après « aimes », avec un trait d'union."
+  - enonce: "« Il aime lire ? » Pose la question avec le sujet après le verbe."
+    bonneReponse: "Aime-t-il lire ?"
+    distracteurs: ["Aime-il lire ?", "Aimait-il lire ?"]
+    indice: "Écoute les deux voyelles qui se touchent entre le verbe et le sujet."
+    explication: "Entre « aime » et « il », on ajoute « -t- »."
+  - enonce: "« Il vient avec nous ? » Pose la question avec le sujet après le verbe."
+    bonneReponse: "Vient-il avec nous ?"
+    distracteurs: ["Vient il avec nous ?", "Viendra-t-il avec nous ?"]
+    indice: "Pense au signe qui unit le verbe et le sujet placé après lui."
+    explication: "Le verbe et le sujet « il » sont unis par un trait d'union."
+  - enonce: "« Viens-tu à la piscine ? » Pose la question avec « est-ce que »."
+    bonneReponse: "Est-ce que tu viens à la piscine ?"
+    distracteurs: ["Est-ce que viens-tu à la piscine ?", "Est-ce que tu venais à la piscine ?"]
+    indice: "Après « est-ce que », les mots reprennent leur ordre habituel."
+    explication: "Après « est-ce que », le sujet « tu » reste devant le verbe."
+  - enonce: "« Tu vas où ? » Pose la question avec le sujet après le verbe."
+    bonneReponse: "Où vas-tu ?"
+    distracteurs: ["Où allais-tu ?", "Vas-tu là ?"]
+    indice: "Commence par le mot interrogatif, sans changer le temps."
+    explication: "Le mot « où » vient en tête, puis le verbe, puis le sujet."
+  - enonce: "« Quand pars-tu ? » Pose la question avec « est-ce que »."
+    bonneReponse: "Quand est-ce que tu pars ?"
+    distracteurs: ["Quand est-ce que tu partais ?", "Est-ce que tu pars ?"]
+    indice: "Garde le mot interrogatif et le temps du verbe."
+    explication: "« Quand » reste en tête, suivi de « est-ce que », puis de « tu pars »."
+  - enonce: "Quelle phrase doit finir par un point d'interrogation ?"
+    bonneReponse: "Quand arrive le train"
+    distracteurs: ["Le train arrive à midi", "Regarde le train"]
+    indice: "Cherche la phrase qui attend une réponse."
+    explication: "« Quand arrive le train ? » demande une heure : c'est une question."
+  - enonce: "« Est-ce que tu viens samedi » Quel signe faut-il à la fin ?"
+    bonneReponse: "?"
+    distracteurs: [".", "!"]
+    indice: "Demande-toi si la phrase raconte, ordonne ou demande."
+    explication: "« Est-ce que » annonce une question : elle finit par « ? »."
