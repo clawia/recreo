@@ -1278,6 +1278,47 @@ qui demandent une image neuve ou un texte à comprendre ; le memory ; toute méc
 | F5 | Quels tests figent un compte (`P1505`), et que faut-il changer ? |
 | F6 | Durée d'un run avec 242 jeux servis au lieu de 214 ; les deux runs de fin tiennent-ils avant 15 h ? |
 
+### Faisabilité
+
+Par `theo-archi`, le 2027-01-02. `Paquet.java` et `QuestionA*.java` sont dans `domain`. Les mécaniques sont celles de la
+section 16 de `criteres-prealables.md`. Les longueurs servies sont le maximum relevé dans les YAML servis à `c76ffeaa`.
+
+| Code | Réponse | Preuve |
+|---|---|---|
+| F1 | **Oui au CP. Oui au CM1 depuis `P1681`, pour un nombre seulement.** Clavier numérique si toutes les `formeDeReference` du paquet ne sont que des chiffres : écrire « 1000 », pas « 1 000 », qui est refusé au CM1. L'enfant peut taper l'espace. Ni virgule ni signe | `Paquet.java:50-57` ; `QuestionASaisir.java`, méthodes `clavierNumerique` et `normaliser` ; `saisie.html:54` |
+| F2 | **Mots : oui**, type `rangement`, 3 à 5 éléments différents au CP, `debut` et `fin` obligatoires, pas d'élément en trop. **Phrase négative : oui** pour la négation, 4 à 7 étiquettes au CM1 dont une en trop au plus, mais sans énoncé : l'infinitif ne se demande pas. `FRA-CM1-41` passe en choix (`P1680`) | `Paquet.java:74-77` ; `LecturePlateaux.java`, méthodes `rangement` et `phrase` ; déjà servi : `cm2-negation-temps-composes-glisser` |
+| F3 | **Oui, dans les bornes ci-dessous.** Trois types et deux formes font 5 catégories : des plateaux séparés | `Paquet.java:61-65`, `QuestionAAssocier.java:52-54` |
+| F4 | **Oui, un seul assemblage est accepté** : la suite des textes doit être celle du YAML. Le code ne voit pas un second assemblage juste en français : c'est à la relecture (M4g) | `Suite.java`, méthode `juste` |
+| F5 | `AcceptationTest` (droites et mots en images), `AccueilTest` (niveaux et matières du CM2), `TexteATrouTest` (jeux à trou). Corrigés | `P1505` |
+| F6 | **37 à 46 min par run à 242 jeux**, estimés en proportion des 32,5 et 40,2 min mesurés à 214 jeux. Poussées à 13 h 00 et 14 h 00 au plus tard, les deux runs finissent vers 13 h 46 et 14 h 46. Un run rouge à la fin ne laisse pas le temps d'un autre avant 15 h | runs 53237689974 et 53231756129 ; `ControleDesItemsTest` prend 1 104 s sur 1 934 dans le premier |
+
+Bornes de F3. Un élément a 20 caractères au plus ; avec un élément de 21 à 60, le plateau a 6 éléments au plus.
+
+| Plateau | CP | CM1 |
+|---|---|---|
+| Classer | 2 ou 3 catégories, 4 à 6 éléments | 2 à 4 catégories, 6 à 8 éléments, donc 6 avec des phrases |
+| Relier | 2 à 4 paires, plus une cible en trop | 2 à 6 paires, plus une cible en trop |
+| Nom de catégorie le plus long servi | 18 caractères à 3 catégories, 22 à 2 | 26 à 4 catégories (28 au CM2) |
+| Cible la plus longue servie | 2 caractères | 17 à 5 paires |
+
+Le code ne borne ni un nom de catégorie ni une cible : au-delà de ces longueurs, `ControleDesItemsTest` décide. Un plateau
+sans phrase, œuvre ni support doit tenir en entier au-dessus de 551 px en paysage.
+
+Puzzle (F4) :
+
+- CP : 2 à 5 tuiles, celle en trop comprise, une au plus. Le mot est donné par une image ou `texteAVoixHaute`.
+- CM1 : un énoncé, 3 à 8 emplacements, 1 ou 2 tuiles en trop. Une tuile en trop n'a pas le texte d'une tuile à placer.
+- Le chargement refuse un énoncé, un indice ou une consigne qui écrit le mot, **accents ignorés** : « arrive » est refusé
+  quand le mot est « arrivé ». L'infinitif passe.
+
+Tests à lancer pour un paquet neuf, en plus du contrôle d'écran de ses items (`squad/README.md`) :
+
+- `PonctuationTest`, `JeuxJouablesTest` et `AccueilTest`, toujours. `JeuxJouablesTest` refuse au CP un paquet qui écrit un mot
+  à lire de `mot-image`, comme « cabane » : changer le mot du paquet neuf.
+- `ControleDesItemsTest#lesPlateauxVidesTiennentSansDefiler`, pour classer et relier.
+- `ControleDesItemsTest#lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient`, pour ranger et puzzle.
+- `ControleDesItemsTest#lesQuestionsSansSupportTiennentSansDefiler`, pour un choix.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
