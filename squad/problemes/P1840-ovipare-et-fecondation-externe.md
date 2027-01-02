@@ -1,5 +1,5 @@
 # P1840 - « externe, ovipare » n'a pas le même sens chez la source citée
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2027-01-02, au sprint 10
 - Propriétaire : `nadia-prof`
 
@@ -18,4 +18,5 @@ L'usage scolaire d'« ovipare » (qui pond des œufs) est plus large que l'usage
 
 ## Correction
 
-Le paquet `cm1-sciences-reproduction-classer` suit la section 18. À confirmer au verdict.
+Catégorie gardée : la ligne du programme (p. 11) n'a qu'« ovipare » et « vivipare ». Le plateau 2 de
+`cm1-sciences-reproduction-classer` dit « la femelle pond des œufs, fécondés avant ou après la ponte » (`965c3e1e`).

@@ -1,5 +1,5 @@
 # P1843 - Des faits de S10-4 restent sans source relue
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 10
 - Propriétaire : `lea-dev`
 
@@ -30,4 +30,6 @@ Les sources citées couvrent les définitions, pas chaque exemple.
 
 ## Correction
 
-Ajouter la source en commentaire du YAML, ou remplacer l'exemple.
+Dans `965c3e1e` : les trois paires d'espèces sont retirées, l'énoncé donne la descendance ; les matériaux sans source sont
+remplacés ; les autres faits ont leur source en commentaire du YAML. La fécondation des animaux est sourcée par groupe,
+sauf la tortue et le crapaud, sourcés par leur page.

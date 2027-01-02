@@ -122,6 +122,16 @@ rejoué en entier à `d5a7f527` : sans défaut.
 - En paysage, « Combien y a-t-il » peut passer à la ligne après « a- » : accepté, le mot se lit.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 10 à `965c3e1e` : sciences et grammaire du CM1
+
+2027-01-02, jar construit sur les textes de `965c3e1e`, aux trois fenêtres d'`ADR-0009`. `ControleDesItemsTest` ciblé sur les
+sept paquets : vert, chaque item et chaque plateau dans chaque état.
+**Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur `cm1-sciences-espece-choix` et `cm1-nature-fonction-choix`.
+
+- Une partie de 10 questions par jeu et par fenêtre : du premier coup, corrigées après une erreur, et deux révélées. Bas le plus
+  bas des propositions à l'arrivée : 441 sur 1024, 288 sur 1133, 252 sur 551.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
 ## Sprint 9 à `11e3c664` : grammaire du CM1
 
 2027-01-02, jar construit sur les textes de `11e3c664`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE,
