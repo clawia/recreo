@@ -44,17 +44,17 @@ items:
   - enonce: "5 + 3 ? 4 + 4"
     bonneReponse: "="
     distracteurs: ["+", "-"]
-    indice: "Calcule chaque côté. Les deux côtés valent-ils pareil ?"
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
     explication: "Les deux côtés valent 8 : on écrit =."
   - enonce: "9 ? 6 + 3"
     bonneReponse: "="
     distracteurs: ["+", "-"]
-    indice: "Calcule chaque côté. Les deux côtés valent-ils pareil ?"
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
     explication: "Les deux côtés valent 9 : on écrit =."
   - enonce: "7 - 2 ? 5"
     bonneReponse: "="
     distracteurs: ["+", "-"]
-    indice: "Calcule chaque côté. Les deux côtés valent-ils pareil ?"
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
     explication: "Les deux côtés valent 5 : on écrit =."
   - enonce: "Léa a 6 billes. Elle en perd 2. Quel calcul ?"
     bonneReponse: "6 - 2"

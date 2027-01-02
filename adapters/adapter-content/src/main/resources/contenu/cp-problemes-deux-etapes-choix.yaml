@@ -61,12 +61,12 @@ items:
     distracteurs: ["14", "22"]
     indice: "Retire une partie du tout, puis retire l'autre."
     explication: "24 - 10 = 14, puis 14 - 8 = 6."
-  - enonce: "Mia a 20 ballons : 7 rouges, 9 bleus et le reste en vert. Combien de ballons sont verts ?"
+  - enonce: "Mia a 20 ballons : 7 rouges, 9 bleus et les autres verts. Combien de ballons sont verts ?"
     bonneReponse: "4"
     distracteurs: ["13", "22"]
     indice: "Retire une partie du tout, puis retire l'autre."
     explication: "20 - 7 = 13, puis 13 - 9 = 4."
-  - enonce: "Adam a 30 cubes : 12 rouges, 11 jaunes et le reste en noir. Combien de cubes sont noirs ?"
+  - enonce: "Adam a 30 cubes : 12 rouges, 11 jaunes et les autres noirs. Combien de cubes sont noirs ?"
     bonneReponse: "7"
     distracteurs: ["18", "29"]
     indice: "Retire une partie du tout, puis retire l'autre."

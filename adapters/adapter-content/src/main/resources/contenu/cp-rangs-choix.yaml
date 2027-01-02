@@ -26,11 +26,11 @@ items:
     distracteurs: ["sixième", "deuxième"]
     indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
     explication: "En comptant depuis le début, G est septième."
-  - enonce: "De gauche à droite : rouge, bleu, vert, jaune, noir, blanc, rose, gris, brun. Quel est le rang de gris ?"
+  - enonce: "De gauche à droite : rouge, bleu, vert, jaune, noir, blanc, rose, gris, brun. Quel est le rang du gris ?"
     bonneReponse: "huitième"
     distracteurs: ["septième", "deuxième"]
     indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
-    explication: "En comptant depuis le début, gris est huitième."
+    explication: "En comptant depuis le début, le gris est huitième."
   - enonce: "De gauche à droite : A, B, C, D, E, F, G, H, I, J, K, L. Quel est le rang de L ?"
     bonneReponse: "douzième"
     distracteurs: ["onzième", "treizième"]
@@ -65,7 +65,7 @@ items:
     bonneReponse: "douzième"
     distracteurs: ["deuxième", "vingtième"]
     indice: "Lis d'abord le nombre en entier, puis ajoute la fin « ième »."
-    explication: "12e se lit douzième : c'est douze."
+    explication: "12e se lit douzième : le rang numéro douze."
   - enonce: "Comment écrit-on « dix-septième » avec des chiffres ?"
     bonneReponse: "17e"
     distracteurs: ["7e", "107e"]

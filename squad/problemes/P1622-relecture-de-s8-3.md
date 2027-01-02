@@ -1,6 +1,6 @@
 # P1622 - Relecture des textes de S8-3
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, sprint 8 (S8-3)
 - Propriétaire : `marc-dev`
 
@@ -27,4 +27,4 @@ Rédaction.
 ## Correction
 
 Faite par le relecteur : espaces insécables devant les deux-points de six explications de `cp-sommes-saisie`
-(`P1620` : une saisie ne les pose pas au chargement). F1 à F5 reviennent à `marc-dev`.
+(`P1620` : une saisie ne les pose pas au chargement). F1 à F5 appliquées par `marc-dev`.
