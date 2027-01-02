@@ -1,6 +1,6 @@
 # P1720 - S9-2 : écarts de langue et doute sur un plateau à relier
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, sprint 9, sur `89dbec1c`
 - Propriétaire : `nadia-prof` pour le doute restant
 
@@ -24,5 +24,4 @@ Pour 3 : les termes des deux sommes sont écrits dans l'ordre des rangs.
 
 1 et 2 : corrigés dans les YAML par le relecteur.
 
-3, proposé, non appliqué : écrire `element: "7 + 5/100 + 3/10"` à la place de `element: "7 + 3/10 + 5/100"`, la cible
-reste « 7,35 ».
+3 : `nadia-prof` garde le plateau, le 2027-01-02, sans changer le YAML. Motif dans `squad/conformite/cm1-ecritures-decimales-relier.md`.

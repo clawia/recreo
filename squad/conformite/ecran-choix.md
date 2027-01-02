@@ -20,6 +20,19 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 9 à `d229a4fc` : nombres et calcul au CM1 (S9-2)
+
+2027-01-02, jar construit depuis `d229a4fc`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM1 : VALIDE**, avec
+`cm1-unites-numeration-choix`, `cm1-fractions-calculs-choix`, `cm1-partie-entiere-arrondi-choix` et `cm1-calcul-mental-decimaux-choix`.
+
+- De 14 à 35 parties par jeu et par fenêtre. Les 53 questions sont trouvées du premier coup, corrigées après une erreur et révélées à
+  chaque fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 505 px au plus sur 1024, 360 sur 1133 et
+  360 sur 551. Après une réponse : 718, 360 et 360. Verdict : 300, 300 et 273 px.
+- L'égalité est complétée par la réponse. Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- En paysage, « Combien y a-t-il » peut passer à la ligne après « a- » : accepté, le mot se lit.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
