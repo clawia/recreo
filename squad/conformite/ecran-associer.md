@@ -39,6 +39,24 @@ et `cp-sujet-verbe-associer` (paires). Les textes sont jugés dans les fiches.
 - Vies et fin de partie : tenues. Les 13 paires révélées s'écrivent avec une flèche.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier, glissement.
 
+## Sprint 10 à `965c3e1e` : sciences et musique du CM1
+
+2027-01-02, jar construit sur les textes de `965c3e1e`, aux trois fenêtres d'`ADR-0009`. `ControleDesItemsTest` ciblé sur les
+sept paquets : vert, chaque item et chaque plateau dans chaque état.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories | `cm1-sciences-dissolution-classer`, `cm1-sciences-lumiere-classer` | **VALIDE** |
+| catégories, en phrases | `cm1-sciences-reproduction-classer` | **VALIDE** |
+| paires + texte support | `cm1-sciences-besoins-relier`, `cm1-musique-vocabulaire-relier` | **VALIDE** |
+
+- Une partie par jeu et par fenêtre, avec erreurs corrigées, jusqu'à la fin. Une révélation par partie à relier ; pas de
+  révélation avec 2 ou 3 catégories (`P0503`).
+- En paysage, les plateaux à relier demandent de défiler dès l'arrivée, page de 713 px, 843 après une erreur : M2m l'admet avec
+  un support, « Valider » reste en haut.
+- À 640 de large, le « p » d'« ovipare » touche le bord de son titre : lisible, `P1844`.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
 ## Sprint 9 à `11e3c664` : grammaire du CM1
 
 2027-01-02, jar construit sur les textes de `11e3c664`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la

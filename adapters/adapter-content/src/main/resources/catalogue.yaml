@@ -1466,6 +1466,48 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: associer-sciences-dissolution-cm1
+    titre: "Se dissout ou non ?"
+    consigne: "Range chaque cas dans la bonne colonne."
+    mecanique: associer
+    paquet: cm1-sciences-dissolution-classer
+    nombreDeManches: 4
+  - id: associer-sciences-lumiere-cm1
+    titre: "À travers la matière"
+    consigne: "Range chaque matériau ou chaque observation."
+    mecanique: associer
+    paquet: cm1-sciences-lumiere-classer
+    nombreDeManches: 3
+  - id: bandit-manchot-sciences-espece-cm1
+    titre: "La même espèce ?"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-sciences-espece-choix
+    nombreDeManches: 10
+  - id: associer-sciences-reproduction-cm1
+    titre: "Comment naissent les animaux"
+    consigne: "Range chaque animal d'après ce que tu lis."
+    mecanique: associer
+    paquet: cm1-sciences-reproduction-classer
+    nombreDeManches: 3
+  - id: associer-sciences-besoins-cm1
+    titre: "Un besoin, des objets"
+    consigne: "Relie chaque situation à l'objet qui convient."
+    mecanique: associer
+    paquet: cm1-sciences-besoins-relier
+    nombreDeManches: 3
+  - id: associer-musique-vocabulaire-cm1
+    titre: "Les mots de la musique"
+    consigne: "Relie chaque description au mot de musique."
+    mecanique: associer
+    paquet: cm1-musique-vocabulaire-relier
+    nombreDeManches: 3
+  - id: bandit-manchot-nature-fonction-cm1
+    titre: "Nature ou fonction ?"
+    consigne: "Lis la phrase, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-nature-fonction-choix
+    nombreDeManches: 10
   - id: choix-lettre-muette-cp
     titre: "La lettre qu'on n'entend pas"
     consigne: "Lis la question, puis choisis la réponse."

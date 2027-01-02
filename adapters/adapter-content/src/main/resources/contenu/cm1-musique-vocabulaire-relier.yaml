@@ -1,0 +1,69 @@
+schema: 1
+id: cm1-musique-vocabulaire-relier
+type: paires
+descripteur:
+  matiere: "Éducation musicale"
+  niveau: "CM1"
+  domaine: "Écouter, comparer et commenter"
+  competence: "Connaître un vocabulaire simple pour décrire la musique et le son : nuances, tempo, caractère, hauteur, timbre, durée, intensité, interprétation."
+lignesDeReferentiel: ["MUS-CM1-12"]
+#
+# S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-musique-vocabulaire-relier.md.
+# Sources : programme d'education musicale, p. 48 et 49 (les huit mots) ;
+# https://fr.wikipedia.org/wiki/Nuance_(solf%C3%A8ge), /wiki/Tempo, /wiki/Timbre_(musique),
+# /wiki/Caract%C3%A8re_(musique), /wiki/Hauteur_(musique), /wiki/Dur%C3%A9e_(musique), /wiki/Son_(physique).
+# Aucun plateau ne reunit "nuances" et "intensite", ni "tempo" et "duree".
+# Chaque mot sert au moins une fois (P1841).
+plateaux:
+  - support: ["Ici, relie chaque description à son mot."]
+    indice: "Sépare la vitesse, l'aigu et le grave, la couleur du son et l'humeur."
+    explication: "Le tempo dit la vitesse. La hauteur dit l'aigu ou le grave. Le timbre dit qui joue. Le caractère dit l'humeur."
+    paires:
+      - element: "La musique va de plus en plus vite."
+        cible: "le tempo"
+      - element: "Un son est aigu, le suivant est grave."
+        cible: "la hauteur"
+      - element: "La flûte et le violon ne sonnent pas pareil."
+        cible: "le timbre"
+      - element: "Un air paraît joyeux ou triste."
+        cible: "le caractère"
+    cibleEnTrop: "l'intensité"
+  - support: ["Ici, relie chaque description à son mot."]
+    indice: "Cherche ce qui change : la force, la longueur, la façon de jouer ou le son."
+    explication: "La durée dit si un son est long ou court. L'interprétation est la façon propre à chacun de jouer un air."
+    paires:
+      - element: "On joue doux, puis fort, comme c'est écrit."
+        cible: "les nuances"
+      - element: "Une note est tenue très longtemps."
+        cible: "la durée"
+      - element: "Chacun chante le même air à sa façon."
+        cible: "l'interprétation"
+      - element: "On reconnaît une voix parmi d'autres."
+        cible: "le timbre"
+    cibleEnTrop: "la hauteur"
+  - support: ["Ici, relie chaque description à son mot."]
+    indice: "« Aigu » et « fort » ne parlent pas de la même chose."
+    explication: "La hauteur distingue l'aigu du grave. L'intensité distingue le fort du faible : un son aigu peut être faible."
+    paires:
+      - element: "Ce qui rend un son aigu ou grave"
+        cible: "la hauteur"
+      - element: "Ce qui rend un son fort ou faible"
+        cible: "l'intensité"
+      - element: "L'humeur que donne un morceau, calme ou vive"
+        cible: "le caractère"
+      - element: "Les choix d'un musicien quand il joue une œuvre"
+        cible: "l'interprétation"
+    cibleEnTrop: "le timbre"
+  - support: ["Ici, relie chaque description à son mot."]
+    indice: "La vitesse, la force écrite, l'humeur et le grave ou l'aigu."
+    explication: "Les nuances sont les degrés de force notés sur la partition. Le tempo est la vitesse de la musique."
+    paires:
+      - element: "La vitesse à laquelle on joue un morceau"
+        cible: "le tempo"
+      - element: "Les signes qui disent de jouer doux ou fort"
+        cible: "les nuances"
+      - element: "Un morceau est solennel, comme une marche."
+        cible: "le caractère"
+      - element: "La voix monte vers des sons plus aigus."
+        cible: "la hauteur"
+    cibleEnTrop: "le timbre"
