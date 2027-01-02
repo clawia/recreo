@@ -1,0 +1,43 @@
+schema: 1
+id: cp-qlm-lieux-relier
+type: paires
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans l'espace"
+  competence: "Nommer des lieux de l'école et de la commune et leur usage."
+lignesDeReferentiel: ["QLM-CP-28"]
+#
+# S10-2. Programme d'histoire-géographie du cycle 2, p. 6 (lieux de l'école et de la commune).
+# Les plateaux 1 et 2 portent sur l'école, 3 et 4 sur la commune.
+plateaux:
+  - indice: "Pense à ce qu'on fait dans chaque lieu."
+    explication: "On joue dehors dans la cour et on mange à la cantine."
+    paires:
+      - {element: "On y joue dehors à la récréation.", cible: "la cour"}
+      - {element: "On y mange le midi.", cible: "la cantine"}
+      - {element: "On y fait pipi.", cible: "les toilettes"}
+    cibleEnTrop: "le couloir"
+  - indice: "Pense à ce qu'on fait dans chaque lieu."
+    explication: "On passe par le portail, puis par le couloir."
+    paires:
+      - {element: "On y marche entre les salles.", cible: "couloir"}
+      - {element: "On l'ouvre pour entrer à l'école.", cible: "portail"}
+      - {element: "On y apprend avec le maître.", cible: "classe"}
+      - {element: "On y emprunte des livres.", cible: "bibliothèque"}
+    cibleEnTrop: "cantine"
+  - indice: "Pense à ce qu'on va chercher à cet endroit."
+    explication: "La mairie gère la commune. La gare sert aux trains."
+    paires:
+      - {element: "Des mariés y disent oui.", cible: "la mairie"}
+      - {element: "On y prend le train.", cible: "la gare"}
+      - {element: "On y achète du pain.", cible: "la boulangerie"}
+    cibleEnTrop: "la piscine"
+  - indice: "Pense à ce qu'on va chercher à cet endroit."
+    explication: "On achète les médicaments à la pharmacie."
+    paires:
+      - {element: "On y achète des médicaments.", cible: "la pharmacie"}
+      - {element: "Des vendeurs y posent leurs étals dehors.", cible: "le marché"}
+      - {element: "Le camion rouge des pompiers y dort.", cible: "la caserne"}
+      - {element: "On y apprend à nager.", cible: "la piscine"}
+    cibleEnTrop: "la gare"

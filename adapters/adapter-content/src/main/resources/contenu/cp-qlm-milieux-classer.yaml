@@ -1,0 +1,43 @@
+schema: 1
+id: cp-qlm-milieux-classer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Décrire un environnement proche : nommer des êtres vivants et leur milieu de vie (sol, mare)."
+lignesDeReferentiel: ["QLM-CP-18"]
+#
+# S10-2. Programme de sciences du cycle 2, p. 5 (milieux : sol, mare).
+# Sources des faits, fr.wikipedia.org, consulté le 2027-01-02, articles :
+#   ver de terre : Lumbricina ; taupe : Taupe d'Europe (galeries souterraines) ;
+#   ver blanc : Melolonthinae (larve du hanneton dans le sol) ; courtilière : Gryllotalpa gryllotalpa (sols meubles)
+#   têtard : Têtard ; carpe : Cyprinus carpio ; tanche : Tanche ; daphnie : Daphnie ;
+#   nénuphar : Nénuphar ; lentille d'eau : Lentille d'eau ; élodée : Élodée du Canada
+#   écureuil : Écureuil roux ; mésange : Mésange bleue ; chouette hulotte : Chouette hulotte ;
+#   pic : Pic épeiche ; sittelle : Sittelle torchepot
+plateaux:
+  - indice: "Pense à l'endroit où il trouve à manger."
+    explication: "Chacun trouve là un abri et de quoi se nourrir."
+    categories:
+      - {nom: "Dans le sol", elements: ["le ver de terre"]}
+      - {nom: "Dans la mare", elements: ["le têtard", "le nénuphar"]}
+      - {nom: "Dans les arbres", elements: ["l'écureuil", "la mésange"]}
+  - indice: "Sous nos pieds, dans l'eau, ou en hauteur ?"
+    explication: "La taupe creuse des galeries. La carpe nage. Le pic grimpe aux troncs."
+    categories:
+      - {nom: "Dans le sol", elements: ["la taupe"]}
+      - {nom: "Dans la mare", elements: ["la carpe", "la lentille d'eau"]}
+      - {nom: "Dans les arbres", elements: ["le pic", "la chouette hulotte"]}
+  - indice: "Pense à l'endroit où il se cache."
+    explication: "Le ver blanc mange des racines. La sittelle cherche des insectes sur les troncs."
+    categories:
+      - {nom: "Dans le sol", elements: ["le ver blanc"]}
+      - {nom: "Dans la mare", elements: ["la tanche", "la daphnie"]}
+      - {nom: "Dans les arbres", elements: ["la sittelle", "l'écureuil"]}
+  - indice: "Pense à l'endroit où il vit toute la journée."
+    explication: "La courtilière creuse la terre. L'élodée pousse sous l'eau."
+    categories:
+      - {nom: "Dans le sol", elements: ["la courtilière"]}
+      - {nom: "Dans la mare", elements: ["l'élodée", "le têtard"]}
+      - {nom: "Dans les arbres", elements: ["la mésange", "le pic"]}

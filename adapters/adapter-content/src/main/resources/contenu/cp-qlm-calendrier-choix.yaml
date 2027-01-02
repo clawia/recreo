@@ -1,0 +1,70 @@
+schema: 1
+id: cp-qlm-calendrier-choix
+type: question
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Se situer dans le temps"
+  competence: "Se repérer dans le temps avec le calendrier et un emploi du temps."
+lignesDeReferentiel: ["QLM-CP-26"]
+#
+# S10-2. Programme d'histoire-géographie du cycle 2, p. 3 et 6.
+# Sources des faits, fr.wikipedia.org, consulté le 2027-01-02, articles : Semaine (7 jours), Jour (24 heures),
+# Calendrier grégorien (12 mois).
+items:
+  - enonce: "Combien y a-t-il de mois dans une année ?"
+    bonneReponse: "12"
+    distracteurs: ["7", "10"]
+    indice: "Récite les mois, de janvier à décembre."
+  - enonce: "Combien y a-t-il d'heures dans un jour entier ?"
+    bonneReponse: "24"
+    distracteurs: ["12", "100"]
+    indice: "Le jour entier compte le jour et la nuit."
+  - enonce: "Combien de jours y a-t-il dans deux semaines ?"
+    bonneReponse: "14"
+    distracteurs: ["10", "7"]
+    indice: "Une semaine a sept jours."
+  - enonce: "Qu'est-ce qui dure le plus longtemps ?"
+    bonneReponse: "une année"
+    distracteurs: ["une semaine", "un mois"]
+    indice: "Pense au temps entre deux anniversaires."
+  - enonce: "Qu'est-ce qui dure le moins longtemps ?"
+    bonneReponse: "une heure"
+    distracteurs: ["une semaine", "un jour"]
+    indice: "Un jour entier en contient beaucoup."
+  - enonce: "Quelle liste va du plus court au plus long ?"
+    bonneReponse: "jour, semaine, mois"
+    distracteurs: ["mois, semaine, jour", "semaine, jour, mois"]
+    indice: "Un mois contient plusieurs semaines."
+  - enonce: "À quelle heure Léo a-t-il sport ?"
+    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "lecture"], ["10 h", "sport"], ["11 h", "calcul"], ["14 h", "dessin"], ["15 h", "chant"]]}
+    bonneReponse: "à 10 h"
+    distracteurs: ["à 9 h", "à 14 h"]
+    indice: "Cherche le mot sport, puis l'heure à côté."
+  - enonce: "À quelle heure Nina chante-t-elle ?"
+    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "calcul"], ["10 h", "dessin"], ["11 h", "chant"], ["14 h", "lecture"], ["15 h", "sport"]]}
+    bonneReponse: "à 11 h"
+    distracteurs: ["à 15 h", "à 10 h"]
+    indice: "Cherche le mot chant, puis l'heure à côté."
+  - enonce: "Que fait Zoé à 14 h ?"
+    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "sport"], ["10 h", "lecture"], ["11 h", "calcul"], ["14 h", "chant"], ["15 h", "dessin"]]}
+    bonneReponse: "chant"
+    distracteurs: ["dessin", "lecture"]
+    indice: "Trouve 14 h, puis lis à côté."
+  - enonce: "Que fait Hugo à 9 h ?"
+    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "dessin"], ["10 h", "calcul"], ["11 h", "sport"], ["14 h", "lecture"], ["15 h", "chant"]]}
+    bonneReponse: "dessin"
+    distracteurs: ["calcul", "lecture"]
+    indice: "Trouve 9 h, puis lis à côté."
+  - enonce: "Lundi, c'est le 4. Quel jour est le 6 ?"
+    bonneReponse: "mercredi"
+    distracteurs: ["mardi", "jeudi"]
+    indice: "Compte un jour pour chaque nombre."
+  - enonce: "Jeudi, c'est le 1er. Quel jour est le 3 ?"
+    bonneReponse: "samedi"
+    distracteurs: ["vendredi", "dimanche"]
+    indice: "Après jeudi, avance d'un jour à la fois."
+  - enonce: "Mardi, c'est le 10. Quelle date est vendredi ?"
+    bonneReponse: "le 13"
+    distracteurs: ["le 12", "le 14"]
+    indice: "Compte les jours après mardi."

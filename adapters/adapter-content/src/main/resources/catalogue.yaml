@@ -1466,3 +1466,45 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: associer-qlm-milieux-cp
+    titre: "Où vivent-ils\u00a0?"
+    consigne: "Range chaque être vivant dans son milieu."
+    mecanique: associer
+    paquet: cp-qlm-milieux-classer
+    nombreDeManches: 4
+  - id: associer-qlm-proteger-nature-cp
+    titre: "Prendre soin de la nature"
+    consigne: "Range chaque geste dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-proteger-nature-classer
+    nombreDeManches: 4
+  - id: associer-qlm-aliments-cp
+    titre: "Les familles d'aliments"
+    consigne: "Range chaque aliment dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-aliments-classer
+    nombreDeManches: 4
+  - id: associer-qlm-rythme-journee-cp
+    titre: "Bouger, réfléchir, dormir"
+    consigne: "Range chaque moment dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-rythme-journee-classer
+    nombreDeManches: 3
+  - id: bandit-manchot-calendrier-cp
+    titre: "Le calendrier et les heures"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-qlm-calendrier-choix
+    nombreDeManches: 10
+  - id: associer-qlm-lieux-cp
+    titre: "Les lieux et leur usage"
+    consigne: "Relie chaque phrase à son lieu."
+    mecanique: associer
+    paquet: cp-qlm-lieux-relier
+    nombreDeManches: 3
+  - id: associer-emc-droits-devoirs-cp
+    titre: "Un droit, un devoir à l'école"
+    consigne: "Range chaque phrase dans le bon groupe."
+    mecanique: associer
+    paquet: cp-emc-droits-devoirs-classer
+    nombreDeManches: 3

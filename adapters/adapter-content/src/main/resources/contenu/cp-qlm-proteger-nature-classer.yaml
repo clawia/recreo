@@ -1,0 +1,33 @@
+schema: 1
+id: cp-qlm-proteger-nature-classer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Identifier des gestes simples qui protègent l'environnement, seul ou à plusieurs."
+lignesDeReferentiel: ["QLM-CP-20"]
+#
+# S10-2. Programme de sciences du cycle 2, p. 6 « Agir pour protéger l'environnement » (gestes qui protègent, seul
+# ou ensemble ; eau, déchets, êtres vivants).
+plateaux:
+  - indice: "Après le geste, la nature va-t-elle mieux ou moins bien ?"
+    explication: "On économise l'eau et on jette les papiers à la poubelle."
+    categories:
+      - {nom: "Protège la nature", elements: ["Aya ferme le robinet.", "Tom met son papier à la poubelle.", "Lina installe un nichoir."]}
+      - {nom: "Abîme la nature", elements: ["Léo laisse l'eau couler.", "Nina jette un papier dans l'herbe.", "Sam casse un nid d'oiseau."]}
+  - indice: "Pense aux plantes, aux animaux et à la propreté."
+    explication: "Les plantes et les animaux ont besoin qu'on les laisse vivre."
+    categories:
+      - {nom: "Protège la nature", elements: ["Jade arrose avec l'eau de pluie.", "Hugo met le carton dans le bac.", "Noé laisse l'escargot dans l'herbe."]}
+      - {nom: "Abîme la nature", elements: ["Maya laisse un sac dans la forêt.", "Lina marche sur les fleurs.", "Malo arrache des branches."]}
+  - indice: "Compte combien de personnes agissent."
+    explication: "Agir seul ou ensemble, les deux comptent."
+    categories:
+      - {nom: "Seul", elements: ["Paul ramasse son papier.", "Nina ferme le robinet.", "Malo garde l'eau de pluie."]}
+      - {nom: "À plusieurs", elements: ["La classe plante une haie.", "Les voisins nettoient le parc.", "Les élèves trient les papiers."]}
+  - indice: "Un enfant agit-il, ou un groupe ?"
+    explication: "Agir seul ou ensemble, les deux comptent."
+    categories:
+      - {nom: "Seul", elements: ["Zoé accroche un nichoir.", "Tom remplit sa gourde.", "Aya plante un arbre."]}
+      - {nom: "À plusieurs", elements: ["Léa et Sam sèment des fleurs.", "Deux amis font un abri à hérisson.", "Les enfants arrosent le jardin."]}

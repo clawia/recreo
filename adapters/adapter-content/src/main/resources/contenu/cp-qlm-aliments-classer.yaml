@@ -1,0 +1,48 @@
+schema: 1
+id: cp-qlm-aliments-classer
+type: categories
+descripteur:
+  matiere: "Questionner le monde"
+  niveau: "CP"
+  domaine: "Le vivant, la matière et les objets"
+  competence: "Nommer les catégories d'aliments et leur origine."
+lignesDeReferentiel: ["QLM-CP-22"]
+#
+# S10-2. Les six groupes : programme de sciences du cycle 2, p. 8.
+# Sources des faits, fr.wikipedia.org, consulté le 2027-01-02, articles : Pomme, Poireau, Banane, Courgette, Fraise,
+# Poulet, Truite, Œuf (aliment), Viande bovine, Yaourt, Fromage, Petit-suisse, Riz, Pâtes alimentaires, Pain,
+# Semoule, Huile d'olive, Beurre, Margarine, Eau potable, Thé, Tisane, Miel, Sel alimentaire.
+plateaux:
+  - indice: "Est-ce que ça pousse, ou vient d'un animal ?"
+    explication: "Les fruits et légumes poussent. Le poulet et les œufs sont un autre groupe."
+    categories:
+      - {nom: "Fruits et légumes", elements: ["la pomme", "le poireau", "la banane"]}
+      - {nom: "Viandes, poissons, œufs", elements: ["le poulet", "la truite", "l'œuf"]}
+  - indice: "Est-il fait avec du lait, ou donne-t-il de la force ?"
+    explication: "Le fromage vient du lait. Le riz et le pain viennent de céréales."
+    categories:
+      - {nom: "Produits laitiers", elements: ["le yaourt", "le fromage", "le petit-suisse"]}
+      - {nom: "Féculents et céréales", elements: ["le riz", "les pâtes", "le pain"]}
+  - indice: "Est-ce gras, ou est-ce que ça se boit ?"
+    explication: "Le beurre et l'huile sont gras. Le thé et la tisane se boivent."
+    categories:
+      - {nom: "Matières grasses", elements: ["l'huile d'olive", "le beurre", "la margarine"]}
+      - {nom: "Boissons", elements: ["l'eau", "le thé", "la tisane"]}
+  - indice: "Un jardin, un animal, ou une céréale ?"
+    explication: "La courgette et la fraise poussent. La semoule vient du blé."
+    categories:
+      - {nom: "Fruits et légumes", elements: ["la courgette", "la fraise"]}
+      - {nom: "Viandes, poissons, œufs", elements: ["le bœuf", "la truite"]}
+      - {nom: "Féculents et céréales", elements: ["la semoule", "les pâtes"]}
+  - indice: "D'où vient-il : d'un animal, d'une plante, ou du sous-sol et de l'eau ?"
+    explication: "Le pain vient du blé. Le fromage vient du lait. L'eau et le sel sont minéraux."
+    categories:
+      - {nom: "Animal", elements: ["le fromage", "l'œuf"]}
+      - {nom: "Plante", elements: ["le pain", "la pomme"]}
+      - {nom: "Minéral", elements: ["l'eau", "le sel"]}
+  - indice: "Cherche ce que donne un animal, un champ, ou la nature sans vie."
+    explication: "Le miel vient des abeilles. L'huile d'olive vient d'un fruit."
+    categories:
+      - {nom: "Animal", elements: ["le miel", "le yaourt"]}
+      - {nom: "Plante", elements: ["le riz", "l'huile d'olive"]}
+      - {nom: "Minéral", elements: ["le sel", "l'eau"]}
