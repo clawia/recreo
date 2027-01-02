@@ -1466,3 +1466,45 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: choix-lettre-muette-cp
+    titre: "La lettre qu'on n'entend pas"
+    consigne: "Lis la question, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-lettre-muette-choix
+    nombreDeManches: 10
+  - id: choix-niveaux-de-langue-cp
+    titre: "Entre amis ou en classe"
+    consigne: "Choisis selon la personne à qui on parle."
+    mecanique: choix
+    paquet: cp-niveaux-de-langue-choix
+    nombreDeManches: 10
+  - id: choix-sens-des-mots-cp
+    titre: "Les sens des mots"
+    consigne: "Lis bien, puis choisis le bon sens."
+    mecanique: choix
+    paquet: cp-sens-des-mots-choix
+    nombreDeManches: 10
+  - id: classer-regrouper-cp
+    titre: "Les mots qui vont ensemble"
+    consigne: "Range chaque mot au bon endroit."
+    mecanique: associer
+    paquet: cp-regrouper-classer
+    nombreDeManches: 4
+  - id: choix-phrase-bien-ecrite-cp
+    titre: "La bonne phrase"
+    consigne: "Lis tout, puis choisis la phrase."
+    mecanique: choix
+    paquet: cp-phrase-bien-ecrite-choix
+    nombreDeManches: 10
+  - id: choix-accords-cp
+    titre: "Les accords"
+    consigne: "Choisis ce qui est bien écrit."
+    mecanique: choix
+    paquet: cp-accords-choix
+    nombreDeManches: 10
+  - id: relier-sujet-verbe-cp
+    titre: "Qui fait quoi"
+    consigne: "Relie chaque sujet à son verbe."
+    mecanique: associer
+    paquet: cp-sujet-verbe-associer
+    nombreDeManches: 4

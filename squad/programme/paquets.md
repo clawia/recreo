@@ -387,3 +387,17 @@ Mêmes règles que les paquets à associer.
 | cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
 | cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
 | cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP français (S9-1)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-lettre-muette-choix | FRA-CP-13 | validé | cp-lettre-muette-choix.md:7 | oui |
+| cp-niveaux-de-langue-choix | FRA-CP-27 | validé | cp-niveaux-de-langue-choix.md:7 | oui |
+| cp-sens-des-mots-choix | FRA-CP-28 | validé | cp-sens-des-mots-choix.md:7 | oui |
+| cp-regrouper-classer | FRA-CP-30 | validé | cp-regrouper-classer.md:7 | oui |
+| cp-phrase-bien-ecrite-choix | FRA-CP-34 | validé | cp-phrase-bien-ecrite-choix.md:7 | oui |
+| cp-accords-choix | FRA-CP-37 | validé | cp-accords-choix.md:7 | oui |
+| cp-sujet-verbe-associer | FRA-CP-38 | validé | cp-sujet-verbe-associer.md:7 | oui |

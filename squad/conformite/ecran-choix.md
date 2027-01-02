@@ -20,6 +20,26 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 9 à `51029d79` : français du CP (S9-1)
+
+2027-01-02, jar construit depuis `51029d79`, aux trois fenêtres d'`ADR-0009`. **VALIDE** pour `cp-lettre-muette`, `cp-niveaux-de-langue`,
+`cp-sens-des-mots`, `cp-phrase-bien-ecrite` et `cp-accords` (`-choix`). Les textes sont jugés dans les fiches.
+
+- Les 60 items à chaque fenêtre : du premier coup, après une erreur sur chaque distracteur, et révélés. À deux propositions, une erreur
+  révèle (E3).
+- `controle-ecran.js` à chaque état et à la fin : aucun défaut.
+- Bas le plus bas :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 515 | 610 | 304 |
+  | 1133 | 348 | 414 | 358 |
+  | 551 | 348 | 348 | 304 |
+
+- Vies : un cœur perdu par révélation, rendu par une réponse du premier coup, partie menée au bout à 0 cœur.
+- Fin : comptes exacts, chaque réponse révélée est relue.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
 ## Sprint 8 : nombres et calcul du CP
 
 2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
