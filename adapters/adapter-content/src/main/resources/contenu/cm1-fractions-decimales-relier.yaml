@@ -1,0 +1,54 @@
+schema: 1
+id: cm1-fractions-decimales-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Fractions usuelles : écriture décimale et relations"
+lignesDeReferentiel: ["MAT-CM1-21"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-fractions-decimales-relier.md.
+# Cibles en trop : 0,4 pour 1/4, 3,2 pour 3/2.
+plateaux:
+  - support: ["Ici, relie chaque fraction à son écriture à virgule."]
+    indice: "Partage une unité, ou cent centièmes, en parts égales."
+    explication: "1/4 = 25 centièmes = 0,25 : quatre fois 0,25 font 1."
+    paires:
+      - element: "1/2"
+        cible: "0,5"
+      - element: "1/4"
+        cible: "0,25"
+      - element: "3/4"
+        cible: "0,75"
+      - element: "1/10"
+        cible: "0,1"
+    cibleEnTrop: "0,4"
+  - support: ["Ici, relie chaque fraction à son écriture à virgule."]
+    indice: "Écris d'abord la fraction en dixièmes ou en centièmes."
+    explication: "1/5 = 2/10 = 0,2. 3/2 = 1 + 1/2 = 1,5."
+    paires:
+      - element: "1/5"
+        cible: "0,2"
+      - element: "1/100"
+        cible: "0,01"
+      - element: "7/10"
+        cible: "0,7"
+      - element: "3/2"
+        cible: "1,5"
+    cibleEnTrop: "3,2"
+  - support: ["Ici, relie les écritures qui ont la même valeur."]
+    indice: "Pense à des parts d'un même tout : des quarts, des cinquièmes, des dixièmes."
+    explication: "2/4 = 1/2 : deux quarts font une moitié. 2/10 = 1/5 : on groupe les dixièmes par deux."
+    paires:
+      - element: "2/4"
+        cible: "1/2"
+      - element: "1/4 + 1/4 + 1/4"
+        cible: "3/4"
+      - element: "2/10"
+        cible: "1/5"
+      - element: "5/20"
+        cible: "1/4"
+      - element: "1/2 + 1/2"
+        cible: "1"
+    cibleEnTrop: "3/10"

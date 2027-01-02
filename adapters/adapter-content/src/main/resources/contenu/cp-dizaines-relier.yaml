@@ -35,7 +35,7 @@ plateaux:
       - element: "95 - 70"
         cible: "25"
     cibleEnTrop: "23"
-  - indice: "Ajoute ou retire des dizaines entières : les unités ne bougent pas."
+  - indice: "Ajoute ou retire des dizaines entières : les unités ne bougent pas."
     explication: "48 + 50 = 98, 88 - 80 = 8, 13 + 70 = 83, 93 - 40 = 53."
     paires:
       - element: "48 + 50"

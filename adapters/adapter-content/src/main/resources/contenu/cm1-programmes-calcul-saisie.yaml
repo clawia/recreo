@@ -1,0 +1,74 @@
+schema: 1
+id: cm1-programmes-calcul-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Exécuter un programme de calcul"
+lignesDeReferentiel: ["MAT-CM1-32"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-programmes-calcul-saisie.md.
+# Deux programmes servent avec deux nombres de depart (4 et 9, 6 et 11).
+exigenceDeForme: libre
+items:
+  - enonce: "Pars de 4. Multiplie-le par 5. Ajoute 7 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "27"
+    formesAcceptees: []
+    indice: "Fais les étapes une par une, dans l'ordre."
+    explication: "4 × 5 = 20, puis 20 + 7 = 27."
+  - enonce: "Pars de 9. Multiplie-le par 5. Ajoute 7 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "52"
+    formesAcceptees: []
+    indice: "Fais les étapes une par une, dans l'ordre."
+    explication: "9 × 5 = 45, puis 45 + 7 = 52."
+  - enonce: "Pars de 6. Ajoute-lui 4. Multiplie le résultat par 3. Retire 5 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "25"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "6 + 4 = 10, puis 10 × 3 = 30, puis 30 - 5 = 25."
+  - enonce: "Pars de 11. Ajoute-lui 4. Multiplie le résultat par 3. Retire 5 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "40"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "11 + 4 = 15, puis 15 × 3 = 45, puis 45 - 5 = 40."
+  - enonce: "Pars de 48. Divise-le par 6. Ajoute 12 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "20"
+    formesAcceptees: []
+    indice: "Fais les étapes une par une, dans l'ordre."
+    explication: "48 ÷ 6 = 8, puis 8 + 12 = 20."
+  - enonce: "Pars de 30. Retire-lui 12. Multiplie le résultat par 4. Quel nombre obtiens-tu ?"
+    formeDeReference: "72"
+    formesAcceptees: []
+    indice: "Fais les étapes une par une, dans l'ordre."
+    explication: "30 - 12 = 18, puis 18 × 4 = 72."
+  - enonce: "Pars de 7. Multiplie-le par 8. Retire 6 au résultat. Divise le résultat par 5. Quel nombre obtiens-tu ?"
+    formeDeReference: "10"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "7 × 8 = 56, puis 56 - 6 = 50, puis 50 ÷ 5 = 10."
+  - enonce: "Pars de 100. Retire-lui 28. Divise le résultat par 8. Multiplie le résultat par 9. Quel nombre obtiens-tu ?"
+    formeDeReference: "81"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "100 - 28 = 72, puis 72 ÷ 8 = 9, puis 9 × 9 = 81."
+  - enonce: "Pars de 15. Ajoute-lui 25. Divise le résultat par 4. Multiplie le résultat par 7. Retire 20 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "50"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "15 + 25 = 40, puis 40 ÷ 4 = 10, puis 10 × 7 = 70, puis 70 - 20 = 50."
+  - enonce: "Pars de 200. Divise-le par 4. Retire 15 au résultat. Multiplie le résultat par 6. Ajoute 40 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "250"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "200 ÷ 4 = 50, puis 50 - 15 = 35, puis 35 × 6 = 210, puis 210 + 40 = 250."
+  - enonce: "Pars de 63. Divise-le par 9. Multiplie le résultat par 100. Quel nombre obtiens-tu ?"
+    formeDeReference: "700"
+    formesAcceptees: []
+    indice: "Fais les étapes une par une, dans l'ordre."
+    explication: "63 ÷ 9 = 7, puis 7 × 100 = 700."
+  - enonce: "Pars de 125. Ajoute-lui 75. Multiplie le résultat par 4. Ajoute 150 au résultat. Quel nombre obtiens-tu ?"
+    formeDeReference: "950"
+    formesAcceptees: []
+    indice: "Garde chaque résultat pour l'étape suivante."
+    explication: "125 + 75 = 200, puis 200 × 4 = 800, puis 800 + 150 = 950."

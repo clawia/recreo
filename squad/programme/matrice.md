@@ -318,26 +318,26 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-11 | Utiliser la règle, l'équerre et le compas pour reproduire ou construire des figures planes et leurs assemblages. | non couvrable | - | non couverte |
 | MAT-CM1-12 | Compléter une figure pour la rendre symétrique, et construire sur papier quadrillé la figure symétrique d'une figure, par rapport à une droite horizontale ou verticale. | non couvrable | - | non couverte |
 | MAT-CM1-13 | Comparer, dénombrer et construire des collections en les organisant, et utiliser les relations entre les unités de numération. | non couvert | - | non couverte |
-| MAT-CM1-14 | Reconnaître les multiples de 2, de 5 et de 10, et dire si un nombre est un multiple ou un diviseur d'un autre (multiple ou diviseur de 10 au plus). | non couvert | - | non couverte |
-| MAT-CM1-15 | Passer d'une fraction supérieure à 1 à la somme d'un entier et d'une fraction inférieure à 1, dans les deux sens, et encadrer une fraction par deux entiers consécutifs. | non couvert | - | non couverte |
+| MAT-CM1-14 | Reconnaître les multiples de 2, de 5 et de 10, et dire si un nombre est un multiple ou un diviseur d'un autre (multiple ou diviseur de 10 au plus). | non couvert | cm1-multiples-diviseurs-classer | non couverte |
+| MAT-CM1-15 | Passer d'une fraction supérieure à 1 à la somme d'un entier et d'une fraction inférieure à 1, dans les deux sens, et encadrer une fraction par deux entiers consécutifs. | non couvert | cm1-fractions-sommes-relier | non couverte |
 | MAT-CM1-16 | Additionner et soustraire des fractions. | non couvert | - | non couverte |
 | MAT-CM1-17 | Déterminer une fraction d'une quantité ou d'une grandeur (un tiers de 12 billes, un quart de 100 mètres). | non couvert | - | non couverte |
 | MAT-CM1-18 | Interpréter, représenter, lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre. | non couvert | - | non couverte |
 | MAT-CM1-19 | Utiliser les relations entre unités, dixièmes et centièmes, décomposer une fraction décimale supérieure à 1, et donner la partie entière et l'arrondi à l'entier d'un nombre décimal. | non couvert | - | non couverte |
 | MAT-CM1-20 | Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux, et les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
-| MAT-CM1-21 | Connaître quelques relations entre des fractions usuelles et l'écriture décimale de fractions usuelles. | non couvert | - | non couverte |
-| MAT-CM1-22 | Multiplier et diviser un nombre décimal par 10. | non couvert | - | non couverte |
+| MAT-CM1-21 | Connaître quelques relations entre des fractions usuelles et l'écriture décimale de fractions usuelles. | non couvert | cm1-fractions-decimales-relier | non couverte |
+| MAT-CM1-22 | Multiplier et diviser un nombre décimal par 10. | non couvert | cm1-decimaux-fois-dix-relier | non couverte |
 | MAT-CM1-23 | Ajouter ou soustraire à un nombre décimal des unités, dizaines, centaines, dixièmes ou centièmes sans retenue, et ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre. | non couvert | - | non couverte |
 | MAT-CM1-24 | Multiplier un nombre entier par 4, par 5 ou par 8, et utiliser la distributivité de la multiplication dans des cas simples. | non couvert | - | non couverte |
 | MAT-CM1-25 | Estimer le résultat d'une opération. | non couvert | - | non couverte |
-| MAT-CM1-26 | Effectuer un calcul contenant des parenthèses. | non couvert | - | non couverte |
+| MAT-CM1-26 | Effectuer un calcul contenant des parenthèses. | non couvert | cm1-calculs-parentheses-choix | non couverte |
 | MAT-CM1-27 | Poser et effectuer des additions et des soustractions de nombres décimaux, et des multiplications d'un nombre décimal par un entier inférieur à 10. | non couvert | - | non couverte |
 | MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | - | non couverte |
 | MAT-CM1-29 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | - | non couverte |
 | MAT-CM1-30 | Résoudre des problèmes de dénombrement et des problèmes d'optimisation. | non couvert | - | non couverte |
 | MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | - | non couverte |
-| MAT-CM1-32 | Exécuter un programme de calcul. | non couvert | - | non couverte |
-| MAT-CM1-33 | Trouver la règle d'une suite de nombres ou de motifs, et la poursuivre. | non couvert | - | non couverte |
+| MAT-CM1-32 | Exécuter un programme de calcul. | non couvert | cm1-programmes-calcul-saisie | non couverte |
+| MAT-CM1-33 | Trouver la règle d'une suite de nombres ou de motifs, et la poursuivre. | non couvert | cm1-suites-regles-choix | non couverte |
 | MAT-CM1-34 | Choisir une unité adaptée, connaître quelques longueurs et masses de référence, et estimer une longueur, une distance ou une masse. | non couvert | - | non couverte |
 | MAT-CM1-35 | Comparer et déterminer des aires, et les exprimer en centimètres carrés. | non couvert | - | non couverte |
 | MAT-CM1-36 | Utiliser le lexique et les notations des angles, et comparer des angles. | non couvert | - | non couverte |
