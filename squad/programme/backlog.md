@@ -1457,15 +1457,15 @@ une mécanique de la même liste. « Part non servie » reprend le référentiel
 | `MAT-CM1-25` | choix (choisir) | ordre de grandeur d'une somme, d'une différence, d'un produit | |
 | `MAT-CM1-34` | relier (classer) | objet et longueur ou masse plausible, avec son unité | |
 | `MAT-CM1-48` | classer (classer) | évènement impossible, possible ou certain ; issues d'un tirage ; une chance sur deux | |
-| `MAT-CM1-49` | ranger (ordonner) | évènements du moins probable au plus probable, équiprobabilité comprise | |
+| `MAT-CM1-49` | classer (classer) | comparer des issues et des évènements, équiprobabilité comprise | |
 | `FRA-CM1-26` | choix (choisir) | sens d'un mot inconnu par sa formation et sa phrase | |
 | `FRA-CM1-28` | puzzle (composer) | mot fréquent composé de radical, préfixe, suffixe | |
 | `FRA-CM1-37` | classer (classer) | mots variables ou invariables, critère qui varie | |
-| `QLM-CP-18` | relier (classer) | être vivant et milieu de vie | la sortie, le dessin d'observation |
+| `QLM-CP-18` | classer (classer) | être vivant et milieu de vie | la sortie, le dessin d'observation |
 | `QLM-CP-20` | classer (classer) | geste qui protège ou qui abîme, seul ou à plusieurs | le geste réel |
 | `QLM-CP-22` | classer (classer) | aliments par catégorie et par origine | |
 | `QLM-CP-24` | classer (classer) | moments de la journée d'un personnage | l'observation de sa propre journée |
-| `QLM-CP-26` | ranger (ordonner) | jours, mois, durées | |
+| `QLM-CP-26` | choix (choisir) | structure du calendrier, emploi du temps, date | la roue des jours dessinée |
 | `QLM-CP-28` | relier (classer) | lieu de l'école ou de la commune et son usage | les repères réels de l'enfant |
 | `EMC-CP-15` | classer (classer) | droit et devoir qui va avec | |
 | `EMC-CP-16` | choix (choisir) | réponse au besoin dit par un personnage | le besoin de l'enfant |
@@ -1483,8 +1483,8 @@ une mécanique de la même liste. « Part non servie » reprend le référentiel
 | `MUS-CM1-12` | relier (classer) | mot du vocabulaire musical et ce qu'il désigne | l'emploi sur un extrait entendu |
 | `FRA-CM1-33` | choix (choisir) | dire si l'on donne la nature ou la fonction d'un mot | |
 
-Répartition des 28 : choisir 8, classer 17, ordonner 2, composer 1. Si les sprints 8 à 10 sont servis en entier,
-« choisir » est à 57,9 % au CP (70 sur 121) et à 59,9 % au CM1 (82 sur 137), sous le plafond de 70 % (`DEC-0003`).
+Répartition des 28 : choisir 9, classer 18, composer 1. Si les sprints 8 à 10 sont servis en entier,
+« choisir » est à 58,7 % au CP (71 sur 121) et à 59,9 % au CM1 (82 sur 137), sous le plafond de 70 % (`DEC-0003`).
 
 ### Critères et vérifications
 
