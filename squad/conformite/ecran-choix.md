@@ -40,6 +40,56 @@
 - Fin : comptes exacts, chaque réponse révélée est relue.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| élément court | `cp-rangs-choix`, `cp-problemes-deux-etapes-choix` | **VALIDE** |
+| élément court, signe à placer | `cp-signes-calcul-choix` | **VALIDE** à `df7f067d` |
+
+- 51 parties, aucun défaut. Les 36 items trouvés du premier coup, corrigés après une erreur et révélés, à chaque fenêtre, jusqu'à la fin.
+- Verdict, bas le plus bas : 300 px sur 1024, 300 sur 1133 et 273 sur 551.
+- Les listes de `cp-rangs-choix` passent sur deux lignes, trois en paysage. L'ordre de lecture reste clair : accepté.
+
+**`P1625`, levé.** Refusé à `bec79413` : le « - » placé était souligné et se lisait « = ». Rejoué à `df7f067d`, 16 parties aux trois
+fenêtres : les 9 items à signe montrent « + », « - » ou « = » en gras sur fond jaune, sans trait, à la confirmation et à la révélation.
+Aucun défaut.
+
+À l'écran de fin, « 50 ? 20 = 30 » garde son « ? » avec « La réponse : - » dessous, comme tous les jeux à choix (`P0420`) : accepté.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 8 à `7cca7597` : français du CM1
+
+2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur `cm1-mots-disciplines`, `cm1-types-phrases`, `cm1-verbe-sujet` et
+`cm1-passe-compose`. `cm1-mots-disciplines`, corrigé (`P1652`),
+rejoué en entier à `d5a7f527` : sans défaut.
+
+- Les 48 questions à chaque fenêtre : du premier coup, après l'une puis l'autre erreur, et révélées. Trois questions de
+  `cm1-types-phrases` n'ont que deux propositions : révélées dès la première erreur, avec l'indice.
+- Propositions à l'arrivée : 419 px sur 1024, 308 sur 1133 et 270 sur 551. Après une erreur : 561, 479 et 392. Verdict : 331, 358 et 331.
+- Un cœur perdu par révélation, fin après la troisième. Double appui, rechargement, « Entrée » et abandon joués sur
+  `cm1-verbe-sujet` : tenus.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 8 à `0dae7957` : calcul et suites au CM1
+
+2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM1 : VALIDE**, avec
+`cm1-calculs-parentheses-choix` et `cm1-suites-regles-choix`.
+
+- De 10 à 20 parties par jeu et par fenêtre. Les 24 questions sont trouvées du premier coup, corrigées après une erreur et révélées à
+  chaque fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 419 px sur 1024, 252 sur 1133 et 252 sur
+  551. Après une réponse : 695, 315 et 315. Verdict : 300, 300 et 273 px.
+- Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,

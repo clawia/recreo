@@ -345,3 +345,59 @@ Mêmes règles que les paquets à associer.
 | cp-types-phrases-classer | FRA-CP-35 | validé | cp-types-phrases-classer.md:7 | oui |
 | cp-genre-classer | FRA-CP-36 | validé | cp-genre-classer.md:7 | oui |
 | cp-etre-avoir-associer | FRA-CP-39 | validé | cp-etre-avoir-associer.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 français (S8-6)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-mots-disciplines-choix | FRA-CM1-25 | validé | cm1-mots-disciplines-choix.md:7 | oui |
+| cm1-formation-mots-associer | FRA-CM1-27 | validé | cm1-formation-mots-associer.md:7 | oui |
+| cm1-types-phrases-choix | FRA-CM1-29 | validé | cm1-types-phrases-choix.md:7 | oui |
+| cm1-verbe-sujet-choix | FRA-CM1-31 | validé | cm1-verbe-sujet-choix.md:7 | oui |
+| cm1-classes-mots-classer | FRA-CM1-34 | validé | cm1-classes-mots-classer.md:7 | oui |
+| cm1-participe-etre-puzzle | FRA-CM1-40 | validé | cm1-participe-etre-puzzle.md:7 | oui |
+| cm1-passe-compose-choix | FRA-CM1-41 | validé | cm1-passe-compose-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP nombres et calcul (S8-3)
+
+Mêmes règles que les paquets à associer. Réserve `RAN-R1` de `cp-rangs-choix` : dans sa fiche.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-suites-nombres-saisie | MAT-CP-12 | validé | cp-suites-nombres-saisie.md:7 | oui |
+| cp-rangs-choix | MAT-CP-13 | validé sous réserve | cp-rangs-choix.md:7 | oui |
+| cp-signes-calcul-choix | MAT-CP-15 | validé | cp-signes-calcul-choix.md:7 | oui |
+| cp-dizaines-relier | MAT-CP-18 | validé | cp-dizaines-relier.md:7 | oui |
+| cp-doubles-moities-relier | MAT-CP-19 | validé | cp-doubles-moities-relier.md:7 | oui |
+| cp-sommes-saisie | MAT-CP-20 | validé | cp-sommes-saisie.md:7 | oui |
+| cp-problemes-deux-etapes-choix | MAT-CP-21 | validé | cp-problemes-deux-etapes-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 nombres et calcul (S8-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-multiples-diviseurs-classer | MAT-CM1-14 | validé | cm1-multiples-diviseurs-classer.md:7 | oui |
+| cm1-fractions-sommes-relier | MAT-CM1-15 | validé | cm1-fractions-sommes-relier.md:7 | oui |
+| cm1-fractions-decimales-relier | MAT-CM1-21 | validé | cm1-fractions-decimales-relier.md:7 | oui |
+| cm1-decimaux-fois-dix-relier | MAT-CM1-22 | validé | cm1-decimaux-fois-dix-relier.md:7 | oui |
+| cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
+| cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
+| cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP français (S9-1)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-lettre-muette-choix | FRA-CP-13 | validé | cp-lettre-muette-choix.md:7 | oui |
+| cp-niveaux-de-langue-choix | FRA-CP-27 | validé | cp-niveaux-de-langue-choix.md:7 | oui |
+| cp-sens-des-mots-choix | FRA-CP-28 | validé | cp-sens-des-mots-choix.md:7 | oui |
+| cp-regrouper-classer | FRA-CP-30 | validé | cp-regrouper-classer.md:7 | oui |
+| cp-phrase-bien-ecrite-choix | FRA-CP-34 | validé | cp-phrase-bien-ecrite-choix.md:7 | oui |
+| cp-accords-choix | FRA-CP-37 | validé | cp-accords-choix.md:7 | oui |
+| cp-sujet-verbe-associer | FRA-CP-38 | validé | cp-sujet-verbe-associer.md:7 | oui |

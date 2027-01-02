@@ -1,0 +1,49 @@
+schema: 1
+id: cp-doubles-moities-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Doubles, moitiés des nombres usuels et des nombres pairs"
+lignesDeReferentiel: ["MAT-CP-19"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-doubles-moities-relier.md.
+# Chaque plateau mele doubles et moities.
+plateaux:
+  - indice: "Un double, c'est deux fois le nombre. Une moitié, c'est l'une des deux parts égales."
+    explication: "6 et 6 font 12. 23 et 23 font 46. 7 et 7 font 14. 30 et 30 font 60."
+    paires:
+      - element: "double de 6"
+        cible: "12"
+      - element: "moitié de 46"
+        cible: "23"
+      - element: "moitié de 14"
+        cible: "7"
+      - element: "double de 30"
+        cible: "60"
+    cibleEnTrop: "8"
+  - indice: "Un double, c'est deux fois le nombre. Une moitié, c'est l'une des deux parts égales."
+    explication: "9 et 9 font 18. 4 et 4 font 8. 30 et 30 font 60. 34 et 34 font 68."
+    paires:
+      - element: "double de 9"
+        cible: "18"
+      - element: "moitié de 8"
+        cible: "4"
+      - element: "moitié de 60"
+        cible: "30"
+      - element: "moitié de 68"
+        cible: "34"
+    cibleEnTrop: "11"
+  - indice: "Un double, c'est deux fois le nombre. Une moitié, c'est l'une des deux parts égales."
+    explication: "7 et 7 font 14. 25 et 25 font 50. 9 et 9 font 18. 42 et 42 font 84."
+    paires:
+      - element: "double de 7"
+        cible: "14"
+      - element: "double de 25"
+        cible: "50"
+      - element: "moitié de 18"
+        cible: "9"
+      - element: "moitié de 84"
+        cible: "42"
+    cibleEnTrop: "27"

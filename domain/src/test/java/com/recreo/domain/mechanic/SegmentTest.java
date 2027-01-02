@@ -26,6 +26,9 @@ class SegmentTest {
             ? = 3 + 4                     | 7       |  | [7] = 3 + 4
             Combien font 3 + 4 ?          | 7       |  | Combien font 3 + 4 ?
             3 + 4 = 7, vrai ou faux\u00a0? | vrai    |  | 3 + 4 = 7, vrai ou faux\u00a0?
+            14, 16, 18,\u00a0?            | 20      |  | 14, 16, 18,\u00a0[20]
+            50\u00a0? 20 = 30              | -       |  | 50\u00a0[-] 20 = 30
+            5 + 3\u00a0? 4 + 4            | =       |  | 5 + 3\u00a0[=] 4 + 4
             Le chat dort.                 | dort    | chat | Le {chat} dort.
             Le chat ___.                  | dort    | chat | Le {chat} [dort].
             """)

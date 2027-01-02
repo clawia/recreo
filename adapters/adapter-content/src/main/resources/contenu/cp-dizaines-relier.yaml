@@ -1,0 +1,49 @@
+schema: 1
+id: cp-dizaines-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Ajouter ou soustraire 10 à 90"
+lignesDeReferentiel: ["MAT-CP-18"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-dizaines-relier.md.
+# Cible en trop : dizaine prise pour une unite.
+plateaux:
+  - indice: "Les dizaines changent, le chiffre des unités reste le même."
+    explication: "34 + 20 = 54, 64 - 30 = 34, 21 + 40 = 61, 81 - 50 = 31."
+    paires:
+      - element: "34 + 20"
+        cible: "54"
+      - element: "64 - 30"
+        cible: "34"
+      - element: "21 + 40"
+        cible: "61"
+      - element: "81 - 50"
+        cible: "31"
+    cibleEnTrop: "36"
+  - indice: "Regarde d'abord le signe, puis compte les dizaines."
+    explication: "17 + 60 = 77, 57 - 10 = 47, 25 + 30 = 55, 95 - 70 = 25."
+    paires:
+      - element: "17 + 60"
+        cible: "77"
+      - element: "57 - 10"
+        cible: "47"
+      - element: "25 + 30"
+        cible: "55"
+      - element: "95 - 70"
+        cible: "25"
+    cibleEnTrop: "23"
+  - indice: "Ajoute ou retire des dizaines entières : les unités ne bougent pas."
+    explication: "48 + 50 = 98, 88 - 80 = 8, 13 + 70 = 83, 93 - 40 = 53."
+    paires:
+      - element: "48 + 50"
+        cible: "98"
+      - element: "88 - 80"
+        cible: "8"
+      - element: "13 + 70"
+        cible: "83"
+      - element: "93 - 40"
+        cible: "53"
+    cibleEnTrop: "80"

@@ -10,6 +10,46 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue. Aussi à 1024 x 360.
+
+| Couple au CP | Jeu (paquet) | Verdict |
+|---|---|---|
+| saisie d'un calcul | `cp-sommes-saisie` | **VALIDE** |
+| saisie d'une suite | `cp-suites-nombres-saisie` | **VALIDE** à `bec79413` |
+
+**`P1623`, levé.** Refusée à `c946c146` : la suite gardait son « ? » après la réponse. Rejouée à `bec79413`, 21 parties aux quatre
+fenêtres : les 12 suites se lisent « 14, 16, 18, 20 », 20 souligné, à la confirmation, à la révélation et à l'écran de fin. Aucun défaut.
+
+Tenu dans les deux jeux, à `c946c146` :
+
+- 44 parties, aucun défaut. Les 24 items trouvés du premier coup, corrigés après une erreur et révélés, à chacune des quatre fenêtres.
+- Verdict, bas le plus bas : 304 px sur 1024, 277 sur 1133 et sur 551.
+- M9l à 1024 x 360, deux refus de 20 chiffres, champ actif : l'énoncé reste visible, le champ finit à 285 px au plus.
+- Clavier numérique demandé (M9j). Champ vide et réponse déjà refusée : une phrase, pas d'erreur comptée (M9d). « 20+3 » est refusé, une
+  réponse avec des espaces est acceptée.
+- Consigne sur deux lignes dans `cp-sommes-saisie` : acceptée.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 8 à `0dae7957` : un nombre au CM1
+
+2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. **Saisie d'un nombre au CM1 : VALIDE**, avec
+`cm1-programmes-calcul-saisie`.
+
+- 54 parties. Les 12 programmes sont trouvés du premier coup, corrigés après une erreur et révélés à la troisième, à chaque fenêtre.
+  `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+- À l'arrivée, « Valider » finit à 436 px sur 1024, 409 sur 1133 et 409 sur 551. Après une erreur : 577, 550 et 550. Verdict : 331, 304 et
+  304 px. L'énoncé le plus long tient sur quatre lignes.
+- M9l à 1024 x 360, deux refus affichés : l'énoncé entier reste visible, le champ finit à 323 px au plus. La réserve F2 reste ouverte.
+- Vies au CM1, jamais jouées en saisie : un cœur perdu par révélation, fin après la troisième.
+- M9a, M9d, M9g, M9i et M9j : tenus sur les cas joués. « 52. » et « 5 0 » sont acceptés, « 9+1 » et « 81,0 » refusés. Un champ vide ou une
+  réponse répétée ne compte pas. « 0700 » est refusé : CS6 l'admet.
+- M9f : l'énoncé est une phrase, le « ? » n'y est pas remplacé. La bonne réponse et les étapes s'écrivent dans le verdict. Accepté.
+- Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `01bd2df1`
 
 Verdicts maintenus : `fin.html` a changé (R14). Les 2 jeux aux trois fenêtres, une partie de réponses fausses chacun, 7 révélations, toutes
