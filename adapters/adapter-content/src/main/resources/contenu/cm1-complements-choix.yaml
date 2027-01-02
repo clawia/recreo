@@ -65,8 +65,8 @@ items:
     distracteurs: ["Après le jeu, nous mangeons.", "Nous jouons le repas après."]
     indice: "Déplacer, c'est changer la place du groupe sans changer ses mots."
     explication: "Le groupe passe au début et ne change pas : c'est un groupe circonstanciel."
-  - enonce: "« Sami mange une pomme chaque matin. » Quel groupe peut-on mettre au début ?"
+  - enonce: "« Sami mange une pomme chaque matin. » Quel groupe peut-on déplacer ?"
     bonneReponse: "chaque matin"
-    distracteurs: ["une pomme", "mange"]
-    indice: "Essaie chaque groupe au début et relis la phrase à voix haute."
+    distracteurs: ["une pomme", "Sami"]
+    indice: "Essaie de changer chaque groupe de place, puis relis la phrase à voix haute."
     explication: "« Chaque matin, Sami mange une pomme. » : le groupe circonstanciel se déplace."

@@ -10,21 +10,21 @@ lignesDeReferentiel: ["FRA-CM1-39"]
 #
 # S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-nom-ou-verbe-classer.md.
 plateaux:
-  - indice: "Essaie de mettre la phrase au passé : seul le verbe change de temps."
+  - indice: "Un verbe change avec le temps : hier, il chantait. Un nom ne change pas ainsi."
     explication: "« Porte », « ferme » et « marche » sont ici des noms ou des verbes : seul le verbe se conjugue."
     categories:
       - nom: "Nom"
         elements: ["Ouvre la « porte ».", "Voici une « ferme ».", "Monte la « marche »."]
       - nom: "Verbe"
         elements: ["Il « porte » un sac.", "Il « ferme » le volet.", "Elle « marche » vite."]
-  - indice: "Essaie de mettre la phrase au passé : seul le verbe change de temps."
+  - indice: "Un verbe change avec le temps : hier, il chantait. Un nom ne change pas ainsi."
     explication: "Le verbe se conjugue : « il montrait », « il livrait », « on dansait »."
     categories:
       - nom: "Nom"
         elements: ["La « montre » avance.", "Je lis un « livre ».", "La « danse » est finie."]
       - nom: "Verbe"
         elements: ["Il me « montre » un nid.", "Il « livre » un colis.", "On « danse » en rond."]
-  - indice: "Regarde le mot qui précède, puis essaie de mettre la phrase au passé."
+  - indice: "Un verbe change avec le temps : hier, tu chantais. « Les » se place devant un nom ou devant un verbe."
     explication: "Dans « Tu les portes », « les » est un pronom et « portes » est le verbe."
     categories:
       - nom: "Nom"

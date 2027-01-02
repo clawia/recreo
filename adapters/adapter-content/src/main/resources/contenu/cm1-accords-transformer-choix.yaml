@@ -10,24 +10,24 @@ lignesDeReferentiel: ["FRA-CM1-38"]
 #
 # S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-accords-transformer-choix.md.
 items:
-  - enonce: "« Les portes du garage » Quel nom commande l'accord de « Les » ?"
+  - enonce: "« Les portes du garage de ma tante » Quel nom commande l'accord de « Les » ?"
     bonneReponse: "portes"
-    distracteurs: ["garage", "du"]
+    distracteurs: ["garage", "tante"]
     indice: "Cherche le nom dont parle tout le groupe."
     explication: "On parle des portes : « portes » est le nom noyau, au pluriel."
-  - enonce: "« La couverture des livres est bleue. » Quel nom commande l'accord de « bleue » ?"
+  - enonce: "« La couverture des livres de Léo est bleue. » Quel nom commande l'accord de « bleue » ?"
     bonneReponse: "couverture"
-    distracteurs: ["livres", "des"]
+    distracteurs: ["livres", "Léo"]
     indice: "Demande-toi ce qui est bleu."
     explication: "C'est la couverture qui est bleue : « bleue » est au féminin singulier."
-  - enonce: "« Un panier de pommes mûres » Quel nom commande l'accord de « mûres » ?"
+  - enonce: "« Un panier de pommes mûres sur la table » Quel nom commande l'accord de « mûres » ?"
     bonneReponse: "pommes"
-    distracteurs: ["panier", "Un"]
+    distracteurs: ["panier", "table"]
     indice: "Demande-toi ce qui est mûr, et regarde la fin de l'adjectif."
     explication: "Ce sont les pommes qui sont mûres : « mûres » est au féminin pluriel."
-  - enonce: "« Les feuilles de ce chêne sont jaunes. » Quel nom commande l'accord de « jaunes » ?"
+  - enonce: "« Les feuilles du chêne de la cour sont jaunes. » Quel nom commande l'accord de « jaunes » ?"
     bonneReponse: "feuilles"
-    distracteurs: ["chêne", "ce"]
+    distracteurs: ["chêne", "cour"]
     indice: "Demande-toi ce qui est jaune."
     explication: "Ce sont les feuilles qui sont jaunes : « jaunes » est au pluriel."
   - enonce: "Mets au féminin : « un voisin poli »."
