@@ -1,6 +1,6 @@
 # P1891 - Matrice et tests d'acceptation du sprint 10 faits avant le run vert
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-02, à la préparation de la clôture du sprint 10
 - Propriétaire : `sofia-sm`
 
@@ -22,3 +22,5 @@ Les deux lancements sont partis sans attendre le run.
 
 À faire : porter le run vert dans `matrice.md` ; s'il est rouge, reprendre les lignes touchées. Action A2 de
 `sprints/s10.md`.
+
+Le [run 53308362134](https://github.com/clawia/recreo/actions/runs/53308362134) est vert sur `20bbf14b` et porté dans `matrice.md` et `s10.md` avant le push.

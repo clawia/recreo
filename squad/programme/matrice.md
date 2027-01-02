@@ -79,7 +79,7 @@ Sprint 10, pour les 27 lignes neuves « couverte » : `MAT-CM1-25`, `-34`, `-48`
 `-37`, `QLM-CP-18`, `-20`, `-22`, `-24`, `-28`, `EMC-CP-15`, `-16`, `-19`, `-20`, `-21`, `EMC-CM1-13`, `-14`, `-15`,
 `SCI-CM1-22`, `-24`, `-27`, `-29`, `-35` et `MUS-CM1-12` :
 
-- **CI** : run à porter (`P1702`).
+- **CI** : [run 53308362134](https://github.com/clawia/recreo/actions/runs/53308362134) sur `20bbf14b`, vert.
 - **Contenu** : verdicts de `nadia-prof` du 2027-01-02, VALIDE, sans réserve, une fiche `squad/conformite/<paquet>.md`
   par paquet, citée dans [`paquets.md`](paquets.md).
 - **Écran** : verdicts de `nadia-prof`, dans `squad/conformite/ecran-<mecanique>.md`.
