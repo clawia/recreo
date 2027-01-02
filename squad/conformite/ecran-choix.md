@@ -20,6 +20,18 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 8 à `0dae7957` : calcul et suites au CM1
+
+2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM1 : VALIDE**, avec
+`cm1-calculs-parentheses-choix` et `cm1-suites-regles-choix`.
+
+- De 10 à 20 parties par jeu et par fenêtre. Les 24 questions sont trouvées du premier coup, corrigées après une erreur et révélées à
+  chaque fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 419 px sur 1024, 252 sur 1133 et 252 sur
+  551. Après une réponse : 695, 315 et 315. Verdict : 300, 300 et 273 px.
+- Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
