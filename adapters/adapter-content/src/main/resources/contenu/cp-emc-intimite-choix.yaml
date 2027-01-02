@@ -1,0 +1,73 @@
+schema: 1
+id: cp-emc-intimite-choix
+type: question
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Respecter autrui"
+  competence: "Connaître et respecter les règles élémentaires de l'intimité"
+lignesDeReferentiel: ["EMC-CP-21"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Règles d'hygiène et exigence d'intimité », p. 8.
+# Items 1-4 : respecter l'autre ; 5-8 : dire non pour soi ; 9-12 : adulte à qui parler.
+items:
+  - enonce: "La porte des toilettes est fermée. Que fait Léo ?"
+    bonneReponse: "il attend son tour dehors"
+    distracteurs: ["il ouvre pour voir", "il secoue la poignée"]
+    indice: "La porte fermée dit : « Attends. »"
+    explication: "Derrière une porte fermée, chacun a droit au calme."
+  - enonce: "Nina se change au vestiaire. Que fait Sam ?"
+    bonneReponse: "il la laisse se changer"
+    distracteurs: ["il reste à côté d'elle", "il vient lui parler de près"]
+    indice: "Se changer, c'est un moment à soi."
+    explication: "On laisse les autres se changer tranquilles."
+  - enonce: "Jade a un carnet secret. Que fait Max ?"
+    bonneReponse: "il ne l'ouvre pas"
+    distracteurs: ["il le lit en cachette", "il le montre à un ami"]
+    indice: "Ce carnet n'est pas à Max."
+    explication: "Un carnet secret reste fermé aux autres."
+  - enonce: "Paul est aux toilettes. Que fait Zoé ?"
+    bonneReponse: "elle attend qu'il sorte pour lui parler"
+    distracteurs: ["elle lui parle à travers la porte", "elle entrouvre un peu la porte"]
+    indice: "Paul a besoin d'être seul ici."
+    explication: "On attend que l'autre sorte."
+  - enonce: "Aya ne veut pas faire la bise. Que peut-elle faire ?"
+    bonneReponse: "dire non et faire un signe"
+    distracteurs: ["se forcer", "se cacher sans rien dire"]
+    indice: "On a le droit de dire non."
+    explication: "Aya a le droit de dire non. Un signe de la main salue aussi."
+  - enonce: "Hugo ne veut pas de photo. Que peut-il dire ?"
+    bonneReponse: "« Non, merci. »"
+    distracteurs: ["« Bon, si tu veux vraiment. »", "« Je n'ai pas le choix. »"]
+    indice: "C'est son image."
+    explication: "Hugo a le droit de refuser une photo."
+  - enonce: "Malo veut s'habiller seul. Que peut-il dire ?"
+    bonneReponse: "« Je veux être seul. »"
+    distracteurs: ["« Bon, reste. »", "« Je dois te laisser regarder. »"]
+    indice: "Il a le droit de demander."
+    explication: "Malo peut demander à rester seul. C'est son droit."
+  - enonce: "Lina ne veut pas être filmée. Que peut-elle faire ?"
+    bonneReponse: "dire non"
+    distracteurs: ["accepter pour faire plaisir", "arrêter de danser pour toujours"]
+    indice: "Lina décide pour son image."
+    explication: "Lina peut dire non. Personne n'est obligé d'être filmé."
+  - enonce: "Une photo gêne Noé. À qui en parler ?"
+    bonneReponse: "à sa maîtresse"
+    distracteurs: ["à personne", "à un élève plus petit"]
+    indice: "Cherche un adulte."
+    explication: "Un adulte peut agir. Noé peut en parler à sa maîtresse."
+  - enonce: "La porte des toilettes ferme mal. Maya est gênée. Que faire ?"
+    bonneReponse: "le dire au directeur"
+    distracteurs: ["ne plus jamais aller aux toilettes", "attendre"]
+    indice: "Un adulte peut faire réparer."
+    explication: "Le directeur peut faire réparer la porte."
+  - enonce: "Au vestiaire, Paul se sent gêné. À qui parler ?"
+    bonneReponse: "à l'infirmière"
+    distracteurs: ["à personne, ce n'est rien", "seulement à son cartable"]
+    indice: "Un adulte écoute ce qui gêne."
+    explication: "L'infirmière écoute. On a le droit de dire ce qui gêne."
+  - enonce: "Zoé a été gênée il y a longtemps. Peut-elle en parler ?"
+    bonneReponse: "oui, à un adulte"
+    distracteurs: ["non, c'est trop tard", "non, jamais"]
+    indice: "Est-ce qu'il est trop tard ?"
+    explication: "On peut en parler à un adulte, même longtemps après."

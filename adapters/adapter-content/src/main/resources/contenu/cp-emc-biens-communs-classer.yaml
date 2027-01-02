@@ -1,0 +1,40 @@
+schema: 1
+id: cp-emc-biens-communs-classer
+type: categories
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Construire une culture civique"
+  competence: "Respecter les biens de tous, à l'école et dans la commune"
+lignesDeReferentiel: ["EMC-CP-20"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Les règles collectives et l'autonomie », p. 8.
+plateaux:
+  - indice: "Le nom d'un enfant dit à qui c'est."
+    explication: "Le livre de Léo est à lui. Le livre de la bibliothèque sert à toute l'école."
+    categories:
+      - nom: "à une personne"
+        elements: ["le livre de Léo", "le cartable de Nina", "la trousse de Jade"]
+      - nom: "à tous"
+        elements: ["le livre de la bibliothèque", "le banc de la cour", "le toboggan de l'école"]
+  - indice: "Le nom d'un enfant dit à qui c'est."
+    explication: "Ce qui est à tous se partage. On en prend soin pour les suivants."
+    categories:
+      - nom: "à une personne"
+        elements: ["le ballon de Max", "le vélo de Sami"]
+      - nom: "à tous"
+        elements: ["le ballon de la classe", "le banc du parc", "la fontaine de la place", "la poubelle de la rue"]
+  - indice: "Après son geste, la chose est-elle encore là et en bon état ?"
+    explication: "Ranger et refermer gardent les affaires pour les autres enfants."
+    categories:
+      - nom: "les autres peuvent s'en servir"
+        elements: ["Léa range le livre à sa place.", "Tom referme bien le pot de colle.", "Max remet le ballon dans le bac."]
+      - nom: "les autres ne peuvent plus"
+        elements: ["Zoé emporte chez elle le livre de classe.", "Noé laisse les feutres de classe ouverts.", "Jade cache la corde de la cour."]
+  - indice: "Après son geste, la chose est-elle encore là et en bon état ?"
+    explication: "Dans la commune, on laisse les choses prêtes pour les suivants."
+    categories:
+      - nom: "les autres peuvent s'en servir"
+        elements: ["Aya jette son papier dans la poubelle.", "Paul se lève du banc propre.", "Lina descend vite du toboggan."]
+      - nom: "les autres ne peuvent plus"
+        elements: ["Nina bouche la fontaine avec des feuilles.", "Hugo emporte le seau du square chez lui.", "Malo casse exprès la balançoire du square."]

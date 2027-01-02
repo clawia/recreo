@@ -1466,3 +1466,45 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: bandit-manchot-besoins-cp
+    titre: "De quoi a-t-il besoin ?"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-emc-besoins-choix
+    nombreDeManches: 10
+  - id: associer-dangers-cp
+    titre: "Attention, prudence"
+    consigne: "Range chaque phrase à sa place."
+    mecanique: associer
+    paquet: cp-emc-dangers-classer
+    nombreDeManches: 5
+  - id: associer-biens-communs-cp
+    titre: "À moi ou à tous ?"
+    consigne: "Range chaque phrase à sa place."
+    mecanique: associer
+    paquet: cp-emc-biens-communs-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-intimite-cp
+    titre: "Mon intimité, la tienne"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-emc-intimite-choix
+    nombreDeManches: 10
+  - id: associer-civisme-cm1
+    titre: "Le civisme"
+    consigne: "Range chaque action dans sa catégorie."
+    mecanique: associer
+    paquet: cm1-emc-civisme-classer
+    nombreDeManches: 5
+  - id: bandit-manchot-dignite-cm1
+    titre: "La dignité de chacun"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-emc-dignite-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-empathie-cm1
+    titre: "Se mettre à l'écoute"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-emc-empathie-choix
+    nombreDeManches: 10

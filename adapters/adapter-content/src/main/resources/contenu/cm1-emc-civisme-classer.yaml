@@ -1,0 +1,53 @@
+schema: 1
+id: cm1-emc-civisme-classer
+type: categories
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CM1"
+  domaine: "Construire une culture civique"
+  competence: "Définir le civisme et en reconnaître des exemples"
+lignesDeReferentiel: ["EMC-CM1-13"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Civisme et citoyenneté », p. 11.
+plateaux:
+  - indice: "Cherche ce qui sert le bien de tous, en respectant les règles."
+    explication: "Le civisme, c'est agir pour le bien de tous et dans le respect des règles. Lire ou choisir un habit est permis, mais ne concerne que soi."
+    categories:
+      - nom: "civisme"
+        elements: ["Tom ramasse des papiers dans la cour.", "Un voisin signale un lampadaire cassé.", "Jade guide un nouveau jusqu'à sa classe."]
+      - nom: "pas du civisme"
+        elements: ["Max lit un roman chez lui.", "Nina choisit un tee-shirt vert.", "Hugo jette un papier par terre."]
+  - indice: "Cherche ce qui sert le bien de tous, en respectant les règles."
+    explication: "Le civisme, c'est agir pour le bien de tous et dans le respect des règles, même en ligne."
+    categories:
+      - nom: "civisme"
+        elements: ["Lina trie les déchets du pique-nique.", "Sami signale un message moqueur à un adulte.", "Zoé laisse son siège à un vieil homme."]
+      - nom: "pas du civisme"
+        elements: ["Paul collectionne des cartes d'animaux.", "Maya publie une photo sans permission.", "Noé écoute sa musique avec un casque."]
+  - indice: "Demande-toi qui profite du geste, et qui il dérange."
+    explication: "Arroser les plantes sert la classe. Tailler son crayon ne dérange personne. Couper la parole gêne les autres."
+    categories:
+      - nom: "agit pour tous"
+        elements: ["Léa arrose les plantes de la classe.", "Karim éteint la lumière en sortant le dernier."]
+      - nom: "agit pour soi, sans gêner"
+        elements: ["Tom taille son crayon à sa place.", "Inès relit sa leçon pendant la pause."]
+      - nom: "gêne les autres"
+        elements: ["Max tape son stylo pendant la dictée.", "Jade coupe la parole pendant un exposé."]
+  - indice: "Demande-toi qui profite du geste, et qui il dérange."
+    explication: "Dehors aussi, un geste peut servir le bien de tous, ne concerner que soi, ou déranger."
+    categories:
+      - nom: "agit pour tous"
+        elements: ["Noé ramasse une canette vide au parc.", "Aya tient la porte à un voisin chargé."]
+      - nom: "agit pour soi, sans gêner"
+        elements: ["Hugo fait du vélo dans son jardin.", "Lina dessine dans son carnet au square."]
+      - nom: "gêne les autres"
+        elements: ["Paul met sa musique très fort dans le bus.", "Zoé laisse ses emballages sur la pelouse."]
+  - indice: "En ligne aussi, cherche qui profite du geste."
+    explication: "En ligne aussi, on peut aider, s'occuper de soi, ou gêner les autres."
+    categories:
+      - nom: "agit pour tous"
+        elements: ["Sami corrige une erreur du journal en ligne de l'école.", "Maya alerte un adulte sur un message blessant."]
+      - nom: "agit pour soi, sans gêner"
+        elements: ["Malo fait un jeu de calcul sur l'ordinateur.", "Nina regarde une vidéo sur les baleines au casque."]
+      - nom: "gêne les autres"
+        elements: ["Tom envoie vingt fois le même message au groupe.", "Léa publie la photo d'un camarade sans son accord."]

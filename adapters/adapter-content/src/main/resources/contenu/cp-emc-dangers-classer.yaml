@@ -1,0 +1,47 @@
+schema: 1
+id: cp-emc-dangers-classer
+type: categories
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Construire une culture civique"
+  competence: "Identifier les dangers proches et le comportement adapté"
+lignesDeReferentiel: ["EMC-CP-19"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Les règles collectives et l'autonomie », p. 8.
+plateaux:
+  - indice: "Est-ce que quelque chose peut faire mal ?"
+    explication: "L'appareil électrique reste loin de l'eau. Un flacon inconnu, on ne le touche pas."
+    categories:
+      - nom: "danger"
+        elements: ["un sèche-cheveux près du bain", "un flacon inconnu ouvert"]
+      - nom: "pas de danger"
+        elements: ["un livre sur la table", "un coussin sur le lit", "des crayons dans la trousse"]
+  - indice: "Est-ce que quelque chose peut faire mal ?"
+    explication: "On s'éloigne du feu et des fenêtres ouvertes. Les médicaments, on les laisse et on prévient un adulte."
+    categories:
+      - nom: "danger"
+        elements: ["une casserole d'eau qui bout", "une fenêtre ouverte près du lit", "des médicaments par terre"]
+      - nom: "pas de danger"
+        elements: ["un verre d'eau fraîche", "un doudou dans le lit"]
+  - indice: "Que fait l'enfant pour rester en sécurité ?"
+    explication: "Au passage piéton, on attend le bonhomme vert et on regarde. Près de l'eau, on prévient un adulte."
+    categories:
+      - nom: "prudent"
+        elements: ["Léa attend le bonhomme vert et regarde.", "Sami donne la main près des voitures.", "Nina prévient un adulte avant de nager."]
+      - nom: "pas prudent"
+        elements: ["Tom court sur la route après son ballon.", "Lina traverse entre deux voitures garées."]
+  - indice: "Que fait l'enfant pour rester en sécurité ?"
+    explication: "On demande à un adulte avant de prendre un sirop. On reste loin du feu."
+    categories:
+      - nom: "prudent"
+        elements: ["Max demande avant de prendre un sirop.", "Zoé reste loin du feu de camp."]
+      - nom: "pas prudent"
+        elements: ["Paul pose un torchon près du feu.", "Jade saute du haut d'un mur."]
+  - indice: "Que fait l'enfant pour rester en sécurité ?"
+    explication: "On tient la rampe. On ne touche pas aux produits. On marche au bord de l'eau."
+    categories:
+      - nom: "prudent"
+        elements: ["Hugo tient la rampe dans l'escalier.", "Aya laisse fermé le produit ménager."]
+      - nom: "pas prudent"
+        elements: ["Noé court au bord mouillé du bassin.", "Maya se penche par la fenêtre."]
