@@ -387,3 +387,17 @@ Mêmes règles que les paquets à associer.
 | cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
 | cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
 | cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 grammaire (S9-3)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-interrogation-choix | FRA-CM1-30 | validé | cm1-interrogation-choix.md:7 | oui |
+| cm1-complements-choix | FRA-CM1-32 | validé | cm1-complements-choix.md:7 | oui |
+| cm1-pronoms-choix | FRA-CM1-35 | validé | cm1-pronoms-choix.md:7 | oui |
+| cm1-groupe-nominal-classer | FRA-CM1-36 | validé | cm1-groupe-nominal-classer.md:7 | oui |
+| cm1-accords-transformer-choix | FRA-CM1-38 | validé | cm1-accords-transformer-choix.md:7 | oui |
+| cm1-nom-ou-verbe-classer | FRA-CM1-39 | validé | cm1-nom-ou-verbe-classer.md:7 | oui |
+| cm1-marques-verbe-classer | FRA-CM1-42 | validé | cm1-marques-verbe-classer.md:7 | oui |
