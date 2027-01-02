@@ -13,6 +13,7 @@ import com.recreo.domain.mechanic.QuestionASaisir;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -21,8 +22,7 @@ class PaquetTest {
 
     static Stream<Question> fermeesApresLeCp() {
         return Stream.of(
-                new QuestionASaisir("s", "Énoncé", "mot", List.of(), Optional.of("i"), Optional.empty(),
-                        Optional.empty()),
+                saisie("mot"),
                 new QuestionADesignation("d", "Énoncé", new Illustration("plan", "Un dessin."),
                         List.of(new Zone("a", "place un", new Cadre(0, 0, 40, 40)),
                                 new Zone("b", "place deux", new Cadre(60, 0, 40, 40)),
@@ -40,7 +40,20 @@ class PaquetTest {
         }
     }
 
-    private static Paquet paquet(Niveau niveau, Question question) {
-        return new Paquet("p", new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(List.of(question)));
+    /** P1681 : au CM1, une réponse en chiffres et elle seule. */
+    @Test
+    void laSaisieDUnNombreEstOuverteAuCm1EtPasAuCm2() {
+        assertDoesNotThrow(() -> paquet(Niveau.CM1, saisie("250")));
+        assertThrows(IllegalArgumentException.class, () -> paquet(Niveau.CM1, saisie("250"), saisie("mot")));
+        assertThrows(IllegalArgumentException.class, () -> paquet(Niveau.CM2, saisie("250")));
+    }
+
+    private static QuestionASaisir saisie(String reference) {
+        return new QuestionASaisir("s", "Énoncé", reference, List.of(), Optional.of("i"), Optional.empty(),
+                Optional.empty());
+    }
+
+    private static Paquet paquet(Niveau niveau, Question... questions) {
+        return new Paquet("p", new Descripteur("m", niveau, "d", "c"), List.of(), new ItemsEcrits(List.of(questions)));
     }
 }

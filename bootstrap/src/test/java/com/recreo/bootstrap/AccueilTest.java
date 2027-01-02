@@ -225,7 +225,12 @@ class AccueilTest {
         assertTrue(page.locator("summary img").all().stream().allMatch(image -> image.getAttribute("alt").isEmpty()));
         assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
                 page.locator("summary .nom").allTextContents());
-        assertEquals(List.of("CP", "CM1", "CM2"), accordeon("maths").locator("h2").allTextContents());
+        for (var matiere : rayons.matieres()) {
+            var classes = catalogue.jeux().stream().map(jeu -> jeu.paquet().descripteur())
+                    .filter(descripteur -> descripteur.matiere().equals(matiere.nom()))
+                    .map(descripteur -> descripteur.niveau()).distinct().sorted().map(Enum::name).toList();
+            assertEquals(classes, accordeon(matiere.segment()).locator("h2").allTextContents(), matiere.nom());
+        }
 
         aller("/jeux");
         assertEquals(rayons.matieres().stream().map(Matiere::libelle).toList(),
@@ -256,8 +261,9 @@ class AccueilTest {
             assertEquals(classes.stream().sorted(Comparator.comparingInt(ordre::indexOf)).toList(), classes);
             rayonsAvecCm2 += classes.contains("CM2") ? 1 : 0;
         }
-        // Maths et français : sans CM2 servi, les comparaisons ci-dessus ne jugeraient rien.
-        assertEquals(List.of(2, 2), List.of(avecCm2, rayonsAvecCm2));
+        // Sans CM2 servi, les comparaisons ci-dessus ne jugeraient rien.
+        assertTrue(avecCm2 > 0, "aucune matière avec du CM2");
+        assertEquals(avecCm2, rayonsAvecCm2);
     }
 
     @ParameterizedTest
