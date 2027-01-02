@@ -13,6 +13,9 @@ Textes de `ee1589cc` identiques aux textes acceptés d'avance, diff relu, espace
 Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `ee1589cc`, sans défaut.
 
 - **GEN-R1** (M2h, E1, `P1643`) : l'indice relie « un » à « masculin » et « une » à « féminin ».
+- **Plateau 4** (`P1704`) : « Essaie. » est retiré, il ne disait pas quoi essayer. L'indice devient « Avec « un sac » : masculin. Avec
+  « une table » : féminin. », construit comme ceux des plateaux 1 à 3. Rejoué en entier aux trois fenêtres
+  le 2027-01-02 avec ce texte, sans défaut.
 
 ## Accepté
 

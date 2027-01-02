@@ -13,6 +13,9 @@ Textes de `ee1589cc` identiques aux textes acceptés d'avance, diff relu, espace
 Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `ee1589cc`, sans défaut.
 
 - **ACC-R1** (M2h, E1, `P1643`) : l'indice dit la forme de l'accent aigu et de l'accent grave.
+- **Circonflexe** (`P1704`) : l'indice ajoute « Le circonflexe ressemble à un chapeau. » aux 4 plateaux. Il redit l'explication : accepté,
+  les deux ne sont pas ensemble à l'écran, et l'enfant qui réussit du premier coup ne lit que l'explication. Rejoué en entier aux trois fenêtres
+  le 2027-01-02 avec ce texte, sans défaut.
 
 ## Accepté
 

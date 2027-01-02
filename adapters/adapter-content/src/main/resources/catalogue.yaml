@@ -1466,6 +1466,174 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: choix-lettre-muette-cp
+    titre: "La lettre qu'on n'entend pas"
+    consigne: "Lis la question, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-lettre-muette-choix
+    nombreDeManches: 10
+  - id: choix-niveaux-de-langue-cp
+    titre: "Entre amis ou en classe"
+    consigne: "Choisis selon la personne à qui on parle."
+    mecanique: choix
+    paquet: cp-niveaux-de-langue-choix
+    nombreDeManches: 10
+  - id: choix-sens-des-mots-cp
+    titre: "Les sens des mots"
+    consigne: "Lis bien, puis choisis le bon sens."
+    mecanique: choix
+    paquet: cp-sens-des-mots-choix
+    nombreDeManches: 10
+  - id: classer-regrouper-cp
+    titre: "Les mots qui vont ensemble"
+    consigne: "Range chaque mot au bon endroit."
+    mecanique: associer
+    paquet: cp-regrouper-classer
+    nombreDeManches: 4
+  - id: choix-phrase-bien-ecrite-cp
+    titre: "La bonne phrase"
+    consigne: "Lis tout, puis choisis la phrase."
+    mecanique: choix
+    paquet: cp-phrase-bien-ecrite-choix
+    nombreDeManches: 10
+  - id: choix-accords-cp
+    titre: "Les accords"
+    consigne: "Choisis ce qui est bien écrit."
+    mecanique: choix
+    paquet: cp-accords-choix
+    nombreDeManches: 10
+  - id: relier-sujet-verbe-cp
+    titre: "Qui fait quoi"
+    consigne: "Relie chaque sujet à son verbe."
+    mecanique: associer
+    paquet: cp-sujet-verbe-associer
+    nombreDeManches: 4
+  - id: bandit-manchot-numeration-cm1
+    titre: "Unités, dizaines, centaines"
+    consigne: "Lis la question, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-unites-numeration-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-calculs-fractions-cm1
+    titre: "Calculer avec des fractions"
+    consigne: "Calcule, puis choisis le résultat."
+    mecanique: choix
+    paquet: cm1-fractions-calculs-choix
+    nombreDeManches: 10
+  - id: saisie-fraction-quantite-cm1
+    titre: "Une part d'une quantité"
+    consigne: "Trouve la part, puis écris-la en chiffres."
+    mecanique: saisie
+    paquet: cm1-fraction-quantite-saisie
+    nombreDeManches: 10
+  - id: associer-ecritures-decimales-cm1
+    titre: "Dixièmes et centièmes"
+    consigne: "Relie les écritures qui ont la même valeur."
+    mecanique: associer
+    paquet: cm1-ecritures-decimales-relier
+    nombreDeManches: 4
+  - id: bandit-manchot-partie-entiere-cm1
+    titre: "Décomposer et arrondir"
+    consigne: "Lis la question, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-partie-entiere-arrondi-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-calcul-mental-decimaux-cm1
+    titre: "Ajouter et retirer de tête"
+    consigne: "Calcule de tête, puis choisis le résultat."
+    mecanique: choix
+    paquet: cm1-calcul-mental-decimaux-choix
+    nombreDeManches: 10
+  - id: saisie-multiplier-4-5-8-cm1
+    titre: "Multiplier de tête"
+    consigne: "Calcule, puis écris la réponse en chiffres."
+    mecanique: saisie
+    paquet: cm1-multiplier-4-5-8-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-interrogation-cm1
+    titre: "Poser une question"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-interrogation-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-complements-cm1
+    titre: "Les compléments"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-complements-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-pronoms-cm1
+    titre: "Les pronoms"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-pronoms-choix
+    nombreDeManches: 10
+  - id: classer-groupe-nominal-cm1
+    titre: "Le groupe nominal"
+    consigne: "Range chaque mot ou groupe à sa place."
+    mecanique: associer
+    paquet: cm1-groupe-nominal-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-accords-transformer-cm1
+    titre: "Change le genre et le nombre"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-accords-transformer-choix
+    nombreDeManches: 10
+  - id: classer-nom-ou-verbe-cm1
+    titre: "Le même mot, nom ou verbe"
+    consigne: "Range chaque phrase selon le mot entre guillemets."
+    mecanique: associer
+    paquet: cm1-nom-ou-verbe-classer
+    nombreDeManches: 5
+  - id: classer-marques-verbe-cm1
+    titre: "Les morceaux du verbe"
+    consigne: "Range chaque morceau ou chaque verbe à sa place."
+    mecanique: associer
+    paquet: cm1-marques-verbe-classer
+    nombreDeManches: 5
+  - id: bandit-manchot-suites-rang-cp
+    titre: "Le bon rang"
+    consigne: "Lis la suite, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-suites-rang-choix
+    nombreDeManches: 10
+  - id: saisie-problemes-multiplicatifs-cp
+    titre: "Des groupes égaux"
+    consigne: "Écoute ou lis, puis écris le nombre en chiffres."
+    mecanique: saisie
+    paquet: cp-problemes-multiplicatifs-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-metre-centimetre-cp
+    titre: "Mètre ou centimètre\u00a0?"
+    consigne: "Écoute ou lis, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-metre-centimetre-choix
+    nombreDeManches: 10
+  - id: saisie-problemes-additifs-cm1
+    titre: "Les problèmes\u00a0: ajouter ou retirer"
+    consigne: "Lis le problème, puis écris le résultat en chiffres."
+    mecanique: saisie
+    paquet: cm1-problemes-additifs-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-multiplicatifs-cm1
+    titre: "Les problèmes\u00a0: fois et partages"
+    consigne: "Lis le problème, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-problemes-multiplicatifs-choix
+    nombreDeManches: 10
+  - id: saisie-egalites-inconnues-cm1
+    titre: "Le nombre caché"
+    consigne: "Trouve le nombre, puis écris-le en chiffres."
+    mecanique: saisie
+    paquet: cm1-egalites-inconnues-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-proportionnalite-cm1
+    titre: "Est-ce proportionnel\u00a0?"
+    consigne: "Lis bien la situation, puis choisis."
+    mecanique: choix
+    paquet: cm1-proportionnalite-choix
+    nombreDeManches: 10
   - id: bandit-manchot-ordre-grandeur-cm1
     titre: "À peu près combien ?"
     consigne: "Choisis la meilleure réponse."

@@ -85,6 +85,14 @@ Commit `c06df2dc` (S7-8). Levée par `nadia-prof` : [`cm1-grands-nombres.md`](..
 
 Le paquet reste « validé sous réserve ».
 
+## Ouvertes au sprint 8
+
+Paquet neuf de `round-three`, fiche [`cp-rangs-choix.md`](../conformite/cp-rangs-choix.md).
+
+| Paquet | Réserve | Objet | R6 |
+|---|---|---|---|
+| cp-rangs-choix | RAN-R1 | Dans les 4 items « Combien d'enfants sont devant », la bonne réponse est le plus petit des trois nombres | |
+
 ## CP
 
 | Paquet | Réserve | Objet | R6 |

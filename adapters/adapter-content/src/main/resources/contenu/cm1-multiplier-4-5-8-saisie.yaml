@@ -1,0 +1,78 @@
+schema: 1
+id: cm1-multiplier-4-5-8-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Multiplier par 4, 5 ou 8 et utiliser la distributivité"
+lignesDeReferentiel: ["MAT-CM1-24"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-multiplier-4-5-8-saisie.md.
+exigenceDeForme: libre
+items:
+  - enonce: "15 × 4 = ?"
+    formeDeReference: "60"
+    formesAcceptees: []
+    indice: "Multiplier par 4, c'est doubler deux fois."
+    explication: "Le double de 15 est 30, le double de 30 est 60."
+  - enonce: "23 × 4 = ?"
+    formeDeReference: "92"
+    formesAcceptees: []
+    indice: "Multiplier par 4, c'est doubler deux fois."
+    explication: "Le double de 23 est 46, le double de 46 est 92."
+  - enonce: "4 × 35 = ?"
+    formeDeReference: "140"
+    formesAcceptees: []
+    indice: "Multiplier par 4, c'est doubler deux fois."
+    explication: "Le double de 35 est 70, le double de 70 est 140."
+  - enonce: "12 × 8 = ?"
+    formeDeReference: "96"
+    formesAcceptees: []
+    indice: "Multiplier par 8, c'est doubler trois fois."
+    explication: "On double trois fois : 24, puis 48, puis 96."
+  - enonce: "8 × 25 = ?"
+    formeDeReference: "200"
+    formesAcceptees: []
+    indice: "Multiplier par 8, c'est doubler trois fois."
+    explication: "On double trois fois : 50, puis 100, puis 200."
+  - enonce: "16 × 8 = ?"
+    formeDeReference: "128"
+    formesAcceptees: []
+    indice: "Multiplier par 8, c'est doubler trois fois."
+    explication: "On double trois fois : 32, puis 64, puis 128."
+  - enonce: "17 × 5 = ?"
+    formeDeReference: "85"
+    formesAcceptees: []
+    indice: "Multiplie par 10, puis prends la moitié."
+    explication: "17 × 10 = 170, et la moitié de 170 est 85."
+  - enonce: "5 × 33 = ?"
+    formeDeReference: "165"
+    formesAcceptees: []
+    indice: "Multiplie par 10, puis prends la moitié."
+    explication: "33 × 10 = 330, et la moitié de 330 est 165."
+  - enonce: "48 × 5 = ?"
+    formeDeReference: "240"
+    formesAcceptees: []
+    indice: "Multiplie par 10, puis prends la moitié."
+    explication: "48 × 10 = 480, et la moitié de 480 est 240."
+  - enonce: "7 × 12 = (7 × 10) + ?"
+    formeDeReference: "14"
+    formesAcceptees: []
+    indice: "12, c'est 10 plus 2."
+    explication: "7 × 12 = (7 × 10) + (7 × 2) = 70 + 14 = 84."
+  - enonce: "14 × 6 = (10 × 6) + ?"
+    formeDeReference: "24"
+    formesAcceptees: []
+    indice: "14, c'est 10 plus 4."
+    explication: "14 × 6 = (10 × 6) + (4 × 6) = 60 + 24 = 84."
+  - enonce: "23 × 6 = (20 × 6) + ?"
+    formeDeReference: "18"
+    formesAcceptees: []
+    indice: "23, c'est 20 plus 3."
+    explication: "23 × 6 = (20 × 6) + (3 × 6) = 120 + 18 = 138."
+  - enonce: "6 × 102 = ?"
+    formeDeReference: "612"
+    formesAcceptees: []
+    indice: "102, c'est 100 plus 2."
+    explication: "6 × 102 = (6 × 100) + (6 × 2) = 600 + 12 = 612."

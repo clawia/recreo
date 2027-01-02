@@ -1,0 +1,84 @@
+schema: 1
+id: cm1-fraction-quantite-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Fraction d'une quantité ou d'une grandeur"
+lignesDeReferentiel: ["MAT-CM1-17"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-fraction-quantite-saisie.md.
+# Memes quantites avec deux fractions : 12 billes, 30 cartes, 60 minutes, 200 grammes.
+exigenceDeForme: libre
+items:
+  - enonce: "Combien de billes y a-t-il dans un tiers de 12 billes ?"
+    formeDeReference: "4"
+    formesAcceptees: []
+    indice: "Un tiers : partage en 3 parts égales et prends-en une."
+    explication: "12 ÷ 3 = 4, car 3 fois 4 font 12."
+  - enonce: "Combien de billes y a-t-il dans un quart de 12 billes ?"
+    formeDeReference: "3"
+    formesAcceptees: []
+    indice: "Un quart : partage en 4 parts égales et prends-en une."
+    explication: "12 ÷ 4 = 3, car 4 fois 3 font 12."
+  - enonce: "Combien de cartes y a-t-il dans un cinquième de 30 cartes ?"
+    formeDeReference: "6"
+    formesAcceptees: []
+    indice: "Un cinquième : partage en 5 parts égales et prends-en une."
+    explication: "30 ÷ 5 = 6, car 5 fois 6 font 30."
+  - enonce: "Combien de cartes y a-t-il dans un sixième de 30 cartes ?"
+    formeDeReference: "5"
+    formesAcceptees: []
+    indice: "Un sixième : partage en 6 parts égales et prends-en une."
+    explication: "30 ÷ 6 = 5, car 6 fois 5 font 30."
+  - enonce: "La moitié de 18 œufs, cela fait combien d'œufs ?"
+    formeDeReference: "9"
+    formesAcceptees: []
+    indice: "La moitié : partage en 2 parts égales et prends-en une."
+    explication: "18 ÷ 2 = 9, car 2 fois 9 font 18."
+  - enonce: "Combien de fleurs y a-t-il dans 1/8 de 56 fleurs ?"
+    formeDeReference: "7"
+    formesAcceptees: []
+    indice: "1/8 : partage en 8 parts égales et prends-en une."
+    explication: "56 ÷ 8 = 7, car 8 fois 7 font 56."
+  - enonce: "Un quart de 100 mètres, cela fait combien de mètres ?"
+    formeDeReference: "25"
+    formesAcceptees: []
+    indice: "Un quart : partage en 4 parts égales et prends-en une."
+    explication: "100 ÷ 4 = 25, car 4 fois 25 font 100."
+  - enonce: "1/5 de 200 grammes, cela fait combien de grammes ?"
+    formeDeReference: "40"
+    formesAcceptees: []
+    indice: "1/5 : partage en 5 parts égales et prends-en une."
+    explication: "200 ÷ 5 = 40, car 5 fois 40 font 200."
+  - enonce: "Un sixième de 60 minutes, cela fait combien de minutes ?"
+    formeDeReference: "10"
+    formesAcceptees: []
+    indice: "Un sixième : partage en 6 parts égales et prends-en une."
+    explication: "60 ÷ 6 = 10, car 6 fois 10 font 60."
+  - enonce: "1/10 de 350 euros, cela fait combien d'euros ?"
+    formeDeReference: "35"
+    formesAcceptees: []
+    indice: "1/10 : partage en 10 parts égales et prends-en une."
+    explication: "350 ÷ 10 = 35, car 10 fois 35 font 350."
+  - enonce: "Un tiers de 60 minutes, cela fait combien de minutes ?"
+    formeDeReference: "20"
+    formesAcceptees: []
+    indice: "Un tiers : partage en 3 parts égales et prends-en une."
+    explication: "60 ÷ 3 = 20, car 3 fois 20 font 60."
+  - enonce: "1/4 de 200 grammes, cela fait combien de grammes ?"
+    formeDeReference: "50"
+    formesAcceptees: []
+    indice: "1/4 : partage en 4 parts égales et prends-en une."
+    explication: "200 ÷ 4 = 50, car 4 fois 50 font 200."
+  - enonce: "Un huitième de 40 litres, cela fait combien de litres ?"
+    formeDeReference: "5"
+    formesAcceptees: []
+    indice: "Un huitième : partage en 8 parts égales et prends-en une."
+    explication: "40 ÷ 8 = 5, car 8 fois 5 font 40."
+  - enonce: "1/7 de 63 centimètres, cela fait combien de centimètres ?"
+    formeDeReference: "9"
+    formesAcceptees: []
+    indice: "1/7 : partage en 7 parts égales et prends-en une."
+    explication: "63 ÷ 7 = 9, car 7 fois 9 font 63."

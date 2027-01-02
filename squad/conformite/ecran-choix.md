@@ -20,6 +20,45 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 9 à `51029d79` : français du CP (S9-1)
+
+2027-01-02, jar construit depuis `51029d79`, aux trois fenêtres d'`ADR-0009`. **VALIDE** pour `cp-lettre-muette`, `cp-niveaux-de-langue`,
+`cp-sens-des-mots`, `cp-phrase-bien-ecrite` et `cp-accords` (`-choix`). Les textes sont jugés dans les fiches.
+
+- Les 60 items à chaque fenêtre : du premier coup, après une erreur sur chaque distracteur, et révélés. À deux propositions, une erreur
+  révèle (E3).
+- `controle-ecran.js` à chaque état et à la fin : aucun défaut.
+- Bas le plus bas :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 515 | 610 | 304 |
+  | 1133 | 348 | 414 | 358 |
+  | 551 | 348 | 348 | 304 |
+
+- Vies : un cœur perdu par révélation, rendu par une réponse du premier coup, partie menée au bout à 0 cœur.
+- Fin : comptes exacts, chaque réponse révélée est relue.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
+## Sprint 9 : problèmes et mesures
+
+2027-01-02, jar construit depuis le contenu de `6fda0ade`, aux trois fenêtres d'`ADR-0009`. Chromium sans fenêtre, piloté par
+script, une partie des captures relue. `controle-ecran.js` à chaque état joué et à la fin : aucun défaut.
+
+| Jeu (paquet) | Verdict |
+|---|---|
+| `cp-suites-rang-choix` | **VALIDE** |
+| `cp-metre-centimetre-choix` | **VALIDE** |
+| `cm1-problemes-multiplicatifs-choix` | **VALIDE** |
+| `cm1-proportionnalite-choix` | **VALIDE** |
+
+- 83 parties, 2 062 écrans. Les 48 items sont trouvés du premier coup, corrigés après chaque distracteur et révélés, aux trois fenêtres. Avec deux
+  propositions, la première erreur révèle la réponse, avec l'indice.
+- Propositions, bas le plus bas à l'arrivée : 537 px sur 1024, 348 sur 1133 et sur 551. Verdict : 358, 358 et 331 px.
+- Cœurs et comptes de l'écran de fin : justes. Double appui, rechargement, clavier et abandon, joués sur `cp-suites-rang-choix` : tenus.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 10 : S10-1 au CM1
 
 2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur
@@ -79,6 +118,37 @@ rejoué en entier à `d5a7f527` : sans défaut.
   551. Après une réponse : 695, 315 et 315. Verdict : 300, 300 et 273 px.
 - Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
 - Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 9 à `d229a4fc` : nombres et calcul au CM1 (S9-2)
+
+2027-01-02, jar construit depuis `d229a4fc`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM1 : VALIDE**, avec
+`cm1-unites-numeration-choix`, `cm1-fractions-calculs-choix`, `cm1-partie-entiere-arrondi-choix` et `cm1-calcul-mental-decimaux-choix`.
+
+- De 14 à 35 parties par jeu et par fenêtre. Les 53 questions sont trouvées du premier coup, corrigées après une erreur et révélées à
+  chaque fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 505 px au plus sur 1024, 360 sur 1133 et
+  360 sur 551. Après une réponse : 718, 360 et 360. Verdict : 300, 300 et 273 px.
+- L'égalité est complétée par la réponse. Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- En paysage, « Combien y a-t-il » peut passer à la ligne après « a- » : accepté, le mot se lit.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 9 à `11e3c664` : grammaire du CM1
+
+2027-01-02, jar construit sur les textes de `11e3c664`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE,
+maintenu.** Joué sur `cm1-interrogation`, `cm1-complements`, `cm1-pronoms` et `cm1-accords-transformer`.
+
+- Les 48 questions à chaque fenêtre : du premier coup, corrigées après une erreur, et révélées. Les 12 questions à deux propositions
+  sont révélées dès la première erreur, avec l'indice.
+- `controle-ecran.js` à chaque état joué et à la fin : aucun défaut. Bas le plus bas :
+
+  | Bas limite | À l'arrivée | Après une réponse | Verdict |
+  |---|---|---|---|
+  | 1024 | 419 | 695 | 331 |
+  | 1133 | 252 | 315 | 385 |
+  | 551 | 252 | 315 | 331 |
+
+- Un cœur perdu par révélation, fin après la troisième. Comptes de fin exacts, réponses révélées relues.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
 
 ## Sprint 7 à `07441886` : élément court au CM2
 

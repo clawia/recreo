@@ -19,4 +19,4 @@ Non recherchée.
 
 ## Correction
 
-Aucune possible sur l'historique. À traiter à la rétro.
+Aucune possible sur l'historique. Action A2 de `sprints/s08.md`.

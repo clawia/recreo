@@ -1,0 +1,74 @@
+schema: 1
+id: cp-problemes-multiplicatifs-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Résolution de problèmes"
+  competence: "Sens de la multiplication, problèmes en une étape jusqu'à 30"
+lignesDeReferentiel: ["MAT-CP-17"]
+#
+# S9-4, contenu neuf. Verdict : squad/conformite/cp-problemes-multiplicatifs-saisie.md.
+# Neuf recherches du tout avec des parts egales, trois items sur le mot fois.
+exigenceDeForme: libre
+items:
+  - enonce: "Il y a 3 boîtes de 5 crayons. Combien y a-t-il de crayons en tout\u00a0?"
+    formeDeReference: "15"
+    formesAcceptees: []
+    indice: "Chaque boîte a 5 crayons. Ajoute les crayons boîte après boîte."
+    explication: "5 + 5 + 5 = 15. 3 + 5 est faux\u00a0: 3 compte les boîtes, pas des crayons."
+  - enonce: "Il y a 4 assiettes de 2 gâteaux. Combien y a-t-il de gâteaux en tout\u00a0?"
+    formeDeReference: "8"
+    formesAcceptees: []
+    indice: "Chaque assiette a 2 gâteaux. Ajoute assiette après assiette."
+    explication: "2 + 2 + 2 + 2 = 8\u00a0: 2 gâteaux, 4 fois."
+  - enonce: "Lila a 5 sacs de 4 billes. Combien de billes a-t-elle en tout\u00a0?"
+    formeDeReference: "20"
+    formesAcceptees: []
+    indice: "Chaque sac a le même nombre de billes. Ajoute sac après sac."
+    explication: "4 + 4 + 4 + 4 + 4 = 20."
+  - enonce: "Dans chacun des 6 vases, il y a 3 fleurs. Combien y a-t-il de fleurs en tout\u00a0?"
+    formeDeReference: "18"
+    formesAcceptees: []
+    indice: "Chaque vase a 3 fleurs. Ajoute vase après vase."
+    explication: "3 + 3 + 3 + 3 + 3 + 3 = 18."
+  - enonce: "Un vélo a 2 roues. Combien de roues ont 7 vélos\u00a0?"
+    formeDeReference: "14"
+    formesAcceptees: []
+    indice: "Ajoute les roues vélo après vélo."
+    explication: "2 + 2 + 2 + 2 + 2 + 2 + 2 = 14."
+  - enonce: "Il y a 3 rangs de 10 chaises. Combien y a-t-il de chaises en tout\u00a0?"
+    formeDeReference: "30"
+    formesAcceptees: []
+    indice: "Chaque rang a 10 chaises. Ajoute rang après rang."
+    explication: "10 + 10 + 10 = 30."
+  - enonce: "Il y a 4 paquets de 6 images. Combien y a-t-il d'images en tout\u00a0?"
+    formeDeReference: "24"
+    formesAcceptees: []
+    indice: "Chaque paquet a 6 images. Ajoute paquet après paquet."
+    explication: "6 + 6 + 6 + 6 = 24. 4 + 6 est faux\u00a0: il y a 6 images dans chacun des 4 paquets."
+  - enonce: "Une chaise a 4 pieds. Combien de pieds ont 5 chaises\u00a0?"
+    formeDeReference: "20"
+    formesAcceptees: []
+    indice: "Ajoute les pieds chaise après chaise."
+    explication: "4 + 4 + 4 + 4 + 4 = 20."
+  - enonce: "Il y a 3 nids avec 3 œufs dans chaque nid. Combien y a-t-il d'œufs en tout\u00a0?"
+    formeDeReference: "9"
+    formesAcceptees: []
+    indice: "Chaque nid a 3 œufs. Ajoute nid après nid."
+    explication: "3 + 3 + 3 = 9."
+  - enonce: "5 + 5 + 5, c'est combien de fois 5\u00a0?"
+    formeDeReference: "3"
+    formesAcceptees: []
+    indice: "Compte combien de 5 tu vois."
+    explication: "Le nombre 5 est écrit 3 fois\u00a0: c'est 3 fois 5."
+  - enonce: "2 + 2 + 2 + 2 + 2 + 2, c'est combien de fois 2\u00a0?"
+    formeDeReference: "6"
+    formesAcceptees: []
+    indice: "Compte combien de 2 tu vois."
+    explication: "Le nombre 2 est écrit 6 fois\u00a0: c'est 6 fois 2."
+  - enonce: "On prend 4 fois 3 jetons. Combien de jetons prend-on en tout\u00a0?"
+    formeDeReference: "12"
+    formesAcceptees: []
+    indice: "4 fois\u00a0: prends 3 jetons, puis encore 3, et continue."
+    explication: "3 + 3 + 3 + 3 = 12."

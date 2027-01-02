@@ -1,0 +1,79 @@
+schema: 1
+id: cm1-fractions-calculs-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Additionner et soustraire des fractions"
+lignesDeReferentiel: ["MAT-CM1-16"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-fractions-calculs-choix.md.
+# Distracteurs : denominateurs additionnes, operation inverse, numerateurs et denominateurs
+# soustraits ou additionnes entre eux, changement de denominateur sans changer le numerateur.
+items:
+  - enonce: "2/5 + 1/5 = ?"
+    bonneReponse: "3/5"
+    distracteurs: ["3/10", "1/5"]
+    indice: "On compte des parts de même taille : le dénominateur ne change pas."
+    explication: "2 cinquièmes et 1 cinquième font 3 cinquièmes."
+  - enonce: "3/8 + 4/8 = ?"
+    bonneReponse: "7/8"
+    distracteurs: ["7/16", "1/8"]
+    indice: "On compte des parts de même taille : le dénominateur ne change pas."
+    explication: "3 huitièmes et 4 huitièmes font 7 huitièmes."
+  - enonce: "5/7 + 4/7 = ?"
+    bonneReponse: "9/7"
+    distracteurs: ["9/14", "1/7"]
+    indice: "Compte les septièmes. Le résultat peut dépasser 1."
+    explication: "5 septièmes et 4 septièmes font 9 septièmes, plus qu'une unité."
+  - enonce: "27/100 + 5/100 = ?"
+    bonneReponse: "32/100"
+    distracteurs: ["32/200", "77/100"]
+    indice: "Compte les centièmes."
+    explication: "27 centièmes et 5 centièmes font 32 centièmes."
+  - enonce: "7/9 - 2/9 = ?"
+    bonneReponse: "5/9"
+    distracteurs: ["5/18", "9/9"]
+    indice: "On retire des parts de même taille : le dénominateur ne change pas."
+    explication: "7 neuvièmes moins 2 neuvièmes font 5 neuvièmes."
+  - enonce: "11/12 - 4/12 = ?"
+    bonneReponse: "7/12"
+    distracteurs: ["15/12", "7/24"]
+    indice: "On retire des parts de même taille : le dénominateur ne change pas."
+    explication: "11 douzièmes moins 4 douzièmes font 7 douzièmes."
+  - enonce: "13/10 - 6/10 = ?"
+    bonneReponse: "7/10"
+    distracteurs: ["19/10", "7/20"]
+    indice: "Compte les dixièmes qui restent."
+    explication: "13 dixièmes moins 6 dixièmes font 7 dixièmes."
+  - enonce: "17/20 - 8/20 = ?"
+    bonneReponse: "9/20"
+    distracteurs: ["25/20", "9/40"]
+    indice: "Compte les vingtièmes qui restent."
+    explication: "17 vingtièmes moins 8 vingtièmes font 9 vingtièmes."
+  - enonce: "1/4 + 3/8 = ?"
+    bonneReponse: "5/8"
+    distracteurs: ["4/12", "4/8"]
+    indice: "Écris d'abord le quart en huitièmes."
+    explication: "1/4 = 2/8. Puis 2/8 + 3/8 = 5/8."
+  - enonce: "2/3 + 1/6 = ?"
+    bonneReponse: "5/6"
+    distracteurs: ["3/9", "3/6"]
+    indice: "Écris d'abord les tiers en sixièmes."
+    explication: "2/3 = 4/6. Puis 4/6 + 1/6 = 5/6."
+  - enonce: "3/4 - 1/8 = ?"
+    bonneReponse: "5/8"
+    distracteurs: ["2/4", "2/8"]
+    indice: "Écris d'abord les quarts en huitièmes."
+    explication: "3/4 = 6/8. Puis 6/8 - 1/8 = 5/8."
+  - enonce: "1/2 + 7/10 = ?"
+    bonneReponse: "12/10"
+    distracteurs: ["8/12", "8/10"]
+    indice: "Écris d'abord la moitié en dixièmes."
+    explication: "1/2 = 5/10. Puis 5/10 + 7/10 = 12/10, plus qu'une unité."
+  - enonce: "9/10 - 2/5 = ?"
+    bonneReponse: "5/10"
+    distracteurs: ["7/5", "7/10"]
+    indice: "Écris d'abord les cinquièmes en dixièmes."
+    explication: "2/5 = 4/10. Puis 9/10 - 4/10 = 5/10."
