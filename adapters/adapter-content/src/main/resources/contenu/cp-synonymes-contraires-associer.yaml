@@ -11,7 +11,7 @@ lignesDeReferentiel: ["FRA-CP-31"]
 # S8-5. CS5 : le lien du plateau est dit par son support.
 plateaux:
   - support: ["Ici, relie les mots de même sens."]
-    indice: "Change un mot. Le sens reste-t-il pareil ?"
+    indice: "Dis l'un, puis l'autre. Même sens ?"
     explication: "Ces mots veulent dire presque la même chose."
     paires:
       - {element: "content", cible: "joyeux"}
@@ -19,7 +19,7 @@ plateaux:
       - {element: "fâché", cible: "furieux"}
     cibleEnTrop: "bleu"
   - support: ["Ici, relie les mots de même sens."]
-    indice: "Change un mot. Le sens reste-t-il pareil ?"
+    indice: "Dis l'un, puis l'autre. Même sens ?"
     explication: "Ces mots veulent dire presque la même chose."
     paires:
       - {element: "finir", cible: "terminer"}

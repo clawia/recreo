@@ -28,7 +28,7 @@ plateaux:
   - texteAVoixHaute: "Le mot est pigeon."
     tuiles: ["p", "i", "ge", "on"]
     enTrop: ["g"]
-    indice: "Devant o, qu'ajouter après le g ?"
+    indice: "Devant o, que faut-il après g ?"
     explication: "Devant o, ge fait le son j. On écrit : le pigeon."
   - texteAVoixHaute: "Le mot est gare."
     tuiles: ["g", "a", "re"]
@@ -38,22 +38,22 @@ plateaux:
   - texteAVoixHaute: "Le mot est jambe."
     tuiles: ["j", "am", "be"]
     enTrop: ["an"]
-    indice: "Regarde la lettre suivante : un b ?"
+    indice: "Quelle lettre vient après : un b ?"
     explication: "Devant m, b et p, on écrit am. On écrit : la jambe."
   - texteAVoixHaute: "Le mot est tempête."
     tuiles: ["t", "em", "pê", "te"]
     enTrop: ["en"]
-    indice: "Regarde la lettre suivante : un p ?"
+    indice: "Quelle lettre vient après : un p ?"
     explication: "Devant m, b et p, on écrit em. On écrit : la tempête."
   - texteAVoixHaute: "Le mot est pompe."
     tuiles: ["p", "om", "pe"]
     enTrop: ["on"]
-    indice: "Regarde la lettre suivante : un p ?"
+    indice: "Quelle lettre vient après : un p ?"
     explication: "Devant m, b et p, on écrit om. On écrit : la pompe."
   - texteAVoixHaute: "Le mot est timbre."
     tuiles: ["t", "im", "bre"]
     enTrop: ["in"]
-    indice: "Regarde la lettre suivante : un b ?"
+    indice: "Quelle lettre vient après : un b ?"
     explication: "Devant m, b et p, on écrit im. On écrit : le timbre."
   - texteAVoixHaute: "Le mot est tente."
     tuiles: ["t", "en", "te"]

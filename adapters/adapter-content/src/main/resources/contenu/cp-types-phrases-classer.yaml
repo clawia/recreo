@@ -34,7 +34,7 @@ plateaux:
     categories:
       - {nom: "Forme négative", elements: ["Je ne veux pas sortir.", "Tom n'a plus soif.", "Il ne pleut pas."]}
       - {nom: "Pas négative", elements: ["Je veux sortir.", "Tom a soif.", "Le soleil brille."]}
-  - support: ["Ici, cherche les phrases qui s'écrient."]
+  - support: ["Ici, cherche les phrases avec une émotion."]
     indice: "Regarde le signe à la fin."
     explication: "La forme exclamative montre une émotion. Elle finit par « ! »."
     categories:

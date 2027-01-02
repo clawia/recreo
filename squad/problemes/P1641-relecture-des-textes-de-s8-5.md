@@ -1,6 +1,6 @@
 # P1641 - Relecture des textes de S8-5
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par, le, dans quel sprint : `relecteur-pedagogique`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 
@@ -30,4 +30,4 @@ Rédaction.
 ## Correction
 
 Corrigé dans le commit de relecture : « m, b ou p » (deux indices), « « un » ou « une » », « On dit : « une petite
-table ». ». F1 à F7 : à trancher par `lea-dev`.
+table ». ». F1 à F7, tranchés par `lea-dev` : F1, F3, F4 (« un p » et « un b »), F5, F6 et F7 appliqués comme proposés. F2 appliqué sous la forme « Ici, cherche les phrases avec une émotion. » (CS7, 8 mots au plus).

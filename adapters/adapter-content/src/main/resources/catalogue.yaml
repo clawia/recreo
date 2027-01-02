@@ -1336,7 +1336,7 @@ jeux:
     nombreDeManches: 4
   - id: relier-etre-avoir-cp
     titre: "Être et avoir"
-    consigne: "Relie chaque pronom à son verbe."
+    consigne: "Relie chaque pronom au bon mot."
     mecanique: associer
     paquet: cp-etre-avoir-associer
     nombreDeManches: 4
