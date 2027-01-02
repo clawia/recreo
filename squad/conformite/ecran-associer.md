@@ -19,6 +19,31 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 8 à `7cca7597` : français du CM1
+
+2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut. À la fin, le script signale le texte réservé au lecteur d'écran (« va avec ») : il est invisible, je ne le compte pas.
+
+| Couple au CM1 | Jeu joué (paquet) | Verdict |
+|---|---|---|
+| paires + texte support | `cm1-formation-mots-associer` | **VALIDE** |
+| catégories, en phrases | `cm1-classes-mots-classer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Le texte de `cm1-formation-mots-associer` est refusé (`P1652`).
+
+- Les 9 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés pour les paires. Avec trois
+  catégories, pas de révélation (`P0503`).
+- **Défilement : accepté.** M2m l'admet avec un support et pour les phrases. Bas le plus bas, « Valider » compris :
+
+  | Bas limite | Paires, à l'arrivée | Paires, après une erreur | Catégories, à l'arrivée | Catégories, après une erreur |
+  |---|---|---|---|---|
+  | 1024 | 874 | 1038 | 731 | 902 |
+  | 1133 | 847 | 1011 | 704 | 875 |
+  | 551 | 735 | 872 | 480 | 603 |
+
+- En paysage, « Valider » reste en haut, à 211 px au plus. Verdict : 269, 242 et 242 px.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : paires au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE SOUS RESERVE (`P1443`).**
