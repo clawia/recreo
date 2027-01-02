@@ -5,8 +5,8 @@
 
 ## Symptôme
 
-K-8 et K-10 demandent une « liste des écarts, ou aucun ». Elle manque pour S10-1, S10-3 et S10-4 (K-10) et pour
-ces mêmes lots (K-8). Même manque qu'en `P1780`.
+K-8 et K-10 demandent une « liste des écarts, ou aucun ». K-8 manque pour les quatre lots, K-10 pour S10-1,
+S10-3 et S10-4. Même manque qu'en `P1780`.
 
 ## Preuve
 
