@@ -1196,7 +1196,7 @@ Un paquet par ligne. Le memory n'en fait pas partie : ses paires viennent d'un c
 
 | Ligne | Mécanique (famille) | Ce que le paquet fait faire |
 |---|---|---|
-| `MAT-CP-12` | ranger (ordonner) | suites de 1 en 1, 2 en 2, 10 en 10, et à rebours |
+| `MAT-CP-12` | saisie (écrire) | suites de 1 en 1, 2 en 2, 10 en 10, et à rebours |
 | `MAT-CP-13` | choix (choisir) | rang dans une file, « premier » à « vingtième », nombre d'éléments avant |
 | `MAT-CP-15` | choix (choisir) | signe ou calcul qui convient, avec « + », « - », « = » |
 | `MAT-CP-18` | relier (classer) | calcul et résultat, ajouter ou soustraire 10 à 90 |
@@ -1219,14 +1219,14 @@ Un paquet par ligne. Le memory n'en fait pas partie : ses paires viennent d'un c
 | `FRA-CP-39` | relier (classer) | être et avoir au présent |
 | `FRA-CM1-25` | choix (choisir) | sens d'un mot polysémique dans une phrase |
 | `FRA-CM1-27` | relier (classer) | familles, préfixes, suffixes |
-| `FRA-CM1-29` | classer (classer) | types et formes de phrases |
+| `FRA-CM1-29` | choix (choisir) | types et formes de phrases |
 | `FRA-CM1-31` | choix (choisir) | verbe conjugué et groupe sujet |
 | `FRA-CM1-34` | classer (classer) | déterminants, conjonctions, adverbes |
 | `FRA-CM1-40` | puzzle (composer) | participe passé avec être |
-| `FRA-CM1-41` | ranger (ordonner) | passé composé à la forme négative, infinitif |
+| `FRA-CM1-41` | choix (choisir) | passé composé à la forme négative, infinitif |
 
-Répartition des 28 : choisir 7, classer 15, ordonner 3, composer 2, écrire 2. Au catalogue final, « choisir » passe de
-67,4 à 61 % au CP et de 68,2 à 62,7 % au CM1 (plafond de 70 %, `DEC-0003`), si tous les paquets sont servis.
+Répartition des 28 : choisir 9, classer 13, ordonner 1, composer 2, écrire 3. Au catalogue final, « choisir » passe de
+67,4 à 61 % au CP et de 68,2 à 64,7 % au CM1 (plafond de 70 %, `DEC-0003`), si tous les paquets sont servis.
 
 ### Critères et vérifications
 
@@ -1319,6 +1319,110 @@ Tests à lancer pour un paquet neuf, en plus du contrôle d'écran de ses items 
 - `ControleDesItemsTest#lesPlacesDUneSuiteOntLaMemeTailleEtLePlateauVideTient`, pour ranger et puzzle.
 - `ControleDesItemsTest#lesQuestionsSansSupportTiennentSansDefiler`, pour un choix.
 
+## Sprint 9
+
+**Objectif** : 28 lignes neuves de plus au CP et au CM1, en mathématiques et en français, servies et « couvertes »
+(`DEC-0010`). Les lignes « en cours » attendent la fin des lignes neuves.
+
+Les 28 lignes du sprint 8 sont prises. Si elles sont toutes couvertes, le CP est à 26 sur 106 atteignables et le CM1 à
+30 sur 168. Objectif : 36 et 48. Aucune mécanique neuve, aucune image neuve, aucun texte à comprendre.
+
+Le sprint s'ouvre si le sprint 8 est clos avant 16 h le 2027-01-02, et se clôt à 18 h au plus tard. Aucune question
+n'attend l'utilisatrice : un contenu qui en dépendrait est adapté, ou la part est nommée non servie.
+
+### Stories
+
+Un paquet par ligne, sans memory. En tant qu'élève, je veux m'exercer sur une compétence de mon niveau qui n'a pas encore
+de jeu.
+
+| Story | Lignes | Propriétaire proposé | Problèmes |
+|---|---|---|---|
+| S9-1, français du CP | `FRA-CP-13`, `-27`, `-28`, `-30`, `-34`, `-37`, `-38` | `lea-dev` | `P1710` à `P1719` |
+| S9-2, nombres et calcul du CM1 | `MAT-CM1-13`, `-16`, `-17`, `-18`, `-19`, `-23`, `-24` | `marc-dev` | `P1720` à `P1729` |
+| S9-3, grammaire du CM1 | `FRA-CM1-30`, `-32`, `-35`, `-36`, `-38`, `-39`, `-42` | `lea-dev` | `P1730` à `P1739` |
+| S9-4, problèmes et mesures | `MAT-CP-14`, `-17`, `-23`, `MAT-CM1-28`, `-29`, `-31`, `-50` | `marc-dev` | `P1740` à `P1749` |
+| S9-5, matrice | celles des stories livrées | `camille-po` | `P1750` à `P1759` |
+
+`nadia-prof` en critères : `P1760` à `P1769`. `theo-archi` : `P1770` à `P1779`. `yanis-qa` : `P1780` à `P1789`.
+`sofia-sm` : `P1790` à `P1799`.
+
+Les mécaniques suivent la « Faisabilité » du sprint 8. `nadia-prof` peut les changer dans ses critères préalables, pour
+une mécanique de la même liste.
+
+| Ligne | Mécanique (famille) | Ce que le paquet fait faire | Part non servie |
+|---|---|---|---|
+| `FRA-CP-13` | choix (choisir) | lettre finale muette trouvée avec un mot de la même famille | la lecture à voix haute |
+| `FRA-CP-27` | choix (choisir) | phrase qui convient à la personne à qui l'on parle | |
+| `FRA-CP-28` | choix (choisir) | sens propre ou figuré d'un mot dans une phrase courte | |
+| `FRA-CP-30` | classer (classer) | mots par thème, classe, famille ou forme, un plateau par critère | la justification |
+| `FRA-CP-34` | choix (choisir) | phrase qui a sa majuscule, son point et un sens | |
+| `FRA-CP-37` | choix (choisir) | groupe nominal et verbe bien accordés | |
+| `FRA-CP-38` | relier (classer) | sujet et forme verbale fréquente | |
+| `MAT-CM1-13` | choix (choisir) | comparer et convertir unités, dizaines, centaines, milliers | construire une collection |
+| `MAT-CM1-16` | choix (choisir) | somme et différence de fractions de même dénominateur, ou multiple | |
+| `MAT-CM1-17` | saisie (écrire) | un tiers de 12 billes, un quart de 100 mètres | |
+| `MAT-CM1-18` | relier (classer) | fraction décimale, nombre décimal, écriture en lettres | |
+| `MAT-CM1-19` | choix (choisir) | partie entière, arrondi, décomposition | |
+| `MAT-CM1-23` | choix (choisir) | calcul mental sur un décimal, ajouter 8, 9, 19, 39 | |
+| `MAT-CM1-24` | saisie (écrire) | multiplier par 4, 5, 8, distributivité | |
+| `FRA-CM1-30` | choix (choisir) | reconnaître une tournure interrogative et passer à une autre | l'intonation |
+| `FRA-CM1-32` | choix (choisir) | complément d'objet direct, indirect ou circonstanciel, par manipulation | |
+| `FRA-CM1-35` | relier (classer) | groupe nominal et pronom qui le remplace, sujet ou complément | |
+| `FRA-CM1-36` | classer (classer) | déterminant, nom noyau, épithète | |
+| `FRA-CM1-38` | choix (choisir) | groupe nominal transformé en genre et en nombre | la justification rédigée |
+| `FRA-CM1-39` | classer (classer) | même mot, nom ou verbe selon la phrase | |
+| `FRA-CM1-42` | classer (classer) | marque de temps, marque de personne, radical | |
+| `MAT-CP-14` | choix (choisir) | élément qui occupe un rang dans une suite écrite | |
+| `MAT-CP-17` | saisie (écrire) | problèmes multiplicatifs en une étape, jusqu'à 30 | |
+| `MAT-CP-23` | choix (choisir) | mètre, centimètre, longueurs de référence | |
+| `MAT-CM1-28` | saisie (écrire) | problèmes « parties-tout » et « comparaison » | |
+| `MAT-CM1-29` | choix (choisir) | problèmes multiplicatifs et de comparaison | |
+| `MAT-CM1-31` | saisie (écrire) | nombre manquant dans une égalité à trou | |
+| `MAT-CM1-50` | choix (choisir) | reconnaître la proportionnalité et résoudre | |
+
+Répartition des 28 : choisir 16, classer 7, écrire 5. Au catalogue final, « choisir » est à 61,8 % au CP (68 sur 110) et à
+62,5 % au CM1 (75 sur 120), sous le plafond de 70 % (`DEC-0003`), si les deux sprints sont servis en entier.
+
+La saisie ne prend qu'un nombre en chiffres, sans virgule ni signe (F1 du sprint 8).
+
+### Critères et vérifications
+
+K-1 à K-6, S8-7, les critères éprouvés et le Done technique du sprint 8 valent ici, sur les lignes et les lots du
+sprint 9. S'ajoutent :
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| K-7. Aucune ligne du sprint 9 n'est une ligne du sprint 8 ni une ligne déjà couverte | colonne des paquets de `matrice.md` avant inscription | `camille-po` : aucune ligne en double |
+| K-8. Aucun énoncé ne demande de regarder un dessin ou de lire un texte de plus de deux phrases | lecture du YAML | `relecteur-pedagogique` : liste des écarts, ou « aucun » |
+| K-9. Une réponse de saisie est un nombre en chiffres | chargement du paquet, `JeuxJouablesTest` | propriétaire : test vert |
+
+### Réserve
+
+Une ligne jugée non servable par `nadia-prof` est remplacée avant le code, au même niveau : `MAT-CM1-25` (choix),
+`MAT-CM1-48` (classer), `MAT-CM1-49` (choix), `FRA-CM1-26` (choix), `FRA-CM1-37` (classer). Au CP, la ligne sort sans
+remplacement.
+
+### Ordre de repli
+
+Lots, dans l'ordre de priorité : S9-1, S9-2, S9-3, S9-4. Sortent dans l'ordre S9-4, puis S9-3, puis S9-2. Un lot commencé
+se termine ou sort entier. Trois lots sont lancés ; S9-4 ne l'est que si le premier jalon est tenu.
+
+| Heure du 2027-01-02, visée | Jalon | Si le jalon est manqué |
+|---|---|---|
+| 14 h 30 | critères préalables fusionnés | S9-4 n'est pas lancée |
+| 15 h 15 | S9-1 et S9-2 fusionnées et poussées | S9-3 n'est pas lancée |
+| 16 h 00 | dernière fusion de contenu, poussée | un lot sans verdict sort |
+| 17 h 00 | matrice poussée, run du contenu vert | plus aucune correction hors CI rouge |
+
+Un run avec 270 jeux est estimé à 41 à 51 min, en proportion de F6. Le repli vaut aussi à 1,4 million de tokens générés ;
+le sprint s'arrête à 2 millions.
+
+### Hors périmètre
+
+Les lignes CM2 ; les lignes « en cours » du CP et du CM1 ; les lignes qui demandent une image neuve, un dessin ou un texte à
+comprendre ; le memory ; la droite graduée, que la faisabilité du sprint 8 n'a pas examinée ; toute mécanique neuve ;
+`jeux-a-revoir.md`.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
@@ -1328,7 +1432,8 @@ Tests à lancer pour un paquet neuf, en plus du contrôle d'écran de ses items 
 | 6 | Voir « Sprint 6 » |
 | 7 | Voir « Sprint 7 » |
 | 8 | Voir « Sprint 8 » |
-| 9 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
+| 9 | Voir « Sprint 9 » |
+| 10 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
 
 ### Compléter `MAT-CM2-02`, `-04`, `-05` et `-10` (`P1401`, `P1422`)
 
@@ -1350,7 +1455,6 @@ confirmer par `theo-archi` au planning.
 |---|---|---|
 | `MAT-CM1-12` : le tiers de reconnaissance de L3 peut-il être un second paquet à choix ? Un jeu n'a qu'une mécanique | `nadia-prof` | la story de `MAT-CM1-12` |
 | `MAT-CM1-12` : quelle famille de `DEC-0002` ? | `camille-po` | la story de `MAT-CM1-12` |
-| Après les lignes neuves ou avant : les lignes « en cours » (33 au CP, 33 au CM1), qui ont déjà des paquets ? Au sprint 8, les lignes neuves (`DEC-0010`) | l'utilisatrice | le planning du sprint 9 |
 
 `theo-archi`, au planning du sprint 5 : `MAT-CM1-12` est faisable avec 6 rangs au plus (8 rangs donnent 606 px en
 paysage pour une limite de 551). Elle n'est pas prévue au sprint 5.
