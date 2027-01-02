@@ -332,12 +332,12 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | EMC-CP-12 | Participer à une discussion réglée : écouter, poser des questions, distinguer ce qu'un autre dit ou fait de ses propres réactions et jugements. | non couvrable | - | non couverte |
 | EMC-CP-13 | Identifier le rôle des différents adultes de l'école et les respecter. | validé | cp-emc-roles-ecole-commune | en cours |
 | EMC-CP-15 | Savoir que les droits de l'élève à l'école, comme la sécurité physique ou le droit d'apprendre, impliquent des devoirs. | non couvert | - | non couverte |
-| EMC-CP-16 | Trouver une réponse appropriée à un besoin exprimé. | non couvert | - | non couverte |
+| EMC-CP-16 | Trouver une réponse appropriée à un besoin exprimé. | non couvert | cp-emc-besoins-choix | non couverte |
 | EMC-CP-17 | Consolider sa confiance en soi et acquérir une estime de soi. | non couvrable | - | non couverte |
 | EMC-CP-18 | Développer son autonomie, prendre des initiatives et faire des choix sans craindre de se tromper. | non couvrable | - | non couverte |
-| EMC-CP-19 | Identifier les risques et les dangers de son environnement immédiat et adopter un comportement adapté. | non couvert | - | non couverte |
-| EMC-CP-20 | Respecter les équipements de la collectivité, condition du partage de biens communs. | non couvert | - | non couverte |
-| EMC-CP-21 | Avoir conscience de son intégrité, connaître et respecter les règles élémentaires de l'intimité personnelle. | non couvert | - | non couverte |
+| EMC-CP-19 | Identifier les risques et les dangers de son environnement immédiat et adopter un comportement adapté. | non couvert | cp-emc-dangers-classer | non couverte |
+| EMC-CP-20 | Respecter les équipements de la collectivité, condition du partage de biens communs. | non couvert | cp-emc-biens-communs-classer | non couverte |
+| EMC-CP-21 | Avoir conscience de son intégrité, connaître et respecter les règles élémentaires de l'intimité personnelle. | non couvert | cp-emc-intimite-choix | non couverte |
 
 ## Mathématiques CM1
 
@@ -560,9 +560,9 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | EMC-CM1-10 | Connaître la signification du mot « démocratie » et le fonctionnement du suffrage direct. | validé | cm1-emc-vote-election | en cours |
 | EMC-CM1-11 | Interroger une information trouvée en ligne : sa source, son émetteur, son récepteur, le lien entre le texte et l'image. | validé sous réserve | cm1-emc-fait-opinion, cm1-emc-fait-opinion-associer | en cours |
 | EMC-CM1-12 | S'engager et prendre en charge une part de la vie collective et de l'environnement. | non couvrable | - | non couverte |
-| EMC-CM1-13 | Définir le civisme comme l'action en fonction du bien public et dans le respect des règles, et en reconnaître des exemples en classe, à l'école, dans la vie quotidienne, en ligne et pour l'environnement. | non couvert | - | non couverte |
-| EMC-CM1-14 | Comprendre ce qu'implique le principe de dignité de la personne humaine. | non couvert | - | non couverte |
-| EMC-CM1-15 | Comprendre ce qu'implique et permet l'empathie. | non couvert | - | non couverte |
+| EMC-CM1-13 | Définir le civisme comme l'action en fonction du bien public et dans le respect des règles, et en reconnaître des exemples en classe, à l'école, dans la vie quotidienne, en ligne et pour l'environnement. | non couvert | cm1-emc-civisme-classer | non couverte |
+| EMC-CM1-14 | Comprendre ce qu'implique le principe de dignité de la personne humaine. | non couvert | cm1-emc-dignite-choix | non couverte |
+| EMC-CM1-15 | Comprendre ce qu'implique et permet l'empathie. | non couvert | cm1-emc-empathie-choix | non couverte |
 
 ## Histoire des arts CM1
 

@@ -457,3 +457,17 @@ Mêmes règles que les paquets à associer.
 | cm1-mot-inconnu-choix | FRA-CM1-26 | validé | cm1-mot-inconnu-choix.md:7 | oui |
 | cm1-mots-composer-puzzle | FRA-CM1-28 | validé | cm1-mots-composer-puzzle.md:7 | oui |
 | cm1-variables-invariables-classer | FRA-CM1-37 | validé | cm1-variables-invariables-classer.md:7 | oui |
+
+## Paquets neufs de round-three, CP et CM1 EMC (S10-3)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-emc-besoins-choix | EMC-CP-16 | validé | cp-emc-besoins-choix.md:6 | oui |
+| cp-emc-dangers-classer | EMC-CP-19 | validé | cp-emc-dangers-classer.md:6 | oui |
+| cp-emc-biens-communs-classer | EMC-CP-20 | validé | cp-emc-biens-communs-classer.md:6 | oui |
+| cp-emc-intimite-choix | EMC-CP-21 | validé | cp-emc-intimite-choix.md:6 | oui |
+| cm1-emc-civisme-classer | EMC-CM1-13 | validé | cm1-emc-civisme-classer.md:6 | oui |
+| cm1-emc-dignite-choix | EMC-CM1-14 | validé | cm1-emc-dignite-choix.md:6 | oui |
+| cm1-emc-empathie-choix | EMC-CM1-15 | validé | cm1-emc-empathie-choix.md:6 | oui |

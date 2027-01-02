@@ -1,0 +1,73 @@
+schema: 1
+id: cp-emc-besoins-choix
+type: question
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Respecter autrui"
+  competence: "Trouver une réponse appropriée à un besoin exprimé"
+lignesDeReferentiel: ["EMC-CP-16"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Connaissance et maîtrise de soi », p. 7.
+# Items 1-3 : besoin du corps ; 4-6 : apprendre ; 7-9 : calme ; 10-12 : compagnie et réconfort.
+items:
+  - enonce: "« J'ai soif », dit Léo après la course. Que lui donner ?"
+    bonneReponse: "de l'eau"
+    distracteurs: ["une serviette", "un bonbon"]
+    indice: "Écoute le mot qu'il dit."
+    explication: "Léo a soif : il lui faut à boire."
+  - enonce: "« J'ai froid », dit Nina dans la cour. Que lui dire ?"
+    bonneReponse: "« Va vite mettre ton manteau. »"
+    distracteurs: ["« Je te fais un joli dessin. »", "« Bois de l'eau. »"]
+    indice: "De quoi a-t-elle besoin pour avoir chaud ?"
+    explication: "Un manteau réchauffe. Un dessin fait plaisir, mais ne réchauffe pas."
+  - enonce: "« J'ai trop chaud », dit Max au soleil. Que faire ?"
+    bonneReponse: "aller avec lui à l'ombre"
+    distracteurs: ["lui prêter un bonnet", "courir avec lui"]
+    indice: "Cherche un endroit plus frais."
+    explication: "À l'ombre, il fait moins chaud."
+  - enonce: "« Je ne comprends pas », dit Tom. Que faire ?"
+    bonneReponse: "expliquer avec un exemple"
+    distracteurs: ["faire à sa place", "lui prêter une gomme"]
+    indice: "Il veut comprendre."
+    explication: "Un exemple l'aide à comprendre. Faire à sa place ne lui apprend rien."
+  - enonce: "« Ce mot est trop dur », dit Jade. Que fait Noé ?"
+    bonneReponse: "il lit ce mot avec elle"
+    distracteurs: ["il ferme son livre", "il lui prête un crayon"]
+    indice: "Jade a besoin d'aide pour lire."
+    explication: "Lire ensemble aide Jade. Un crayon ne l'aide pas à lire."
+  - enonce: "« Je rate toujours mes lacets », dit Lina. Que faire ?"
+    bonneReponse: "lui montrer lentement"
+    distracteurs: ["lui dire que ses chaussures sont belles", "lui faire un sourire"]
+    indice: "Lina veut apprendre un geste."
+    explication: "Voir le geste lentement aide à apprendre."
+  - enonce: "« Ce bruit me fatigue », dit Paul. Que faire ?"
+    bonneReponse: "parler plus bas"
+    distracteurs: ["chanter pour le distraire", "lui raconter une blague"]
+    indice: "Paul a besoin de calme."
+    explication: "Parler plus bas donne du calme."
+  - enonce: "« J'ai besoin d'être seule », dit Maya. Que fait Hugo ?"
+    bonneReponse: "il la laisse un peu tranquille"
+    distracteurs: ["il s'assoit tout contre elle", "il appelle les autres"]
+    indice: "Écoute ce qu'elle demande."
+    explication: "Maya demande à être seule. L'écouter, c'est l'aider."
+  - enonce: "« Laisse-moi seul un moment », dit Noé. Que fait Zoé ?"
+    bonneReponse: "elle s'éloigne"
+    distracteurs: ["elle lui chante une chanson", "elle lui pose des questions"]
+    indice: "Que demande Noé ?"
+    explication: "Noé veut un moment seul. Zoé respecte ce besoin."
+  - enonce: "« Je joue tout seul », dit Malo, triste. Que fait Aya ?"
+    bonneReponse: "elle joue avec lui"
+    distracteurs: ["elle lui donne son goûter", "elle s'en va"]
+    indice: "Malo voudrait de la compagnie."
+    explication: "Malo se sent seul. Jouer avec lui l'aide."
+  - enonce: "« J'ai perdu, je suis triste », dit Sam. Que faire ?"
+    bonneReponse: "rester un moment avec lui"
+    distracteurs: ["lui apporter un grand verre d'eau", "partir jouer"]
+    indice: "Sam a besoin de réconfort."
+    explication: "Rester près de lui le réconforte."
+  - enonce: "« Mon dessin est déchiré », pleure Zoé. Que faire ?"
+    bonneReponse: "la consoler"
+    distracteurs: ["lui prêter une gomme", "lui dire d'aller courir"]
+    indice: "Zoé a du chagrin."
+    explication: "Un mot gentil la console. Une gomme ne répare pas son chagrin."
