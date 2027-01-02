@@ -14,22 +14,22 @@ items:
     bonneReponse: "aime"
     distracteurs: ["courir", "matin"]
     indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
-    explication: "On dirait « mon chien aimait courir » : « aime » change, « courir » reste à l'infinitif."
+    explication: "Au passé, on dirait « mon chien aimait courir » : « aime » change, « courir » reste à l'infinitif."
   - enonce: "« Avant de dormir, Lina lit un album. » Quel est le verbe conjugué ?"
     bonneReponse: "lit"
     distracteurs: ["dormir", "album"]
     indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
-    explication: "On dirait « Lina lisait un album » : « lit » change, « dormir » reste à l'infinitif."
+    explication: "Au passé, on dirait « Lina lisait un album » : « lit » change, « dormir » reste à l'infinitif."
   - enonce: "« Pour fêter son retour, nous préparons un gâteau. » Quel est le verbe conjugué ?"
     bonneReponse: "préparons"
     distracteurs: ["fêter", "retour"]
     indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
-    explication: "On dirait « nous préparions » : « préparons » change, « fêter » reste à l'infinitif."
+    explication: "Au passé, on dirait « nous préparions » : « préparons » change, « fêter » reste à l'infinitif."
   - enonce: "« Après l'école, mon frère veut jouer dehors. » Quel est le verbe conjugué ?"
     bonneReponse: "veut"
     distracteurs: ["jouer", "dehors"]
     indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
-    explication: "On dirait « mon frère voulait jouer » : « veut » change, « jouer » reste à l'infinitif."
+    explication: "Au passé, on dirait « mon frère voulait jouer » : « veut » change, « jouer » reste à l'infinitif."
   - enonce: "« Les élèves de la classe rangent leurs cahiers. » Quel est le groupe sujet ?"
     bonneReponse: "Les élèves de la classe"
     distracteurs: ["Les élèves", "leurs cahiers"]

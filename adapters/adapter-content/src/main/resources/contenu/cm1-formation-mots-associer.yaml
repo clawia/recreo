@@ -27,7 +27,7 @@ plateaux:
     cibleEnTrop: "terrible"
   - support: ["Ici, relie chaque mot à son sens."]
     indice: "Le début du mot, le préfixe, change le sens du mot qui suit."
-    explication: "Re- veut dire ici encore, im- dit non, dé- défait, pré- veut dire avant, anti- contre."
+    explication: "Ici, re- veut dire encore, im- veut dire non, dé- défait, pré- veut dire avant, anti- veut dire contre."
     paires:
       - element: "relire"
         cible: "lire encore"
@@ -42,7 +42,7 @@ plateaux:
     cibleEnTrop: "après le vol"
   - support: ["Ici, relie chaque mot à son sens."]
     indice: "La fin du mot, le suffixe, dit s'il s'agit d'une action, d'un arbre, d'une personne."
-    explication: "-ette dit petite, -ier dit ici l'arbre, -able ce qu'on peut faire, -eur qui agit, -age l'action."
+    explication: "-ette dit que c'est petit, -ier nomme ici l'arbre, -able dit ce qu'on peut faire, -eur celui qui agit, -age l'action."
     paires:
       - element: "fillette"
         cible: "petite fille"
@@ -51,7 +51,7 @@ plateaux:
       - element: "mangeable"
         cible: "on peut le manger"
       - element: "danseur"
-        cible: "il danse"
+        cible: "celui qui danse"
       - element: "lavage"
         cible: "action de laver"
     cibleEnTrop: "petit arbre"

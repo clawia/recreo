@@ -1,4 +1,4 @@
-# P1650 - Espaces secables dans les plateaux neufs de S8-6
+# P1650 - Espaces sécables dans les plateaux neufs de S8-6
 - Statut : résolu
 - Trouvé par : `lea-dev`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`

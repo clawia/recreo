@@ -34,7 +34,7 @@ plateaux:
       - nom: "Déterminant"
         elements: ["« Cette » glace fond.", "« Un » oiseau passe."]
       - nom: "Conjonction de coordination"
-        elements: ["Il pleut « mais » je sors.", "Tu viens « ou » tu restes ?"]
+        elements: ["Il pleut, « mais » je sors.", "Tu viens « ou » tu restes ?"]
       - nom: "Adverbe"
         elements: ["Le chien court « vite ».", "Elle arrive « toujours » tôt."]
   - indice: "Le déterminant précède un nom, la conjonction relie, l'adverbe précise un verbe."
@@ -43,6 +43,6 @@ plateaux:
       - nom: "Déterminant"
         elements: ["« Mes » gants sont neufs.", "« La » porte claque."]
       - nom: "Conjonction de coordination"
-        elements: ["Léa « et » Tom jouent.", "Je bois « car » j'ai soif."]
+        elements: ["Léa « et » Tom jouent.", "Je bois, « car » j'ai soif."]
       - nom: "Adverbe"
         elements: ["Nous nageons « souvent ».", "Il partira « bientôt »."]
