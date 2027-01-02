@@ -19,6 +19,19 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 7 à `07441886` : paires au CM2
+
+2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE SOUS RESERVE (`P1443`).**
+
+- Les cinq jeux `cm2-*-associer`, trois parties au moins par fenêtre : une erreur par plateau, que des réponses fausses, sans faute.
+  Les 17 plateaux sont corrigés après une erreur et révélés à chaque fenêtre.
+- `controle-ecran.js` à chaque état joué, sans défaut. Plateau vide : 956 px sur 1024, 929 sur 1133 et 536 sur 551. Verdict : 300,
+  300 et 273 px.
+- Révélation à la troisième erreur, avec l'explication. Un cœur perdu par plateau révélé, fin de partie après le troisième.
+- Réserve, 2027-01-02 : l'écran de fin écrit « 24 ÷ 100 : 0,24 » (`P1443`).
+- Rejoués à `6f1ee87e` : `cm2-faits-numeriques` et `cm2-double-moitie`, cinq parties au moins par fenêtre, les 8 plateaux après une
+  erreur et révélés. Mêmes hauteurs, aucun défaut.
+
 ## Sprint 7 à `73b17394` : plateaux de phrases au CM2
 
 2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

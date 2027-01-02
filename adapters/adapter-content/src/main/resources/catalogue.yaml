@@ -1171,6 +1171,60 @@ jeux:
     mecanique: droite-graduee
     paquet: cm2-droite-decimaux
     nombreDeManches: 10
+  - id: associer-faits-numeriques-cm2
+    titre: "Les calculs à savoir"
+    consigne: "Relie ce qui est égal."
+    mecanique: associer
+    paquet: cm2-faits-numeriques-associer
+    nombreDeManches: 4
+  - id: associer-decimaux-10-100-1000-cm2
+    titre: "Par 10, 100 ou 1 000"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm2-decimaux-10-100-1000-associer
+    nombreDeManches: 3
+  - id: associer-calcul-mental-cm2
+    titre: "De tête"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm2-calcul-mental-associer
+    nombreDeManches: 3
+  - id: associer-calcul-reflechi-cm2
+    titre: "Calculer malin"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm2-calcul-reflechi-associer
+    nombreDeManches: 3
+  - id: associer-double-moitie-cm2
+    titre: "Doubles et moitiés"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm2-double-moitie-associer
+    nombreDeManches: 4
+  - id: bandit-manchot-estimer-cm2
+    titre: "À peu près"
+    consigne: "Sans poser l'opération, choisis le résultat le plus proche."
+    mecanique: choix
+    paquet: cm2-estimer-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-parentheses-cm2
+    titre: "Les parenthèses"
+    consigne: "Calcule, puis choisis le bon résultat."
+    mecanique: choix
+    paquet: cm2-parentheses-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-multiplication-decimale-cm2
+    titre: "Multiplier un décimal"
+    consigne: "Pose l'opération, puis choisis le bon résultat."
+    mecanique: choix
+    paquet: cm2-multiplication-decimale-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-division-decimale-cm2
+    titre: "Diviser avec virgule"
+    consigne: "Pose l'opération, puis choisis le bon quotient."
+    mecanique: choix
+    paquet: cm2-division-decimale-choix
+    nombreDeManches: 10
   - id: associer-sens-des-mots-cm2
     titre: "Un mot, plusieurs sens"
     consigne: "Relie chaque phrase au sens du mot entre guillemets."

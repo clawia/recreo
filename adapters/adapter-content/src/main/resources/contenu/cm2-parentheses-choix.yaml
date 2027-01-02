@@ -1,0 +1,84 @@
+schema: 1
+id: cm2-parentheses-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Effectuer un calcul contenant une ou deux paires de parenthèses"
+lignesDeReferentiel: ["MAT-CM2-17"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-parentheses-choix.md.
+# Distracteurs : (1) le calcul fait de gauche a droite en ignorant les parentheses ; (2) une seule parenthese
+# calculee, ou le resultat d'une etape donne comme resultat final.
+items:
+  - enonce: "3 × (4 + 2) = ?"
+    bonneReponse: "18"
+    distracteurs: ["14", "6"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "4 + 2 = 6, puis 3 × 6 = 18."
+  - enonce: "20 - (8 + 5) = ?"
+    bonneReponse: "7"
+    distracteurs: ["17", "13"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "8 + 5 = 13, puis 20 - 13 = 7."
+  - enonce: "48 ÷ (2 × 4) = ?"
+    bonneReponse: "6"
+    distracteurs: ["96", "24"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "2 × 4 = 8, puis 48 ÷ 8 = 6."
+  - enonce: "7 × (10 - 3) = ?"
+    bonneReponse: "49"
+    distracteurs: ["67", "70"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "10 - 3 = 7, puis 7 × 7 = 49."
+  - enonce: "60 - (25 - 10) = ?"
+    bonneReponse: "45"
+    distracteurs: ["25", "15"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "25 - 10 = 15, puis 60 - 15 = 45."
+  - enonce: "100 ÷ (20 ÷ 5) = ?"
+    bonneReponse: "25"
+    distracteurs: ["1", "5"]
+    indice: "Calcule d'abord ce qui est écrit entre parenthèses."
+    explication: "20 ÷ 5 = 4, puis 100 ÷ 4 = 25."
+  - enonce: "(12 - 4) × (3 + 2) = ?"
+    bonneReponse: "40"
+    distracteurs: ["26", "8"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "12 - 4 = 8 et 3 + 2 = 5, puis 8 × 5 = 40."
+  - enonce: "(15 + 9) ÷ (2 × 3) = ?"
+    bonneReponse: "4"
+    distracteurs: ["36", "24"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "15 + 9 = 24 et 2 × 3 = 6, puis 24 ÷ 6 = 4."
+  - enonce: "50 - (12 + 8) - (9 - 4) = ?"
+    bonneReponse: "25"
+    distracteurs: ["33", "35"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "12 + 8 = 20 et 9 - 4 = 5, puis 50 - 20 - 5 = 25."
+  - enonce: "(40 - 4) ÷ (2 + 7) = ?"
+    bonneReponse: "4"
+    distracteurs: ["25", "36"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "40 - 4 = 36 et 2 + 7 = 9, puis 36 ÷ 9 = 4."
+  - enonce: "5 × (9 - (4 + 2)) = ?"
+    bonneReponse: "15"
+    distracteurs: ["43", "45"]
+    indice: "Commence par la parenthèse qui est à l'intérieur de l'autre."
+    explication: "4 + 2 = 6, puis 9 - 6 = 3, puis 5 × 3 = 15."
+  - enonce: "(7 + 5) × (11 - 8) = ?"
+    bonneReponse: "36"
+    distracteurs: ["124", "12"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "7 + 5 = 12 et 11 - 8 = 3, puis 12 × 3 = 36."
+  - enonce: "100 - (6 × 7) + (18 - 9) = ?"
+    bonneReponse: "67"
+    distracteurs: ["667", "58"]
+    indice: "Calcule d'abord chacune des deux parenthèses."
+    explication: "6 × 7 = 42 et 18 - 9 = 9, puis 100 - 42 + 9 = 67."
+  - enonce: "80 - (45 - (12 + 13)) = ?"
+    bonneReponse: "60"
+    distracteurs: ["36", "20"]
+    indice: "Commence par la parenthèse qui est à l'intérieur de l'autre."
+    explication: "12 + 13 = 25, puis 45 - 25 = 20, puis 80 - 20 = 60."
