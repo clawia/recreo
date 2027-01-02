@@ -1,0 +1,38 @@
+schema: 1
+id: cm1-participe-etre-puzzle
+type: tuiles
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Accorder le participe passé avec le sujet quand l'auxiliaire est être"
+lignesDeReferentiel: ["FRA-CM1-40"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-participe-etre-puzzle.md.
+# M4i est levé pour la famille du mot (section 16) : l'énoncé donne l'infinitif.
+plateaux:
+  - enonce: "Les filles sont ___ à l'heure. (arriver)"
+    tuiles: ["ar", "riv", "ées"]
+    enTrop: ["és", "ée"]
+    indice: "Avec être, le participe passé s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "« Les filles » est au féminin pluriel : le participe finit par « -ées »."
+  - enonce: "Le train est ___ à midi. (partir)"
+    tuiles: ["par", "t", "i"]
+    enTrop: ["ie", "is"]
+    indice: "Avec être, le participe passé s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "« Le train » est au masculin singulier : le participe finit par « -i »."
+  - enonce: "La pomme est ___ dans l'herbe. (tomber)"
+    tuiles: ["tom", "b", "ée"]
+    enTrop: ["é", "és"]
+    indice: "Avec être, le participe passé s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "« La pomme » est au féminin singulier : le participe finit par « -ée »."
+  - enonce: "Mes cousins sont ___ dimanche. (venir)"
+    tuiles: ["ve", "n", "us"]
+    enTrop: ["u", "ues"]
+    indice: "Avec être, le participe passé s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "« Mes cousins » est au masculin pluriel : le participe finit par « -us »."
+  - enonce: "Ma sœur est ___ au jardin. (descendre)"
+    tuiles: ["des", "cend", "ue"]
+    enTrop: ["u", "us"]
+    indice: "Avec être, le participe passé s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "« Ma sœur » est au féminin singulier : le participe finit par « -ue »."

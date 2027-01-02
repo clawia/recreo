@@ -1297,3 +1297,45 @@ jeux:
     mecanique: glisser-deposer
     paquet: cm2-negation-temps-composes-glisser
     nombreDeManches: 5
+  - id: choix-mots-disciplines-cm1
+    titre: "Un mot, plusieurs sens"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-mots-disciplines-choix
+    nombreDeManches: 10
+  - id: associer-formation-mots-cm1
+    titre: "Les liens entre les mots"
+    consigne: "Relie les mots qui vont ensemble."
+    mecanique: associer
+    paquet: cm1-formation-mots-associer
+    nombreDeManches: 5
+  - id: choix-types-phrases-cm1
+    titre: "Les phrases"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-types-phrases-choix
+    nombreDeManches: 10
+  - id: choix-verbe-sujet-cm1
+    titre: "Le verbe et son sujet"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-verbe-sujet-choix
+    nombreDeManches: 10
+  - id: classer-classes-mots-cm1
+    titre: "La classe des mots"
+    consigne: "Range chaque phrase selon le mot entre guillemets."
+    mecanique: associer
+    paquet: cm1-classes-mots-classer
+    nombreDeManches: 4
+  - id: puzzle-participe-etre-cm1
+    titre: "Le participe avec être"
+    consigne: "Écris le participe passé avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-participe-etre-puzzle
+    nombreDeManches: 5
+  - id: choix-passe-compose-cm1
+    titre: "Le passé composé"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-passe-compose-choix
+    nombreDeManches: 10

@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-verbe-sujet-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier le verbe conjugué, le groupe sujet et ses types"
+lignesDeReferentiel: ["FRA-CM1-31"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-verbe-sujet-choix.md.
+items:
+  - enonce: "« Le matin, mon chien aime courir. » Quel est le verbe conjugué ?"
+    bonneReponse: "aime"
+    distracteurs: ["courir", "matin"]
+    indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
+    explication: "On dirait « mon chien aimait courir » : « aime » change, « courir » reste à l'infinitif."
+  - enonce: "« Avant de dormir, Lina lit un album. » Quel est le verbe conjugué ?"
+    bonneReponse: "lit"
+    distracteurs: ["dormir", "album"]
+    indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
+    explication: "On dirait « Lina lisait un album » : « lit » change, « dormir » reste à l'infinitif."
+  - enonce: "« Pour fêter son retour, nous préparons un gâteau. » Quel est le verbe conjugué ?"
+    bonneReponse: "préparons"
+    distracteurs: ["fêter", "retour"]
+    indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
+    explication: "On dirait « nous préparions » : « préparons » change, « fêter » reste à l'infinitif."
+  - enonce: "« Après l'école, mon frère veut jouer dehors. » Quel est le verbe conjugué ?"
+    bonneReponse: "veut"
+    distracteurs: ["jouer", "dehors"]
+    indice: "Mets la phrase au passé : le verbe conjugué est le mot qui change."
+    explication: "On dirait « mon frère voulait jouer » : « veut » change, « jouer » reste à l'infinitif."
+  - enonce: "« Les élèves de la classe rangent leurs cahiers. » Quel est le groupe sujet ?"
+    bonneReponse: "Les élèves de la classe"
+    distracteurs: ["Les élèves", "leurs cahiers"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe, et garde toute la réponse."
+    explication: "Qui est-ce qui range ? Les élèves de la classe : tout le groupe est sujet."
+  - enonce: "« Dans le jardin, le petit chat gris dort. » Quel est le groupe sujet ?"
+    bonneReponse: "le petit chat gris"
+    distracteurs: ["le petit chat", "Dans le jardin"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe, et garde toute la réponse."
+    explication: "Qui est-ce qui dort ? Le petit chat gris : « gris » fait partie du groupe."
+  - enonce: "« Mon oncle et ma tante arrivent demain. » Quel est le groupe sujet ?"
+    bonneReponse: "Mon oncle et ma tante"
+    distracteurs: ["ma tante", "demain"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe, et garde toute la réponse."
+    explication: "Deux personnes arrivent : les deux noms forment le groupe sujet."
+  - enonce: "« Le soir, la voisine du dessous arrose ses fleurs. » Quel est le groupe sujet ?"
+    bonneReponse: "la voisine du dessous"
+    distracteurs: ["la voisine", "ses fleurs"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe, et garde toute la réponse."
+    explication: "Qui est-ce qui arrose ? La voisine du dessous : tout le groupe est sujet."
+  - enonce: "« Elles partent en vacances. » Quel est le type du sujet ?"
+    bonneReponse: "un pronom personnel"
+    distracteurs: ["un groupe nominal", "plusieurs noms"]
+    indice: "Trouve d'abord le sujet, puis regarde de quels mots il est fait."
+    explication: "Le sujet « elles » est un pronom personnel."
+  - enonce: "« La grande porte grince. » Quel est le type du sujet ?"
+    bonneReponse: "un groupe nominal"
+    distracteurs: ["un pronom personnel", "plusieurs noms"]
+    indice: "Trouve d'abord le sujet, puis regarde de quels mots il est fait."
+    explication: "Le sujet « la grande porte » est un groupe nominal : il a un seul nom, « porte »."
+  - enonce: "« Paul et Zoé jouent aux dames. » Quel est le type du sujet ?"
+    bonneReponse: "plusieurs noms"
+    distracteurs: ["un pronom personnel", "un groupe nominal"]
+    indice: "Trouve d'abord le sujet, puis regarde de quels mots il est fait."
+    explication: "Le sujet « Paul et Zoé » est fait de deux noms."
+  - enonce: "« Les pommes du verger mûrissent. » Quel est le type du sujet ?"
+    bonneReponse: "un groupe nominal"
+    distracteurs: ["un pronom personnel", "plusieurs noms"]
+    indice: "Trouve d'abord le sujet, puis cherche son nom principal."
+    explication: "« Les pommes du verger » est un groupe nominal : « du verger » précise le nom « pommes »."
