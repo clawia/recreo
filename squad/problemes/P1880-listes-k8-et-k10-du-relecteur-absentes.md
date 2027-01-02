@@ -1,5 +1,5 @@
 # P1880 - Listes K-8 et K-10 du relecteur absentes au sprint 10
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `yanis-qa`, le 2027-01-02, au sprint 10 (tests d'acceptation)
 - Propriétaire : `relecteur-pedagogique`
 
@@ -18,4 +18,14 @@ Non établie.
 
 ## Correction
 
-À faire : la liste pour les lots sans.
+`relecteur-pedagogique`, le 2027-01-02, sur les 28 YAML à `354f03c1` :
+
+| Lot | K-8 | K-10 |
+|---|---|---|
+| S10-1 | aucun | aucun |
+| S10-2 | aucun | aucun (`P1821`) |
+| S10-3 | aucun | aucun |
+| S10-4 | aucun | aucun |
+
+K-8 porte sur les énoncés et les supports, pas sur les indices ni les explications. Les tableaux de
+`cp-qlm-calendrier-choix` ne comptent pas comme des dessins (`criteres-prealables.md`).
