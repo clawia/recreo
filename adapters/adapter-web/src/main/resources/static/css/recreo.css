@@ -488,6 +488,10 @@ summary { list-style: none; cursor: pointer; }
 .echantillon { display: inline-block; width: 28px; height: 20px; border: 5px double var(--bleu-fonce); border-radius: 6px; }
 .verdict .mot { text-align: center; font-weight: 700; }
 
+/* Fin d'un plateau : l'élément, une flèche, sa cible. « va avec » n'est que pour le lecteur d'écran. */
+.lien { white-space: nowrap; }
+.lien .icone { vertical-align: middle; }
+.vocal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .rangement--suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; list-style: none; }
 /* P0883 : deux œuvres à revoir ne sont pas collées. */
 .rangement li:has(img) + li:has(img) { margin-top: 8px; }
