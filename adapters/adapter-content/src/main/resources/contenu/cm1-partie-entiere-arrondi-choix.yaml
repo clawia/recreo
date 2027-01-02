@@ -1,0 +1,79 @@
+schema: 1
+id: cm1-partie-entiere-arrondi-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Dixièmes et centièmes, décomposition, partie entière et arrondi"
+lignesDeReferentiel: ["MAT-CM1-19"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-partie-entiere-arrondi-choix.md.
+# Distracteurs : rang confondu, chiffres echanges, partie decimale prise pour la partie entiere,
+# partie entiere prise pour l'arrondi, arrondi fait en deux temps (3,48 puis 3,5 puis 4).
+items:
+  - enonce: "Que valent 23 dixièmes ?"
+    bonneReponse: "2 unités et 3 dixièmes"
+    distracteurs: ["23 unités", "2 dixièmes et 3 centièmes"]
+    indice: "10 dixièmes font 1 unité."
+    explication: "23 dixièmes, ce sont 20 dixièmes, soit 2 unités, et encore 3 dixièmes."
+  - enonce: "Combien y a-t-il de dixièmes en tout dans 4,6 ?"
+    bonneReponse: "46"
+    distracteurs: ["6", "4"]
+    indice: "1 unité contient 10 dixièmes."
+    explication: "Les 4 unités font 40 dixièmes. Avec les 6 autres, cela fait 46 dixièmes."
+  - enonce: "Combien y a-t-il de centièmes dans 3 unités et 5 centièmes ?"
+    bonneReponse: "305"
+    distracteurs: ["35", "8"]
+    indice: "1 unité contient 100 centièmes."
+    explication: "Les 3 unités font 300 centièmes. Avec les 5 autres, cela fait 305 centièmes."
+  - enonce: "Quelle somme est égale à 47/10 ?"
+    bonneReponse: "4 + 7/10"
+    distracteurs: ["47 + 1/10", "7 + 4/10"]
+    indice: "Cherche les unités : 10 dixièmes font 1 unité."
+    explication: "47/10 = 40/10 + 7/10 = 4 + 7/10."
+  - enonce: "Quelle somme est égale à 136/100 ?"
+    bonneReponse: "1 + 3/10 + 6/100"
+    distracteurs: ["13 + 6/100", "1 + 36/10"]
+    indice: "Cherche les unités, puis les dixièmes, puis les centièmes."
+    explication: "136/100 = 100/100 + 30/100 + 6/100 = 1 + 3/10 + 6/100."
+  - enonce: "Quelle somme est égale à 508/100 ?"
+    bonneReponse: "5 + 8/100"
+    distracteurs: ["5 + 8/10", "50 + 8/100"]
+    indice: "Cherche les unités : 100 centièmes font 1 unité."
+    explication: "508/100 = 500/100 + 8/100 = 5 + 8/100. Il n'y a aucun dixième."
+  - enonce: "Quelle est la partie entière de 14,72 ?"
+    bonneReponse: "14"
+    distracteurs: ["72", "15"]
+    indice: "La partie entière compte les unités entières."
+    explication: "14,72 = 14 + 72 centièmes : la partie entière est 14."
+  - enonce: "Quelle est la partie entière de 0,9 ?"
+    bonneReponse: "0"
+    distracteurs: ["9", "1"]
+    indice: "La partie entière compte les unités entières."
+    explication: "0,9 est plus petit que 1 : il n'y a aucune unité entière."
+  - enonce: "Quelle est la partie entière de 207,05 ?"
+    bonneReponse: "207"
+    distracteurs: ["5", "7"]
+    indice: "La partie entière est tout ce qui est écrit avant la virgule."
+    explication: "207,05 = 207 + 5 centièmes : la partie entière est 207."
+  - enonce: "Quel est l'arrondi à l'entier de 6,8 ?"
+    bonneReponse: "7"
+    distracteurs: ["6", "8"]
+    indice: "Cherche l'entier le plus proche."
+    explication: "6,8 est entre 6 et 7, plus près de 7."
+  - enonce: "Quel est l'arrondi à l'entier de 12,73 ?"
+    bonneReponse: "13"
+    distracteurs: ["12", "73"]
+    indice: "Cherche l'entier le plus proche."
+    explication: "12,73 est entre 12 et 13, plus près de 13."
+  - enonce: "Quel est l'arrondi à l'entier de 3,48 ?"
+    bonneReponse: "3"
+    distracteurs: ["4", "48"]
+    indice: "Compare le nombre avec le milieu entre les deux entiers voisins."
+    explication: "3,48 est avant 3,50, le milieu entre 3 et 4 : il est plus près de 3."
+  - enonce: "Quel est l'arrondi à l'entier de 9,06 ?"
+    bonneReponse: "9"
+    distracteurs: ["10", "6"]
+    indice: "Cherche l'entier le plus proche."
+    explication: "9,06 n'a aucun dixième et 6 centièmes : il est tout près de 9."

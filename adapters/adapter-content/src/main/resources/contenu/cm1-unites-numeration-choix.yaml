@@ -1,0 +1,79 @@
+schema: 1
+id: cm1-unites-numeration-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Relations entre unités, dizaines, centaines et milliers"
+lignesDeReferentiel: ["MAT-CM1-13"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-unites-numeration-choix.md.
+# Distracteurs : chiffre du rang pris pour le nombre de dizaines, rang voisin, nombres de rangs
+# colles bout a bout, retenue perdue, comparaison sur les seuls milliers.
+items:
+  - enonce: "Combien y a-t-il de dizaines en tout dans 3 450 ?"
+    bonneReponse: "345"
+    distracteurs: ["5", "34"]
+    indice: "Une centaine contient 10 dizaines."
+    explication: "3 450 = 345 dizaines : les milliers et les centaines contiennent aussi des dizaines."
+  - enonce: "Combien y a-t-il de dizaines en tout dans 7 280 ?"
+    bonneReponse: "728"
+    distracteurs: ["8", "72"]
+    indice: "Une centaine contient 10 dizaines."
+    explication: "7 280 = 728 dizaines : les milliers et les centaines contiennent aussi des dizaines."
+  - enonce: "Quel nombre est égal à 25 centaines ?"
+    bonneReponse: "2 500"
+    distracteurs: ["250", "25 000"]
+    indice: "Commence par chercher ce que valent 10 centaines."
+    explication: "10 centaines font 1 millier. 25 centaines font 2 milliers et 5 centaines : 2 500."
+  - enonce: "Combien faut-il de centaines pour faire 4 milliers ?"
+    bonneReponse: "40"
+    distracteurs: ["4", "400"]
+    indice: "Commence par chercher combien de centaines font 1 millier."
+    explication: "1 millier contient 10 centaines, donc 4 milliers contiennent 40 centaines."
+  - enonce: "Combien y a-t-il de centaines en tout dans 12 600 ?"
+    bonneReponse: "126"
+    distracteurs: ["6", "12"]
+    indice: "Un millier contient 10 centaines."
+    explication: "Les 12 milliers font 120 centaines. Avec les 6 autres, cela fait 126 centaines."
+  - enonce: "Quel nombre est égal à 340 dizaines ?"
+    bonneReponse: "3 400"
+    distracteurs: ["340", "34 000"]
+    indice: "Une dizaine vaut 10 unités."
+    explication: "340 dizaines, c'est 340 fois 10 unités : 3 400."
+  - enonce: "Combien y a-t-il de milliers en tout dans 245 000 ?"
+    bonneReponse: "245"
+    distracteurs: ["5", "45"]
+    indice: "Les centaines de milliers contiennent aussi des milliers."
+    explication: "245 000 = 245 milliers : 2 centaines de milliers font 200 milliers."
+  - enonce: "Il y a 2 milliers, 13 centaines et 4 dizaines de perles. Combien y a-t-il de perles ?"
+    bonneReponse: "3 340"
+    distracteurs: ["2 340", "21 340"]
+    indice: "10 centaines font 1 millier."
+    explication: "13 centaines font 1 millier et 3 centaines : 3 milliers, 3 centaines et 4 dizaines."
+  - enonce: "Il y a 4 milliers, 5 centaines et 23 dizaines de billes. Combien y a-t-il de billes ?"
+    bonneReponse: "4 730"
+    distracteurs: ["4 530", "45 230"]
+    indice: "10 dizaines font 1 centaine."
+    explication: "23 dizaines font 2 centaines et 3 dizaines : 4 milliers, 7 centaines et 3 dizaines."
+  - enonce: "Il y a 12 milliers, 6 centaines et 15 dizaines de trombones. Combien y a-t-il de trombones ?"
+    bonneReponse: "12 750"
+    distracteurs: ["12 650", "12 615"]
+    indice: "10 dizaines font 1 centaine."
+    explication: "15 dizaines font 1 centaine et 5 dizaines : 12 milliers, 7 centaines et 5 dizaines."
+  - enonce: "Léo a 2 milliers et 15 centaines de billes, Mila a 3 milliers et 4 centaines de billes. Qui en a le plus ?"
+    bonneReponse: "Léo"
+    distracteurs: ["Mila", "Ils en ont autant"]
+    indice: "Regroupe les centaines en milliers avant de comparer."
+    explication: "Léo a 3 500 billes et Mila en a 3 400."
+  - enonce: "Noé a 34 centaines de timbres, Inès a 3 milliers et 40 dizaines de timbres. Qui en a le plus ?"
+    bonneReponse: "Ils en ont autant"
+    distracteurs: ["Noé", "Inès"]
+    indice: "Écris les deux quantités en unités avant de comparer."
+    explication: "34 centaines font 3 400. 3 milliers et 40 dizaines font aussi 3 400."
+  - enonce: "Adam a 5 milliers et 2 centaines de perles, Jade a 4 milliers et 14 centaines de perles. Qui en a le plus ?"
+    bonneReponse: "Jade"
+    distracteurs: ["Adam", "Ils en ont autant"]
+    indice: "Regroupe les centaines en milliers avant de comparer."
+    explication: "Adam a 5 200 perles. Jade en a 5 400, car 14 centaines font 1 400."
