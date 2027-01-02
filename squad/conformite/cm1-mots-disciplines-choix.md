@@ -4,17 +4,16 @@
 - **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm1-mots-disciplines-choix.yaml` et sa ligne de `catalogue.yaml`, `7cca7597`.
   Contenu neuf (R9), relu en entier
 - **Critères** : `criteres-prealables.md` (sections 2, 3 et 16, CS1 à CS8, ligne `-25`). Écran : `ecran-choix.md`
-- **Verdict** : **REFUSE**
-- **Couverture, une fois corrigé** : `FRA-CM1-25`, sauf l'emploi du mot dans ses propres phrases, non servi
+- **Verdict** : **VALIDE**, refus à `7cca7597` levé à `d5a7f527`
+- **Couverture** : `FRA-CM1-25`, sauf l'emploi du mot dans ses propres phrases, non servi
 
-## Motif et correction attendue (`P1652`)
+## Refus levé (`P1652`)
 
-1. **Stéréotype (C5)**, item 9, premier distracteur : « Maman range un produit ménager. » Le ménage y revient à la mère.
-   Écrire : « Ce produit ménager sent le citron. » Le sens reste celui du Larousse, produit 7.
-2. **Sens sans source (ligne `-25`)**, commentaire du YAML : « une action menée par des soldats » est le sens 6 d'« opération », et
-   seuls 7 et 8 sont cités. Écrire : `opération/56142 (6, 7, 8)`.
+- **Stéréotype (C5)**, item 9 : « Maman range un produit ménager. » est devenu « Ce produit ménager sent le citron. », sens 7 de
+  « produit ».
+- **Source (ligne `-25`)** : le sens 6 d'« opération », les soldats, est cité.
 
-Rien d'autre n'est à changer. Au rejeu, je relis ces deux points et je joue l'item 9.
+Rejoué en entier à `d5a7f527`, aux trois fenêtres d'`ADR-0009`, erreurs, révélation et fin comprises : sans défaut.
 
 ## Relu
 

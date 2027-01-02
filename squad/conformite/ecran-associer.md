@@ -29,7 +29,8 @@ sans défaut. À la fin, le script signale le texte réservé au lecteur d'écra
 | paires + texte support | `cm1-formation-mots-associer` | **VALIDE** |
 | catégories, en phrases | `cm1-classes-mots-classer` | **VALIDE** |
 
-Ces verdicts portent sur l'écran. Le texte de `cm1-formation-mots-associer` est refusé (`P1652`).
+Ces verdicts portent sur l'écran. `cm1-formation-mots-associer`, corrigé (`P1652`), rejoué en entier à
+`d5a7f527` : sans défaut, mêmes hauteurs.
 
 - Les 9 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés pour les paires. Avec trois
   catégories, pas de révélation (`P0503`).

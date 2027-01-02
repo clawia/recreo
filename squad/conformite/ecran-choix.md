@@ -26,7 +26,8 @@
 sans défaut.
 
 **Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur `cm1-mots-disciplines`, `cm1-types-phrases`, `cm1-verbe-sujet` et
-`cm1-passe-compose`. Le texte de `cm1-mots-disciplines` est refusé (`P1652`).
+`cm1-passe-compose`. `cm1-mots-disciplines`, corrigé (`P1652`),
+rejoué en entier à `d5a7f527` : sans défaut.
 
 - Les 48 questions à chaque fenêtre : du premier coup, après l'une puis l'autre erreur, et révélées. Trois questions de
   `cm1-types-phrases` n'ont que deux propositions : révélées dès la première erreur, avec l'indice.

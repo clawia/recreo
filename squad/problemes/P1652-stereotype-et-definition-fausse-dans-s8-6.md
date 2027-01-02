@@ -3,7 +3,7 @@
 - Trouvé par : `nadia-prof`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 ## Symptôme
-Deux paquets sur sept sont refusés : `cm1-mots-disciplines-choix` et `cm1-formation-mots-associer`.
+Deux paquets sur sept sont refusés à `7cca7597` : `cm1-mots-disciplines-choix` et `cm1-formation-mots-associer`.
 ## Preuve
 À `7cca7597` :
 - `cm1-mots-disciplines-choix`, item 9 : « Maman range un produit ménager. » Commentaire des sources : le sens 6 d'« opération »
@@ -12,5 +12,5 @@ Deux paquets sur sept sont refusés : `cm1-mots-disciplines-choix` et `cm1-forma
 ## Cause
 Non recherchée.
 ## Correction
-Textes des fiches de `squad/conformite/` appliqués par `lea-dev`. Tests ciblés et contrôle d'écran des 2 paquets verts. Le
-rejeu des deux paquets revient à `nadia-prof`.
+Textes des fiches de `squad/conformite/` appliqués par `lea-dev`. Tests ciblés et contrôle d'écran des 2 paquets verts.
+Rejoués par `nadia-prof` à `d5a7f527` : VALIDE tous les deux.
