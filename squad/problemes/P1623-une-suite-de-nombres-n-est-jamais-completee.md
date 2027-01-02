@@ -1,6 +1,6 @@
 # P1623 - Une suite de nombres garde son « ? » après la réponse
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (S8-3)
 - Propriétaire : `marc-dev`, routage par `sofia-sm`
 
@@ -23,5 +23,6 @@ une espace, puis « ? ».
 
 ## Correction
 
-À faire. Attendu : « 14, 16, 18, 20 », 20 marqué comme la réponse d'un calcul, à la confirmation, à la révélation et à la fin. Un cas dans
-`SegmentTest` avec l'espace insécable. Le « ? » d'une vraie question reste un signe de ponctuation. `nadia-prof` rejoue ces trois états.
+`Segment.MANQUANT` place la réponse sur un « ? » final après une virgule, et sur un « ? » entre deux nombres (la réserve sur
+les signes, même cause), avec ou sans « = ». Trois cas dans `SegmentTest`. YAML inchangé. Tests ciblés et contrôle d’écran des
+deux paquets verts. Reste à `nadia-prof` de rejouer la confirmation, la révélation et la fin.
