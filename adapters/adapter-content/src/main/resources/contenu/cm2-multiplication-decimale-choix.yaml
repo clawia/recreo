@@ -19,7 +19,7 @@ items:
     explication: "347 × 6 = 2 082. 3,47 a deux chiffres après la virgule : 3,47 × 6 = 20,82."
   - enonce: "12,8 × 7 = ?"
     bonneReponse: "89,6"
-    distracteurs: ["97,6", "74,6"]
+    distracteurs: ["79,6", "74,6"]
     indice: "Multiplie comme avec des entiers, retenues comprises, puis replace la virgule : après elle, il faut autant de chiffres que dans le nombre de départ."
     explication: "128 × 7 = 896. 12,8 a un chiffre après la virgule : 12,8 × 7 = 89,6."
   - enonce: "4,36 × 8 = ?"
@@ -59,7 +59,7 @@ items:
     explication: "124 × 23 = 2 852. 12,4 a un chiffre après la virgule : 12,4 × 23 = 285,2."
   - enonce: "0,75 × 48 = ?"
     bonneReponse: "36"
-    distracteurs: ["35", "9"]
+    distracteurs: ["34", "9"]
     indice: "Multiplie par les unités, puis par les dizaines en décalant d'un rang. Additionne les deux résultats, puis replace la virgule."
     explication: "75 × 48 = 3 600. 0,75 a deux chiffres après la virgule : 0,75 × 48 = 36,00, qu'on écrit 36."
   - enonce: "6,09 × 32 = ?"

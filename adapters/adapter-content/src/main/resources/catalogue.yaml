@@ -1059,7 +1059,7 @@ jeux:
     nombreDeManches: 10
   - id: associer-faits-numeriques-cm2
     titre: "Les calculs à savoir"
-    consigne: "Relie chaque calcul à son résultat."
+    consigne: "Relie ce qui est égal."
     mecanique: associer
     paquet: cm2-faits-numeriques-associer
     nombreDeManches: 4

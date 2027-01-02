@@ -70,7 +70,7 @@ items:
   - enonce: "32,4 ÷ 8 = ?"
     bonneReponse: "4,05"
     distracteurs: ["4,5", "40,5"]
-    indice: "Pose la division. Quand tu passes des unités aux dixièmes, écris la virgule au quotient."
+    indice: "Pose la division. Si un chiffre abaissé est trop petit pour être partagé, écris 0 au quotient."
     explication: "4,05 × 8 = 32,4, donc 32,4 ÷ 8 = 4,05."
   - enonce: "7,2 ÷ 6 = ?"
     bonneReponse: "1,2"

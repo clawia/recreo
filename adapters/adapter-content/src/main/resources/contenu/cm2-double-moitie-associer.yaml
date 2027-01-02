@@ -10,7 +10,7 @@ lignesDeReferentiel: ["MAT-CM2-15"]
 #
 # S7-6, contenu neuf. Verdict : squad/conformite/cm2-double-moitie-associer.md.
 plateaux:
-  - indice: "Double la partie entière, double la partie après la virgule, puis additionne."
+  - indice: "Double la partie entière, puis les dixièmes ou les centièmes. Dix dixièmes font une unité."
     explication: "Le double de 3 est 6, le double de 6 dixièmes est 12 dixièmes. 6 et 12 dixièmes font 7,2."
     paires:
       - element: "le double de 3,6"

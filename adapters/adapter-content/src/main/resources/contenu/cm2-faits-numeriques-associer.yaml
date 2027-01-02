@@ -42,7 +42,7 @@ plateaux:
       - element: "la moitié de 15"
         cible: "7,5"
     cibleEnTrop: "6"
-  - indice: "Imagine une barre partagée en quarts : un demi vaut deux quarts."
+  - indice: "Dessine une barre. Partage-la en deux parts égales, puis partage encore chaque part en deux."
     explication: "La moitié d'un demi est un quart, et un demi plus un quart font trois quarts."
     paires:
       - element: "la moitié de 1/2"

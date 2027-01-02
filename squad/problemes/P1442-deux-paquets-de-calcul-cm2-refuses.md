@@ -17,4 +17,7 @@ Un indice place un élément, une consigne ne vaut pas pour tous les plateaux du
 
 ## Correction
 
-À faire : recopier les textes acceptés d'avance des deux fiches, puis nouveau verdict.
+`lea-dev`, le 2027-01-02 : les textes acceptés d'avance de FAI-1, FAI-2 et MUL-1 sont recopiés. Ceux des réserves EST-R1,
+DOU-R1 et DIV-R3 (item 12 seul) aussi. DIV-R2 et RFL-R1 n'ont pas de texte de remplacement : non appliquées.
+
+Reste le nouveau verdict de `nadia-prof`.
