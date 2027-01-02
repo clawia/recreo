@@ -1169,6 +1169,115 @@ En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fau
 | Les items sont rejugés | verdict de `nadia-prof` dans `squad/conformite/cm1-sciences-chaine-alimentaire.md` |
 | CI verte | lien du run |
 
+## Sprint 8
+
+**Objectif** : 28 lignes neuves du CP et du CM1 en mathématiques et en français servies et « couvertes » (`DEC-0010`),
+les dettes dues au sprint 8 soldées, sprint clos avant 15 h le 2027-01-02.
+
+Aujourd'hui (`totaux-couverture.py`) : 12 lignes couvertes au CP sur 106 atteignables, 16 au CM1 sur 168. Objectif : 26 et
+30. Aucune mécanique neuve, aucune image neuve.
+
+### Stories
+
+| Story | Lignes | Paquets, mécaniques | Propriétaire proposé | Problèmes |
+|---|---|---|---|---|
+| S8-1, un paquet neuf ne rougit plus la CI (`P1505`, A2) | aucune | aucune | `theo-archi` | `P1600` à `P1609` |
+| S8-2, dettes : `P1443` et `P1450`, `P1402` et `P1423`, `P1504` | `MAT-CM2-03`, `-13` | aucune | `lea-dev`, `nadia-prof`, `relecteur-pedagogique` | `P1610` à `P1619` |
+| S8-3, nombres et calcul du CP | `MAT-CP-12`, `-13`, `-15`, `-18`, `-19`, `-20`, `-21` | 7, ci-dessous | `marc-dev` | `P1620` à `P1629` |
+| S8-4, nombres et calcul du CM1 | `MAT-CM1-14`, `-15`, `-21`, `-22`, `-26`, `-32`, `-33` | 7 | `marc-dev` | `P1630` à `P1639` |
+| S8-5, français du CP | `FRA-CP-29`, `-31`, `-32`, `-33`, `-35`, `-36`, `-39` | 7 | `lea-dev` | `P1640` à `P1649` |
+| S8-6, français du CM1 | `FRA-CM1-25`, `-27`, `-29`, `-31`, `-34`, `-40`, `-41` | 7 | `lea-dev` | `P1650` à `P1659` |
+| S8-7, matrice | celles des stories livrées | aucune | `camille-po` | `P1660` à `P1669` |
+
+`theo-archi` en faisabilité : `P1670` à `P1679`. `nadia-prof` en critères : `P1680` à `P1689`. `yanis-qa` : `P1690` à
+`P1699`. `sofia-sm` : `P1700` à `P1709`.
+
+Un paquet par ligne. Le memory n'en fait pas partie : ses paires viennent d'un contenu déjà servi au même niveau (M3i).
+
+| Ligne | Mécanique (famille) | Ce que le paquet fait faire |
+|---|---|---|
+| `MAT-CP-12` | ranger (ordonner) | suites de 1 en 1, 2 en 2, 10 en 10, et à rebours |
+| `MAT-CP-13` | choix (choisir) | rang dans une file, « premier » à « vingtième », nombre d'éléments avant |
+| `MAT-CP-15` | choix (choisir) | signe ou calcul qui convient, avec « + », « - », « = » |
+| `MAT-CP-18` | relier (classer) | calcul et résultat, ajouter ou soustraire 10 à 90 |
+| `MAT-CP-19` | relier (classer) | nombre et double, nombre pair et moitié |
+| `MAT-CP-20` | saisie (écrire) | somme écrite par l'enfant, jusqu'à cent |
+| `MAT-CP-21` | choix (choisir) | problèmes en deux étapes, nombres jusqu'à 30 |
+| `MAT-CM1-14` | classer (classer) | multiples de 2, de 5, de 10 ; multiple ou diviseur |
+| `MAT-CM1-15` | relier (classer) | fraction supérieure à 1 et somme, dans les deux sens ; encadrement |
+| `MAT-CM1-21` | relier (classer) | fraction usuelle et écriture décimale |
+| `MAT-CM1-22` | relier (classer) | décimal multiplié ou divisé par 10 |
+| `MAT-CM1-26` | choix (choisir) | calcul avec parenthèses |
+| `MAT-CM1-32` | saisie (écrire) | résultat d'un programme de calcul |
+| `MAT-CM1-33` | choix (choisir) | règle d'une suite et terme suivant |
+| `FRA-CP-29` | ranger (ordonner) | mots dans l'ordre alphabétique |
+| `FRA-CP-31` | relier (classer) | synonymes et contraires |
+| `FRA-CP-32` | classer (classer) | mots selon leur accent, accents nommés |
+| `FRA-CP-33` | puzzle (composer) | mots avec c, g, s, et m devant m, b, p |
+| `FRA-CP-35` | classer (classer) | déclarative, interrogative, impérative ; formes négative et exclamative |
+| `FRA-CP-36` | classer (classer) | masculin, féminin |
+| `FRA-CP-39` | relier (classer) | être et avoir au présent |
+| `FRA-CM1-25` | choix (choisir) | sens d'un mot polysémique dans une phrase |
+| `FRA-CM1-27` | relier (classer) | familles, préfixes, suffixes |
+| `FRA-CM1-29` | classer (classer) | types et formes de phrases |
+| `FRA-CM1-31` | choix (choisir) | verbe conjugué et groupe sujet |
+| `FRA-CM1-34` | classer (classer) | déterminants, conjonctions, adverbes |
+| `FRA-CM1-40` | puzzle (composer) | participe passé avec être |
+| `FRA-CM1-41` | ranger (ordonner) | passé composé à la forme négative, infinitif |
+
+Répartition des 28 : choisir 7, classer 15, ordonner 3, composer 2, écrire 2. Au catalogue final, « choisir » passe de
+67,4 à 61 % au CP et de 68,2 à 62,7 % au CM1 (plafond de 70 %, `DEC-0003`), si tous les paquets sont servis.
+
+### Critères et vérifications
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| S8-1. Ajouter un paquet au catalogue ne fait échouer aucun test qui ne porte pas sur ce paquet : comptes non écrits en dur, ou tests à lancer listés dans `squad/README.md` | paquet fictif ajouté puis retiré, tests de `bootstrap` ; fusionné avant le premier commit de contenu | `theo-archi` : sortie des tests, `P1505` résolu ; `sofia-sm` : ordre des commits |
+| S8-2. À la fin de partie, aucun deux-points après un calcul ni après un point ; le séparateur est choisi par `nadia-prof` | `associer.html`, partie jouée sur `cm2-double-moitie-associer` et `cm2-mots-sens-associer` | `lea-dev` : test d'écran vert ; `nadia-prof` : verdict dans `ecran-associer.md` |
+| S8-2. Les intitulés de `MAT-CM2-03` et `-13` suivent le texte cité, dans `competences-cm2.md` et `matrice.md` | diff ; `totaux-couverture.py` | `nadia-prof` : `P1402` et `P1423` résolus ; `camille-po` : statut de `-13` |
+| S8-2. Les items changés par `c06df2dc` sont relus | relecture | `relecteur-pedagogique` : liste des écarts, ou « aucun » ; `P1504` résolu |
+| K-1. `nadia-prof` écrit ce qu'elle acceptera pour les 28 lignes avant le code : parts servables de chaque ligne et leur item | section neuve de `criteres-prealables.md`, commitée avant le contenu | `camille-po` : `git log` |
+| K-2. Chaque ligne a au moins un paquet servi qui la cite | `python squad/outils/camille-po/totaux-couverture.py` | `camille-po` : code 0, aucune ligne livrée sans paquet |
+| K-3. Chaque part servable de l'intitulé a au moins un item ; la part non servie est nommée (G8) | lecture du YAML | `nadia-prof` : verdict par paquet dans `conformite/<paquet>.md` |
+| K-4. Textes relus avant le verdict, pour S8-3 à S8-6 | YAML du lot | `relecteur-pedagogique` : liste des écarts, ou « aucun » |
+| K-5. Verdict VALIDE ou VALIDE SOUS RESERVE avant le catalogue | `comparer-contenu.py` en CI | propriétaire : run vert |
+| K-6. Aux fenêtres d'`ADR-0009`, aucun item coupé ni superposé ; écran jugé pour tout couple mécanique et type d'item joué pour la première fois à ce niveau | `ControleDesItemsTest` ; partie jouée avec erreurs | propriétaire : run vert ; `nadia-prof` : `ecran-<mecanique>.md` |
+| S8-7. Une ligne « couverte » cite un run vert et un verdict | `totaux-couverture.py`, `parts-familles.py` | `camille-po` : les deux sorties au code 0 et le lien du run |
+| Les critères des stories livrées sont éprouvés, dont S8-1 et S8-2 | tests d'acceptation, après la matrice (A3) | `yanis-qa` : un résultat par critère |
+| Done technique | CI de la tête finale de `round-three` | `sofia-sm` : lien dans `s08.md` |
+
+### Ordre de repli
+
+Lots, dans l'ordre de priorité : S8-3, S8-5, S8-4, S8-6. Sortent dans l'ordre S8-6, puis S8-4, puis S8-5. Un lot commencé
+se termine ou sort entier. S8-1 et S8-2 restent.
+
+| Heure du 2027-01-02, visée | Jalon | Si le jalon est manqué |
+|---|---|---|
+| 11 h 00 | faisabilité, critères préalables et S8-1 fusionnés | S8-6 n'est pas lancée |
+| 12 h 15 | S8-3 et S8-5 fusionnées et poussées | S8-4 n'est pas lancée |
+| 13 h 00 | dernière fusion de contenu, poussée | un lot sans verdict sort |
+| 14 h 00 | matrice poussée, run du contenu vert | plus aucune correction hors CI rouge |
+
+Deux runs de CI sont à la suite à la fin (contenu, puis tête finale), de 30 à 40 min chacun. Le repli vaut aussi à
+1,4 million de tokens générés ; le sprint s'arrête à 2 millions.
+
+### Hors périmètre
+
+Les lignes CM2 restantes, dont `P1401` et `P1422` (`DEC-0010`) ; les lignes « en cours » du CP et du CM1 ; les lignes
+qui demandent une image neuve ou un texte à comprendre ; le memory ; toute mécanique neuve ; `jeux-a-revoir.md` ;
+`P1102`, `P1230`, `P1240`, `P1270`, `P1271`, `P1403`, `P1430`.
+
+### Points de faisabilité pour `theo-archi`
+
+| Code | Question |
+|---|---|
+| F1 | La saisie accepte-t-elle une réponse numérique au CP et au CM1 (`MAT-CP-20`, `MAT-CM1-32`), avec quel clavier ? |
+| F2 | Ranger tient-il pour des mots (`FRA-CP-29`) et pour une phrase négative en étiquettes (`FRA-CM1-41`) ? |
+| F3 | Classer et relier : bornes de plateau du CP et du CM1, longueur des libellés (`FRA-CP-35`, `FRA-CM1-27`, `-29`, `-34`) |
+| F4 | Puzzle : un participe passé accordé (`FRA-CM1-40`) et des mots avec c, g, s (`FRA-CP-33`) ont-ils un seul assemblage accepté ? |
+| F5 | Quels tests figent un compte (`P1505`), et que faut-il changer ? |
+| F6 | Durée d'un run avec 242 jeux servis au lieu de 214 ; les deux runs de fin tiennent-ils avant 15 h ? |
+
 ## Sprints suivants
 
 | Sprint | Contenu |
@@ -1177,7 +1286,8 @@ En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fau
 | 5 | Voir « Sprint 5 » |
 | 6 | Voir « Sprint 6 » |
 | 7 | Voir « Sprint 7 » |
-| 8 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
+| 8 | Voir « Sprint 8 » |
+| 9 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
 
 ### Compléter `MAT-CM2-02`, `-04`, `-05` et `-10` (`P1401`, `P1422`)
 
@@ -1199,6 +1309,7 @@ confirmer par `theo-archi` au planning.
 |---|---|---|
 | `MAT-CM1-12` : le tiers de reconnaissance de L3 peut-il être un second paquet à choix ? Un jeu n'a qu'une mécanique | `nadia-prof` | la story de `MAT-CM1-12` |
 | `MAT-CM1-12` : quelle famille de `DEC-0002` ? | `camille-po` | la story de `MAT-CM1-12` |
+| Après les lignes neuves ou avant : les lignes « en cours » (33 au CP, 33 au CM1), qui ont déjà des paquets ? Au sprint 8, les lignes neuves (`DEC-0010`) | l'utilisatrice | le planning du sprint 9 |
 
 `theo-archi`, au planning du sprint 5 : `MAT-CM1-12` est faisable avec 6 rangs au plus (8 rangs donnent 606 px en
 paysage pour une limite de 551). Elle n'est pas prévue au sprint 5.
