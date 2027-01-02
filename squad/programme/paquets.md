@@ -485,3 +485,17 @@ Mêmes règles que les paquets à associer.
 | cm1-sciences-besoins-relier | SCI-CM1-35 | validé | cm1-sciences-besoins-relier.md:7 | oui |
 | cm1-musique-vocabulaire-relier | MUS-CM1-12 | validé | cm1-musique-vocabulaire-relier.md:7 | oui |
 | cm1-nature-fonction-choix | FRA-CM1-33 | validé | cm1-nature-fonction-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP questionner le monde et EMC (S10-2)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-qlm-milieux-classer | QLM-CP-18 | validé | cp-qlm-milieux-classer.md:7 | oui |
+| cp-qlm-proteger-nature-classer | QLM-CP-20 | validé | cp-qlm-proteger-nature-classer.md:7 | oui |
+| cp-qlm-aliments-classer | QLM-CP-22 | validé | cp-qlm-aliments-classer.md:7 | oui |
+| cp-qlm-rythme-journee-classer | QLM-CP-24 | validé | cp-qlm-rythme-journee-classer.md:7 | oui |
+| cp-qlm-calendrier-choix | QLM-CP-26 | validé | cp-qlm-calendrier-choix.md:7 | oui |
+| cp-qlm-lieux-relier | QLM-CP-28 | validé | cp-qlm-lieux-relier.md:7 | oui |
+| cp-emc-droits-devoirs-classer | EMC-CP-15 | validé | cp-emc-droits-devoirs-classer.md:7 | oui |

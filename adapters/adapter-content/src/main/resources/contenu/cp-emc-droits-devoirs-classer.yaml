@@ -1,0 +1,37 @@
+schema: 1
+id: cp-emc-droits-devoirs-classer
+type: categories
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CP"
+  domaine: "Construire une culture civique"
+  competence: "Savoir que les droits de l'élève à l'école impliquent des devoirs."
+lignesDeReferentiel: ["EMC-CP-15"]
+#
+# S10-2. Programme d'enseignement moral et civique du CP, p. 7 « Les règles collectives et l'autonomie »
+# (les droits de l'élève, dont la sécurité et le droit d'apprendre, impliquent des devoirs).
+plateaux:
+  - indice: "Un droit : on peut l'avoir. Un devoir : on doit le faire."
+    explication: "Je ne coupe pas la parole. Les autres sont écoutés."
+    categories:
+      - {nom: "Droit", elements: ["être écouté", "être aidé quand c'est difficile", "poser une question"]}
+      - {nom: "Devoir", elements: ["lever la main pour parler", "ne pas couper la parole", "ranger les jeux après la récréation"]}
+  - indice: "Un droit : on peut l'avoir. Un devoir : on doit le faire."
+    explication: "Je ne pousse pas, et personne ne tombe."
+    categories:
+      - {nom: "Droit", elements: ["être à l'abri des coups", "donner son idée"]}
+      - {nom: "Devoir", elements: ["ne pas pousser les autres", "respecter les affaires des autres"]}
+  - support: ["Ici, cherche le droit que le geste protège."]
+    indice: "Ce geste protège quel droit des autres ?"
+    explication: "Je me tais, et les autres apprennent. Je marche, et personne n'est bousculé."
+    categories:
+      - {nom: "Apprendre", elements: ["se taire quand la maîtresse explique", "laisser son voisin travailler"]}
+      - {nom: "Être en sécurité", elements: ["marcher sans courir dans le couloir", "ne pas lancer de cailloux"]}
+      - {nom: "Donner son avis", elements: ["ne pas rire d'une idée", "laisser chacun parler à son tour"]}
+  - support: ["Ici, cherche le droit que le geste protège."]
+    indice: "Grâce à ce geste, que peuvent les autres ?"
+    explication: "J'écoute, et l'autre peut donner son avis. Je range, et personne ne trébuche."
+    categories:
+      - {nom: "Apprendre", elements: ["ne pas déranger pendant la leçon", "ne pas faire de bruit avec sa chaise"]}
+      - {nom: "Être en sécurité", elements: ["ne pas courir dans l'escalier", "ranger son cartable hors du passage"]}
+      - {nom: "Donner son avis", elements: ["écouter sans se moquer", "attendre que l'autre ait fini de parler"]}
