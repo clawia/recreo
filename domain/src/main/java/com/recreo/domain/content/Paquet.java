@@ -47,9 +47,13 @@ public record Paquet(String id, Descripteur descripteur, List<String> lignesDeRe
             String ou = id + " " + manche.id() + " : ";
             // NV4 : un refus nomme le niveau du paquet.
             String auNiveau = ou + "au " + niveau + ", ";
-            // M9 et M10 ne sont ouvertes qu'au CP.
-            if (!cp && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
-                throw new IllegalArgumentException(ou + "au " + niveau + ", ni saisie ni désignation");
+            // M9 et M10 sont ouvertes au CP. P1681 : au CM1, M9 l'est pour une réponse en chiffres.
+            boolean nombreAuCm1 = niveau == Niveau.CM1 && manche instanceof QuestionASaisir saisie
+                    && QuestionASaisir.clavierNumerique(List.of(saisie));
+            if (!cp && !nombreAuCm1
+                    && (manche instanceof QuestionASaisir || manche instanceof QuestionADesignation)) {
+                throw new IllegalArgumentException(auNiveau + (niveau == Niveau.CM1
+                        ? "ni saisie d'un mot ni désignation" : "ni saisie ni désignation"));
             }
             if (manche instanceof QuestionAAssocier plateau) {
                 if (plateau.forme() == QuestionAAssocier.Forme.CLASSER) {

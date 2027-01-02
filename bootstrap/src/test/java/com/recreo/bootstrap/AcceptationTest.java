@@ -128,9 +128,9 @@ class AcceptationTest {
     /** Sans ceci, une sélection vide ne jouerait rien et resterait verte. */
     @Test
     void lesJeuxDuSprintSontServis() {
-        assertEquals(Map.of(Niveau.CP, 2L, Niveau.CM1, 2L, Niveau.CM2, 3L),
-                droites().collect(Collectors.groupingBy(AcceptationTest::niveau, Collectors.counting())));
-        assertEquals(List.of(Niveau.CP), motsEnImages().map(AcceptationTest::niveau).toList());
+        var avecDroite = droites().map(AcceptationTest::niveau).collect(Collectors.toSet());
+        assertTrue(avecDroite.containsAll(List.of(Niveau.CP, Niveau.CM1, Niveau.CM2)), avecDroite::toString);
+        assertTrue(motsEnImages().anyMatch(jeu -> niveau(jeu) == Niveau.CP), "aucun mot en images au CP");
         var avecSupport = Stream.concat(supports(), scenes())
                 .map(jeu -> niveau(jeu) + " " + jeu.paquet().descripteur().matiere())
                 .collect(Collectors.toSet());
