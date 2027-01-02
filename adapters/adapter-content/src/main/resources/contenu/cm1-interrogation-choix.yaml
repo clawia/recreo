@@ -12,21 +12,21 @@ lignesDeReferentiel: ["FRA-CM1-30"]
 items:
   - enonce: "« Est-ce que la porte est ouverte ? » Comment la question est-elle posée ?"
     bonneReponse: "avec « est-ce que »"
-    distracteurs: ["le sujet après le verbe", "avec le seul point d'interrogation"]
+    distracteurs: ["avec le sujet après le verbe", "avec le seul point d'interrogation"]
     indice: "Cherche les mots placés au début, puis la place du sujet."
     explication: "La question commence par « est-ce que »."
   - enonce: "« As-tu fini ton dessin ? » Comment la question est-elle posée ?"
-    bonneReponse: "le sujet après le verbe"
+    bonneReponse: "avec le sujet après le verbe"
     distracteurs: ["avec « est-ce que »", "avec le seul point d'interrogation"]
     indice: "Cherche les mots placés au début, puis la place du sujet."
     explication: "Le sujet « tu » est placé après le verbe « as »."
   - enonce: "« Tu prends le bus ? » Comment la question est-elle posée ?"
     bonneReponse: "avec le seul point d'interrogation"
-    distracteurs: ["le sujet après le verbe", "avec « est-ce que »"]
+    distracteurs: ["avec le sujet après le verbe", "avec « est-ce que »"]
     indice: "Cherche les mots placés au début, puis la place du sujet."
-    explication: "Les mots gardent l'ordre d'une phrase qui raconte : seul « ? » pose la question."
+    explication: "Les mots gardent l'ordre d'une phrase qui raconte : seul le « ? » pose la question."
   - enonce: "« Pourquoi ris-tu ? » Comment la question est-elle posée ?"
-    bonneReponse: "le sujet après le verbe"
+    bonneReponse: "avec le sujet après le verbe"
     distracteurs: ["avec « est-ce que »", "avec le seul point d'interrogation"]
     indice: "Cherche les mots placés au début, puis la place du sujet."
     explication: "Le sujet « tu » est placé après le verbe « ris »."

@@ -41,7 +41,7 @@ plateaux:
       - nom: "Adjectif épithète"
         elements: ["jeunes", "rouges"]
   - support: ["Un gros chien poursuit une balle très vite.", "Deux amis préparent joyeusement un bon gâteau."]
-    indice: "Un groupe nominal a un nom et, devant lui, un déterminant."
+    indice: "Ici, chaque groupe nominal a un déterminant et un nom."
     explication: "Les quatre groupes nominaux ont un nom noyau : « chien », « balle », « amis », « gâteau »."
     categories:
       - nom: "Groupe nominal"

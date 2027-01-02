@@ -11,7 +11,7 @@ lignesDeReferentiel: ["FRA-CM1-39"]
 # S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-nom-ou-verbe-classer.md.
 plateaux:
   - indice: "Essaie de mettre la phrase au passé : seul le verbe change de temps."
-    explication: "Le même mot est un nom quand il désigne une chose, un verbe quand il dit une action."
+    explication: "« Porte », « ferme » et « marche » sont ici des noms ou des verbes : seul le verbe se conjugue."
     categories:
       - nom: "Nom"
         elements: ["Ouvre la « porte ».", "Voici une « ferme ».", "Monte la « marche »."]
@@ -31,15 +31,15 @@ plateaux:
         elements: ["Ouvre les « portes ».", "Je vois les « fermes ».", "Les « élèves » lisent."]
       - nom: "Verbe"
         elements: ["Tu les « portes ».", "Tu les « fermes ».", "Tu « élèves » la voix."]
-  - indice: "La fin d'un nom marque le nombre, celle d'un verbe marque la personne qui agit."
+  - indice: "La fin d'un nom marque le nombre, celle d'un verbe change avec le sujet."
     explication: "Le « s » de « chats » marque plusieurs chats ; « -es » et « -ent » suivent le sujet."
     categories:
       - nom: "Pluriel du nom"
         elements: ["Des « chats » dorment.", "Ces « arbres » poussent.", "Mes « billes » roulent."]
       - nom: "Personne du verbe"
         elements: ["Tu « chantes » bien.", "Ils « sautent » haut.", "Elles « courent » vite."]
-  - indice: "La fin d'un nom marque le nombre, celle d'un verbe marque la personne qui agit."
-    explication: "« Avions », « nids », « trains » sont plusieurs ; « tu » appelle « -es », « elles » appelle « -ent »."
+  - indice: "La fin d'un nom marque le nombre, celle d'un verbe change avec le sujet."
+    explication: "« Avions », « nids », « trains » sont au pluriel ; « tu » appelle « -es », « elles » appelle « -ent »."
     categories:
       - nom: "Pluriel du nom"
         elements: ["Trois « avions » volent.", "Je vois des « nids ».", "Des « trains » passent."]

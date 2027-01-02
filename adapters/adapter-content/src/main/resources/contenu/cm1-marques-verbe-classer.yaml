@@ -12,7 +12,7 @@ lignesDeReferentiel: ["FRA-CM1-42"]
 plateaux:
   - support: ["tu chantais", "nous jouerons"]
     indice: "Le radical porte le sens, la marque de temps vient ensuite, la marque de personne finit le verbe."
-    explication: "chant + ai + s à l'imparfait, joue + r + ons au futur."
+    explication: "Imparfait : chant + ai + s. Futur : joue + r + ons."
     categories:
       - nom: "Radical"
         elements: ["chant", "joue"]
@@ -22,7 +22,7 @@ plateaux:
         elements: ["s", "ons"]
   - support: ["nous dansions", "ils marcheront"]
     indice: "Le radical porte le sens, la marque de temps vient ensuite, la marque de personne finit le verbe."
-    explication: "dans + i + ons à l'imparfait, marche + r + ont au futur."
+    explication: "Imparfait : dans + i + ons. Futur : marche + r + ont."
     categories:
       - nom: "Radical"
         elements: ["dans", "marche"]
@@ -32,7 +32,7 @@ plateaux:
         elements: ["ons", "ont"]
   - support: ["je parlerai", "vous sautiez"]
     indice: "Change de sujet dans ta tête : la fin qui change est la marque de personne."
-    explication: "parle + r + ai au futur, saut + i + ez à l'imparfait."
+    explication: "Futur : parle + r + ai. Imparfait : saut + i + ez."
     categories:
       - nom: "Radical"
         elements: ["parle", "saut"]
@@ -41,14 +41,14 @@ plateaux:
       - nom: "Marque de personne"
         elements: ["ai", "ez"]
   - indice: "Compare le début du verbe conjugué avec l'infinitif, lettre par lettre."
-    explication: "« Nous lançons » prend une cédille, « j'appelle » double le l, « il nettoie » change y en i."
+    explication: "« Nous lançons » prend une cédille, « j'appelle » double le « l », « il nettoie » change « y » en « i »."
     categories:
       - nom: "Radical de l'infinitif"
         elements: ["vous lancez (lancer)", "nous appelons (appeler)", "nous nettoyons (nettoyer)"]
       - nom: "Radical qui change"
         elements: ["nous lançons (lancer)", "j'appelle (appeler)", "il nettoie (nettoyer)"]
   - indice: "Compare le début du verbe conjugué avec l'infinitif, lettre par lettre."
-    explication: "« Nous mangeons » ajoute un e, « tu jettes » double le t, « je pèse » prend un accent grave."
+    explication: "« Nous mangeons » ajoute un « e », « tu jettes » double le « t », « je pèse » prend un accent grave."
     categories:
       - nom: "Radical de l'infinitif"
         elements: ["vous mangez (manger)", "vous jetez (jeter)", "nous pesons (peser)"]

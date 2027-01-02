@@ -1449,7 +1449,7 @@ jeux:
     paquet: cm1-groupe-nominal-classer
     nombreDeManches: 4
   - id: bandit-manchot-accords-transformer-cm1
-    titre: "Transforme les accords"
+    titre: "Change le genre et le nombre"
     consigne: "Lis bien, puis choisis la bonne réponse."
     mecanique: choix
     paquet: cm1-accords-transformer-choix

@@ -35,36 +35,36 @@ items:
     distracteurs: ["une voisine poli", "une voisin polie"]
     indice: "Change le déterminant, le nom et l'adjectif."
     explication: "Les trois mots passent au féminin : « une », « voisine », « polie »."
-  - enonce: "Mets au féminin : « un ami content »."
-    bonneReponse: "une amie contente"
-    distracteurs: ["une amie content", "une ami contente"]
+  - enonce: "Mets au masculin : « une amie contente »."
+    bonneReponse: "un ami content"
+    distracteurs: ["un ami contente", "un amie content"]
     indice: "Change le déterminant, le nom et l'adjectif."
-    explication: "Les trois mots passent au féminin : « une », « amie », « contente »."
-  - enonce: "Mets au féminin : « un cousin absent »."
-    bonneReponse: "une cousine absente"
-    distracteurs: ["une cousine absent", "un cousine absente"]
+    explication: "Les trois mots passent au masculin : « un », « ami », « content »."
+  - enonce: "Mets au masculin : « une cousine absente »."
+    bonneReponse: "un cousin absent"
+    distracteurs: ["un cousin absente", "un cousine absent"]
     indice: "Change le déterminant, le nom et l'adjectif."
-    explication: "Les trois mots passent au féminin : « une », « cousine », « absente »."
+    explication: "Les trois mots passent au masculin : « un », « cousin », « absent »."
   - enonce: "Mets au pluriel : « le joli dessin »."
     bonneReponse: "les jolis dessins"
     distracteurs: ["les joli dessins", "les jolis dessin"]
     indice: "Tous les mots du groupe prennent la marque du pluriel."
     explication: "Le déterminant, l'adjectif et le nom passent au pluriel."
-  - enonce: "Mets au pluriel : « la grande fenêtre ouverte »."
-    bonneReponse: "les grandes fenêtres ouvertes"
-    distracteurs: ["les grandes fenêtres ouverte", "les grande fenêtres ouvertes"]
+  - enonce: "Mets au singulier : « les grandes fenêtres ouvertes »."
+    bonneReponse: "la grande fenêtre ouverte"
+    distracteurs: ["la grande fenêtre ouvertes", "la grandes fenêtre ouverte"]
     indice: "N'oublie aucun des adjectifs, avant et après le nom."
-    explication: "Les deux adjectifs prennent un « s », comme le nom."
+    explication: "Au singulier, le nom et les deux adjectifs perdent leur « s »."
   - enonce: "Mets au pluriel : « un journal illustré »."
     bonneReponse: "des journaux illustrés"
     distracteurs: ["des journal illustrés", "des journaux illustré"]
     indice: "Certains noms en « -al » changent de fin au pluriel."
     explication: "« Journal » devient « journaux », et l'adjectif prend un « s »."
-  - enonce: "Mets au pluriel : « Le petit chien court. »"
-    bonneReponse: "Les petits chiens courent."
-    distracteurs: ["Les petits chiens court.", "Les petit chiens courent."]
+  - enonce: "Mets au singulier : « Les petits chiens courent. »"
+    bonneReponse: "Le petit chien court."
+    distracteurs: ["Le petit chien courent.", "Le petits chien court."]
     indice: "Le verbe change aussi, avec le sujet."
-    explication: "Le sujet est au pluriel : le verbe prend « -ent »."
+    explication: "Le sujet est au singulier : le verbe ne prend pas « -ent »."
   - enonce: "Mets au pluriel : « La fleur blanche tombe. »"
     bonneReponse: "Les fleurs blanches tombent."
     distracteurs: ["Les fleurs blanches tombe.", "Les fleurs blanche tombent."]

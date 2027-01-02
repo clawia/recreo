@@ -33,12 +33,12 @@ items:
   - enonce: "« Le chien dort. » Remplace « Le chien » par un pronom."
     bonneReponse: "Il dort."
     distracteurs: ["Le dort.", "Elle dort."]
-    indice: "Le groupe fait l'action : pense au genre et au nombre du nom."
+    indice: "Le groupe est sujet : pense au genre et au nombre du nom."
     explication: "« Le chien » est sujet, masculin singulier : « il »."
   - enonce: "« Je vois le chien. » Remplace « le chien » par un pronom."
     bonneReponse: "Je le vois."
     distracteurs: ["Je il vois.", "Je lui vois."]
-    indice: "Ici le groupe ne fait pas l'action, et le pronom passe devant le verbe."
+    indice: "Ici, le groupe n'est pas le sujet, et le pronom passe devant le verbe."
     explication: "« Le chien » est complément direct : « le », placé devant le verbe."
   - enonce: "« Les fleurs sentent bon. » Remplace « Les fleurs » par un pronom."
     bonneReponse: "Elles sentent bon."
@@ -48,7 +48,7 @@ items:
   - enonce: "« Tu cueilles les fleurs. » Remplace « les fleurs » par un pronom."
     bonneReponse: "Tu les cueilles."
     distracteurs: ["Tu elles cueilles.", "Tu leur cueilles."]
-    indice: "Ici le groupe ne fait pas l'action, et le pronom passe devant le verbe."
+    indice: "Ici, le groupe n'est pas le sujet, et le pronom passe devant le verbe."
     explication: "« Les fleurs » est complément direct au pluriel : « les »."
   - enonce: "« Paul et moi jouons. » Remplace « Paul et moi » par un pronom."
     bonneReponse: "Nous jouons."

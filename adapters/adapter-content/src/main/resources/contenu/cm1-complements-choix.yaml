@@ -30,22 +30,22 @@ items:
     distracteurs: ["un groupe circonstanciel"]
     indice: "Demande « quoi ? » après le verbe."
     explication: "Le chien ronge quoi ? Son os. On peut dire « Le chien le ronge. »"
-  - enonce: "« Zoé écrit à sa correspondante. » Quel complément est « à sa correspondante » ?"
+  - enonce: "« Zoé écrit à sa correspondante. » Quelle sorte de complément est « à sa correspondante » ?"
     bonneReponse: "un complément d'objet indirect"
     distracteurs: ["un complément d'objet direct"]
     indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
     explication: "Le groupe est relié au verbe « écrit » par « à » : il est indirect."
-  - enonce: "« Léo arrose les rosiers. » Quel complément est « les rosiers » ?"
+  - enonce: "« Léo arrose les rosiers. » Quelle sorte de complément est « les rosiers » ?"
     bonneReponse: "un complément d'objet direct"
     distracteurs: ["un complément d'objet indirect"]
     indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
     explication: "Le groupe suit directement le verbe : Léo arrose quoi ? Les rosiers."
-  - enonce: "« Nous parlons de notre voyage. » Quel complément est « de notre voyage » ?"
+  - enonce: "« Nous parlons de notre voyage. » Quelle sorte de complément est « de notre voyage » ?"
     bonneReponse: "un complément d'objet indirect"
     distracteurs: ["un complément d'objet direct"]
     indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
     explication: "Le groupe est relié au verbe « parlons » par « de » : il est indirect."
-  - enonce: "« J'invite mes voisins. » Quel complément est « mes voisins » ?"
+  - enonce: "« J'invite mes voisins. » Quelle sorte de complément est « mes voisins » ?"
     bonneReponse: "un complément d'objet direct"
     distracteurs: ["un complément d'objet indirect"]
     indice: "Regarde s'il y a « à » ou « de » entre le verbe et le groupe."
@@ -60,7 +60,7 @@ items:
     distracteurs: ["Paul le téléphone.", "Paul leur téléphone."]
     indice: "Pense au petit mot « à » placé devant le groupe."
     explication: "Un complément indirect avec « à » se remplace ici par « lui » : il s'agit d'une seule personne."
-  - enonce: "Quelle phrase déplace seulement « après le repas » : « Nous jouons après le repas. » ?"
+  - enonce: "« Nous jouons après le repas. » Quelle phrase déplace seulement « après le repas » ?"
     bonneReponse: "Après le repas, nous jouons."
     distracteurs: ["Après le jeu, nous mangeons.", "Nous jouons le repas après."]
     indice: "Déplacer, c'est changer la place du groupe sans changer ses mots."

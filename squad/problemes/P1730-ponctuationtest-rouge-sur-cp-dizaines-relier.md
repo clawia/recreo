@@ -1,6 +1,6 @@
 # P1730 - PonctuationTest rouge sur `cp-dizaines-relier`
 
-- Statut : ouvert
+- Statut : abandonné
 - Trouvé par `lea-dev`, le 2027-01-02, sprint 9 (S9-3)
 - Propriétaire : `marc-dev`
 
@@ -21,5 +21,4 @@ L'indice a une espace sécable devant le deux-points.
 
 ## Correction
 
-Aucune ici : le paquet n'est pas de S9-3. Rendre l'espace insécable dans
-`adapters/adapter-content/src/main/resources/contenu/cp-dizaines-relier.yaml`.
+Doublon de `P1700`, résolu dans `round-three`.
