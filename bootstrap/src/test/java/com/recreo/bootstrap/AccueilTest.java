@@ -12,6 +12,7 @@ import com.recreo.application.Catalogue;
 import com.recreo.application.Matiere;
 import com.recreo.application.Rayons;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -232,6 +233,31 @@ class AccueilTest {
         assertEquals(rayons.parMatiere().values().stream().flatMap(List::stream)
                         .map(jeu -> jeu.paquet().descripteur().niveau().name()).toList(),
                 page.locator(".jeux .pastille").allTextContents());
+    }
+
+    /** S7-9 : le CM2 vient après le CM1 dans les parcours par classe et par matière. */
+    @Test
+    void leCm2VientApresLeCm1() {
+        var ordre = List.of("CP", "CM1", "CM2");
+        ouvrirUnePage(744);
+        aller("/classes");
+        assertEquals(ordre.stream().map(classe -> "/classes/" + classe).toList(), liens());
+        aller("/matieres");
+        var avecCm2 = 0;
+        for (var matiere : page.locator("details").all()) {
+            var classes = matiere.locator("h2").allTextContents();
+            assertEquals(ordre.stream().filter(classes::contains).toList(), classes);
+            avecCm2 += classes.contains("CM2") ? 1 : 0;
+        }
+        aller("/jeux");
+        var rayonsAvecCm2 = 0;
+        for (var rayon : page.locator("ul.jeux").all()) {
+            var classes = rayon.locator(".pastille").allTextContents();
+            assertEquals(classes.stream().sorted(Comparator.comparingInt(ordre::indexOf)).toList(), classes);
+            rayonsAvecCm2 += classes.contains("CM2") ? 1 : 0;
+        }
+        // Maths et français : sans CM2 servi, les comparaisons ci-dessus ne jugeraient rien.
+        assertEquals(List.of(2, 2), List.of(avecCm2, rayonsAvecCm2));
     }
 
     @ParameterizedTest
