@@ -7,7 +7,8 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
 code du sprint 4. Les sections 11 et 12 et la précision de L3 sont ajoutées le 2027-01-01, avant le code du sprint 5.
 La section 14 est ajoutée le 2027-01-01, avant la correction de S7-1. La section 15 est ajoutée le 2027-01-01, avant le code et
-les contenus de S7-3 à S7-8. La section 16 est ajoutée le 2027-01-02, avant les contenus de S8-3 à S8-6.
+les contenus de S7-3 à S7-8. La section 16 est ajoutée le 2027-01-02, avant les contenus de S8-3 à S8-6. La section 17 est
+ajoutée le 2027-01-02, avant les contenus de S9-1 à S9-4.
 
 Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en sections 12 et 15.
 
@@ -1415,5 +1416,109 @@ Aucune ne bloque : le contenu retenu n'en dépend pas.
 |---|---|
 | Orthographe de 1990 ou orthographe d'avant pour les accents | Aucun mot dont l'accent change |
 | Les motifs dessinés de `MAT-CM1-33` suffisent-ils à laisser la ligne « en cours » ? | Motifs évolutifs écrits en lettres : la part est servie, les dessins sont nommés non servis |
+
+Les minimums de cette section sont des jugements d'enseignante, pas des mesures. Aucun élève n'a joué ces paquets.
+
+## 17. Sprint 9 : lignes neuves du CP et du CM1
+
+Écrit le 2027-01-02, avant tout contenu de S9-1 à S9-4. Base : « Sprint 9 » et la « Faisabilité » du sprint 8 de
+[`backlog.md`](../programme/backlog.md), les quatre référentiels et les PDF qu'ils citent, relus ce jour (SHA-256
+identiques ; maths CP p. 5, 9, 25 et 26, CM1 p. 5 à 9 et 26 ; français CP p. 5, 14, 16, 17 et 20, CM1 p. 16 à 18),
+`Paquet.java`, `QuestionAAssocier.java`, `QuestionASaisir.java`, `QuestionAChoix.java`, `Segment.java` et `TypeDePaquet.java`
+à `bed6de2a`. Rien n'est joué. Les sections 1 à 5 s'appliquent ; ce qui suit s'y ajoute.
+
+### Mécaniques du sprint 9
+
+Les 28 lignes sont servables : aucune ligne de réserve n'est appelée. Une mécanique change (`P1710`).
+
+| Ligne | Proposé | Décision |
+|---|---|---|
+| `FRA-CM1-35` | relier | **Choix**. La ligne demande de distinguer pronom sujet et pronom complément. À relier, une cible ne sert qu'une fois : « sujet » et « complément » ne peuvent pas être les cibles. Le référentiel prévoit choix ou classer |
+| `MAT-CM1-31` | saisie, égalité à trou | **Saisie gardée**, avec les deux autres parts de la ligne : nombre inconnu écrit par une lettre, problèmes algébriques |
+
+La répartition devient : choisir 17, classer 6, écrire 5. « choisir » passe à 76 jeux sur 120 au CM1 (63,3 %), sous le
+plafond de 70 %, si les deux sprints sont servis en entier.
+
+| Mécanique | Lu dans le code, suffisant pour les lignes | Non vérifié, `theo-archi` n'étant pas passé |
+|---|---|---|
+| Choix | 2 propositions au moins, aucune borne de niveau | Hauteur d'écran avec trois phrases en propositions (`FRA-CP-27`, `-34`, `-37`, `FRA-CM1-30`) : le test de D6 ne lit que les propositions de 12 caractères au plus |
+| Saisie | Ouverte au CP, et au CM1 si toutes les réponses sont en chiffres | Énoncé de problème dans la fenêtre de 1024 x 360 (M9l) |
+| Relier | 2 à 4 paires au CP, 2 à 6 au CM1, une cible en trop | Largeur des cibles de 5 à 9 lettres au CP, et de plus de 17 caractères au CM1 |
+| Classer | CP : 2 ou 3 catégories, 4 à 6 éléments. CM1 : 2 à 4 catégories, 6 à 8 éléments, 6 avec des phrases. Support de 2 textes au plus | Hauteur d'un plateau de 6 éléments avec un support, en paysage |
+
+La présence des dessins △ ▢ ○ dans la police embarquée n'est pas vérifiée : le contenu les évite. La durée d'un run à
+270 jeux ne l'est pas non plus.
+
+### Critères communs aux 28 paquets du sprint 9
+
+| N° | Critère |
+|---|---|
+| CT1 | CS1 à CS8 (section 16) valent ici. CS4 vise aussi les 28 paquets du sprint 8 |
+| CT2 | K-8 : un énoncé fait deux phrases au plus, question comprise. « Il y a 4 boîtes de 5 crayons. Combien y a-t-il de crayons en tout ? » |
+| CT3 | Un énoncé de saisie fait 120 caractères au plus. La réponse s'écrit sans espace : « 1000 ». L'unité est dans la question, pas dans la réponse |
+| CT4 | Saisie, énoncé avec « = » : le « ? » à remplacer est entre deux espaces ou à un bout de l'énoncé. Collé à une parenthèse, il n'est pas remplacé par la réponse (`P1711`). Le « ? » qui termine une question a une espace insécable devant lui, sinon la réponse prend sa place |
+| CT5 | Plateaux et saisie : les espaces devant « : ; ! ? » et dans les guillemets sont insécables dans le YAML |
+| CT6 | Un mot à analyser est entre guillemets dans sa phrase, ou la phrase est en `support` |
+| CT7 | Au CP, ces mots sont refusés partout, au singulier et au pluriel, car `cp-mot-image-choix` les fait lire : cabane, salade, carotte, pantalon, poule, loupe, mouche, cochon, râteau, château |
+| CT8 | Choix : trois propositions, sauf là où la ligne en admet deux. Si la question est « Quelle phrase est bien écrite ? », aucune autre proposition n'est une phrase correcte, même de sens différent |
+
+### S9-1 : français du CP
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `FRA-CP-13`, choix | Trouver la lettre muette avec un mot de la famille donné (« gro... », pense à « grossir ») : 6. Trouver le mot qui explique la lettre : 4. Choisir le mot qui va dans une phrase : 2. Quatre lettres différentes, dont t, d et s | Un mot dont la famille trompe : « abri » et « abriter », « bijou » et « bijoutier », « numéro » et « numéroter ». Un mot sans famille qui aide : « souris », « toujours ». Une lettre qui s'entend (« sac »). Une famille douteuse : « bras » et « bracelet ». **Exigé** : dans la deuxième part, un distracteur commence comme le mot sans être de sa famille (« chatouille » pour « chat ») | La lecture à voix haute |
+| `FRA-CP-27`, choix | Dire quel mot ou quelle phrase se dit plutôt entre amis, ou plutôt en classe : 6. Choisir pour une situation donnée : 6. Cinq paires de mots au moins, comme « rigoler » et « rire », « bouquin » et « livre ». Deux propositions admises | Traiter le mot familier de faute ou de « mal parler ». Gros mot, accent, façon de parler d'une région ou d'un pays. « J'sais pas » : l'enfant lit encore lettre à lettre. Une différence qui tient seulement à tu ou vous, ou à « s'il te plaît ». « Que dis-tu à un ami ? » quand le mot courant convient aussi : demander ce qui se dit **plutôt** entre amis | Rien |
+| `FRA-CP-28`, choix | Un même mot, deux sens, dans deux phrases (« il tombe », « la nuit tombe ») : 6, trois mots au moins. Expression imagée (« vert de peur ») : 6, quatre expressions au moins | Les termes « sens propre », « sens figuré », « polysémie ». Un sens sans dictionnaire cité en commentaire du YAML. Une expression qui moque un corps ou un peuple. **Exigé** : pour chaque expression, le sens mot à mot est un distracteur | Rien |
+| `FRA-CP-30`, classer | 4 plateaux de 4 à 6, un par critère : thème, classe (nom, verbe, adjectif), famille, forme (même début ou même fin). Un `support` nomme le critère (CS5) | Un mot à sa place dans deux catégories : « table » avec école et cuisine, « marche » avec nom et verbe, « orange » avec nom et adjectif. « dentelle » rangée hors de la famille de « dent ». **Exigé** : sur le plateau des familles, les deux familles se ressemblent (« chat » et « chant ») | La justification |
+| `FRA-CP-34`, choix | Majuscule seule en cause : 3. Ponctuation finale seule en cause : 3, dont un « ? » et un « ! ». Sens seul en cause : 3. Les trois mêlés : 3 | Une phrase qui commence par c, o, s, u, v, w, x ou z : sa majuscule a le même dessin que la minuscule. Un prénom au début. Une phrase sans verbe (« Quelle chance ! »). « ... » à la fin. **Exigé** : chaque distracteur a un seul défaut ; une virgule à la fin sert une fois | Rien |
+| `FRA-CP-37`, choix | Nombre dans le groupe nominal : 4. Genre dans le groupe nominal : 4. Sujet et verbe : 4. Seulement -e, -s et -ent | Pluriel en -x ou -aux, adjectif de même forme aux deux genres, adjectif de couleur tiré d'un nom. « Le petit chat saute. » comme distracteur de « Les petits chats sautent. » : elle est juste. **Exigé** : 2 accords qui ne s'entendent pas (« saute », « sautent ») ; chaque distracteur oublie une marque et une seule | Rien |
+| `FRA-CP-38`, relier | 4 plateaux de 3 ou 4. Sens (« le chien », « aboie ») : 3 paires. Groupe nominal, singulier ou pluriel, et son verbe : 4. Un pronom avec -ons, -ez, -s et -ent : une paire chacun | être et avoir : c'est `FRA-CP-39`. « je » et « il », ou « il » et « elle », sur un plateau : même forme. Une cible juste pour deux éléments, ou une cible en trop juste pour un. **Exigé** : 2 plateaux ont le même verbe partout, pour que seule la terminaison décide | Rien |
+
+### S9-2 : nombres et calcul du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `MAT-CM1-13`, choix | Relations (« combien de dizaines dans 3 450 ? », « 25 centaines, c'est... ») : 6. Dénombrer une collection rangée en milliers, centaines, dizaines : 3. Comparer deux collections ainsi décrites : 3. 2 nombres de 5 ou 6 chiffres | Plus de 3 items où chaque rang a moins de dix unités : « 3 milliers 4 centaines » se lit sans convertir. Deux collections égales sans la réponse « autant ». **Exigé** : le chiffre des dizaines (5) est un distracteur du nombre de dizaines (345), 2 fois | Construire une collection |
+| `MAT-CM1-16`, choix | Somme, même dénominateur : 4. Différence, même dénominateur : 4. Un dénominateur multiple de l'autre : 4, dont une différence. 2 résultats supérieurs à 1. Dénominateurs de 20 au plus, ou 100 pour une fraction décimale | Deux dénominateurs dont aucun n'est multiple de l'autre : c'est le CM2. Un résultat négatif. Deux propositions égales, comme 2/4 et 1/2 (CC3). Demander de simplifier. **Exigé** : l'erreur 2/5 + 1/5 = 3/10 sert 3 fois | Rien |
+| `MAT-CM1-17`, saisie | Quantité : 6. Grandeur avec son unité, trois grandeurs au moins : 6. Fraction écrite en lettres : 6, en chiffres (1/5) : 4. Cinq dénominateurs différents, de 2 à 10 | Une fraction autre que 1/b : c'est le CM2. Un résultat non entier. « la moitié » plus de 2 fois. Un résultat égal au dénominateur (un quart de 16). **Exigé** : une même quantité sert avec deux fractions, 2 fois | Rien |
+| `MAT-CM1-18`, relier | 4 plateaux de 4 à 6. Fraction décimale vers virgule : 4. Virgule vers fraction : 4. Somme (3 + 7/10 + 5/100) vers virgule : 3. Lettres (« trois dixièmes ») vers chiffres : 4. 3 nombres supérieurs à 1 | Au-delà des centièmes. 0,5 et 0,50 sur un plateau. « trois virgule cinq » comme seule lecture. Les paires de `cm1-fractions-decimales-relier`. **Exigé** : 2 zéros intercalés (7/100 et 0,07) ; l'erreur 7/100 = 0,7 ou 35/10 = 0,35 est une cible en trop 2 fois | Représenter par un dessin |
+| `MAT-CM1-19`, choix | Relations (23 dixièmes, c'est 2 unités et 3 dixièmes) : 3. Décomposer une fraction décimale supérieure à 1 : 3. Partie entière : 3. Arrondi à l'entier : 3 | Arrondir un nombre à égale distance de deux entiers (2,5). **Exigé** : 2 arrondis à l'entier supérieur, avec la partie entière en distracteur ; un arrondi où les centièmes trompent (3,48 donne 3) | Rien |
+| `MAT-CM1-23`, choix | Ajouter ou soustraire à un décimal des unités, dizaines ou centaines : 4. Des dixièmes ou centièmes : 4. Ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39 : 4. Autant d'additions que de soustractions | Une retenue dans les 8 premiers. Plus de 9 unités d'un rang à ajouter ou à soustraire. Un résultat au-delà des centièmes. **Exigé** : l'erreur de rang (3,45 + 0,2 = 3,47) 3 fois ; l'erreur de correction (+ 20 + 1 pour + 19) 2 fois | Rien |
+| `MAT-CM1-24`, saisie | × 4 : 3. × 8 : 3. × 5 : 3. Distributivité : 3, dont une avec l'étape à compléter : « 7 × 12 = (7 × 10) + ? » | Un autre facteur de 10 ou moins : c'est la table. Un facteur qui finit par 0, plus d'une fois. Une écriture qui suppose la priorité de × : 7 × 10 + 7 × 2, sans parenthèses. « (7 × ?) » (CT4). **Exigé** : 2 nombres impairs multipliés par 5 ; l'explication donne la procédure (doubler deux fois ; × 10 puis moitié) | Rien |
+
+### S9-3 : grammaire du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `FRA-CM1-30`, choix | Reconnaître la tournure : 4, avec « est-ce que », inversion du sujet et ordre de la phrase gardé. Passer d'une tournure à une autre : 6, dont 2 avec un mot interrogatif. Point d'interrogation à mettre : 2 | Appeler fausse la tournure « Tu viens ? ». Une transformation qui change le temps, la personne ou le sens. **Exigé** : « Est-ce que viens-tu ? », « Vient il ? » et « Aime-il ? » servent de distracteurs, chaque erreur une fois | L'intonation |
+| `FRA-CM1-32`, choix | Complément d'objet ou complément circonstanciel : 4. Direct ou indirect : 4. Manipulations : 4, dont déplacer et remplacer par un pronom | Faire nommer temps, lieu ou cause : le programme dit « sans les distinguer ». Un lieu exigé par le verbe (« aller à Paris »). « du pain », « des pommes » comme objet sans préposition. « On peut le supprimer, donc il est circonstanciel » : on dit aussi « Il mange. ». L'attribut. **Exigé** : 2 circonstanciels sans préposition (« Il lit le soir. ») | Rien |
+| `FRA-CM1-35`, choix | Pronom sujet ou complément, dans une phrase : 4. Remplacer un groupe sujet : 3. Remplacer un groupe objet par le, la, l' ou les : 3. Par lui ou leur : 2 | « le », « la », « les », « leur » déterminants. Les pronoms en et y. Un temps composé : l'accord du participe avec avoir n'est pas au CM1. À qui renvoie un pronom : c'est `FRA-CM1-03`. **Exigé** : un même groupe sujet puis objet (« Le chien dort. », « Je vois le chien. »), 2 fois ; « lui » pour un nom féminin, 1 fois | Rien |
+| `FRA-CM1-36`, classer | 4 plateaux de 6 à 8, la phrase en `support`. « déterminant », « nom noyau », « adjectif épithète » : 3. « groupe nominal », « autre groupe » : 1. Un adjectif avant le nom et un après | Un groupe nominal coupé (« petit chien ») comme élément : deux réponses. Deux éléments de même texte, que le code refuse. Un adjectif attribut, un complément du nom. Un élément sans catégorie. **Exigé** : sur chaque plateau, un groupe nominal sujet et un autre qui ne l'est pas | Rien |
+| `FRA-CM1-38`, choix | Nom noyau qui commande l'accord : 4, dont 2 avec un autre nom (« les portes du garage »). Changer le genre : 3. Changer le nombre : 3. Dans une phrase, verbe compris : 2 | Un féminin qui est un autre mot (« cheval », « jument »). Un adjectif qui peut aller avec deux noms. Deux transformations justes : dire « au pluriel » ou « au féminin ». Plus d'un pluriel en -x ou -aux. **Exigé** : chaque distracteur oublie une variation | La justification rédigée |
+| `FRA-CM1-39`, classer | 5 plateaux de 6. « nom », « verbe » : 3, avec le même mot dans les deux. « pluriel du nom », « personne du verbe » : 2, avec les terminaisons -s et -ent | Un mot sans contexte, ou une phrase à deux sens. Une explication fausse : « après « les », c'est un nom ». **Exigé** : 2 éléments avec un pronom devant le verbe (« tu les portes ») et le nom en regard (« les portes ») ; 6 mots différents au moins | Rien |
+| `FRA-CM1-42`, classer | 5 plateaux de 6. « radical », « marque de temps », « marque de personne » : 3, avec deux formes en `support` et leurs morceaux en éléments ; imparfait en -ai- et en -i-, futur en -r-. « radical de l'infinitif », « radical qui change » : 2, l'infinitif entre parenthèses | La marque de temps d'un présent : il n'y en a pas. Le « e » du futur donné seul : il reste au radical (« chante », « r », « as »). Un verbe en -ayer (« paie », « paye ») ou le futur d'un verbe en é : deux écritures. « nous étudiions ». **Exigé** : quatre familles parmi -cer, -ger, -yer, -eler, -eter, e muet et é ; « ai » marque de temps sur un plateau, marque de personne sur un autre | Rien |
+
+### S9-4 : problèmes et mesures
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `MAT-CP-14`, choix | Nombre à un rang d'une liste : 3. Lettre d'une suite qui se répète : 4. Forme, écrite en mot (« rond, carré, triangle, rond... ») : 3. Nombre d'une suite de 2 en 2 ou de 10 en 10 : 2. Deux périodes écrites au moins. 6 items demandent un rang non écrit, dont le vingtième une fois | Demander le rang : c'est `MAT-CP-13`. Plus de 2 suites à deux éléments. Une suite qui peut continuer autrement. Un signe dessiné. **Exigé** : l'élément juste avant ou juste après est un distracteur | Les symboles dessinés |
+| `MAT-CP-17`, saisie | Trouver le tout, avec des parts égales : 9. Sens du mot « fois » : 3 (« 5 + 5 + 5, c'est combien de fois 5 ? »). Tout de 30 au plus | Le signe « × » : le CP écrit des additions. Un partage : le CP cherche seulement le tout. « 2 fois » dans plus de 3 items. Une donnée inutile. **Exigé** : l'indice fait penser à l'addition répétée, sans l'écrire ; 2 explications disent pourquoi additionner les deux nombres est faux | Rien |
+| `MAT-CP-23`, choix | Choisir cm ou m, ou la longueur plausible : 5. Un mètre et cent centimètres : 4. Longueurs de référence : 3 | Plus de 100 cm à calculer. Un objet de taille variable (« un chien », « un arbre »). La taille d'un enfant. Deux longueurs plausibles : d'une proposition à l'autre, le rapport est de 5 au moins. **Exigé** : comparer 1 m et un nombre de cm, comme 90 cm, 1 fois | Mesurer avec une règle |
+| `MAT-CM1-28`, saisie | Parties-tout : 6, dont 3 où l'on cherche une partie. Comparaison : 6, 2 pour chaque inconnue (la différence, la plus grande quantité, la plus petite). 4 items au-delà de 1 000 | Deux étapes : c'est `MAT-CM1-07`. Une donnée inutile. « Plus, donc on ajoute » dans un indice. **Exigé** : 2 énoncés avec « de plus » où l'on soustrait, 1 avec « de moins » où l'on ajoute | Les réponses à virgule |
+| `MAT-CM1-29`, choix | Parties-tout : 6, 2 pour chaque inconnue (le tout, la valeur d'une part, le nombre de parts). Comparaison : 6, 2 pour chaque inconnue, avec « fois plus » et « fois moins » | Une division qui ne tombe pas juste. Deux étapes. **Exigé** : dans chaque comparaison, l'erreur additive (« 3 de plus » pour « 3 fois plus ») est un distracteur ; 1 énoncé avec « fois moins » où l'on multiplie | Rien |
+| `MAT-CM1-31`, saisie | Égalité à trou : 5, dont 2 avec un calcul de chaque côté (178 - ? = 6 × 8). Nombre écrit par une lettre (« a + 15 = 40. Combien vaut a ? ») : 4. Problème algébrique : 3 | La lettre x, qui se lit ×, et les lettres l et o. Deux inconnues sans ce qu'il faut pour les trouver. Deux « ? » à remplacer dans une égalité. Une réponse négative ou à virgule. **Exigé** : des trous au début et au milieu ; un problème où l'on retrouve le nombre de départ | Le symbole dessiné : une lettre suffit à la ligne |
+| `MAT-CM1-50`, choix | Dire si la situation est proportionnelle : 5, dont 3 qui ne le sont pas. Résoudre par « 3 fois plus d'objets, 3 fois plus cher » : 7, dont 2 par « fois moins » | Un tableau, le produit en croix, une suite de nombres sans grandeur. La taille d'un enfant selon son âge. Une situation à reconnaître qui ne dit pas que chaque objet coûte autant. Plus de 2 items où le prix d'un seul est un entier. **Exigé** : dans chaque problème, l'erreur additive (4 pains à 7 €, donc 12 pains à 15 €) est un distracteur | Rien |
+
+### Questions du sprint 9 non posées à l'utilisatrice
+
+Aucune ne bloque : le contenu les évite.
+
+| Question | Choix fait |
+|---|---|
+| Les symboles dessinés de `MAT-CP-14` et `MAT-CM1-31` exigent-ils une image ou une police vérifiée ? | Lettres, nombres, et formes écrites en mots. La part dessinée est nommée non servie |
+| `MAT-CM1-28` demande-t-elle des réponses à virgule ? | Entiers seulement. Le programme admet les décimaux dans les problèmes (p. 8), l'intitulé de la ligne ne les exige pas |
+| Jusqu'où montrer le langage familier à un enfant de CP ? | Mots familiers courants, jamais présentés comme une faute |
+| Orthographe de 1990 pour les verbes en -eler, -eter et en é | Seulement des formes à une écriture : « appeler », « jeter », et pas de futur des verbes en é |
 
 Les minimums de cette section sont des jugements d'enseignante, pas des mesures. Aucun élève n'a joué ces paquets.
