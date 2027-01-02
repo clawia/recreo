@@ -19,17 +19,17 @@ plateaux:
   - indice: "Regarde le signe. Que fait la phrase ?"
     explication: "La phrase déclarative raconte. L'interrogative demande. L'impérative ordonne."
     categories:
-      - {nom: "Elle raconte", elements: ["Il pleut ce matin.", "Papa lit le journal."]}
+      - {nom: "Elle raconte", elements: ["Il pleut ce matin.", "Léo plie le linge."]}
       - {nom: "Elle demande", elements: ["Viens-tu avec nous ?", "Quel âge as-tu ?"]}
-      - {nom: "Elle donne un ordre", elements: ["Mets ton manteau.", "Lave tes mains."]}
+      - {nom: "Elle donne un ordre", elements: ["Mets ton manteau.", "Lave-toi les mains."]}
   - indice: "Regarde le signe. Que fait la phrase ?"
     explication: "La phrase déclarative raconte. L'interrogative demande. L'impérative ordonne."
     categories:
-      - {nom: "Elle raconte", elements: ["Mon frère joue au ballon.", "Les oiseaux chantent."]}
+      - {nom: "Elle raconte", elements: ["Ma sœur joue au ballon.", "Les oiseaux chantent."]}
       - {nom: "Elle demande", elements: ["Qui a pris mon vélo ?", "Est-ce que tu dors ?"]}
-      - {nom: "Elle donne un ordre", elements: ["Viens avec moi.", "Écoute bien la maîtresse."]}
+      - {nom: "Elle donne un ordre", elements: ["Viens avec moi.", "Écoute bien la consigne."]}
   - support: ["Ici, cherche les phrases qui disent non."]
-    indice: "Cherche « ne » avec « pas » ou « plus »."
+    indice: "Cherche « ne » ou « n' », avec « pas » ou « plus »."
     explication: "La forme négative dit non. Exemple : « ne ... pas »."
     categories:
       - {nom: "Forme négative", elements: ["Je ne veux pas sortir.", "Tom n'a plus soif.", "Il ne pleut pas."]}

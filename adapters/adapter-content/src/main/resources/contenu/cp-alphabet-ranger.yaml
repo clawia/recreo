@@ -27,7 +27,7 @@ plateaux:
     explication: "L'ordre est : b, f, k, o, p."
   - debut: "début de l'alphabet"
     fin: "fin de l'alphabet"
-    elements: ["balle", "bus", "gomme", "jupe"]
+    elements: ["balle", "bus", "gant", "jupe"]
     indice: "Même première lettre ? Regarde la deuxième."
     explication: "Balle et bus commencent par b. Ensuite, a vient avant u."
   - debut: "début de l'alphabet"

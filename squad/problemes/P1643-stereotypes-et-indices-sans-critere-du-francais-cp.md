@@ -19,4 +19,4 @@ Rédaction.
 
 ## Correction
 
-Attendue : recopier les textes acceptés d'avance des trois fiches, puis nouveau verdict de `nadia-prof`.
+Textes acceptés d'avance des trois fiches recopiés par `lea-dev`. Reste le nouveau verdict de `nadia-prof`.

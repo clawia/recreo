@@ -10,22 +10,22 @@ lignesDeReferentiel: ["FRA-CP-36"]
 #
 # S8-5. Ni « l' » ni « les », aucun mot a deux genres.
 plateaux:
-  - indice: "Quel petit mot devant : « un » ou « une » ?"
+  - indice: "Avec « un » : masculin. Avec « une » : féminin."
     explication: "« Un » : nom masculin. « Une » : nom féminin."
     categories:
       - {nom: "Masculin", elements: ["un arbre", "un nuage", "un frère"]}
       - {nom: "Féminin", elements: ["une table", "une fleur", "une porte"]}
-  - indice: "Dis « un » ou « une » avant."
+  - indice: "Avec « un » : masculin. Avec « une » : féminin."
     explication: "« Un » : nom masculin. « Une » : nom féminin."
     categories:
       - {nom: "Masculin", elements: ["soleil", "village", "fromage"]}
       - {nom: "Féminin", elements: ["lune", "maison", "pomme"]}
-  - indice: "Dis « un » ou « une » avant."
+  - indice: "Avec « un » : masculin. Avec « une » : féminin."
     explication: "« Un » : nom masculin. « Une » : nom féminin."
     categories:
       - {nom: "Masculin", elements: ["sac", "jardin", "sable"]}
       - {nom: "Féminin", elements: ["chaise", "rivière", "fenêtre"]}
-  - indice: "Essaie avec « un sac » ou « une table »."
+  - indice: "« Un sac » : masculin. « Une table » : féminin. Essaie."
     explication: "On dit : « un petit sac ». On dit : « une petite table »."
     categories:
       - {nom: "Masculin", elements: ["petit", "grand", "vert"]}

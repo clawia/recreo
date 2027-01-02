@@ -1,6 +1,6 @@
 # P1642 - « gomme » touche la bordure de sa tuile au rangement
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par, le, dans quel sprint : `nadia-prof`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 
@@ -19,5 +19,5 @@ Le mot est plus large que l'intérieur de la tuile. `controle-ecran.js` exige 2 
 
 ## Correction
 
-Attendue : « gant » à la place de « gomme » (ALP-R1, `cp-alphabet-ranger.md`). Étendre le contrôle au rangement n'est pas exigé pour lever la
+Faite : « gant » à la place de « gomme » (ALP-R1, `cp-alphabet-ranger.md`). Étendre le contrôle au rangement n'est pas exigé pour lever la
 réserve : à router par `sofia-sm`.
