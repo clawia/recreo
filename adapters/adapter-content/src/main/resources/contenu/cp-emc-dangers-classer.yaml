@@ -42,6 +42,6 @@ plateaux:
     explication: "On tient la rampe. On ne touche pas aux produits. On marche au bord de l'eau."
     categories:
       - nom: "prudent"
-        elements: ["Hugo tient la rampe dans l'escalier.", "Aya laisse fermé le produit ménager."]
+        elements: ["Hugo tient la rampe dans l'escalier.", "Aya laisse le produit ménager fermé."]
       - nom: "pas prudent"
         elements: ["Noé court au bord mouillé du bassin.", "Maya se penche par la fenêtre."]

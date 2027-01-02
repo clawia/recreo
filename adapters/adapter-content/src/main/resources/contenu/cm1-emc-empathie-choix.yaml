@@ -18,22 +18,22 @@ items:
     explication: "Avoir de l'empathie, c'est chercher à comprendre ce que vit l'autre."
   - enonce: "Avoir de l'empathie, est-ce tout accepter ?"
     bonneReponse: "non, on peut comprendre et refuser"
-    distracteurs: ["oui, sinon on le blesse", "oui, s'il a du chagrin"]
+    distracteurs: ["oui, sinon on blesse l'autre", "non, on refuse sans chercher à comprendre"]
     indice: "Comprendre et être d'accord, est-ce pareil ?"
     explication: "On peut comprendre une colère sans accepter un coup de pied dans la porte."
   - enonce: "Pour avoir de l'empathie, faut-il ressentir la même émotion ?"
     bonneReponse: "non, il faut chercher à comprendre"
-    distracteurs: ["oui, sinon on ne peut pas aider", "oui, en pleurant avec lui"]
+    distracteurs: ["oui, sinon on ne peut pas aider l'autre", "non, il suffit de deviner vite"]
     indice: "L'autre peut réagir autrement que soi."
     explication: "Chacun ressent à sa façon : il faut comprendre, pas copier."
   - enonce: "Sami adore les chiens. Inès recule et serre les bras quand un chien approche. Que ressent-elle ?"
     bonneReponse: "de la peur : elle recule"
-    distracteurs: ["de la joie, comme Sami qui aime les chiens", "de la colère, parce que le chien est à Sami"]
+    distracteurs: ["de la joie, comme Sami qui aime les chiens", "de la colère, parce que Sami aime les chiens"]
     indice: "Regarde le corps d'Inès, pas les goûts de Sami."
     explication: "Inès recule : elle a peur, même si Sami aime les chiens."
-  - enonce: "Léa adore les exposés. Avant le sien, Hugo a la voix qui tremble. Quel indice montre qu'il a peur ?"
+  - enonce: "Léa adore les exposés. Hugo, lui, a la voix qui tremble avant le sien. Quel indice montre qu'il a peur ?"
     bonneReponse: "sa voix qui tremble"
-    distracteurs: ["les planètes", "le goût de Léa pour les exposés"]
+    distracteurs: ["ses notes posées sur la table", "le goût de Léa pour les exposés"]
     indice: "Cherche ce qui se passe chez Hugo."
     explication: "La voix qui tremble montre sa peur, même si Léa, elle, aime les exposés."
   - enonce: "Noé montre son dessin à tout le monde en sautillant et en souriant. Que ressent-il ?"
@@ -43,7 +43,7 @@ items:
     explication: "Sourire et montrer son travail sont des signes de fierté."
   - enonce: "Aya a les larmes aux yeux. Que fait d'abord un camarade qui a de l'empathie ?"
     bonneReponse: "il lui demande ce qui ne va pas"
-    distracteurs: ["il parle de ses malheurs", "il lui dit d'arrêter"]
+    distracteurs: ["il parle de ses propres malheurs", "il lui dit d'arrêter"]
     indice: "Avant d'aider, il faut savoir."
     explication: "Demander permet de comprendre ce qu'elle vit."
   - enonce: "Tom parle de son chat perdu. Comment Lina l'écoute-t-elle avec empathie ?"
@@ -65,7 +65,7 @@ items:
     bonneReponse: "de comprendre qu'elle aimerait être invitée"
     distracteurs: ["de choisir le jeu que lui préfère", "de la laisser seule sans lui parler"]
     indice: "Hugo se demande ce qu'elle vit."
-    explication: "En pensant à ce qu'elle vit, Hugo peut lui proposer de l'aide."
+    explication: "En pensant à ce qu'elle vit, Hugo peut l'inviter à jouer."
   - enonce: "Avant de rire d'une erreur, Sami pense à ce que ressentirait Maya. Qu'est-ce que cela permet ?"
     bonneReponse: "de ne pas la blesser"
     distracteurs: ["de réussir mieux qu'elle la prochaine fois", "de ne plus jamais se tromper soi-même"]

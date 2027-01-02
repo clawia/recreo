@@ -30,11 +30,11 @@ plateaux:
       - nom: "les autres peuvent s'en servir"
         elements: ["Léa range le livre à sa place.", "Tom referme bien le pot de colle.", "Max remet le ballon dans le bac."]
       - nom: "les autres ne peuvent plus"
-        elements: ["Zoé emporte chez elle le livre de classe.", "Noé laisse les feutres de classe ouverts.", "Jade cache la corde de la cour."]
+        elements: ["Zoé garde le livre de la classe.", "Noé laisse les feutres de classe ouverts.", "Jade cache la corde de la cour."]
   - indice: "Après son geste, la chose est-elle encore là et en bon état ?"
     explication: "Dans la commune, on laisse les choses prêtes pour les suivants."
     categories:
       - nom: "les autres peuvent s'en servir"
-        elements: ["Aya jette son papier dans la poubelle.", "Paul se lève du banc propre.", "Lina descend vite du toboggan."]
+        elements: ["Aya jette son papier dans la poubelle.", "Paul laisse le banc propre en partant.", "Lina descend vite du toboggan."]
       - nom: "les autres ne peuvent plus"
-        elements: ["Nina bouche la fontaine avec des feuilles.", "Hugo emporte le seau du square chez lui.", "Malo casse exprès la balançoire du square."]
+        elements: ["Nina bouche la fontaine avec des feuilles.", "Hugo garde le seau du square.", "Malo casse exprès la balançoire du square."]

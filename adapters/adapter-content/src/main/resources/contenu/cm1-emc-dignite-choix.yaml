@@ -19,12 +19,12 @@ items:
     explication: "L'article 1 de la Déclaration universelle de 1948 vaut pour tous les êtres humains, dès la naissance."
   - enonce: "Faut-il mériter sa dignité ?"
     bonneReponse: "non, chaque personne la possède dès sa naissance"
-    distracteurs: ["oui, en obéissant aux règles", "oui, en réussissant des choses"]
+    distracteurs: ["oui, en obéissant aux règles", "non, on la reçoit en devenant adulte"]
     indice: "À quel moment la dignité commence-t-elle ?"
     explication: "La dignité n'est pas une récompense : chacun l'a dès sa naissance."
   - enonce: "Peut-on perdre sa dignité ?"
     bonneReponse: "non, jamais"
-    distracteurs: ["oui, quand on échoue souvent", "oui, quand on est puni"]
+    distracteurs: ["oui, quand on échoue souvent", "non, sauf quand on est puni"]
     indice: "La dignité dépend-elle de ce que l'on réussit ?"
     explication: "Ni un échec ni une punition n'enlèvent la dignité."
   - enonce: "À qui le principe de dignité s'applique-t-il ?"
@@ -47,7 +47,7 @@ items:
     distracteurs: ["en décidant tout à sa place", "en lui parlant comme à un bébé"]
     indice: "Avoir besoin d'aide n'empêche pas de décider."
     explication: "Elle reste une adulte qui choisit, même quand on l'aide."
-  - enonce: "Un homme dort dans la rue. Quelle attitude respecte sa dignité ?"
+  - enonce: "Un homme vit dans la rue. Quelle attitude respecte sa dignité ?"
     bonneReponse: "le saluer comme toute autre personne"
     distracteurs: ["le photographier pour montrer comment il vit", "faire comme s'il n'était pas là"]
     indice: "Que fait-on avec n'importe quel voisin ?"
@@ -75,5 +75,5 @@ items:
   - enonce: "Un élève a abîmé un livre exprès. Quelle punition serait contraire à sa dignité ?"
     bonneReponse: "porter une pancarte « coupable »"
     distracteurs: ["aider à réparer le livre pendant la récréation", "écrire des excuses à la personne chargée des livres"]
-    indice: "Laquelle le montre pour qu'on se moque ?"
-    explication: "On peut le faire réparer sa faute, jamais l'humilier devant les autres."
+    indice: "Laquelle l'expose aux moqueries des autres ?"
+    explication: "On peut lui faire réparer sa faute, jamais l'humilier devant les autres."

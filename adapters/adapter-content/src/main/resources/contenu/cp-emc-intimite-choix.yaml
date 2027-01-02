@@ -46,7 +46,7 @@ items:
     distracteurs: ["« Bon, reste. »", "« Je dois te laisser regarder. »"]
     indice: "Il a le droit de demander."
     explication: "Malo peut demander à rester seul. C'est son droit."
-  - enonce: "Lina ne veut pas être filmée. Que peut-elle faire ?"
+  - enonce: "Lina danse et ne veut pas être filmée. Que faire ?"
     bonneReponse: "dire non"
     distracteurs: ["accepter pour faire plaisir", "arrêter de danser pour toujours"]
     indice: "Lina décide pour son image."
@@ -63,11 +63,11 @@ items:
     explication: "Le directeur peut faire réparer la porte."
   - enonce: "Au vestiaire, Paul se sent gêné. À qui parler ?"
     bonneReponse: "à l'infirmière"
-    distracteurs: ["à personne, ce n'est rien", "seulement à son cartable"]
+    distracteurs: ["à personne, ce n'est rien", "à un copain, en secret"]
     indice: "Un adulte écoute ce qui gêne."
     explication: "L'infirmière écoute. On a le droit de dire ce qui gêne."
   - enonce: "Zoé a été gênée il y a longtemps. Peut-elle en parler ?"
     bonneReponse: "oui, à un adulte"
-    distracteurs: ["non, c'est trop tard", "non, jamais"]
+    distracteurs: ["non, c'est trop tard", "oui, mais le jour même"]
     indice: "Est-ce qu'il est trop tard ?"
     explication: "On peut en parler à un adulte, même longtemps après."

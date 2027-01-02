@@ -35,7 +35,7 @@ items:
     bonneReponse: "il lit ce mot avec elle"
     distracteurs: ["il ferme son livre", "il lui prête un crayon"]
     indice: "Jade a besoin d'aide pour lire."
-    explication: "Lire ensemble aide Jade. Dire que c'est facile ne l'aide pas."
+    explication: "Lire ensemble aide Jade. Un crayon ne l'aide pas à lire."
   - enonce: "« Je rate toujours mes lacets », dit Lina. Que faire ?"
     bonneReponse: "lui montrer lentement"
     distracteurs: ["lui dire que ses chaussures sont belles", "lui faire un sourire"]
