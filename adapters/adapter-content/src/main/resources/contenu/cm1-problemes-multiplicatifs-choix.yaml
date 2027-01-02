@@ -61,12 +61,12 @@ items:
     distracteurs: ["30 €", "175 €"]
     indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "L'album coûte 5 fois moins\u00a0: 35 ÷ 5 = 7."
-  - enonce: "Un chien pèse 32 kg et un chat 4 kg. Combien de fois plus lourd que le chat est le chien\u00a0?"
+  - enonce: "Un chien pèse 32 kg et un chat 4 kg. Combien de fois le chien est-il plus lourd que le chat\u00a0?"
     bonneReponse: "8 fois"
     distracteurs: ["28 fois", "4 fois"]
     indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "On cherche combien de fois 4 dans 32\u00a0: 8 × 4 = 32."
-  - enonce: "Une corde mesure 9 m et une autre 45 m. Combien de fois moins longue est la petite\u00a0?"
+  - enonce: "Une corde mesure 9 m et une autre 45 m. Combien de fois la plus courte est-elle moins longue que l'autre\u00a0?"
     bonneReponse: "5 fois"
     distracteurs: ["36 fois", "54 fois"]
     indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"

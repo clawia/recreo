@@ -30,27 +30,27 @@ items:
     bonneReponse: "B"
     distracteurs: ["A", "C"]
     indice: "Cherche le groupe qui se répète, puis continue en comptant."
-    explication: "A, B, C revient. La septième est A, la huitième est B."
+    explication: "Le groupe A, B, C revient. La septième est A, la huitième est B."
   - enonce: "M, O, T, M, O, T... Quelle est la dixième lettre\u00a0?"
     bonneReponse: "M"
     distracteurs: ["T", "O"]
     indice: "Cherche le groupe qui se répète, puis continue en comptant."
-    explication: "M, O, T revient. La neuvième est T, la dixième est M."
+    explication: "Le groupe M, O, T revient. La neuvième est T, la dixième est M."
   - enonce: "L, U, N, E, L, U, N, E... Quelle est la onzième lettre\u00a0?"
     bonneReponse: "N"
     distracteurs: ["U", "E"]
     indice: "Cherche le groupe qui se répète, puis continue en comptant."
-    explication: "L, U, N, E revient. La neuvième est L, la dixième U, la onzième N."
+    explication: "Le groupe L, U, N, E revient. La neuvième est L, la dixième U, la onzième N."
   - enonce: "P, A, I, N, P, A, I, N... Quelle est la vingtième lettre\u00a0?"
     bonneReponse: "N"
     distracteurs: ["I", "P"]
     indice: "Cherche le groupe qui se répète, puis continue en comptant."
-    explication: "P, A, I, N revient toutes les 4 lettres. La vingtième finit un groupe\u00a0: N."
+    explication: "Le groupe P, A, I, N revient toutes les 4 lettres. La vingtième finit un groupe\u00a0: N."
   - enonce: "rond, carré, triangle, rond, carré, triangle... Quelle est la septième forme\u00a0?"
     bonneReponse: "rond"
     distracteurs: ["triangle", "carré"]
     indice: "Cherche le groupe qui se répète, puis continue en comptant."
-    explication: "Après la sixième, un triangle, le groupe recommence\u00a0: rond."
+    explication: "La sixième forme est un triangle. Ensuite, le groupe recommence\u00a0: rond."
   - enonce: "étoile, rond, carré, étoile, rond, carré... Quelle est la neuvième forme\u00a0?"
     bonneReponse: "carré"
     distracteurs: ["rond", "étoile"]

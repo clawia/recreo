@@ -26,7 +26,7 @@ items:
     formeDeReference: "130"
     formesAcceptees: []
     indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
-    explication: "6 × 8 = 48. Il faut retirer 178 - 48 = 130."
+    explication: "6 × 8 = 48. On retire 130, car 178 - 48 = 130."
   - enonce: "45 + ? = 9 × 9"
     formeDeReference: "36"
     formesAcceptees: []

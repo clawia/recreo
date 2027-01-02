@@ -45,30 +45,30 @@ items:
   - enonce: "Tom a 135 images et Lina en a 98. Combien d'images Tom a-t-il de plus que Lina\u00a0?"
     formeDeReference: "37"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "La différence entre les deux\u00a0: 135 - 98 = 37."
   - enonce: "Un col est à 2115 m d'altitude, un autre à 1850 m. Combien de mètres les séparent en hauteur\u00a0?"
     formeDeReference: "265"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "La différence entre les deux altitudes\u00a0: 2115 - 1850 = 265."
   - enonce: "Noé a 64 billes et Zoé en a 29 de plus que lui. Combien de billes a Zoé\u00a0?"
     formeDeReference: "93"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "Zoé a la plus grande quantité\u00a0: 64 + 29 = 93."
   - enonce: "Un vélo coûte 189 €, soit 45 € de moins qu'une tente. Quel est le prix de la tente, en euros\u00a0?"
     formeDeReference: "234"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "La tente coûte plus cher que le vélo\u00a0: 189 + 45 = 234."
   - enonce: "Paul a 250 timbres, c'est 75 de plus qu'Ana. Combien de timbres Ana a-t-elle\u00a0?"
     formeDeReference: "175"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "C'est Paul qui en a le plus. Ana\u00a0: 250 - 75 = 175."
   - enonce: "Une ville a 12400 habitants, soit 1850 de plus que sa voisine. Combien d'habitants a la voisine\u00a0?"
     formeDeReference: "10550"
     formesAcceptees: []
-    indice: "Dessine deux barres pour comparer\u00a0: qui a la plus grande\u00a0?"
+    indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "La voisine en a moins\u00a0: 12400 - 1850 = 10550."

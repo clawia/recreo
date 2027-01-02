@@ -20,13 +20,13 @@ items:
     bonneReponse: "non"
     distracteurs: ["oui"]
     indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
-    explication: "5 fois plus de tours coûteraient 15 €, pas 10 €."
+    explication: "Si le prix était proportionnel, 5 tours coûteraient 15 €, pas 10 €."
   - enonce: "Un taxi coûte 4 € au départ, puis 2 € par kilomètre. Le prix est-il proportionnel à la distance\u00a0?"
     bonneReponse: "non"
     distracteurs: ["oui"]
     indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
     explication: "1 km coûte 6 €, mais 2 km coûtent 8 €\u00a0: pas le double."
-  - enonce: "Tous les tickets ont le même prix. Le total est-il proportionnel au nombre de tickets\u00a0?"
+  - enonce: "Tous les tickets ont le même prix. Le prix total est-il proportionnel au nombre de tickets\u00a0?"
     bonneReponse: "oui"
     distracteurs: ["non"]
     indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
