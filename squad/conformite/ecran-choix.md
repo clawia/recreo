@@ -28,13 +28,20 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 | Couple au CP | Jeux joués (paquet) | Verdict |
 |---|---|---|
 | élément court | `cp-rangs-choix`, `cp-problemes-deux-etapes-choix` | **VALIDE** |
-| élément court, signe à placer | `cp-signes-calcul-choix` | **VALIDE SOUS RESERVE** (`P1623`) |
+| élément court, signe à placer | `cp-signes-calcul-choix` | **REFUSE** à `bec79413` (`P1625`) |
 
 - 51 parties, aucun défaut. Les 36 items trouvés du premier coup, corrigés après une erreur et révélés, à chaque fenêtre, jusqu'à la fin.
 - Verdict, bas le plus bas : 300 px sur 1024, 300 sur 1133 et 273 sur 551.
 - Les listes de `cp-rangs-choix` passent sur deux lignes, trois en paysage. L'ordre de lecture reste clair : accepté.
-- Réserve : « 50 ? 20 = 30 » garde son « ? » après la réponse et à la fin. La réponse est marquée à sa place parmi les propositions, donc
-  E4 est tenu. L'égalité complète reste préférable pour lire le signe ; elle peut suivre la correction de `P1623`.
+
+**Motif du refus, un seul, `P1625`.** Rejoué à `bec79413`, 15 parties aux trois fenêtres : le signe prend la place du « ? », mais souligné.
+Le « - » souligné montre deux traits et se lit « = » : « 9 = 4 = 5 » au lieu de « 9 - 4 = 5 ». Dans un jeu qui apprend ces signes, c'est
+une erreur de fait. Même décision que `P0303`. Le « = » est juste, sur fond jaune sans trait.
+
+**Correction attendue** : « + » et « - » placés comme « = », en gras sur fond jaune, sans soulignement, à la confirmation et à la
+révélation. Un nombre placé reste souligné. Je rejouerai ces deux états.
+
+À l'écran de fin, « 50 ? 20 = 30 » garde son « ? » avec « La réponse : - » dessous, comme tous les jeux à choix (`P0420`) : accepté.
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 

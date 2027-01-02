@@ -18,15 +18,12 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 | Couple au CP | Jeu (paquet) | Verdict |
 |---|---|---|
 | saisie d'un calcul | `cp-sommes-saisie` | **VALIDE** |
-| saisie d'une suite, premier passage | `cp-suites-nombres-saisie` | **REFUSE** |
+| saisie d'une suite | `cp-suites-nombres-saisie` | **VALIDE** à `bec79413` |
 
-**Motif du refus, un seul, `P1623`** : la suite n'est jamais complétée. Après la bonne réponse, à la révélation et à l'écran de fin,
-l'enfant relit « 14, 16, 18, ? ». E4 demande la réponse à sa place dans la question ; `P0420` a été refusé pour la même raison.
+**`P1623`, levé.** Refusée à `c946c146` : la suite gardait son « ? » après la réponse. Rejouée à `bec79413`, 21 parties aux quatre
+fenêtres : les 12 suites se lisent « 14, 16, 18, 20 », 20 souligné, à la confirmation, à la révélation et à l'écran de fin. Aucun défaut.
 
-**Correction attendue** : « 14, 16, 18, 20 », 20 marqué comme dans « 46 + 9 = 55 », à la confirmation, à la révélation et à l'écran de
-fin. L'espace insécable devant « ? » reste (`P1620`). Le texte du paquet ne change pas. Je rejouerai ces trois états.
-
-Tenu dans les deux jeux, que le refus ne remet pas en cause :
+Tenu dans les deux jeux, à `c946c146` :
 
 - 44 parties, aucun défaut. Les 24 items trouvés du premier coup, corrigés après une erreur et révélés, à chacune des quatre fenêtres.
 - Verdict, bas le plus bas : 304 px sur 1024, 277 sur 1133 et sur 551.

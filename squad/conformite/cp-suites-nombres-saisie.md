@@ -14,4 +14,4 @@
   Plus de 3 passages de dizaine.
 - Le pas et le sens sont écrits, trois nombres sont donnés. L'indice redit le pas et ne donne pas la réponse.
 - Non servie : la suite récitée à l'oral.
-- Couverture : `MAT-CP-12` attend l'écran, **refusé** (`P1623`).
+- Couverture : `MAT-CP-12`, sauf l'oral. Écran validé à `bec79413`.
