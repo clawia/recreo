@@ -14,7 +14,7 @@ lignesDeReferentiel: ["SCI-CM1-35"]
 plateaux:
   - support: ["Le besoin : boire."]
     indice: "Cherche la contrainte : les mains, le sac, l'âge, le lieu."
-    explication: "Marcher sans ouvrir le sac demande un tuyau : la poche à eau. Un bébé qui tète a besoin d'un biberon."
+    explication: "Pour boire en marchant sans ouvrir son sac, il faut un tuyau : celui de la poche à eau. Un bébé qui tète a besoin d'un biberon."
     paires:
       - element: "Assis à table, devant son assiette"
         cible: "un verre"
@@ -35,7 +35,7 @@ plateaux:
         cible: "des raquettes"
       - element: "Monter des étages sans prendre l'escalier"
         cible: "un ascenseur"
-      - element: "Traverser une ville, sur des rails, à beaucoup"
+      - element: "Traverser la ville sur des rails, très nombreux"
         cible: "un tramway"
     cibleEnTrop: "des palmes"
   - support: ["Le besoin : s'éclairer."]

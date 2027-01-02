@@ -17,7 +17,7 @@ lignesDeReferentiel: ["MUS-CM1-12"]
 plateaux:
   - support: ["Ici, relie chaque phrase à son mot."]
     indice: "Sépare la vitesse, l'aigu et le grave, la couleur du son et l'humeur."
-    explication: "Le tempo dit la vitesse, la hauteur l'aigu ou le grave, le timbre qui joue, le caractère l'humeur."
+    explication: "Le tempo dit la vitesse. La hauteur dit l'aigu ou le grave. Le timbre dit qui joue. Le caractère dit l'humeur."
     paires:
       - element: "La musique va de plus en plus vite."
         cible: "le tempo"
@@ -36,7 +36,7 @@ plateaux:
         cible: "les nuances"
       - element: "Une note est tenue très longtemps."
         cible: "la durée"
-      - element: "Deux chanteurs font un même air à leur façon."
+      - element: "Chacun chante le même air à sa façon."
         cible: "l'interprétation"
       - element: "On reconnaît une voix parmi d'autres."
         cible: "le timbre"
@@ -55,7 +55,7 @@ plateaux:
         cible: "l'interprétation"
     cibleEnTrop: "le timbre"
   - support: ["Ici, relie chaque phrase à son mot."]
-    indice: "La vitesse, la force écrite, l'humeur et la place du son sur l'échelle."
+    indice: "La vitesse, la force écrite, l'humeur et le grave ou l'aigu."
     explication: "Les nuances sont les degrés de force notés sur la partition. Le tempo est la vitesse de la musique."
     paires:
       - element: "La vitesse à laquelle on joue un morceau"

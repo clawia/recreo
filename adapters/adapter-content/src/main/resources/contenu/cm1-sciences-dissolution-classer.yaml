@@ -14,8 +14,8 @@ lignesDeReferentiel: ["SCI-CM1-22"]
 # - gravier, billes de verre, limaille de fer, petits cailloux, trombones : solides mineraux ou metalliques
 #   insolubles dans l'eau ; programme de sciences du cycle 3, p. 4 (critere du filtre) ;
 # - sel : 36 g pour 100 g d'eau a 20 degres, https://fr.wikipedia.org/wiki/Chlorure_de_sodium ;
-# - sucre : environ 200 g pour 100 g d'eau a 20 degres (saccharose, CRC Handbook of Chemistry and Physics,
-#   valeur non relue).
+# - sucre : environ 200 g pour 100 g d'eau a 20 degres https://fr.wikipedia.org/wiki/Saccharose
+#   (2,0047 g par g d'eau a 20 degres).
 # Les quantites s'ecartent de la limite de 20 % au moins.
 plateaux:
   - indice: "Après avoir remué, filtre : ce qui reste sur le filtre ne s'est pas dissous."
@@ -26,7 +26,7 @@ plateaux:
       - nom: "Ne se dissout pas"
         elements: ["sable", "gravier", "café moulu", "billes de verre"]
   - indice: "Après avoir remué, filtre : ce qui reste sur le filtre ne s'est pas dissous."
-    explication: "Le colorant et le sucre passent à travers le filtre avec l'eau. La limaille et les cailloux restent sur le filtre."
+    explication: "Le colorant, le sucre et le sel passent à travers le filtre avec l'eau. La limaille et les cailloux restent sur le filtre."
     categories:
       - nom: "Se dissout dans l'eau"
         elements: ["colorant en poudre", "sucre en morceaux", "sel de table", "sucre roux"]

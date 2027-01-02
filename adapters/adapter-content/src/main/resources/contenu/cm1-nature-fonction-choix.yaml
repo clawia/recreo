@@ -21,12 +21,12 @@ items:
     distracteurs: ["sa nature"]
     indice: "Le sujet dit le rôle du mot dans la phrase."
     explication: "« Sujet » est un rôle dans la phrase : c'est la fonction."
-  - enonce: "Dans « Les enfants chantent. », « chantent » est dit verbe : qu'a-t-on donné ?"
+  - enonce: "Dans « Les enfants chantent. », on dit que « chantent » est un verbe : qu'a-t-on donné ?"
     bonneReponse: "sa nature"
     distracteurs: ["sa fonction"]
-    indice: "Demande-toi si le mot change de classe d'une phrase à l'autre."
+    indice: "« Verbe » dit quelle sorte de mot c'est."
     explication: "« Verbe » est la classe du mot : c'est sa nature."
-  - enonce: "Dans « Hugo lance la balle. », « la balle » est dit complément d'objet : qu'a-t-on donné ?"
+  - enonce: "Dans « Hugo lance la balle. », on dit que « la balle » est complément d'objet : qu'a-t-on donné ?"
     bonneReponse: "sa fonction"
     distracteurs: ["sa nature"]
     indice: "Complément d'objet : c'est un rôle auprès du verbe."
@@ -40,12 +40,12 @@ items:
     bonneReponse: "un adjectif"
     distracteurs: ["un nom", "le verbe"]
     indice: "Ce mot dit comment est le chêne."
-    explication: "« Vieux » dit comment est le nom : c'est un adjectif."
+    explication: "« Vieux » dit comment est le chêne : c'est un adjectif."
   - enonce: "Quelle est la nature du mot « nous » dans « Nous partons tôt. » ?"
     bonneReponse: "un pronom"
     distracteurs: ["le sujet", "un déterminant"]
     indice: "La question porte sur la classe du mot, pas sur son rôle."
-    explication: "« Nous » est un pronom : c'est sa nature. Sujet est sa fonction."
+    explication: "« Nous » est un pronom : c'est sa nature. Ici, sa fonction est sujet."
   - enonce: "Dans « Tom appelle le chien. », quelle est la fonction de « Tom » ?"
     bonneReponse: "sujet"
     distracteurs: ["un nom propre", "complément d'objet"]

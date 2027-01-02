@@ -11,7 +11,9 @@ lignesDeReferentiel: ["SCI-CM1-24"]
 # S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-lumiere-classer.md.
 # Sources :
 # - classement des materiaux : programme de sciences du cycle 3, cite au referentiel ;
-# - translucide : definition et exemples (verre depoli, papier calque),
+# - papier sulfurise translucide : https://fr.wikipedia.org/wiki/Papier_sulfuris%C3%A9 ; cellophane transparente :
+#   https://fr.wikipedia.org/wiki/Cellophane ;
+# - translucide : definition et exemples (verre depoli, papier calque, papier huile),
 #   https://fr.wikipedia.org/wiki/Translucidit%C3%A9 ;
 # - transparent : https://fr.wikipedia.org/wiki/Transparence_(physique) ;
 # - opaque : https://fr.wikipedia.org/wiki/Opacit%C3%A9.
@@ -47,7 +49,7 @@ plateaux:
     explication: "La lumière passe et l'on voit net : transparent. Elle passe et l'on voit flou : translucide. Elle ne passe pas : opaque."
     categories:
       - nom: "Transparent"
-        elements: ["On voit nettement l'oiseau derrière.", "On lit un titre à travers."]
+        elements: ["On voit nettement un oiseau derrière.", "On lit un titre à travers."]
       - nom: "Translucide"
         elements: ["On voit une forme floue.", "La lumière passe, rien n'est net."]
       - nom: "Opaque"
