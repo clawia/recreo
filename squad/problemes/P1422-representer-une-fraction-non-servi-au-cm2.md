@@ -20,5 +20,5 @@ La section 15 groupe « représenter, lire ou écrire » en une part, qu'un item
 
 ## Correction
 
-Verdict : des parts décrites en texte ne comptent pas pour « représenter ». La ligne n'est pas couverte en entier (CC2).
-À arbitrer : des items à choix avec une bande dessinée, couple déjà servi (« élément court + image »), ou une ligne « en cours ».
+Arbitrage `camille-po`, S7-9 : `MAT-CM2-04` est « en cours ». « Représenter » se servira par des questions à choix avec
+dessin : story sous « Sprints suivants » de `programme/backlog.md`.

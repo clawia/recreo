@@ -21,5 +21,5 @@ Les lignes ont été rattachées aux mécaniques sans séparer placer et repére
 
 ## Correction
 
-Au sprint 7, les verdicts nomment ces parts (section 15 de `criteres-prealables.md`). À arbitrer : une question à choix avec une
-droite dessinée pour « repérer », ou une ligne « couverte en partie ».
+Arbitrage `camille-po`, S7-9 : `MAT-CM2-02`, `-05` et `-10` sont « en cours ». « Repérer » se servira par une question à
+choix avec une demi-droite dessinée : story sous « Sprints suivants » de `programme/backlog.md`.

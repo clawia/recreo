@@ -1,6 +1,6 @@
 # P1175 - Deux questions du CM1 portent sur « un million », passé au CM2
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, mesure d'écart
 - Propriétaire : `camille-po`
 
@@ -19,6 +19,6 @@ Le référentiel CM1 suit un texte remplacé (`P1166`).
 
 ## Correction
 
-À faire avec la réécriture du référentiel CM1.
-
-Renvoi : les items sont dans `programme/jeux-a-revoir.md` (`cm1-grands-nombres`, `cm1-grands-nombres-glisser`, `cm1-droite-entiers`, voir `P1210`).
+S7-8, `c06df2dc` : les cinq cas sont remplacés, verdicts de `nadia-prof` dans `conformite/cm1-grands-nombres.md` et
+`ecran-droite-graduee.md`, run [53231756129](https://github.com/clawia/recreo/actions/runs/53231756129) vert sur
+`748afa4b`. Les trois paquets sont sortis de `programme/jeux-a-revoir.md`.

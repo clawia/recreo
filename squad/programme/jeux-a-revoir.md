@@ -4,10 +4,8 @@ Réunion des listes des huit fiches `squad/conformite/referentiels-s06-<lot>.md`
 numérotés dans l'ordre du YAML. Tous ces jeux restent servis (G10), sauf ceux que
 [`paquets.md`](paquets.md) dit absents du catalogue. Aucun YAML n'est modifié au sprint 6 (G11).
 
-- 94 paquets à revoir, dont 40 citent un code retiré (36 au catalogue).
+- 91 paquets à revoir, dont 40 citent un code retiré (36 au catalogue).
 - 33 paquets à rattacher, 41 couples paquet et ligne.
-- `P1175` et `P1210` (un million au CM1) sont les rangées `cm1-grands-nombres`, `cm1-grands-nombres-glisser` et
-  `cm1-droite-entiers`.
 
 ## À revoir
 
@@ -58,7 +56,6 @@ numérotés dans l'ordre du YAML. Tous ces jeux restent servis (G10), sauf ceux 
 | cm1-anglais | langues | 19 à 24 | LVE-CM1-04, LVE-CM1-07 | Drapeau, fêtes et vie quotidienne : la matière convient, la question est à tourner vers une ressemblance ou une différence | `LVE-CM1-07` |
 | cm1-anglais | langues | 16, 17, 18 et 25 | LVE-CM1-04, LVE-CM1-07 | Capitales et monuments : des repères, ni ressemblance ni différence | `LVE-CM2-10`, dont le texte vaut jusqu'à l'été 2027. Sinon, les garder dans ce jeu |
 | cm1-conjugaison-present | francais | 2, 10 | FRA-CM1-09 | « lire » et « courir » ne sont pas dans la liste du CM1 (p. 18) | remplacer par un verbe de la liste |
-| cm1-droite-entiers | maths | première droite, ligne 12 | MAT-CM1-01 | la droite finit à 1 000 000. Les trois nombres à placer, 200 000, 700 000 et 900 000, sont du CM1 (`P1210`) | `MAT-CM1-01`, droite à changer |
 | cm1-emc-droit-devoir | emc | tous | EMC-CM1-07, retirée | ligne retirée | CP. Items 3, 4, 7 et 11 : EMC-CP-15. Items 1, 2, 5, 6, 8, 9 et 10 : EMC-CP-10 |
 | cm1-emc-emotion-ressentir-agir | emc | tous | EMC-CM1-01, retirée | ligne retirée | CE1, émotions d'autrui |
 | cm1-emc-fait-opinion | emc | 1, 3, 5, 7, 9, 11 | EMC-CM1-11, réduite | ligne réduite | Fait ou opinion : aucun niveau |
@@ -78,8 +75,6 @@ numérotés dans l'ordre du YAML. Tous ces jeux restent servis (G10), sauf ceux 
 | cm1-faits-dates-glisser | histoire-geo | 3 | HG-CM1-02 | Napoléon empereur | à réécrire au CM1 |
 | cm1-geographie-puzzle | histoire-geo | 1, 2, 4 | HG-CM1-11, HG-CM1-12 | Périurbain, agriculture, télésiège | CE2 |
 | cm1-geographie-puzzle | histoire-geo | 3, 5 | HG-CM1-13 | Éolienne, énergie fossile | à voir avec le lot `qlm-sciences` |
-| cm1-grands-nombres | maths | « un million » à écrire (ligne 36) et à lire (ligne 65), et « Compare 999 999 et 1 000 000 » (ligne 103) | MAT-CM1-01 | le CM1 s'arrête à 999 999 (`P1175`, `P1210`) | `MAT-CM2-01` et `MAT-CM2-02` |
-| cm1-grands-nombres-glisser | maths | plateau 4, ligne 33 | MAT-CM1-01 | 1 000 000 est à ranger (`P1210`) | `MAT-CM2-02` |
 | cm1-histoire-geographie-echelles-du-lieu-de-vie | histoire-geo | tous | HG-CM1-10, retirée | absent du catalogue : à revoir avant tout import | CP et CM2, sans ligne propre au référentiel CM2 (`P1230`) |
 | cm1-histoire-geographie-nommer-en-geographie | histoire-geo | 1 à 4, 6 à 10 | HG-CM1-11 | Ville, campagne, logement, activités | CE1, CE2 |
 | cm1-histoire-geographie-nommer-en-geographie | histoire-geo | 11 à 13, 15, 17 à 19 | HG-CM1-12 | Se loger, travailler, station touristique | CE2 |

@@ -22,3 +22,5 @@ Trois objectifs regroupés sous un seul verbe.
 
 S7-6 suit le texte (section 15 de `criteres-prealables.md`, ligne `-13`). Reste à corriger l'intitulé, dans
 `competences-cm2.md` et `matrice.md` ensemble.
+
+S7-9 : `MAT-CM2-13` reste « en cours » tant que l'intitulé n'est pas corrigé.

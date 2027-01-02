@@ -75,6 +75,16 @@ Commit `6381f5f3`. Levée et verdict VALIDE de `nadia-prof` : [`ecran-designatio
 
 Les deux paquets passent à VALIDE.
 
+## Levées au sprint 7
+
+Commit `c06df2dc` (S7-8). Levée par `nadia-prof` : [`cm1-grands-nombres.md`](../conformite/cm1-grands-nombres.md).
+
+| Paquet | Réserves levées |
+|---|---|
+| cm1-grands-nombres | F, I |
+
+Le paquet reste « validé sous réserve ».
+
 ## CP
 
 | Paquet | Réserve | Objet | R6 |
@@ -168,10 +178,8 @@ Les deux paquets passent à VALIDE.
 | cm1-eps-roles | EPS-CM1-R6 | Items 1, 4, 8 : un distracteur que personne ne choisit | |
 | cm1-grands-nombres | B (2026-08-15) | `=` n'est jamais la réponse | |
 | cm1-grands-nombres | D | Deux distracteurs non plausibles | |
-| cm1-grands-nombres | F | « un million » posé deux fois | |
 | cm1-grands-nombres | G | Aucun nombre ne désigne quelque chose | |
 | cm1-grands-nombres | H | Séparateur de milliers : U+202F attendu | |
-| cm1-grands-nombres | I | Items « lire » : la réponse n'est jamais la plus petite | |
 | cm1-homophones | n° 2 | Phrases anciennes : le mot voisin suffit | |
 | cm1-homophones | n° 3 | Déséquilibre des sujets masculins et féminins | |
 | cm1-homophones | n° 4 | « Papa ___ maman » suppose une configuration familiale | |
