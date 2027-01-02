@@ -143,6 +143,11 @@ class EcranTest {
                 Arguments.of("cible de", "<input style='width:200px;height:40px'>"),
                 Arguments.of("image absente", "<img src='data:,' alt='x' style='width:60px;height:60px'>"),
                 Arguments.of("superposition", "<p>dessus</p><p style='margin-top:-40px'>dessous</p>"),
+                // ADR-0019 : la classe ne suffit pas, ni le découpage sans la classe.
+                Arguments.of("superposition", "<p><span class='vocal' style='position:absolute'>va avec</span>"
+                        + "<span>cible</span></p>"),
+                Arguments.of("contenu masque", vocal("vocal", "none")),
+                Arguments.of("contenu masque", vocal("", "inset(50%)")),
                 Arguments.of("texte de 15", "<p style='font-size:15px'>petit</p>"),
                 Arguments.of("texte de 24 px, 28 attendus",
                         "<div class='jeu'><p class='enonce' style='font-size:24px'>a</p></div>"),
@@ -239,6 +244,20 @@ class EcranTest {
         page.setContent("<body style='margin:0;font:20px sans-serif'>" + html);
         var lus = defauts();
         assertTrue(lus.stream().anyMatch(d -> d.startsWith(attendu)), lus::toString);
+    }
+
+    /** ADR-0019, P1624 : le texte réservé au lecteur d'écran n'est pas un défaut. */
+    @Test
+    void unTextePourLeLecteurDEcranEstSansDefaut() {
+        fenetre = Fenetre.PAYSAGE;
+        page = navigateur.newPage(fenetre.options());
+        page.setContent("<body style='margin:0;font:20px sans-serif'>" + vocal("vocal", "inset(50%)"));
+        assertEquals(List.of(), defauts());
+    }
+
+    private static String vocal(String classe, String decoupe) {
+        return "<p><span class='" + classe + "' style='position:absolute;width:1px;height:1px;overflow:hidden;"
+                + "white-space:nowrap;clip-path:" + decoupe + "'>va avec</span>cible</p>";
     }
 
     /** ADR-0016 : les boutons radio d'une même droite se touchent et recouvrent leur colonne. */

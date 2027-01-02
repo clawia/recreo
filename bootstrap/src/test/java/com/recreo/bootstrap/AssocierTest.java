@@ -48,6 +48,10 @@ class AssocierTest {
     private static final List<String> ANIMAUX = List.of("chat", "loup", "merle", "pie", "carpe", "truite");
     private static final List<String> CLASSES = List.of("Poils", "Plumes", "Écailles", "Coquille");
 
+    private static final List<String> PHRASES = List.of("Le lion dévore sa proie.", "Le chat ronfle.",
+            "Le loup détale.");
+    private static final String SENS = "manger avec une très grande avidité";
+
     /** La catégorie juste de chaque élément. */
     private static final Map<String, String> RANGEMENT = Map.of("chat", "Poils", "loup", "Poils",
             "merle", "Plumes", "pie", "Plumes", "carpe", "Écailles", "truite", "Coquille");
@@ -63,7 +67,9 @@ class AssocierTest {
             var classer = plateaux(Forme.CLASSER, ANIMAUX, CLASSES, List.of(0, 0, 1, 1, 2, 3));
             var relier = plateaux(Forme.RELIER, List.of("1", "2", "3"), List.of("un", "deux", "trois", "sept"),
                     List.of(0, 1, 2));
-            var jeux = List.of(jeu("classer", classer), jeu("relier", relier));
+            var phrases = plateaux(Forme.RELIER, PHRASES, List.of(SENS, "dormir", "courir", "chanter"),
+                    List.of(0, 1, 2));
+            var jeux = List.of(jeu("classer", classer), jeu("relier", relier), jeu("phrases", phrases));
             return () -> jeux;
         }
 
@@ -224,8 +230,45 @@ class AssocierTest {
         assertEquals("Tu n’as trouvé aucun plateau du premier coup.", page.locator(".trouvees").textContent());
         assertEquals("Tu as joué 3 plateaux.", page.locator(".jouees").textContent());
         assertEquals(3, page.locator(".rangement").count());
-        assertTrue(page.locator(".rangement").first().innerText().contains("carpe\u00a0: Écailles"),
-                () -> page.locator(".rangement").first().innerText());
+        assertTrue(lignes().contains("carpe va avec Écailles"), () -> lignes().toString());
+    }
+
+    /** P1443, P1450, ES1 à ES3 : une flèche dessinée à la place du deux-points, jamais seule en fin de ligne. */
+    @Test
+    void laFinRelieParUneFlecheEtPasParUnDeuxPoints() {
+        var cibles = List.of(SENS, "dormir", "courir", "chanter");
+        jouer("phrases");
+        for (int plateau = 1; plateau <= 3; plateau++) {
+            // Trois erreurs : chaque phrase passe par les trois cibles qui ne sont pas la sienne.
+            for (int decalage = 1; decalage <= 3; decalage++) {
+                for (int i = 0; i < PHRASES.size(); i++) {
+                    placer(PHRASES.get(i), cibles.get((i + decalage) % cibles.size()));
+                }
+                valider().click();
+                attendre();
+            }
+            page.locator(".verdict--revele").waitFor();
+            page.locator(".verdict button").click();
+            attendre();
+        }
+        page.locator(".revisions").waitFor();
+
+        assertEquals(List.of("Le chat ronfle. va avec dormir", "Le lion dévore sa proie. va avec " + SENS,
+                "Le loup détale. va avec courir"), lignes().stream().distinct().sorted().toList());
+        var fleches = page.locator(".rangement .lien > svg.icone--droite");
+        assertEquals(9, fleches.count());
+        assertEquals("true", fleches.first().getAttribute("aria-hidden"));
+        for (int largeur = 280; largeur <= 640; largeur += 8) {
+            page.setViewportSize(largeur, 800);
+            var coupes = (Number) page.evaluate(
+                    "() => [...document.querySelectorAll('.lien')].filter(l => l.getClientRects().length > 1).length");
+            assertEquals(0, coupes.intValue(), "flèche séparée du premier mot à " + largeur);
+        }
+    }
+
+    private List<String> lignes() {
+        return page.locator(".rangement li").allTextContents().stream()
+                .map(ligne -> ligne.replaceAll("\\s+", " ").strip()).toList();
     }
 
     /** M2b, M2j : une cible reçoit un élément, l'ancien revient, et la case qui reste est annoncée. */

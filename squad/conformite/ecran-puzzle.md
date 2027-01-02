@@ -15,6 +15,19 @@
 
 Les noms de paquets sont écrits sans leur fin `-puzzle`.
 
+## Sprint 8 à `6a96fb05` : valeur des lettres au CP (S8-5)
+
+2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Tuiles + lecture par l'adulte : VALIDE.** Joué sur `cp-valeur-lettres-puzzle`.
+
+- Les 11 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés.
+- M4i : le mot dicté n'est pas dans le texte visible, à l'arrivée et après chaque erreur.
+- 8 px au moins entre le texte et la bordure, « sse » et « gne » compris.
+- Plateau vide : 574 px sur 1024, 547 sur 1133 et 332 sur 551. Après une erreur : 673, 646 et 431. Verdict : 308, 281 et 281.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 4 à `545edc3d` : réserve levée
 
 Les 46 plateaux des 10 jeux aux trois fenêtres, aux échelles 2 et 4.

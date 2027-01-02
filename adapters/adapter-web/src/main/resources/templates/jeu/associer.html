@@ -107,11 +107,15 @@
       <p th:each="texte : ${q.support()}" th:text="${texte}"></p>
     </details>
     <ul class="rangement">
-      <li th:each="element, it : ${q.elements()}">
+      <!--/* La flèche reste sur la ligne du premier mot de sa cible (P0884, P1443). */-->
+      <li th:each="element, it : ${q.elements()}"
+          th:with="cible=${q.cibles().get(q.solution().get(it.index))}, coupe=${#strings.indexOf(cible, ' ')}">
         <th:block th:if="${element.image().isPresent()}">
           <img th:replace="~{jeu/supports :: image(${element.image().get().id()}, ${element.texte()}, 'vignette')}">
         </th:block>
-        <span th:if="${element.image().isEmpty()}" th:text="${element.texte()}"></span><span th:text="|&#160;: ${q.cibles().get(q.solution().get(it.index))}|"></span>
+        <span th:if="${element.image().isEmpty()}" th:text="${element.texte()}"></span>
+        <span class="vocal">va avec</span>
+        <span class="lien"><svg th:replace="~{commun/icones :: icone('droite')}"></svg> [[${coupe < 0 ? cible : #strings.substring(cible, 0, coupe)}]]</span>[[${coupe < 0 ? '' : #strings.substring(cible, coupe)}]]
       </li>
     </ul>
   </li>
