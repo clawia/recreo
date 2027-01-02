@@ -53,8 +53,8 @@ Sprint 8, pour les 28 lignes neuves : `MAT-CP-12`, `-13`, `-15`, `-18` à `-21`,
 `-26`, `-32`, `-33`, `FRA-CP-29`, `-31` à `-33`, `-35`, `-36`, `-39`, `FRA-CM1-25`, `-27`, `-29`, `-31`, `-34`, `-40`
 et `-41` :
 
-- **CI** : [run 53287652258](https://github.com/clawia/recreo/actions/runs/53287652258) sur `70d46684`, en cours à
-  l'écriture. Résultat à porter ici avant la fusion.
+- **CI** : [run 53294094215](https://github.com/clawia/recreo/actions/runs/53294094215) sur `0e0b83b9`,
+  vert.
 - **Contenu** : verdicts de `nadia-prof` du 2027-01-02, VALIDE ou VALIDE SOUS RESERVE (`cp-rangs-choix`, `RAN-R1`), une
   fiche `squad/conformite/<paquet>.md` par paquet, citée dans [`paquets.md`](paquets.md).
 - **Écran** : verdicts de `nadia-prof`, dans `squad/conformite/ecran-<mecanique>.md`.

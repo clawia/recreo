@@ -1,6 +1,6 @@
 # P1702 - La matrice déclare 28 lignes couvertes sur un run rouge
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-02, au sprint 8
 - Propriétaire : `camille-po`
 
@@ -21,3 +21,5 @@ La matrice a été écrite pendant le run, et fusionnée à la clôture avant un
 ## Correction
 
 Avant le push : porter le lien d'un run vert dans `matrice.md`, ou retirer « couverte ». Puis vérifier S8-7.
+
+La matrice cite le run [53294094215](https://github.com/clawia/recreo/actions/runs/53294094215), vert sur `0e0b83b9`, avant tout push.
