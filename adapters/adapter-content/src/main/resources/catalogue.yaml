@@ -1297,3 +1297,46 @@ jeux:
     mecanique: glisser-deposer
     paquet: cm2-negation-temps-composes-glisser
     nombreDeManches: 5
+  - id: ranger-alphabet-cp
+    titre: "L'ordre alphabétique"
+    consigne: "Range les mots dans l'ordre de l'alphabet."
+    mecanique: glisser-deposer
+    paquet: cp-alphabet-ranger
+    nombreDeManches: 4
+  - id: relier-synonymes-contraires-cp
+    titre: "Pareil ou contraire"
+    consigne: "Lis la phrase du haut, puis relie les mots."
+    mecanique: associer
+    paquet: cp-synonymes-contraires-associer
+    nombreDeManches: 4
+  - id: classer-accents-cp
+    titre: "Les accents"
+    consigne: "Range chaque mot selon son accent."
+    mecanique: associer
+    paquet: cp-accents-classer
+    nombreDeManches: 4
+  - id: puzzle-valeur-lettres-cp
+    titre: "La bonne lettre"
+    consigne: "Forme avec les tuiles le mot que l'adulte te dit."
+    consigneAdulte: "Dites le mot en entier, autant de fois qu'il le demande."
+    mecanique: puzzle
+    paquet: cp-valeur-lettres-puzzle
+    nombreDeManches: 5
+  - id: classer-types-phrases-cp
+    titre: "Les sortes de phrases"
+    consigne: "Lis chaque phrase, puis range-la."
+    mecanique: associer
+    paquet: cp-types-phrases-classer
+    nombreDeManches: 5
+  - id: classer-genre-cp
+    titre: "Masculin ou féminin"
+    consigne: "Range chaque mot : masculin ou féminin ?"
+    mecanique: associer
+    paquet: cp-genre-classer
+    nombreDeManches: 4
+  - id: relier-etre-avoir-cp
+    titre: "Être et avoir"
+    consigne: "Relie chaque pronom au bon mot."
+    mecanique: associer
+    paquet: cp-etre-avoir-associer
+    nombreDeManches: 4

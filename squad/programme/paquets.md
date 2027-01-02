@@ -331,3 +331,17 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | cm2-accord-sujet-attribut-trou | FRA-CM2-32 | validé | cm2-accord-sujet-attribut-trou.md:7 | oui |
 | cm2-passe-simple-trou | FRA-CM2-33 | validé | cm2-passe-simple-trou.md:7 | oui |
 | cm2-negation-temps-composes-glisser | FRA-CM2-34 | validé | cm2-negation-temps-composes-glisser.md:7 | oui |
+
+## Paquets neufs de round-three, CP français (S8-5)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-alphabet-ranger | FRA-CP-29 | validé | cp-alphabet-ranger.md:7 | oui |
+| cp-synonymes-contraires-associer | FRA-CP-31 | validé | cp-synonymes-contraires-associer.md:7 | oui |
+| cp-accents-classer | FRA-CP-32 | validé | cp-accents-classer.md:7 | oui |
+| cp-valeur-lettres-puzzle | FRA-CP-33 | validé | cp-valeur-lettres-puzzle.md:7 | oui |
+| cp-types-phrases-classer | FRA-CP-35 | validé | cp-types-phrases-classer.md:7 | oui |
+| cp-genre-classer | FRA-CP-36 | validé | cp-genre-classer.md:7 | oui |
+| cp-etre-avoir-associer | FRA-CP-39 | validé | cp-etre-avoir-associer.md:7 | oui |

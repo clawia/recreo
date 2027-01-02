@@ -1,0 +1,44 @@
+schema: 1
+id: cp-synonymes-contraires-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Vocabulaire"
+  competence: "Trouver des synonymes et des antonymes"
+lignesDeReferentiel: ["FRA-CP-31"]
+#
+# S8-5. CS5 : le lien du plateau est dit par son support.
+plateaux:
+  - support: ["Ici, relie les mots de même sens."]
+    indice: "Dis l'un, puis l'autre. Même sens ?"
+    explication: "Ces mots veulent dire presque la même chose."
+    paires:
+      - {element: "content", cible: "joyeux"}
+      - {element: "joli", cible: "beau"}
+      - {element: "fâché", cible: "furieux"}
+    cibleEnTrop: "bleu"
+  - support: ["Ici, relie les mots de même sens."]
+    indice: "Dis l'un, puis l'autre. Même sens ?"
+    explication: "Ces mots veulent dire presque la même chose."
+    paires:
+      - {element: "finir", cible: "terminer"}
+      - {element: "commencer", cible: "débuter"}
+      - {element: "crier", cible: "hurler"}
+    cibleEnTrop: "dormir"
+  - support: ["Ici, relie chaque mot à son contraire."]
+    indice: "Le contraire dit l'inverse. Pense à « oui » et « non »."
+    explication: "Le contraire d'un mot dit l'inverse."
+    paires:
+      - {element: "grand", cible: "petit"}
+      - {element: "chaud", cible: "froid"}
+      - {element: "ouvert", cible: "fermé"}
+    cibleEnTrop: "vert"
+  - support: ["Ici, relie chaque mot à son contraire."]
+    indice: "Le contraire dit l'inverse. Pense à « oui » et « non »."
+    explication: "Le contraire d'un mot dit l'inverse."
+    paires:
+      - {element: "monter", cible: "descendre"}
+      - {element: "allumer", cible: "éteindre"}
+      - {element: "rire", cible: "pleurer"}
+    cibleEnTrop: "manger"

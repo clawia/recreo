@@ -19,6 +19,38 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 8 à `6a96fb05` : français du CP (S8-5)
+
+2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| paires + texte support | `cp-synonymes-contraires`, `cp-etre-avoir` (`-associer`) | **VALIDE** |
+| catégories | `cp-accents`, `cp-genre` (`-classer`) | **VALIDE** |
+| catégories, en phrases, avec et sans texte support | `cp-types-phrases-classer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des paquets.
+
+- Les 21 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles (`P0503`).
+- Bas le plus bas, « Valider » compris :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 793 | 937 | 269 |
+  | 1133 | 766 | 910 | 242 |
+  | 551 | 536 | 659 | 215 |
+
+  Tous les plateaux vides tiennent sans défiler, ceux de phrases compris. Après une erreur, il faut défiler en paysage : accepté, le verdict et
+  « Valider » restent en haut.
+- Vies : au CP, un cœur rendu à chaque plateau trouvé du premier coup, partie menée au bout à 0 cœur.
+- Rejoués en entier à `ee1589cc`, les cinq jeux : mêmes hauteurs, aucun défaut en cours de partie.
+- Fin de partie à `ee1589cc` (`P1443`) : pour les deux jeux à relier, les 24 paires révélées s'écrivent « je », une flèche, « suis », aux trois
+  fenêtres. Aucun deux-points, la flèche reste sur la ligne de sa cible.
+- `controle-ecran.js`, lancé sur cet écran de fin, signale « va avec » comme masqué et superposé. C'est le texte de 1 px réservé au lecteur
+  d'écran (ES2), invisible sur les captures : fausse alerte (`P1624`), pas un défaut.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 à `07441886` : paires au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE SOUS RESERVE (`P1443`).**

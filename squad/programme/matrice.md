@@ -172,17 +172,17 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CP-26 | Participer à un échange en respectant les règles, en écoutant les autres et en donnant son avis. | non couvrable | - | non couverte |
 | FRA-CP-27 | Percevoir la différence entre deux niveaux de langue et choisir le plus adapté à la situation. | non couvert | - | non couverte |
 | FRA-CP-28 | Être sensible aux différents sens d'un mot, au sens propre et au sens figuré. | non couvert | - | non couverte |
-| FRA-CP-29 | Commencer à utiliser l'ordre alphabétique pour chercher dans un dictionnaire adapté. | non couvert | - | non couverte |
+| FRA-CP-29 | Commencer à utiliser l'ordre alphabétique pour chercher dans un dictionnaire adapté. | non couvert | cp-alphabet-ranger | non couverte |
 | FRA-CP-30 | Regrouper des mots par thème, par classe grammaticale, par famille ou par ressemblance de forme, et justifier le classement. | non couvert | - | non couverte |
-| FRA-CP-31 | Trouver des synonymes et des antonymes. | non couvert | - | non couverte |
-| FRA-CP-32 | Identifier et nommer les accents. | non couvert | - | non couverte |
-| FRA-CP-33 | Connaître la valeur de s, c et g et la forme de certains graphèmes selon la lettre qui suit (an ou am, en ou em, on ou om, in ou im). | non couvert | - | non couverte |
+| FRA-CP-31 | Trouver des synonymes et des antonymes. | non couvert | cp-synonymes-contraires-associer | non couverte |
+| FRA-CP-32 | Identifier et nommer les accents. | non couvert | cp-accents-classer | non couverte |
+| FRA-CP-33 | Connaître la valeur de s, c et g et la forme de certains graphèmes selon la lettre qui suit (an ou am, en ou em, on ou om, in ou im). | non couvert | cp-valeur-lettres-puzzle | non couverte |
 | FRA-CP-34 | S'approprier la phrase simple et ses trois marqueurs : majuscule initiale, ponctuation finale forte et sens. | non couvert | - | non couverte |
-| FRA-CP-35 | Reconnaître les trois types de phrases (déclarative, interrogative, impérative) à l'aide de la ponctuation, et les formes négative et exclamative. | non couvert | - | non couverte |
-| FRA-CP-36 | Comprendre le masculin et le féminin. | non couvert | - | non couverte |
+| FRA-CP-35 | Reconnaître les trois types de phrases (déclarative, interrogative, impérative) à l'aide de la ponctuation, et les formes négative et exclamative. | non couvert | cp-types-phrases-classer | non couverte |
+| FRA-CP-36 | Comprendre le masculin et le féminin. | non couvert | cp-genre-classer | non couverte |
 | FRA-CP-37 | Comprendre que des éléments de la phrase fonctionnent ensemble (sujet et verbe ; déterminant, nom et adjectif), et repérer les marques régulières de genre et de nombre de la chaine d'accords. | non couvert | - | non couverte |
 | FRA-CP-38 | S'initier à la relation entre le sujet et le verbe, et observer les formes verbales fréquentes et régulières. | non couvert | - | non couverte |
-| FRA-CP-39 | Conjuguer être et avoir au présent de l'indicatif. | non couvert | - | non couverte |
+| FRA-CP-39 | Conjuguer être et avoir au présent de l'indicatif. | non couvert | cp-etre-avoir-associer | non couverte |
 
 ## Questionner le monde CP
 

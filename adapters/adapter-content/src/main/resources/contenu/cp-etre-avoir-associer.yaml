@@ -1,0 +1,44 @@
+schema: 1
+id: cp-etre-avoir-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Conjuguer être et avoir au présent de l'indicatif"
+lignesDeReferentiel: ["FRA-CP-39"]
+#
+# S8-5. Un seul verbe par plateau, aucune cible en trop ne convient a un pronom du plateau.
+plateaux:
+  - support: ["Ici, c'est le verbe être."]
+    indice: "Dis le pronom, puis essaie chaque mot."
+    explication: "Je suis, tu es, nous sommes."
+    paires:
+      - {element: "je", cible: "suis"}
+      - {element: "tu", cible: "es"}
+      - {element: "nous", cible: "sommes"}
+    cibleEnTrop: "sont"
+  - support: ["Ici, c'est le verbe être."]
+    indice: "Dis le pronom, puis essaie chaque mot."
+    explication: "Il est, vous êtes, ils sont."
+    paires:
+      - {element: "il", cible: "est"}
+      - {element: "vous", cible: "êtes"}
+      - {element: "ils", cible: "sont"}
+    cibleEnTrop: "es"
+  - support: ["Ici, c'est le verbe avoir."]
+    indice: "Dis le pronom, puis essaie chaque mot."
+    explication: "J'ai, tu as, nous avons."
+    paires:
+      - {element: "j'", cible: "ai"}
+      - {element: "tu", cible: "as"}
+      - {element: "nous", cible: "avons"}
+    cibleEnTrop: "ont"
+  - support: ["Ici, c'est le verbe avoir."]
+    indice: "Dis le pronom, puis essaie chaque mot."
+    explication: "Elle a, vous avez, elles ont."
+    paires:
+      - {element: "elle", cible: "a"}
+      - {element: "vous", cible: "avez"}
+      - {element: "elles", cible: "ont"}
+    cibleEnTrop: "as"
