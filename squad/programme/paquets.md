@@ -109,7 +109,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cm1-eps-effets-activite | EPS-CM1-10 | validé sous réserve | FICHE-bandit-manchot-effets-activite-eps-cm1.md:88 | oui |
 | cm1-eps-roles | EPS-CM1-09 | validé sous réserve | FICHE-bandit-manchot-roles-eps-cm1.md:15 | oui |
 | cm1-fractions | MAT-CM1-06 | validé | FICHE-bandit-manchot-fractions-cm1.md:169 | oui |
-| cm1-grands-nombres | MAT-CM1-01 | validé sous réserve | FICHE-bandit-manchot-grands-nombres-cm1.md:687 | oui |
+| cm1-grands-nombres | MAT-CM1-01 | validé sous réserve | cm1-grands-nombres.md:6 | oui |
 | cm1-hda-caracteristiques-techniques | HDA-CM1-02 | non validé | aucune fiche trouvée | non |
 | cm1-hda-decrire-lexique | HDA-CM1-01 | non validé | aucune fiche trouvée | non |
 | cm1-hda-epoque-civilisation | HDA-CM1-04 | non validé | aucune fiche trouvée | non |
@@ -134,7 +134,7 @@ Source : `round-two` à `69d13a14`, lecture seule. Chemins
 | cm1-problemes-etapes | MAT-CM1-07 | validé | FICHE-bandit-manchot-problemes-etapes-cm1.md:348 | oui |
 | cm1-reperes | FRA-CM1-10 | validé sous réserve | FICHE-bandit-manchot-reperes-cm1.md:321 | oui |
 | cm1-sciences-activite-humaine | SCI-CM1-18 | non validé | FICHE-bandit-manchot-activite-humaine-cm1.md:17 | non |
-| cm1-sciences-chaine-alimentaire | SCI-CM1-17 | validé sous réserve | FICHE-bandit-manchot-chaine-alimentaire-cm1.md:8 | oui |
+| cm1-sciences-chaine-alimentaire | SCI-CM1-17 | validé sous réserve | cm1-sciences-chaine-alimentaire.md:6 | oui |
 | cm1-sciences-classer-etres-vivants | SCI-CM1-06 | validé | FICHE-bandit-manchot-classer-etres-vivants-cm1.md:11 | oui |
 | cm1-sciences-corps | SCI-CM1-10 | validé | FICHE-bandit-manchot-corps-cm1.md:26 | oui |
 | cm1-sciences-energie | SCI-CM1-04 | validé | FICHE-bandit-manchot-energie-cm1.md:10 | oui |

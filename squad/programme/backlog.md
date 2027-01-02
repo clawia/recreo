@@ -1098,7 +1098,7 @@ remplace cette règle au CM2 et arrive dans le commit du code et de ses tests. L
 |---|---|---|
 | Chaque règle de S7-2 sur les droites : valeur limite acceptée et première refusée au CM2 (NV2, NV5), refus qui nomme le CM2 (NV4) | tests de `Paquet` et de `CatalogueYamlTest` | `marc-dev` : run vert |
 | Le tiers de M7q compare le dénominateur au nombre de parts de l'unité, pas de la droite (`P1491`) | test : trois droites de 0 à 2, en quarts, en tiers et en cinquièmes, où chacune ne place que son dénominateur, sont refusées | `marc-dev` : run vert |
-| Les bornes du CP et du CM1 ne changent pas | leurs tests inchangés ; paquets de droite servis inchangés | `yanis-qa` : diff des tests et des YAML de droite |
+| Les bornes du CP et du CM1 ne changent pas | leurs tests inchangés ; paquets de droite servis inchangés par la branche de S7-3 | `yanis-qa` : diff des tests et des YAML de droite de `s07-droite-regles` |
 | Une droite limite de chaque forme neuve tient aux fenêtres d'`ADR-0009` | contrôle d'écran sur un paquet fictif | `marc-dev` : run vert |
 | `P1173` résolu | fiche mise à jour avec le run | `marc-dev` |
 
@@ -1178,6 +1178,20 @@ En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fau
 | 6 | Voir « Sprint 6 » |
 | 7 | Voir « Sprint 7 » |
 | 8 et suivants | Les lignes CM2 restantes, puis les lignes neuves du CP et du CM1 (`DEC-0009`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
+
+### Compléter `MAT-CM2-02`, `-04`, `-05` et `-10` (`P1401`, `P1422`)
+
+En tant qu'élève de CM2, je veux lire un nombre ou une fraction sur un dessin, afin de travailler les deux sens. **Lignes** :
+`MAT-CM2-02`, `-04`, `-05`, `-10`. **Mécanique** : question à choix avec image, existante. Faisabilité des dessins à
+confirmer par `theo-archi` au planning.
+
+| Critère | Vérification |
+|---|---|
+| `-02`, `-05`, `-10` : un paquet par ligne montre une graduation sur une demi-droite dessinée et demande son nombre | verdict de `nadia-prof` par paquet |
+| `-04` : un paquet fait passer d'un dessin à une fraction et d'une fraction à un dessin, à parts égales et unité identifiable | verdict de `nadia-prof` |
+| `-05` : placer une somme comme 1 + 3/4 : servi, ou dit non servable avec son motif dans `competences-cm2.md` | lecture |
+| Aux fenêtres d'`ADR-0009`, aucun item coupé ni superposé | `ControleDesItemsTest` |
+| `parts-familles.py` au code 0, CI verte | sortie et lien du run |
 
 ## Questions ouvertes
 

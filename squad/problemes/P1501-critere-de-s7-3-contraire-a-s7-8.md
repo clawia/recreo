@@ -1,6 +1,6 @@
 # P1501 - « Paquets de droite inchangés » en S7-3, alors que S7-8 en modifie un
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-01, au planning du sprint 7
 - Propriétaire : `camille-po`
 
@@ -19,5 +19,4 @@ Critère sans référence de comparaison.
 
 ## Correction
 
-Préciser dans S7-3 que la comparaison porte sur le diff de sa branche. En attendant, consigne donnée à `yanis-qa` dans
-`sprints/s07.md`.
+Le critère de S7-3, dans `programme/backlog.md`, porte sur le diff de `s07-droite-regles`.

@@ -1,6 +1,6 @@
 # P1210 - Le million est dans trois paquets du CM1, pas dans deux questions
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, 2027-01-01, sprint 6 (S6-2)
 - Propriétaire : `camille-po`
 
@@ -25,4 +25,6 @@ La mesure d'écart n'a cherché que les mots « un million » dans un seul paque
 
 ## Correction
 
-Les cinq cas sont dans `programme/jeux-a-revoir.md`. Arbitrage `camille-po` : ils se corrigent avec `P1175`, dans une story de contenu du sprint 7 ou suivant. Aucun YAML ne change au sprint 6 (G11).
+S7-8, `c06df2dc` : les cinq cas sont remplacés, verdicts de `nadia-prof` dans `conformite/cm1-grands-nombres.md` et
+`ecran-droite-graduee.md`, run [53231756129](https://github.com/clawia/recreo/actions/runs/53231756129) vert sur
+`748afa4b`. Les trois paquets sont sortis de `programme/jeux-a-revoir.md`.
