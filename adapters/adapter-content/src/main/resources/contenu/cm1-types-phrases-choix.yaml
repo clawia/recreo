@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-types-phrases-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier les types et les formes de phrases, leurs effets, et passer de l'un à l'autre"
+lignesDeReferentiel: ["FRA-CM1-29"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-types-phrases-choix.md.
+items:
+  - enonce: "« Le train part à huit heures. » Quel est le type de cette phrase ?"
+    bonneReponse: "déclarative"
+    distracteurs: ["interrogative", "impérative"]
+    indice: "Demande-toi si la phrase raconte, demande ou ordonne."
+    explication: "La phrase donne une information : elle est déclarative."
+  - enonce: "« Où as-tu rangé tes clés ? » Quel est le type de cette phrase ?"
+    bonneReponse: "interrogative"
+    distracteurs: ["déclarative", "impérative"]
+    indice: "Demande-toi si la phrase raconte, demande ou ordonne."
+    explication: "La phrase pose une question : elle est interrogative."
+  - enonce: "« Ferme doucement la porte. » Quel est le type de cette phrase ?"
+    bonneReponse: "impérative"
+    distracteurs: ["déclarative", "interrogative"]
+    indice: "Demande-toi si la phrase raconte, demande ou ordonne."
+    explication: "La phrase donne un ordre : elle est impérative."
+  - enonce: "« Je n'ai pas fini mon livre. » Quelle est la forme de cette phrase ?"
+    bonneReponse: "négative"
+    distracteurs: ["exclamative"]
+    indice: "Cherche les mots qui disent non, ou le point à la fin."
+    explication: "« N' » et « pas » disent non : la phrase est négative."
+  - enonce: "« Comme ce gâteau est bon ! » Quelle est la forme de cette phrase ?"
+    bonneReponse: "exclamative"
+    distracteurs: ["négative"]
+    indice: "Cherche les mots qui disent non, ou le point à la fin."
+    explication: "La phrase montre une émotion et finit par « ! » : elle est exclamative."
+  - enonce: "« Range ton cartable. » Que fait cette phrase à celui qui la lit ?"
+    bonneReponse: "Elle lui donne un ordre."
+    distracteurs: ["Elle lui pose une question.", "Elle lui donne une information."]
+    indice: "Imagine que quelqu'un te dise cette phrase : que dois-tu faire ?"
+    explication: "Le verbe sans sujet demande d'agir : c'est un ordre."
+  - enonce: "« Veux-tu jouer avec moi ? » Qu'attend celui qui dit cette phrase ?"
+    bonneReponse: "une réponse"
+    distracteurs: ["qu'on lui obéisse", "rien, il informe seulement"]
+    indice: "Regarde le point à la fin de la phrase."
+    explication: "La phrase pose une question : celui qui la dit attend une réponse."
+  - enonce: "« Quelle belle surprise ! » Quel effet produit cette phrase ?"
+    bonneReponse: "Elle montre une émotion forte."
+    distracteurs: ["Elle dit qu'une chose n'est pas vraie."]
+    indice: "Lis la phrase à voix haute, en suivant le point de la fin."
+    explication: "La forme exclamative fait entendre la joie ou la surprise."
+  - enonce: "« Tu viens avec nous. » Transforme en phrase interrogative."
+    bonneReponse: "Viens-tu avec nous ?"
+    distracteurs: ["Viens avec nous.", "Venais-tu avec nous ?"]
+    indice: "Pose la question sans changer le temps du verbe."
+    explication: "Le sujet « tu » passe après le verbe, qui reste au présent."
+  - enonce: "« Tu fermes la porte. » Transforme en phrase impérative."
+    bonneReponse: "Ferme la porte."
+    distracteurs: ["Fermes-tu la porte ?", "Tu fermeras la porte."]
+    indice: "À l'impératif, on donne un ordre sans écrire le sujet."
+    explication: "Le sujet « tu » disparaît, et « ferme » n'a pas de « s »."
+  - enonce: "« Il mange sa soupe. » Transforme en phrase négative."
+    bonneReponse: "Il ne mange pas sa soupe."
+    distracteurs: ["Il mange pas sa soupe.", "Il ne mangeait pas sa soupe."]
+    indice: "À l'écrit, la négation a deux mots autour du verbe."
+    explication: "« Ne » et « pas » entourent le verbe, et le temps ne change pas."
+  - enonce: "« Ce dessin est beau. » Transforme en phrase exclamative."
+    bonneReponse: "Comme ce dessin est beau !"
+    distracteurs: ["Comme ce dessin était beau !", "Comme ce dessin est laid !"]
+    indice: "Montre une émotion sans changer le sens ni le temps."
+    explication: "« Comme » et « ! » montrent l'émotion. Le sens et le temps ne changent pas."

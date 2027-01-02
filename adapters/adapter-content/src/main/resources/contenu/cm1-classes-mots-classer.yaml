@@ -1,0 +1,48 @@
+schema: 1
+id: cm1-classes-mots-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier et nommer les déterminants, les conjonctions de coordination et les adverbes"
+lignesDeReferentiel: ["FRA-CM1-34"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-classes-mots-classer.md.
+plateaux:
+  - indice: "Un possessif dit à qui c'est, un démonstratif montre. L'article ne fait ni l'un ni l'autre."
+    explication: "« Le » et « une » sont des articles, « mon » et « ses » disent à qui c'est, « ce » et « cette » montrent."
+    categories:
+      - nom: "Article"
+        elements: ["« Le » chat dort.", "« Une » fille chante."]
+      - nom: "Possessif"
+        elements: ["« Mon » vélo est rouge.", "« Ses » bottes brillent."]
+      - nom: "Démonstratif"
+        elements: ["« Ce » pain est chaud.", "« Cette » rue est calme."]
+  - indice: "Un possessif dit à qui c'est, un démonstratif montre. L'article ne fait ni l'un ni l'autre."
+    explication: "« Un » et « les » sont des articles, « notre » et « ta » disent à qui c'est, « cet » et « ces » montrent."
+    categories:
+      - nom: "Article"
+        elements: ["J'ai vu « un » renard.", "« Les » feuilles tombent."]
+      - nom: "Possessif"
+        elements: ["« Notre » jardin est grand.", "Range « ta » chambre."]
+      - nom: "Démonstratif"
+        elements: ["« Cet » arbre est vieux.", "Prends « ces » clés."]
+  - indice: "Le déterminant précède un nom, la conjonction relie, l'adverbe précise un verbe."
+    explication: "« Cette » et « un » précèdent un nom, « mais » et « ou » relient, « vite » et « toujours » précisent le verbe."
+    categories:
+      - nom: "Déterminant"
+        elements: ["« Cette » glace fond.", "« Un » oiseau passe."]
+      - nom: "Conjonction de coordination"
+        elements: ["Il pleut, « mais » je sors.", "Tu viens « ou » tu restes ?"]
+      - nom: "Adverbe"
+        elements: ["Le chien court « vite ».", "Elle arrive « toujours » tôt."]
+  - indice: "Le déterminant précède un nom, la conjonction relie, l'adverbe précise un verbe."
+    explication: "« Mes » et « la » précèdent un nom, « et » et « car » relient, « souvent » et « bientôt » précisent le verbe."
+    categories:
+      - nom: "Déterminant"
+        elements: ["« Mes » gants sont neufs.", "« La » porte claque."]
+      - nom: "Conjonction de coordination"
+        elements: ["Léa « et » Tom jouent.", "Je bois, « car » j'ai soif."]
+      - nom: "Adverbe"
+        elements: ["Nous nageons « souvent ».", "Il partira « bientôt »."]

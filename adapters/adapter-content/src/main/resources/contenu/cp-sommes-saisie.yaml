@@ -1,0 +1,74 @@
+schema: 1
+id: cp-sommes-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Ajouter un nombre inférieur à 10, ajouter deux nombres inférieurs à 100"
+lignesDeReferentiel: ["MAT-CP-20"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-sommes-saisie.md.
+# Six sommes avec un nombre a un chiffre, six sommes de deux nombres a deux chiffres.
+exigenceDeForme: libre
+items:
+  - enonce: "23 + 5 = ?"
+    formeDeReference: "28"
+    formesAcceptees: []
+    indice: "Pars de 23 et avance de 5."
+    explication: "23 + 5 = 28 : 3 + 5 = 8 unités, ajoutées à 20."
+  - enonce: "41 + 6 = ?"
+    formeDeReference: "47"
+    formesAcceptees: []
+    indice: "Pars de 41 et avance de 6."
+    explication: "41 + 6 = 47 : 1 + 6 = 7 unités, ajoutées à 40."
+  - enonce: "52 + 4 = ?"
+    formeDeReference: "56"
+    formesAcceptees: []
+    indice: "Pars de 52 et avance de 4."
+    explication: "52 + 4 = 56 : 2 + 4 = 6 unités, ajoutées à 50."
+  - enonce: "37 + 5 = ?"
+    formeDeReference: "42"
+    formesAcceptees: []
+    indice: "Pars de 37 et avance de 5."
+    explication: "37 + 5 = 42 : 7 + 5 = 12 unités, ajoutées à 30."
+  - enonce: "46 + 9 = ?"
+    formeDeReference: "55"
+    formesAcceptees: []
+    indice: "Pars de 46 et avance de 9."
+    explication: "46 + 9 = 55 : 6 + 9 = 15 unités, ajoutées à 40."
+  - enonce: "68 + 9 = ?"
+    formeDeReference: "77"
+    formesAcceptees: []
+    indice: "Pars de 68 et avance de 9."
+    explication: "68 + 9 = 77 : 8 + 9 = 17 unités, ajoutées à 60."
+  - enonce: "23 + 45 = ?"
+    formeDeReference: "68"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "20 + 40 = 60, et 3 + 5 = 8. En tout, 68."
+  - enonce: "51 + 34 = ?"
+    formeDeReference: "85"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "50 + 30 = 80, et 1 + 4 = 5. En tout, 85."
+  - enonce: "62 + 17 = ?"
+    formeDeReference: "79"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "60 + 10 = 70, et 2 + 7 = 9. En tout, 79."
+  - enonce: "38 + 25 = ?"
+    formeDeReference: "63"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "30 + 20 = 50, et 8 + 5 = 13. En tout, 63."
+  - enonce: "47 + 36 = ?"
+    formeDeReference: "83"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "40 + 30 = 70, et 7 + 6 = 13. En tout, 83."
+  - enonce: "56 + 44 = ?"
+    formeDeReference: "100"
+    formesAcceptees: []
+    indice: "Ajoute les dizaines ensemble, puis les unités ensemble."
+    explication: "50 + 40 = 90, et 6 + 4 = 10. En tout, 100."

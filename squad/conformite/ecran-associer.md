@@ -19,6 +19,32 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 8 à `7cca7597` : français du CM1
+
+2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut. À la fin, le script signale le texte réservé au lecteur d'écran (« va avec ») : il est invisible, je ne le compte pas.
+
+| Couple au CM1 | Jeu joué (paquet) | Verdict |
+|---|---|---|
+| paires + texte support | `cm1-formation-mots-associer` | **VALIDE** |
+| catégories, en phrases | `cm1-classes-mots-classer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. `cm1-formation-mots-associer`, corrigé (`P1652`), rejoué en entier à
+`d5a7f527` : sans défaut, mêmes hauteurs.
+
+- Les 9 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés pour les paires. Avec trois
+  catégories, pas de révélation (`P0503`).
+- **Défilement : accepté.** M2m l'admet avec un support et pour les phrases. Bas le plus bas, « Valider » compris :
+
+  | Bas limite | Paires, à l'arrivée | Paires, après une erreur | Catégories, à l'arrivée | Catégories, après une erreur |
+  |---|---|---|---|---|
+  | 1024 | 874 | 1038 | 731 | 902 |
+  | 1133 | 847 | 1011 | 704 | 875 |
+  | 551 | 735 | 872 | 480 | 603 |
+
+- En paysage, « Valider » reste en haut, à 211 px au plus. Verdict : 269, 242 et 242 px.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `6a96fb05` : français du CP (S8-5)
 
 2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
@@ -51,6 +77,31 @@ Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des pa
   d'écran (ES2), invisible sur les captures : fausse alerte (`P1624`), pas un défaut.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
 
+## Sprint 8 : flèche à l'écran de fin (ES4)
+
+2027-01-02, jar construit depuis `c946c146`. **Séparateur : VALIDE. `P1443` et `P1450` sont levés.**
+
+- `cm2-double-moitie-associer` et `cm2-mots-sens-associer`, toutes réponses fausses jusqu'à la fin, aux trois fenêtres d'`ADR-0009`, plus
+  les six captures de `lea-dev` : 15 et 18 paires relues par partie, « 8,2 × 5 → 41 », « Lina « dévore » ce roman. → lire avec passion ».
+- ES1 : aucun deux-points ajouté, le point final des phrases reste. ES2 : le lecteur d'écran reçoit « va avec », séparé par des espaces ;
+  lu dans la page, pas écouté. ES3 : la flèche n'est jamais seule en fin de ligne, encre foncée sur blanc.
+- Une cible longue passe à la ligne après la flèche : accepté.
+- D5 : aucun défaut visible. `controle-ecran.js` signale le texte masqué « va avec », que l'enfant ne voit pas (`P1624`).
+- `cm2-nature-mots-classer`, cité par `P1450`, n'est pas rejoué : même fragment.
+
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue.
+
+**Paires au CP, `cp-dizaines-relier` et `cp-doubles-moities-relier` : VALIDE.**
+
+- 18 parties. Les 6 plateaux trouvés du premier coup, après une erreur et révélés, à chaque fenêtre. Aucun défaut, sauf `P1624`.
+- Plateau vide, tout compris : 779 px sur 1024, 752 sur 1133 et 403 sur 551. Verdict : 269, 215 et 215 px.
+- En paysage, « moitié de 14 » passe sur deux lignes une fois posé : accepté, aucun mot coupé.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `0dae7957` : calcul au CM1
 
 2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à l'arrivée, après chaque réponse et à
@@ -80,14 +131,14 @@ la fin, sans défaut.
 
 ## Sprint 7 à `07441886` : paires au CM2
 
-2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE SOUS RESERVE (`P1443`).**
+2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE**, réserve `P1443` levée
+au sprint 8.
 
 - Les cinq jeux `cm2-*-associer`, trois parties au moins par fenêtre : une erreur par plateau, que des réponses fausses, sans faute.
   Les 17 plateaux sont corrigés après une erreur et révélés à chaque fenêtre.
 - `controle-ecran.js` à chaque état joué, sans défaut. Plateau vide : 956 px sur 1024, 929 sur 1133 et 536 sur 551. Verdict : 300,
   300 et 273 px.
 - Révélation à la troisième erreur, avec l'explication. Un cœur perdu par plateau révélé, fin de partie après le troisième.
-- Réserve, 2027-01-02 : l'écran de fin écrit « 24 ÷ 100 : 0,24 » (`P1443`).
 - Rejoués à `6f1ee87e` : `cm2-faits-numeriques` et `cm2-double-moitie`, cinq parties au moins par fenêtre, les 8 plateaux après une
   erreur et révélés. Mêmes hauteurs, aucun défaut.
 
@@ -98,8 +149,8 @@ sans défaut.
 
 | Couple au CM2 | Jeux joués (paquet) | Verdict |
 |---|---|---|
-| catégories, en phrases | `cm2-attribut-objet`, `cm2-circonstanciels`, `cm2-nature-mots`, `cm2-phrase-simple-complexe`, `cm2-pronoms` (`-classer`) | **VALIDE SOUS RESERVE** (`P1450`) |
-| paires, en phrases | `cm2-mots-sens` | **VALIDE SOUS RESERVE** (`P1450`) |
+| catégories, en phrases | `cm2-attribut-objet`, `cm2-circonstanciels`, `cm2-nature-mots`, `cm2-phrase-simple-complexe`, `cm2-pronoms` (`-classer`) | **VALIDE**, réserve `P1450` levée au sprint 8 |
+| paires, en phrases | `cm2-mots-sens` | **VALIDE**, réserve `P1450` levée au sprint 8 |
 
 - Les 18 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles
   (`P0503`).
@@ -117,8 +168,6 @@ sans défaut.
   lignes à 640 et à 1024 px de large : le tableau donne le plus bas des deux passages, le défilement reste accepté.
 - En paysage, « Valider » reste en haut : 238 px au plus.
 - Verdict : 296 px sur 1024, 269 sur 1133 et 242 sur 551.
-- Réserve, 2027-01-02 : la fin de partie écrit « . : » ou « ? : » après une phrase (`P1450`). Parmi ces six jeux, elle n'apparaît que pour
-  `cm2-mots-sens` et le plateau 3 de `cm2-nature-mots`, les seuls à pouvoir être révélés.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
 
 ## Sprint 7 : premier passage au CM2 (C-7)
