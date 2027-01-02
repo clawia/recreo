@@ -18,7 +18,7 @@ plateaux:
       - {nom: "Les habits", elements: ["manteau", "jupe", "bonnet"]}
   - support: ["Ici, range selon la sorte de mot."]
     indice: "Une chose, une action ou une qualité ?"
-    explication: "Nom : une chose. Verbe : une action. Adjectif : comment."
+    explication: "Nom : une chose. Verbe : une action. Adjectif : comment est la chose."
     categories:
       - {nom: "Nom", elements: ["fenêtre", "arbre"]}
       - {nom: "Verbe", elements: ["courir", "dormir"]}

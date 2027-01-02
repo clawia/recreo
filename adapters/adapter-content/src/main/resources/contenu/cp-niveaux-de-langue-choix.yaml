@@ -23,7 +23,7 @@ items:
   - enonce: "Quel mot dit-on plutôt entre copains ?"
     bonneReponse: "bagnole"
     distracteurs: ["voiture"]
-    indice: "L'un des deux mots est plus familier."
+    indice: "Pense à ce qu'on dit entre copains."
     explication: "« Bagnole » va entre copains. « Voiture » va partout."
   - enonce: "Dans un exposé, quel mot dit-on plutôt ?"
     bonneReponse: "travail"
@@ -38,7 +38,7 @@ items:
   - enonce: "Quelle phrase dit-on plutôt entre amis ?"
     bonneReponse: "Je vais bosser un peu."
     distracteurs: ["Je vais travailler un peu."]
-    indice: "Cherche le mot le plus familier."
+    indice: "Cherche le mot qu'on dit dans la cour."
     explication: "« Bosser » va entre amis. « Travailler » va partout."
   - enonce: "Tu joues avec ton ami. Tu dis plutôt :"
     bonneReponse: "On se marre bien !"
@@ -55,7 +55,7 @@ items:
     distracteurs: ["J'ai bien rigolé."]
     indice: "Pense aux mots qu'on dit à l'école."
     explication: "À la directrice, on dit plutôt « ri »."
-  - enonce: "Tu montres ton vélo à un copain. Tu dis :"
+  - enonce: "Tu montres ton vélo à un copain. Tu dis plutôt :"
     bonneReponse: "Regarde ma super bécane !"
     distracteurs: ["Regarde ma belle bicyclette."]
     indice: "Entre copains, quel mot choisis-tu ?"
@@ -65,8 +65,8 @@ items:
     distracteurs: ["Ouais, j'ai fini mon boulot."]
     indice: "À la maîtresse, choisis les mots de l'école."
     explication: "En classe, on dit plutôt « oui » et « travail »."
-  - enonce: "Tu proposes un jeu à un copain. Tu dis :"
+  - enonce: "Tu proposes un jeu à un copain. Tu dis plutôt :"
     bonneReponse: "Tu viens jouer, mon pote ?"
     distracteurs: ["Souhaites-tu jouer avec moi ?"]
-    indice: "Quelle phrase est la plus familière ?"
+    indice: "Comment parles-tu dans la cour ?"
     explication: "À un copain, on parle plus simplement."

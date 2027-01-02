@@ -18,7 +18,7 @@ plateaux:
       - {element: "le coq", cible: "chante"}
     cibleEnTrop: "rugit"
   - indice: "Dis le sujet, puis essaie chaque mot."
-    explication: "Tu : s. Nous : ons. Vous : ez. Ils : ent."
+    explication: "Après « tu » : s. « Nous » : ons. « Vous » : ez. « Ils » : ent."
     paires:
       - {element: "tu", cible: "joues"}
       - {element: "nous", cible: "jouons"}

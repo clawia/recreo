@@ -66,7 +66,7 @@ items:
     indice: "Vérifie le sens et la fin."
     explication: "Il faut un sens et un point."
   - enonce: "Quelle phrase est bien écrite ?"
-    bonneReponse: "Maman prépare le repas."
-    distracteurs: ["maman prépare le repas.", "Le prépare repas maman."]
+    bonneReponse: "Papa prépare le repas."
+    distracteurs: ["papa prépare le repas.", "Le prépare repas papa."]
     indice: "Vérifie la majuscule et le sens."
     explication: "Il faut une majuscule et un sens."

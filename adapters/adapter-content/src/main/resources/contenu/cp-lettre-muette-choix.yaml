@@ -48,25 +48,25 @@ items:
   - enonce: "Quel mot explique le « t » de « chant » ?"
     bonneReponse: "chanter"
     distracteurs: ["chantier", "chapeau"]
-    indice: "Cherche un mot qui parle de chanson."
+    indice: "Cherche ce qu'on fait avec une chanson."
     explication: "Chanter et chant sont de la même famille."
   - enonce: "Quel mot explique le « t » de « saut » ?"
     bonneReponse: "sauter"
     distracteurs: ["sauce", "sac"]
-    indice: "Cherche un mot pour faire un bond."
+    indice: "Cherche un mot qui veut dire : faire un bond."
     explication: "Quand on fait un saut, on saute."
   - enonce: "Quel mot explique le « s » de « gris » ?"
     bonneReponse: "grise"
     distracteurs: ["grimace", "grillon"]
-    indice: "Cherche la couleur, dite autrement."
+    indice: "Pense à la couleur d'une souris."
     explication: "Un chat gris, une souris grise."
-  - enonce: "Quel mot complète : « Le chat dort sur le ___. » ?"
+  - enonce: "Quel mot complète « Le chat dort sur le ___ » ?"
     bonneReponse: "toit"
     distracteurs: ["toi", "tôt"]
     indice: "C'est le dessus de la maison."
     explication: "Le toit finit par t, comme dans « toiture »."
-  - enonce: "Quel mot complète : « La barque rentre au ___. » ?"
+  - enonce: "Quel mot complète « La barque rentre au ___ » ?"
     bonneReponse: "port"
     distracteurs: ["porc", "pot"]
     indice: "C'est l'endroit où dorment les bateaux."
-    explication: "Le port abrite les bateaux. Il finit par t."
+    explication: "Le port abrite les bateaux. « Port » finit par t."
