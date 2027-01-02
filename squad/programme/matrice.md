@@ -636,23 +636,23 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM2-15 | Acquérir un vocabulaire précis dans différents univers de référence. | non couvert | - | non couverte |
 | FRA-CM2-16 | Comprendre un mot inconnu à l'aide du contexte et de sa formation. | non couvert | - | non couverte |
 | FRA-CM2-17 | Utiliser des dictionnaires. | non couvert | - | non couverte |
-| FRA-CM2-18 | Comprendre les différents sens d'un mot polysémique selon le contexte. | non couvert | - | non couverte |
-| FRA-CM2-19 | Approfondir les relations de forme et de sens entre les mots : radical, préfixe, suffixe, synonyme, antonyme, homonyme. | non couvert | - | non couverte |
+| FRA-CM2-18 | Comprendre les différents sens d'un mot polysémique selon le contexte. | non couvert | cm2-mots-sens-associer | non couverte |
+| FRA-CM2-19 | Approfondir les relations de forme et de sens entre les mots : radical, préfixe, suffixe, synonyme, antonyme, homonyme. | non couvert | cm2-relations-mots-choix | non couverte |
 | FRA-CM2-20 | Réemployer à l'oral et à l'écrit le vocabulaire étudié, dont les mots polysémiques. | non couvrable | - | non couverte |
 | FRA-CM2-21 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et la formation des mots. | non couvert | - | non couverte |
 | FRA-CM2-22 | Identifier et transformer les types de phrases (déclaratif, interrogatif, impératif) et leurs formes (négative, exclamative), dans des corpus plus complexes qu'au CM1. | non couvert | - | non couverte |
-| FRA-CM2-23 | Identifier dans la phrase simple le groupe sujet, dont le sujet inversé dans des cas simples, le groupe verbal et le groupe circonstanciel. | non couvert | - | non couverte |
-| FRA-CM2-24 | Différencier l'attribut du sujet du complément d'objet, et le complément d'objet direct du complément d'objet indirect. | non couvert | - | non couverte |
-| FRA-CM2-25 | Différencier les compléments circonstanciels de temps, de lieu et de cause. | non couvert | - | non couverte |
+| FRA-CM2-23 | Identifier dans la phrase simple le groupe sujet, dont le sujet inversé dans des cas simples, le groupe verbal et le groupe circonstanciel. | non couvert | cm2-groupes-phrase-choix | non couverte |
+| FRA-CM2-24 | Différencier l'attribut du sujet du complément d'objet, et le complément d'objet direct du complément d'objet indirect. | non couvert | cm2-attribut-objet-classer | non couverte |
+| FRA-CM2-25 | Différencier les compléments circonstanciels de temps, de lieu et de cause. | non couvert | cm2-circonstanciels-classer | non couverte |
 | FRA-CM2-26 | Distinguer la nature (ou classe grammaticale) d'un mot ou d'un groupe de sa fonction. | non couvert | - | non couverte |
-| FRA-CM2-27 | Identifier la nature des mots, dont les prépositions et les conjonctions de subordination. | non couvert | - | non couverte |
-| FRA-CM2-28 | Reconnaître les pronoms personnels sujets et compléments, et leurs variations en personne, en nombre et selon la fonction. | non couvert | - | non couverte |
+| FRA-CM2-27 | Identifier la nature des mots, dont les prépositions et les conjonctions de subordination. | non couvert | cm2-nature-mots-classer | non couverte |
+| FRA-CM2-28 | Reconnaître les pronoms personnels sujets et compléments, et leurs variations en personne, en nombre et selon la fonction. | non couvert | cm2-pronoms-classer | non couverte |
 | FRA-CM2-29 | Analyser le groupe nominal : adjectif, complément du nom, et différence entre épithète et attribut du sujet. | non couvert | - | non couverte |
-| FRA-CM2-30 | Distinguer la phrase simple de la phrase complexe en repérant les verbes conjugués. | non couvert | - | non couverte |
-| FRA-CM2-31 | Repérer les classes de mots qui varient et réaliser les accords dans le groupe nominal. | non couvert | - | non couverte |
-| FRA-CM2-32 | Accorder le verbe avec son sujet, y compris inversé, et l'attribut avec le sujet. | non couvert | - | non couverte |
-| FRA-CM2-33 | Conjuguer au passé simple et au plus-que-parfait être, avoir, les verbes des premier et deuxième groupes, et faire, aller, dire, venir, pouvoir, voir, vouloir, prendre. | non couvert | - | non couverte |
-| FRA-CM2-34 | Connaître la composition des temps composés (passé composé, plus-que-parfait) et les mettre à la forme négative en plaçant bien la négation. | non couvert | - | non couverte |
+| FRA-CM2-30 | Distinguer la phrase simple de la phrase complexe en repérant les verbes conjugués. | non couvert | cm2-phrase-simple-complexe-classer | non couverte |
+| FRA-CM2-31 | Repérer les classes de mots qui varient et réaliser les accords dans le groupe nominal. | non couvert | cm2-accords-nom-choix | non couverte |
+| FRA-CM2-32 | Accorder le verbe avec son sujet, y compris inversé, et l'attribut avec le sujet. | non couvert | cm2-accord-sujet-attribut-trou | non couverte |
+| FRA-CM2-33 | Conjuguer au passé simple et au plus-que-parfait être, avoir, les verbes des premier et deuxième groupes, et faire, aller, dire, venir, pouvoir, voir, vouloir, prendre. | non couvert | cm2-passe-simple-trou | non couverte |
+| FRA-CM2-34 | Connaître la composition des temps composés (passé composé, plus-que-parfait) et les mettre à la forme négative en plaçant bien la négation. | non couvert | cm2-negation-temps-composes-glisser | non couverte |
 | FRA-CM2-35 | Accorder le participe passé avec le sujet quand l'auxiliaire est être, et avec le complément d'objet direct pour les verbes étudiés quand l'auxiliaire est avoir. | non couvert | - | non couverte |
 | FRA-CM2-36 | Identifier la marque de temps et la marque de personne d'un verbe conjugué, et les variations du radical de certains verbes des premier et troisième groupes. | non couvert | - | non couverte |
 
