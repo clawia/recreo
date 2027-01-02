@@ -16,32 +16,32 @@ items:
     formeDeReference: "28"
     formesAcceptees: []
     indice: "Pars de 23 et avance de 5."
-    explication: "23 + 5 = 28 : 3 + 5 = 8 unités, ajoutées à 20."
+    explication: "23 + 5 = 28 : 3 + 5 = 8 unités, ajoutées à 20."
   - enonce: "41 + 6 = ?"
     formeDeReference: "47"
     formesAcceptees: []
     indice: "Pars de 41 et avance de 6."
-    explication: "41 + 6 = 47 : 1 + 6 = 7 unités, ajoutées à 40."
+    explication: "41 + 6 = 47 : 1 + 6 = 7 unités, ajoutées à 40."
   - enonce: "52 + 4 = ?"
     formeDeReference: "56"
     formesAcceptees: []
     indice: "Pars de 52 et avance de 4."
-    explication: "52 + 4 = 56 : 2 + 4 = 6 unités, ajoutées à 50."
+    explication: "52 + 4 = 56 : 2 + 4 = 6 unités, ajoutées à 50."
   - enonce: "37 + 5 = ?"
     formeDeReference: "42"
     formesAcceptees: []
     indice: "Pars de 37 et avance de 5."
-    explication: "37 + 5 = 42 : 7 + 5 = 12 unités, ajoutées à 30."
+    explication: "37 + 5 = 42 : 7 + 5 = 12 unités, ajoutées à 30."
   - enonce: "46 + 9 = ?"
     formeDeReference: "55"
     formesAcceptees: []
     indice: "Pars de 46 et avance de 9."
-    explication: "46 + 9 = 55 : 6 + 9 = 15 unités, ajoutées à 40."
+    explication: "46 + 9 = 55 : 6 + 9 = 15 unités, ajoutées à 40."
   - enonce: "68 + 9 = ?"
     formeDeReference: "77"
     formesAcceptees: []
     indice: "Pars de 68 et avance de 9."
-    explication: "68 + 9 = 77 : 8 + 9 = 17 unités, ajoutées à 60."
+    explication: "68 + 9 = 77 : 8 + 9 = 17 unités, ajoutées à 60."
   - enonce: "23 + 45 = ?"
     formeDeReference: "68"
     formesAcceptees: []
