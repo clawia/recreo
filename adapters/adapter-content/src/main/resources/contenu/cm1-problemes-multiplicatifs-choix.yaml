@@ -44,30 +44,30 @@ items:
   - enonce: "Tom a 9 billes et Lina en a 3 fois plus. Combien de billes a Lina\u00a0?"
     bonneReponse: "27"
     distracteurs: ["12", "3"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "Lina a 3 fois les billes de Tom\u00a0: 3 × 9 = 27."
   - enonce: "Léo a 6 images, c'est 4 fois moins que Max. Combien d'images a Max\u00a0?"
     bonneReponse: "24"
     distracteurs: ["10", "2"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "Max a la grande quantité, 4 fois celle de Léo\u00a0: 4 × 6 = 24."
   - enonce: "Un frêne mesure 24 m, soit 4 fois plus qu'un pommier. Quelle est la hauteur du pommier\u00a0?"
     bonneReponse: "6 m"
     distracteurs: ["20 m", "96 m"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "Le pommier est 4 fois moins haut\u00a0: 24 ÷ 4 = 6."
   - enonce: "Un livre coûte 35 € et un album coûte 5 fois moins. Quel est le prix de l'album\u00a0?"
     bonneReponse: "7 €"
     distracteurs: ["30 €", "175 €"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "L'album coûte 5 fois moins\u00a0: 35 ÷ 5 = 7."
   - enonce: "Un chien pèse 32 kg et un chat 4 kg. Combien de fois le chien est-il plus lourd que le chat\u00a0?"
     bonneReponse: "8 fois"
     distracteurs: ["28 fois", "4 fois"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "On cherche combien de fois 4 dans 32\u00a0: 8 × 4 = 32."
   - enonce: "Une corde mesure 9 m et une autre 45 m. Combien de fois la plus courte est-elle moins longue que l'autre\u00a0?"
     bonneReponse: "5 fois"
     distracteurs: ["36 fois", "54 fois"]
-    indice: "« Fois plus » et « fois moins »\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
+    indice: "«\u00a0Fois plus\u00a0» et «\u00a0fois moins\u00a0»\u00a0: une quantité contient plusieurs fois l'autre. Laquelle est la grande\u00a0?"
     explication: "On cherche combien de fois 9 dans 45\u00a0: 5 × 9 = 45."

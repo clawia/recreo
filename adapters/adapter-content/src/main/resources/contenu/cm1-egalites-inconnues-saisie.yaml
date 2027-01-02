@@ -15,12 +15,12 @@ items:
   - enonce: "? + 257 = 600"
     formeDeReference: "343"
     formesAcceptees: []
-    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    indice: "Les deux côtés du signe = ont la même valeur. Que faut-il ajouter à 257 pour avoir 600\u00a0?"
     explication: "600 - 257 = 343, donc 343 + 257 = 600."
   - enonce: "8 × ? = 72"
     formeDeReference: "9"
     formesAcceptees: []
-    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    indice: "Les deux côtés du signe = ont la même valeur. Dans la table de 8, où trouves-tu 72\u00a0?"
     explication: "8 × 9 = 72\u00a0: on cherche combien de fois 8 dans 72."
   - enonce: "178 - ? = 6 × 8"
     formeDeReference: "130"
@@ -35,7 +35,7 @@ items:
   - enonce: "? - 135 = 265"
     formeDeReference: "400"
     formesAcceptees: []
-    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    indice: "On a retiré 135 et il reste 265. Combien y avait-il au départ\u00a0?"
     explication: "Le nombre de départ est 265 + 135 = 400."
   - enonce: "a + 15 = 40. Combien vaut a\u00a0?"
     formeDeReference: "25"
@@ -55,7 +55,7 @@ items:
   - enonce: "120 - m = 45. Combien vaut m\u00a0?"
     formeDeReference: "75"
     formesAcceptees: []
-    indice: "La lettre tient la place d'un nombre. Fais le calcul à l'envers."
+    indice: "La lettre tient la place d'un nombre. Que faut-il retirer à 120 pour avoir 45\u00a0?"
     explication: "120 - 45 = 75, donc m vaut 75."
   - enonce: "Je pense à un nombre, je lui ajoute 18 et j'obtiens 50. Quel est ce nombre\u00a0?"
     formeDeReference: "32"

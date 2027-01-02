@@ -70,5 +70,5 @@ items:
   - enonce: "On prend 4 fois 3 jetons. Combien de jetons prend-on en tout\u00a0?"
     formeDeReference: "12"
     formesAcceptees: []
-    indice: "4 fois\u00a0: on prend 3 jetons, puis encore 3, et ainsi de suite."
+    indice: "4 fois\u00a0: prends 3 jetons, puis encore 3, et continue."
     explication: "3 + 3 + 3 + 3 = 12."

@@ -68,6 +68,6 @@ items:
     explication: "4 roses, c'est 3 fois moins que 12\u00a0: 18 ÷ 3 = 6."
   - enonce: "Une recette pour 20 crêpes demande 300 g de farine. Combien en faut-il pour 5 crêpes\u00a0?"
     bonneReponse: "75 g"
-    distracteurs: ["285 g", "1200 g"]
+    distracteurs: ["285 g", "1\u00a0200 g"]
     indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
     explication: "4 fois moins de crêpes\u00a0: 300 ÷ 4 = 75 g."

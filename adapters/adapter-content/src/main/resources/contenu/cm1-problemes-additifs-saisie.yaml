@@ -17,11 +17,11 @@ items:
     formesAcceptees: []
     indice: "Cherche si l'on demande le tout ou une partie du tout."
     explication: "Le tout réunit les deux parties\u00a0: 245 + 268 = 513."
-  - enonce: "Un musée reçoit 1350 visiteurs samedi et 2475 dimanche. Combien de visiteurs en tout\u00a0?"
+  - enonce: "Un musée reçoit 1\u00a0350 visiteurs samedi et 2\u00a0475 dimanche. Combien de visiteurs en tout\u00a0?"
     formeDeReference: "3825"
     formesAcceptees: []
     indice: "Cherche si l'on demande le tout ou une partie du tout."
-    explication: "Le tout réunit les deux jours\u00a0: 1350 + 2475 = 3825."
+    explication: "Le tout réunit les deux jours\u00a0: 1\u00a0350 + 2\u00a0475 = 3\u00a0825."
   - enonce: "Un marchand vend 86 pommes le matin et 57 le soir. Combien de pommes vend-il en tout\u00a0?"
     formeDeReference: "143"
     formesAcceptees: []
@@ -32,11 +32,11 @@ items:
     formesAcceptees: []
     indice: "Cherche si l'on demande le tout ou une partie du tout."
     explication: "Les pages lues sont une partie. L'autre partie\u00a0: 324 - 178 = 146."
-  - enonce: "Un stade a 5000 places et 3650 sont occupées. Combien de places sont libres\u00a0?"
+  - enonce: "Un stade a 5\u00a0000 places et 3\u00a0650 sont occupées. Combien de places sont libres\u00a0?"
     formeDeReference: "1350"
     formesAcceptees: []
     indice: "Cherche si l'on demande le tout ou une partie du tout."
-    explication: "Les places libres sont une partie du tout\u00a0: 5000 - 3650 = 1350."
+    explication: "Les places libres sont une partie du tout\u00a0: 5\u00a0000 - 3\u00a0650 = 1\u00a0350."
   - enonce: "Il y a 750 bouchons, bleus ou rouges, dont 285 bleus. Combien de bouchons sont rouges\u00a0?"
     formeDeReference: "465"
     formesAcceptees: []
@@ -47,11 +47,11 @@ items:
     formesAcceptees: []
     indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "La différence entre les deux\u00a0: 135 - 98 = 37."
-  - enonce: "Un col est à 2115 m d'altitude, un autre à 1850 m. Combien de mètres les séparent en hauteur\u00a0?"
+  - enonce: "Un col est à 2\u00a0115 m d'altitude, un autre à 1\u00a0850 m. Combien de mètres les séparent en hauteur\u00a0?"
     formeDeReference: "265"
     formesAcceptees: []
     indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
-    explication: "La différence entre les deux altitudes\u00a0: 2115 - 1850 = 265."
+    explication: "La différence entre les deux altitudes\u00a0: 2\u00a0115 - 1\u00a0850 = 265."
   - enonce: "Noé a 64 billes et Zoé en a 29 de plus que lui. Combien de billes a Zoé\u00a0?"
     formeDeReference: "93"
     formesAcceptees: []
@@ -67,8 +67,8 @@ items:
     formesAcceptees: []
     indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
     explication: "C'est Paul qui en a le plus. Ana\u00a0: 250 - 75 = 175."
-  - enonce: "Une ville a 12400 habitants, soit 1850 de plus que sa voisine. Combien d'habitants a la voisine\u00a0?"
+  - enonce: "Une ville a 12\u00a0400 habitants, soit 1\u00a0850 de plus que sa voisine. Combien d'habitants a la voisine\u00a0?"
     formeDeReference: "10550"
     formesAcceptees: []
     indice: "Dessine deux barres pour comparer\u00a0: laquelle est la plus longue\u00a0?"
-    explication: "La voisine en a moins\u00a0: 12400 - 1850 = 10550."
+    explication: "La voisine en a moins\u00a0: 12\u00a0400 - 1\u00a0850 = 10\u00a0550."
