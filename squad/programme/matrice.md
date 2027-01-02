@@ -137,16 +137,16 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CP-11 | Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer. | validé sous réserve | cp-figures-planes, cp-figures-puzzle | en cours |
 | MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | cp-suites-nombres-saisie | couverte |
 | MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | cp-rangs-choix | couverte |
-| MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | - | non couverte |
+| MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | cp-suites-rang-choix | non couverte |
 | MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | cp-signes-calcul-choix | couverte |
 | MAT-CP-16 | Poser et effectuer des additions en colonnes. | non couvert | - | non couverte |
-| MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | - | non couverte |
+| MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | cp-problemes-multiplicatifs-saisie | non couverte |
 | MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | cp-dizaines-relier | couverte |
 | MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | cp-doubles-moities-relier | couverte |
 | MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | cp-sommes-saisie | couverte |
 | MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | cp-problemes-deux-etapes-choix | couverte |
 | MAT-CP-22 | Comparer des segments selon leur longueur, et mesurer un segment avec une règle graduée. | non couvert | - | non couverte |
-| MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | - | non couverte |
+| MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | cp-metre-centimetre-choix | non couverte |
 | MAT-CP-24 | Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé. | non couvert | - | non couverte |
 | MAT-CP-25 | Construire des cubes, des pavés et des assemblages de solides, d'après un modèle ou une représentation. | non couvrable | - | non couverte |
 | MAT-CP-26 | Décrire un carré, un rectangle ou un triangle avec les mots « sommet » et « côté ». | non couvert | - | non couverte |
@@ -170,7 +170,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CP-10 | Comprendre le singulier et le pluriel (plusieurs, plus qu'un), et la marque s du nom. | validé | cp-pluriel, cp-pluriel-associer, cp-pluriel-memory | couverte |
 | FRA-CP-11 | Constituer des corpus par classe de mots : noms, verbes, déterminants, adjectifs, pronoms personnels. | validé | cp-nature-mot, cp-nature-mot-associer | en cours |
 | FRA-CP-12 | Enrichir en contexte le vocabulaire appris au cycle 1, le mémoriser et le réemployer. | validé sous réserve | cp-mot-manquant | couverte |
-| FRA-CP-13 | S'appuyer sur le sens des mots, ou sur un mot de la même famille, pour lire et expliquer une lettre finale muette (chat, chaton). | non couvert | - | non couverte |
+| FRA-CP-13 | S'appuyer sur le sens des mots, ou sur un mot de la même famille, pour lire et expliquer une lettre finale muette (chat, chaton). | non couvert | cp-lettre-muette-choix | non couverte |
 | FRA-CP-14 | Reconnaître les mots fréquents et réguliers mémorisés. | non couvert | - | non couverte |
 | FRA-CP-15 | Repérer un mot inconnu dans un texte et chercher son sens. | non couvert | - | non couverte |
 | FRA-CP-16 | Se repérer dans la chaine anaphorique : relier un nom à un pronom ou à un autre nom de sens équivalent qui le reprend. | non couvert | - | non couverte |
@@ -184,18 +184,18 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CP-24 | Comprendre un message entendu de quelques minutes et en mémoriser quelques informations importantes. | non couvert | - | non couverte |
 | FRA-CP-25 | Rapporter, raconter, décrire ou expliquer à l'oral, s'écouter pour reformuler, et dire un texte mémorisé ou préparé. | non couvrable | - | non couverte |
 | FRA-CP-26 | Participer à un échange en respectant les règles, en écoutant les autres et en donnant son avis. | non couvrable | - | non couverte |
-| FRA-CP-27 | Percevoir la différence entre deux niveaux de langue et choisir le plus adapté à la situation. | non couvert | - | non couverte |
-| FRA-CP-28 | Être sensible aux différents sens d'un mot, au sens propre et au sens figuré. | non couvert | - | non couverte |
+| FRA-CP-27 | Percevoir la différence entre deux niveaux de langue et choisir le plus adapté à la situation. | non couvert | cp-niveaux-de-langue-choix | non couverte |
+| FRA-CP-28 | Être sensible aux différents sens d'un mot, au sens propre et au sens figuré. | non couvert | cp-sens-des-mots-choix | non couverte |
 | FRA-CP-29 | Commencer à utiliser l'ordre alphabétique pour chercher dans un dictionnaire adapté. | non couvert | cp-alphabet-ranger | couverte |
-| FRA-CP-30 | Regrouper des mots par thème, par classe grammaticale, par famille ou par ressemblance de forme, et justifier le classement. | non couvert | - | non couverte |
+| FRA-CP-30 | Regrouper des mots par thème, par classe grammaticale, par famille ou par ressemblance de forme, et justifier le classement. | non couvert | cp-regrouper-classer | non couverte |
 | FRA-CP-31 | Trouver des synonymes et des antonymes. | non couvert | cp-synonymes-contraires-associer | couverte |
 | FRA-CP-32 | Identifier et nommer les accents. | non couvert | cp-accents-classer | couverte |
 | FRA-CP-33 | Connaître la valeur de s, c et g et la forme de certains graphèmes selon la lettre qui suit (an ou am, en ou em, on ou om, in ou im). | non couvert | cp-valeur-lettres-puzzle | couverte |
-| FRA-CP-34 | S'approprier la phrase simple et ses trois marqueurs : majuscule initiale, ponctuation finale forte et sens. | non couvert | - | non couverte |
+| FRA-CP-34 | S'approprier la phrase simple et ses trois marqueurs : majuscule initiale, ponctuation finale forte et sens. | non couvert | cp-phrase-bien-ecrite-choix | non couverte |
 | FRA-CP-35 | Reconnaître les trois types de phrases (déclarative, interrogative, impérative) à l'aide de la ponctuation, et les formes négative et exclamative. | non couvert | cp-types-phrases-classer | couverte |
 | FRA-CP-36 | Comprendre le masculin et le féminin. | non couvert | cp-genre-classer | couverte |
-| FRA-CP-37 | Comprendre que des éléments de la phrase fonctionnent ensemble (sujet et verbe ; déterminant, nom et adjectif), et repérer les marques régulières de genre et de nombre de la chaine d'accords. | non couvert | - | non couverte |
-| FRA-CP-38 | S'initier à la relation entre le sujet et le verbe, et observer les formes verbales fréquentes et régulières. | non couvert | - | non couverte |
+| FRA-CP-37 | Comprendre que des éléments de la phrase fonctionnent ensemble (sujet et verbe ; déterminant, nom et adjectif), et repérer les marques régulières de genre et de nombre de la chaine d'accords. | non couvert | cp-accords-choix | non couverte |
+| FRA-CP-38 | S'initier à la relation entre le sujet et le verbe, et observer les formes verbales fréquentes et régulières. | non couvert | cp-sujet-verbe-associer | non couverte |
 | FRA-CP-39 | Conjuguer être et avoir au présent de l'indicatif. | non couvert | cp-etre-avoir-associer | couverte |
 
 ## Questionner le monde CP
@@ -331,25 +331,25 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-10 | Comparer et mesurer des durées entre deux instants affichés sur une horloge, et résoudre des problèmes de durées en une ou deux étapes, en heures et minutes. | validé sous réserve | cm1-problemes-durees | en cours |
 | MAT-CM1-11 | Utiliser la règle, l'équerre et le compas pour reproduire ou construire des figures planes et leurs assemblages. | non couvrable | - | non couverte |
 | MAT-CM1-12 | Compléter une figure pour la rendre symétrique, et construire sur papier quadrillé la figure symétrique d'une figure, par rapport à une droite horizontale ou verticale. | non couvrable | - | non couverte |
-| MAT-CM1-13 | Comparer, dénombrer et construire des collections en les organisant, et utiliser les relations entre les unités de numération. | non couvert | - | non couverte |
+| MAT-CM1-13 | Comparer, dénombrer et construire des collections en les organisant, et utiliser les relations entre les unités de numération. | non couvert | cm1-unites-numeration-choix | non couverte |
 | MAT-CM1-14 | Reconnaître les multiples de 2, de 5 et de 10, et dire si un nombre est un multiple ou un diviseur d'un autre (multiple ou diviseur de 10 au plus). | non couvert | cm1-multiples-diviseurs-classer | couverte |
 | MAT-CM1-15 | Passer d'une fraction supérieure à 1 à la somme d'un entier et d'une fraction inférieure à 1, dans les deux sens, et encadrer une fraction par deux entiers consécutifs. | non couvert | cm1-fractions-sommes-relier | couverte |
-| MAT-CM1-16 | Additionner et soustraire des fractions. | non couvert | - | non couverte |
-| MAT-CM1-17 | Déterminer une fraction d'une quantité ou d'une grandeur (un tiers de 12 billes, un quart de 100 mètres). | non couvert | - | non couverte |
-| MAT-CM1-18 | Interpréter, représenter, lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre. | non couvert | - | non couverte |
-| MAT-CM1-19 | Utiliser les relations entre unités, dixièmes et centièmes, décomposer une fraction décimale supérieure à 1, et donner la partie entière et l'arrondi à l'entier d'un nombre décimal. | non couvert | - | non couverte |
+| MAT-CM1-16 | Additionner et soustraire des fractions. | non couvert | cm1-fractions-calculs-choix | non couverte |
+| MAT-CM1-17 | Déterminer une fraction d'une quantité ou d'une grandeur (un tiers de 12 billes, un quart de 100 mètres). | non couvert | cm1-fraction-quantite-saisie | non couverte |
+| MAT-CM1-18 | Interpréter, représenter, lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre. | non couvert | cm1-ecritures-decimales-relier | non couverte |
+| MAT-CM1-19 | Utiliser les relations entre unités, dixièmes et centièmes, décomposer une fraction décimale supérieure à 1, et donner la partie entière et l'arrondi à l'entier d'un nombre décimal. | non couvert | cm1-partie-entiere-arrondi-choix | non couverte |
 | MAT-CM1-20 | Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux, et les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
 | MAT-CM1-21 | Connaître quelques relations entre des fractions usuelles et l'écriture décimale de fractions usuelles. | non couvert | cm1-fractions-decimales-relier | couverte |
 | MAT-CM1-22 | Multiplier et diviser un nombre décimal par 10. | non couvert | cm1-decimaux-fois-dix-relier | couverte |
-| MAT-CM1-23 | Ajouter ou soustraire à un nombre décimal des unités, dizaines, centaines, dixièmes ou centièmes sans retenue, et ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre. | non couvert | - | non couverte |
-| MAT-CM1-24 | Multiplier un nombre entier par 4, par 5 ou par 8, et utiliser la distributivité de la multiplication dans des cas simples. | non couvert | - | non couverte |
+| MAT-CM1-23 | Ajouter ou soustraire à un nombre décimal des unités, dizaines, centaines, dixièmes ou centièmes sans retenue, et ajouter ou soustraire 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre. | non couvert | cm1-calcul-mental-decimaux-choix | non couverte |
+| MAT-CM1-24 | Multiplier un nombre entier par 4, par 5 ou par 8, et utiliser la distributivité de la multiplication dans des cas simples. | non couvert | cm1-multiplier-4-5-8-saisie | non couverte |
 | MAT-CM1-25 | Estimer le résultat d'une opération. | non couvert | - | non couverte |
 | MAT-CM1-26 | Effectuer un calcul contenant des parenthèses. | non couvert | cm1-calculs-parentheses-choix | couverte |
 | MAT-CM1-27 | Poser et effectuer des additions et des soustractions de nombres décimaux, et des multiplications d'un nombre décimal par un entier inférieur à 10. | non couvert | - | non couverte |
-| MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | - | non couverte |
-| MAT-CM1-29 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | - | non couverte |
+| MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | cm1-problemes-additifs-saisie | non couverte |
+| MAT-CM1-29 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | cm1-problemes-multiplicatifs-choix | non couverte |
 | MAT-CM1-30 | Résoudre des problèmes de dénombrement et des problèmes d'optimisation. | non couvert | - | non couverte |
-| MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | - | non couverte |
+| MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | cm1-egalites-inconnues-saisie | non couverte |
 | MAT-CM1-32 | Exécuter un programme de calcul. | non couvert | cm1-programmes-calcul-saisie | couverte |
 | MAT-CM1-33 | Trouver la règle d'une suite de nombres ou de motifs, et la poursuivre. | non couvert | cm1-suites-regles-choix | couverte |
 | MAT-CM1-34 | Choisir une unité adaptée, connaître quelques longueurs et masses de référence, et estimer une longueur, une distance ou une masse. | non couvert | - | non couverte |
@@ -368,7 +368,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-47 | Lire et interpréter un tableau à simple ou double entrée, un diagramme en barres ou une courbe, et résoudre des problèmes avec ces données. | non couvert | - | non couverte |
 | MAT-CM1-48 | Identifier une expérience aléatoire et toutes ses issues possibles, et employer les mots impossible, possible, certain, probable, peu probable et une chance sur deux. | non couvert | - | non couverte |
 | MAT-CM1-49 | Comparer des issues ou des évènements selon leur probabilité, reconnaître une situation d'équiprobabilité, et comprendre que deux issues possibles n'ont pas toujours une chance sur deux chacune. | non couvert | - | non couverte |
-| MAT-CM1-50 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs. | non couvert | - | non couverte |
+| MAT-CM1-50 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs. | non couvert | cm1-proportionnalite-choix | non couverte |
 
 ## Français CM1
 
@@ -401,19 +401,19 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | cm1-formation-mots-associer | couverte |
 | FRA-CM1-28 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et sur la formation des mots. | non couvert | - | non couverte |
 | FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | cm1-types-phrases-choix | couverte |
-| FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | - | non couverte |
+| FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | cm1-interrogation-choix | non couverte |
 | FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | cm1-verbe-sujet-choix | couverte |
-| FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | - | non couverte |
+| FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | cm1-complements-choix | non couverte |
 | FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | - | non couverte |
 | FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | cm1-classes-mots-classer | couverte |
-| FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | - | non couverte |
-| FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | - | non couverte |
+| FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | cm1-pronoms-choix | non couverte |
+| FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | cm1-groupe-nominal-classer | non couverte |
 | FRA-CM1-37 | Identifier les classes de mots qui varient, leurs critères de variation (genre, nombre, personne, temps) et les variations des déterminants. | non couvert | - | non couverte |
-| FRA-CM1-38 | Repérer le nom noyau qui commande l'accord, transformer le genre et le nombre d'un groupe nominal et justifier les variations. | non couvert | - | non couverte |
-| FRA-CM1-39 | Distinguer les variations du verbe de celles du nom (tu élèves, des élèves). | non couvert | - | non couverte |
+| FRA-CM1-38 | Repérer le nom noyau qui commande l'accord, transformer le genre et le nombre d'un groupe nominal et justifier les variations. | non couvert | cm1-accords-transformer-choix | non couverte |
+| FRA-CM1-39 | Distinguer les variations du verbe de celles du nom (tu élèves, des élèves). | non couvert | cm1-nom-ou-verbe-classer | non couverte |
 | FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | cm1-participe-etre-puzzle | couverte |
 | FRA-CM1-41 | Connaître la composition du passé composé, retrouver l'infinitif du verbe et le mettre à la forme négative en plaçant bien la négation. | non couvert | cm1-passe-compose-choix | couverte |
-| FRA-CM1-42 | Identifier dans la terminaison la marque de temps et la marque de personne, et repérer les variations du radical de certains verbes du premier groupe. | non couvert | - | non couverte |
+| FRA-CM1-42 | Identifier dans la terminaison la marque de temps et la marque de personne, et repérer les variations du radical de certains verbes du premier groupe. | non couvert | cm1-marques-verbe-classer | non couverte |
 
 ## Histoire-géographie CM1
 

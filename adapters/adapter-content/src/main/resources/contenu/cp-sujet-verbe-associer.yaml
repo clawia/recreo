@@ -1,0 +1,41 @@
+schema: 1
+id: cp-sujet-verbe-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Relier un sujet à son verbe"
+lignesDeReferentiel: ["FRA-CP-38"]
+#
+# S9-1, section 17. Plateau 1 : le sens ; plateaux 2 a 4 : meme verbe, seule la terminaison decide.
+plateaux:
+  - indice: "Qui fait ce bruit ?"
+    explication: "Le chien aboie, le chat miaule, le coq chante."
+    paires:
+      - {element: "le chien", cible: "aboie"}
+      - {element: "le chat", cible: "miaule"}
+      - {element: "le coq", cible: "chante"}
+    cibleEnTrop: "rugit"
+  - indice: "Dis le sujet, puis essaie chaque mot."
+    explication: "Après « tu » : s. « Nous » : ons. « Vous » : ez. « Ils » : ent."
+    paires:
+      - {element: "tu", cible: "joues"}
+      - {element: "nous", cible: "jouons"}
+      - {element: "vous", cible: "jouez"}
+      - {element: "ils", cible: "jouent"}
+    cibleEnTrop: "joue"
+  - indice: "Regarde s'il y en a un ou plusieurs."
+    explication: "Un garçon chante. Des garçons chantent."
+    paires:
+      - {element: "le garçon", cible: "chante"}
+      - {element: "les garçons", cible: "chantent"}
+      - {element: "nous", cible: "chantons"}
+    cibleEnTrop: "chantez"
+  - indice: "Regarde s'il y en a un ou plusieurs."
+    explication: "La fille saute. Les filles sautent."
+    paires:
+      - {element: "la fille", cible: "saute"}
+      - {element: "les filles", cible: "sautent"}
+      - {element: "vous", cible: "sautez"}
+    cibleEnTrop: "sautons"

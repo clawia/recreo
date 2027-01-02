@@ -387,3 +387,59 @@ Mêmes règles que les paquets à associer.
 | cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
 | cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
 | cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP français (S9-1)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-lettre-muette-choix | FRA-CP-13 | validé | cp-lettre-muette-choix.md:7 | oui |
+| cp-niveaux-de-langue-choix | FRA-CP-27 | validé | cp-niveaux-de-langue-choix.md:7 | oui |
+| cp-sens-des-mots-choix | FRA-CP-28 | validé | cp-sens-des-mots-choix.md:7 | oui |
+| cp-regrouper-classer | FRA-CP-30 | validé | cp-regrouper-classer.md:7 | oui |
+| cp-phrase-bien-ecrite-choix | FRA-CP-34 | validé | cp-phrase-bien-ecrite-choix.md:7 | oui |
+| cp-accords-choix | FRA-CP-37 | validé | cp-accords-choix.md:7 | oui |
+| cp-sujet-verbe-associer | FRA-CP-38 | validé | cp-sujet-verbe-associer.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 nombres et calcul (S9-2)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-unites-numeration-choix | MAT-CM1-13 | validé | cm1-unites-numeration-choix.md:7 | oui |
+| cm1-fractions-calculs-choix | MAT-CM1-16 | validé | cm1-fractions-calculs-choix.md:7 | oui |
+| cm1-fraction-quantite-saisie | MAT-CM1-17 | validé | cm1-fraction-quantite-saisie.md:7 | oui |
+| cm1-ecritures-decimales-relier | MAT-CM1-18 | validé | cm1-ecritures-decimales-relier.md:7 | oui |
+| cm1-partie-entiere-arrondi-choix | MAT-CM1-19 | validé | cm1-partie-entiere-arrondi-choix.md:7 | oui |
+| cm1-calcul-mental-decimaux-choix | MAT-CM1-23 | validé | cm1-calcul-mental-decimaux-choix.md:7 | oui |
+| cm1-multiplier-4-5-8-saisie | MAT-CM1-24 | validé | cm1-multiplier-4-5-8-saisie.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 grammaire (S9-3)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-interrogation-choix | FRA-CM1-30 | validé | cm1-interrogation-choix.md:7 | oui |
+| cm1-complements-choix | FRA-CM1-32 | validé | cm1-complements-choix.md:7 | oui |
+| cm1-pronoms-choix | FRA-CM1-35 | validé | cm1-pronoms-choix.md:7 | oui |
+| cm1-groupe-nominal-classer | FRA-CM1-36 | validé | cm1-groupe-nominal-classer.md:7 | oui |
+| cm1-accords-transformer-choix | FRA-CM1-38 | validé | cm1-accords-transformer-choix.md:7 | oui |
+| cm1-nom-ou-verbe-classer | FRA-CM1-39 | validé | cm1-nom-ou-verbe-classer.md:7 | oui |
+| cm1-marques-verbe-classer | FRA-CM1-42 | validé | cm1-marques-verbe-classer.md:7 | oui |
+
+## Paquets neufs de round-three, CP et CM1 problèmes et mesures (S9-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-suites-rang-choix | MAT-CP-14 | validé | cp-suites-rang-choix.md:7 | oui |
+| cp-problemes-multiplicatifs-saisie | MAT-CP-17 | validé | cp-problemes-multiplicatifs-saisie.md:7 | oui |
+| cp-metre-centimetre-choix | MAT-CP-23 | validé | cp-metre-centimetre-choix.md:7 | oui |
+| cm1-problemes-additifs-saisie | MAT-CM1-28 | validé | cm1-problemes-additifs-saisie.md:7 | oui |
+| cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
+| cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
+| cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |

@@ -13,6 +13,8 @@
 `relecteur-pedagogique` 1 chacun. Toutes en heredoc, de 6 347 à 20 498 caractères. Une de plus par `sofia-sm`
 pendant la clôture, après le relevé.
 
+Sprints 8 et 9 : 9 commandes, `nadia-prof` 6, `camille-po` 2, `theo-archi` 1 (`sprints/s09.md`, « Revue des sessions »).
+
 ## Cause
 
 La consigne « Shell sous Windows » de `CLAUDE.md` n'est pas suivie. Pourquoi : non établi.

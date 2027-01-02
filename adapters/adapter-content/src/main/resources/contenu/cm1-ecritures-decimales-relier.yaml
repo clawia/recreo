@@ -1,0 +1,70 @@
+schema: 1
+id: cm1-ecritures-decimales-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Fractions décimales et nombres à virgule : passer d'une écriture à l'autre"
+lignesDeReferentiel: ["MAT-CM1-18"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-ecritures-decimales-relier.md.
+# Les memes chiffres servent a plusieurs rangs : ni le denominateur ni les chiffres ne suffisent.
+# Cibles en trop : 0,7 pour 7/100, 7/10 pour 0,07, 3,5 pour 3 + 5/100, 0,35 pour 35 dixiemes.
+plateaux:
+  - indice: "Le dénominateur dit le rang du dernier chiffre : dixièmes ou centièmes."
+    explication: "7/100 = 0,07 : 7 centièmes, donc aucun dixième. 35/10 = 3 + 5/10 = 3,5."
+    paires:
+      - element: "7/100"
+        cible: "0,07"
+      - element: "3/10"
+        cible: "0,3"
+      - element: "3/100"
+        cible: "0,03"
+      - element: "35/10"
+        cible: "3,5"
+      - element: "35/100"
+        cible: "0,35"
+    cibleEnTrop: "0,7"
+  - indice: "Le premier chiffre après la virgule compte les dixièmes, le second les centièmes."
+    explication: "0,07 = 7/100 : il n'y a aucun dixième. 4,7 = 47 dixièmes."
+    paires:
+      - element: "0,07"
+        cible: "7/100"
+      - element: "0,9"
+        cible: "9/10"
+      - element: "0,09"
+        cible: "9/100"
+      - element: "4,7"
+        cible: "47/10"
+      - element: "0,47"
+        cible: "47/100"
+    cibleEnTrop: "7/10"
+  - indice: "Place les unités, puis les dixièmes, puis les centièmes. Un rang vide s'écrit 0."
+    explication: "3 + 7/100 = 3,07 : aucun dixième. 3 + 7/10 = 3,7."
+    paires:
+      - element: "3 + 7/10 + 5/100"
+        cible: "3,75"
+      - element: "3 + 7/100"
+        cible: "3,07"
+      - element: "3 + 7/10"
+        cible: "3,7"
+      - element: "7 + 3/10 + 5/100"
+        cible: "7,35"
+      - element: "3 + 5/100"
+        cible: "3,05"
+    cibleEnTrop: "3,5"
+  - indice: "Écris d'abord la fraction avec 10 ou 100, puis cherche les unités."
+    explication: "Douze dixièmes font 1 unité et 2 dixièmes : 1,2. Douze centièmes font 0,12."
+    paires:
+      - element: "trois dixièmes"
+        cible: "0,3"
+      - element: "trois centièmes"
+        cible: "0,03"
+      - element: "douze dixièmes"
+        cible: "1,2"
+      - element: "douze centièmes"
+        cible: "0,12"
+      - element: "trente-cinq dixièmes"
+        cible: "3,5"
+    cibleEnTrop: "0,35"
