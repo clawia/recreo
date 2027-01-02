@@ -10,6 +10,33 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue. Aussi à 1024 x 360.
+
+| Couple au CP | Jeu (paquet) | Verdict |
+|---|---|---|
+| saisie d'un calcul | `cp-sommes-saisie` | **VALIDE** |
+| saisie d'une suite, premier passage | `cp-suites-nombres-saisie` | **REFUSE** |
+
+**Motif du refus, un seul, `P1623`** : la suite n'est jamais complétée. Après la bonne réponse, à la révélation et à l'écran de fin,
+l'enfant relit « 14, 16, 18, ? ». E4 demande la réponse à sa place dans la question ; `P0420` a été refusé pour la même raison.
+
+**Correction attendue** : « 14, 16, 18, 20 », 20 marqué comme dans « 46 + 9 = 55 », à la confirmation, à la révélation et à l'écran de
+fin. L'espace insécable devant « ? » reste (`P1620`). Le texte du paquet ne change pas. Je rejouerai ces trois états.
+
+Tenu dans les deux jeux, que le refus ne remet pas en cause :
+
+- 44 parties, aucun défaut. Les 24 items trouvés du premier coup, corrigés après une erreur et révélés, à chacune des quatre fenêtres.
+- Verdict, bas le plus bas : 304 px sur 1024, 277 sur 1133 et sur 551.
+- M9l à 1024 x 360, deux refus de 20 chiffres, champ actif : l'énoncé reste visible, le champ finit à 285 px au plus.
+- Clavier numérique demandé (M9j). Champ vide et réponse déjà refusée : une phrase, pas d'erreur comptée (M9d). « 20+3 » est refusé, une
+  réponse avec des espaces est acceptée.
+- Consigne sur deux lignes dans `cp-sommes-saisie` : acceptée.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `01bd2df1`
 
 Verdicts maintenus : `fin.html` a changé (R14). Les 2 jeux aux trois fenêtres, une partie de réponses fausses chacun, 7 révélations, toutes

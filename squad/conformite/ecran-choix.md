@@ -20,6 +20,24 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| élément court | `cp-rangs-choix`, `cp-problemes-deux-etapes-choix` | **VALIDE** |
+| élément court, signe à placer | `cp-signes-calcul-choix` | **VALIDE SOUS RESERVE** (`P1623`) |
+
+- 51 parties, aucun défaut. Les 36 items trouvés du premier coup, corrigés après une erreur et révélés, à chaque fenêtre, jusqu'à la fin.
+- Verdict, bas le plus bas : 300 px sur 1024, 300 sur 1133 et 273 sur 551.
+- Les listes de `cp-rangs-choix` passent sur deux lignes, trois en paysage. L'ordre de lecture reste clair : accepté.
+- Réserve : « 50 ? 20 = 30 » garde son « ? » après la réponse et à la fin. La réponse est marquée à sa place parmi les propositions, donc
+  E4 est tenu. L'égalité complète reste préférable pour lire le signe ; elle peut suivre la correction de `P1623`.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
