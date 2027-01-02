@@ -22,7 +22,7 @@ items:
     distracteurs: ["6", "4"]
     indice: "1 unité contient 10 dixièmes."
     explication: "Les 4 unités font 40 dixièmes. Avec les 6 autres, cela fait 46 dixièmes."
-  - enonce: "Combien y a-t-il de centièmes dans 3 unités et 5 centièmes ?"
+  - enonce: "Combien y a-t-il de centièmes en tout dans 3 unités et 5 centièmes ?"
     bonneReponse: "305"
     distracteurs: ["35", "8"]
     indice: "1 unité contient 100 centièmes."
@@ -71,9 +71,9 @@ items:
     bonneReponse: "3"
     distracteurs: ["4", "48"]
     indice: "Compare le nombre avec le milieu entre les deux entiers voisins."
-    explication: "3,48 est avant 3,50, le milieu entre 3 et 4 : il est plus près de 3."
+    explication: "3,48 est plus petit que 3,50, le milieu entre 3 et 4 : il est plus près de 3."
   - enonce: "Quel est l'arrondi à l'entier de 9,06 ?"
     bonneReponse: "9"
     distracteurs: ["10", "6"]
     indice: "Cherche l'entier le plus proche."
-    explication: "9,06 n'a aucun dixième et 6 centièmes : il est tout près de 9."
+    explication: "9,06 a 0 dixième et 6 centièmes : il est tout près de 9."

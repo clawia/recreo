@@ -62,17 +62,17 @@ items:
     distracteurs: ["12 650", "12 615"]
     indice: "10 dizaines font 1 centaine."
     explication: "15 dizaines font 1 centaine et 5 dizaines : 12 milliers, 7 centaines et 5 dizaines."
-  - enonce: "Léo a 2 milliers et 15 centaines de billes, Mila a 3 milliers et 4 centaines de billes. Qui en a le plus ?"
+  - enonce: "Léo a 2 milliers et 15 centaines de billes ; Mila a 3 milliers et 4 centaines de billes. Qui en a le plus ?"
     bonneReponse: "Léo"
     distracteurs: ["Mila", "Ils en ont autant"]
     indice: "Regroupe les centaines en milliers avant de comparer."
     explication: "Léo a 3 500 billes et Mila en a 3 400."
-  - enonce: "Noé a 34 centaines de timbres, Inès a 3 milliers et 40 dizaines de timbres. Qui en a le plus ?"
+  - enonce: "Noé a 34 centaines de timbres ; Inès a 3 milliers et 40 dizaines de timbres. Qui en a le plus ?"
     bonneReponse: "Ils en ont autant"
     distracteurs: ["Noé", "Inès"]
     indice: "Écris les deux quantités en unités avant de comparer."
     explication: "34 centaines font 3 400. 3 milliers et 40 dizaines font aussi 3 400."
-  - enonce: "Adam a 5 milliers et 2 centaines de perles, Jade a 4 milliers et 14 centaines de perles. Qui en a le plus ?"
+  - enonce: "Adam a 5 milliers et 2 centaines de perles ; Jade a 4 milliers et 14 centaines de perles. Qui en a le plus ?"
     bonneReponse: "Jade"
     distracteurs: ["Adam", "Ils en ont autant"]
     indice: "Regroupe les centaines en milliers avant de comparer."
