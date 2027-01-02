@@ -1173,7 +1173,7 @@ jeux:
     nombreDeManches: 10
   - id: associer-sens-des-mots-cm2
     titre: "Un mot, plusieurs sens"
-    consigne: "Relie chaque phrase au sens du mot qui revient."
+    consigne: "Relie chaque phrase au sens du mot entre guillemets."
     mecanique: associer
     paquet: cm2-mots-sens-associer
     nombreDeManches: 3

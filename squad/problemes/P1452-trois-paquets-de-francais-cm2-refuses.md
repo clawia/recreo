@@ -19,5 +19,6 @@ item d'une autre ligne.
 
 ## Correction
 
-À faire : recopier les textes acceptés d'avance des trois fiches, puis nouveau verdict. Les réserves MOT-R1, MOT-R2 et PRO-R1 ont
+`lea-dev`, le 2027-01-02 : les textes acceptés d'avance des trois fiches et ceux de MOT-R1, MOT-R2 et PRO-R1 sont
+recopiés. Reste le nouveau verdict. Les réserves MOT-R1, MOT-R2 et PRO-R1 ont
 aussi leurs textes acceptés d'avance.

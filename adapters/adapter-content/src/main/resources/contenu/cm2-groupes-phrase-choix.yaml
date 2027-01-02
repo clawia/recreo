@@ -35,11 +35,11 @@ items:
     distracteurs: ["Où", "habite"]
     indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
     explication: "C'est ton cousin qui habite. Dans une question, le sujet peut suivre le verbe."
-  - enonce: "« Ce matin, ma petite sœur a préparé le repas. » Quel est le sujet ?"
-    bonneReponse: "ma petite sœur"
+  - enonce: "« Ce matin, mon petit frère a préparé le repas. » Quel est le sujet ?"
+    bonneReponse: "mon petit frère"
     distracteurs: ["Ce matin", "le repas"]
     indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
-    explication: "C'est ma petite sœur qui a préparé le repas."
+    explication: "C'est mon petit frère qui a préparé le repas."
   - enonce: "« Mon voisin répare son vélo dans la cour. » Quel est le groupe verbal ?"
     bonneReponse: "répare son vélo"
     distracteurs: ["Mon voisin", "dans la cour"]

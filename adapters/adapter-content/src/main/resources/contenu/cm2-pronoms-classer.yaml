@@ -18,7 +18,7 @@ plateaux:
       - nom: "Pronom complément"
         elements: ["Mon frère « me » prête son vélo.", "Papa « nous » attend.", "Le maître « leur » parle."]
   - indice: "La 1re personne est celle qui parle, la 2e celle à qui on parle, la 3e celle dont on parle."
-    explication: "« Me » et « nous » désignent celui qui parle, « te » et « tu » celui à qui on parle, « lui » et « elles » les autres."
+    explication: "« Me » et « nous » désignent celui qui parle, seul ou avec d'autres, « te » et « tu » celui à qui on parle, « lui » et « elles » ceux dont on parle."
     categories:
       - nom: "1re personne"
         elements: ["« Nous » jouons aux cartes.", "Il « me » regarde."]

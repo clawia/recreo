@@ -49,8 +49,8 @@ items:
     bonneReponse: "courageuse"
     distracteurs: ["courageux", "courageuses"]
     indice: "Cherche le nom accompagné, puis son genre et son nombre."
-    explication: "Au féminin, les adjectifs en -eux font -euse."
-  - enonce: "« Les joueuses semblent ___. » (heureux)"
+    explication: "Courageux devient courageuse au féminin, comme joyeux devient joyeuse."
+  - enonce: "« Des joueuses ___ lèvent la coupe. » (heureux)"
     bonneReponse: "heureuses"
     distracteurs: ["heureux", "heureuse"]
     indice: "Cherche le nom accompagné, puis son genre et son nombre."
@@ -63,10 +63,10 @@ items:
   - enonce: "« Ces chiens aboient souvent. » Quel mot ne s'accorde jamais ?"
     bonneReponse: "souvent"
     distracteurs: ["Ces", "aboient"]
-    indice: "Mets toute la phrase au singulier ou au féminin : un mot ne bouge pas."
+    indice: "Mets toute la phrase au singulier : un mot ne bouge pas."
     explication: "« Souvent » est un adverbe : il est invariable. Le déterminant et le verbe varient."
   - enonce: "« Nos jolies poules pondent beaucoup. » Quel mot ne s'accorde jamais ?"
     bonneReponse: "beaucoup"
     distracteurs: ["Nos", "jolies"]
-    indice: "Mets toute la phrase au singulier ou au féminin : un mot ne bouge pas."
+    indice: "Mets toute la phrase au singulier : un mot ne bouge pas."
     explication: "« Beaucoup » est un adverbe : il est invariable. Le déterminant et l'adjectif varient."

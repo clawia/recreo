@@ -10,7 +10,7 @@ lignesDeReferentiel: ["FRA-CM2-18"]
 #
 # S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-mots-sens-associer.md.
 plateaux:
-  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot entre guillemets."
     explication: "Dévorer, racine et clé ont un sens propre et un sens figuré : on dévore un repas, mais aussi un roman."
     paires:
       - element: "Le lion « dévore » sa proie."
@@ -26,7 +26,7 @@ plateaux:
       - element: "Le travail est la « clé » du succès."
         cible: "le moyen de réussir"
     cibleEnTrop: "un signe au début d'une portée de musique"
-  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot entre guillemets."
     explication: "Sommet, froid et poids s'emploient pour des choses qu'on touche, et aussi au sens figuré."
     paires:
       - element: "La neige couvre le « sommet »."
@@ -42,8 +42,8 @@ plateaux:
       - element: "Son avis a du « poids » dans l'équipe."
         cible: "de l'importance"
     cibleEnTrop: "une boule de métal qu'on lance au stade"
-  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
-    explication: "Fruit, briller et cœur changent de sens avec la phrase."
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot entre guillemets."
+    explication: "Le soleil qui brille envoie de la lumière. « Briller en calcul » est un sens figuré : être très bon."
     paires:
       - element: "La pêche est un « fruit » sucré."
         cible: "la partie d'une plante qui contient les graines"

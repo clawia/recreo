@@ -35,7 +35,7 @@ items:
     distracteurs: ["verre", "vert"]
     indice: "Les trois mots se prononcent de la même façon : le sens de la phrase choisit l'écriture."
     explication: "Le ver est un petit animal. Le verre sert à boire et le vert est une couleur."
-  - enonce: "« Le ___ du village a ouvert la fête. » Quel homonyme convient ?"
+  - enonce: "« Les habitants ont élu leur ___. » Quel homonyme convient ?"
     bonneReponse: "maire"
     distracteurs: ["mère", "mer"]
     indice: "Les trois mots se prononcent de la même façon : le sens de la phrase choisit l'écriture."
