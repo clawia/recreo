@@ -9,14 +9,12 @@ descripteur:
 lignesDeReferentiel: ["SCI-CM1-27"]
 #
 # S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-espece-choix.md.
-# Sources :
-# - espece et interfecondite, cheval, ane et mulet : https://fr.wikipedia.org/wiki/Esp%C3%A8ce et
-#   https://fr.wikipedia.org/wiki/Mulet ;
-# - chiens de races differentes, male et femelle (cerf et biche, paon et paonne) : une espece,
-#   programme de sciences du cycle 3, definition de l'espece ;
-# - lievre et lapin, abeille et guepe, grenouille et crapaud : especes distinctes,
-#   sans descendance commune ; lapin : https://fr.wikipedia.org/wiki/Lapin_de_garenne. Les autres paires de
-#   cette ligne et de la precedente n'ont pas de source relue.
+# Sources, lues le 2027-01-02 :
+# - espece et petits feconds : https://fr.wikipedia.org/wiki/Esp%C3%A8ce, https://fr.vikidia.org/wiki/Esp%C3%A8ce ;
+# - ane, jument et mulet : https://fr.wikipedia.org/wiki/Mulet ;
+# - races de chiens, une seule espece : https://fr.wikipedia.org/wiki/Chien ;
+# - cerf et biche : https://fr.wikipedia.org/wiki/Cerf_%C3%A9laphe ; paon et paonne : https://fr.wikipedia.org/wiki/Paon.
+# Oiseaux, papillons et grenouilles ne sont pas nommes : la descendance est une donnee de l'enonce (P1843).
 items:
   - enonce: "Quand dit-on que deux animaux sont de la même espèce ?"
     bonneReponse: "ils ont ensemble des petits féconds"
@@ -28,11 +26,11 @@ items:
     distracteurs: ["non, jamais de leur vie", "seulement les femelles"]
     indice: "C'est ce qui définit une espèce."
     explication: "Dans une même espèce, les parents ont des petits qui peuvent se reproduire à leur tour."
-  - enonce: "Qu'est-ce qu'une espèce ?"
-    bonneReponse: "des êtres qui ont ensemble des petits féconds"
-    distracteurs: ["des êtres de même taille et de même couleur", "des êtres qui vivent ensemble dans un même lieu"]
-    indice: "La ressemblance et le lieu de vie ne suffisent pas."
-    explication: "Une espèce réunit des êtres qui ont ensemble des petits qui peuvent se reproduire à leur tour."
+  - enonce: "Que veut dire : deux animaux ont des petits « féconds » ?"
+    bonneReponse: "ces petits pourront avoir des petits"
+    distracteurs: ["ces petits naissent très nombreux", "ces petits sont en bonne santé"]
+    indice: "C'est le contraire de « stérile »."
+    explication: "Des petits féconds sont des petits qui peuvent se reproduire à leur tour."
   - enonce: "Un âne et une jument ont un mulet, presque toujours stérile. Sont-ils de la même espèce ?"
     bonneReponse: "non"
     distracteurs: ["oui", "on ne peut pas le savoir"]
@@ -48,9 +46,9 @@ items:
     distracteurs: ["ils sont de deux espèces", "ils sont d'espèces voisines"]
     indice: "La taille et le poil ne comptent pas."
     explication: "Ce sont deux races d'une même espèce : leurs chiots peuvent se reproduire à leur tour."
-  - enonce: "Un lapin et un lièvre se ressemblent, mais n'ont jamais de petits ensemble. Que sont-ils ?"
+  - enonce: "Deux sortes de papillons se ressemblent, mais n'ont jamais de petits ensemble. Que sont-elles ?"
     bonneReponse: "deux espèces différentes"
-    distracteurs: ["deux races d'une espèce", "un mâle et sa femelle"]
+    distracteurs: ["deux races d'une espèce", "une seule et même espèce"]
     indice: "Se ressembler ne suffit pas."
     explication: "Sans petits ensemble, ce sont deux espèces, même s'ils se ressemblent."
   - enonce: "Un cerf a des bois, la biche n'en a pas. Sont-ils de la même espèce ?"
@@ -63,18 +61,18 @@ items:
     distracteurs: ["deux espèces d'oiseaux", "un adulte et son petit"]
     indice: "Ensemble, ils ont des petits qui auront des petits."
     explication: "Le mâle et la femelle d'une espèce peuvent être très différents : ils sont interféconds."
-  - enonce: "Une abeille et une guêpe sont rayées, mais n'ont pas de petits ensemble. Que sont-elles ?"
+  - enonce: "Deux sortes de grenouilles vivent dans la même mare, mais n'ont jamais de petits ensemble. Que sont-elles ?"
     bonneReponse: "deux espèces"
-    distracteurs: ["une seule espèce", "deux races d'abeilles"]
-    indice: "Les rayures ne font pas l'espèce."
-    explication: "Elles se ressemblent, mais elles n'ont pas de petits ensemble : ce sont deux espèces."
-  - enonce: "Une grenouille et un crapaud n'ont jamais de petits ensemble. Sont-ils de la même espèce ?"
+    distracteurs: ["une seule espèce", "deux races d'une espèce"]
+    indice: "Vivre au même endroit ne suffit pas."
+    explication: "Elles partagent la mare, mais n'ont pas de petits ensemble : ce sont deux espèces."
+  - enonce: "Deux sortes d'oiseaux ont ensemble des petits, mais tous sont stériles. Sont-elles de la même espèce ?"
     bonneReponse: "non, ce sont deux espèces"
-    distracteurs: ["oui, car ils pondent tous deux", "oui, car ils aiment l'eau"]
-    indice: "Pondre des œufs ou aimer l'eau ne suffit pas."
-    explication: "Pour être de la même espèce, il faut avoir ensemble des petits qui peuvent se reproduire à leur tour."
-  - enonce: "Pour savoir si deux animaux sont de la même espèce, que faut-il observer ?"
-    bonneReponse: "leurs petits et s'ils peuvent se reproduire"
-    distracteurs: ["leur couleur, leur taille et la forme de leur corps", "leur nourriture et l'endroit où ils s'abritent"]
+    distracteurs: ["oui, car elles ont des petits", "oui, car ce sont des oiseaux"]
+    indice: "Ces petits pourront-ils avoir des petits ?"
+    explication: "Avoir des petits ne suffit pas : il faut des petits qui peuvent se reproduire à leur tour."
+  - enonce: "Pour savoir si deux animaux sont de la même espèce, que faut-il chercher ?"
+    bonneReponse: "s'ils ont ensemble des petits féconds"
+    distracteurs: ["s'ils ont la même taille et la même couleur", "s'ils mangent et dorment au même endroit"]
     indice: "C'est la descendance qui compte."
     explication: "On regarde s'ils ont ensemble des petits qui peuvent se reproduire à leur tour."

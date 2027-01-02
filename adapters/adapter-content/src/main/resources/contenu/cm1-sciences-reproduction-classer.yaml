@@ -9,12 +9,12 @@ descripteur:
 lignesDeReferentiel: ["SCI-CM1-29"]
 #
 # S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-reproduction-classer.md.
-# Sources :
-# - fecondation interne (mammiferes, oiseaux, insectes, tortues) et externe dans l'eau (poissons, amphibiens) :
-#   https://fr.wikipedia.org/wiki/F%C3%A9condation ;
-# - viviparite : https://fr.wikipedia.org/wiki/Viviparit%C3%A9 ;
-# - oviparite : https://fr.wikipedia.org/wiki/Oviparit%C3%A9. "Ovipare" a le sens scolaire "pond des oeufs",
-#   externe compris (P1840).
+# Sources, lues le 2027-01-02, sur https://fr.wikipedia.org/wiki/ :
+# - fecondation interne (mammiferes, oiseaux, reptiles, insectes) et externe (batraciens, poissons osseux) :
+#   F%C3%A9condation ; tortue : Tortue ; crapaud : Crapaud ;
+# - oeufs pondus : Lepidoptera, Coccinellidae, Mouche_domestique, Tortue, Cyprinus_carpio, Salmo_salar ;
+#   oiseaux : Oviparit%C3%A9 ; mammiferes vivipares : Viviparit%C3%A9.
+# "Ovipare" a le sens du programme, p. 11 : "pond des oeufs", fecondation externe comprise (P1840).
 plateaux:
   - indice: "Cherche où l'ovule et le sperme se rencontrent : dans le corps ou dans l'eau."
     explication: "Interne : la rencontre a lieu dans le corps de la femelle. Externe : elle a lieu dehors, ici dans l'eau."
@@ -23,20 +23,20 @@ plateaux:
         elements:
           - "Poule : ovule et sperme se joignent dans son corps."
           - "Vache : le sperme rejoint l'ovule dans son ventre."
-          - "Papillon : le mâle donne son sperme à la femelle."
+          - "Papillon : le sperme rejoint l'ovule dans son corps."
       - nom: "Fécondation externe"
         elements:
           - "Truite : ovule et sperme se joignent dans l'eau."
           - "Grenouille : le sperme arrose les œufs dans la mare."
           - "Carpe : le mâle répand son sperme sur les œufs."
   - indice: "Le petit grandit-il dans un œuf pondu, ou dans le ventre de sa mère ?"
-    explication: "Ovipare : la femelle pond des œufs. Vivipare : le petit grandit dans le ventre et naît sans coquille."
+    explication: "Ovipare : la femelle pond des œufs, fécondés avant ou après la ponte. Vivipare : le petit grandit dans le ventre et naît sans coquille."
     categories:
       - nom: "Ovipare"
         elements:
           - "Moineau : le petit grandit dans un œuf au nid."
           - "Tortue : les œufs sont enterrés dans le sable."
-          - "Mouche : la femelle dépose des œufs."
+          - "Mouche domestique : la femelle dépose des œufs."
       - nom: "Vivipare"
         elements:
           - "Chienne : les chiots grandissent dans son ventre."

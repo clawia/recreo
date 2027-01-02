@@ -11,8 +11,8 @@ lignesDeReferentiel: ["SCI-CM1-22"]
 # S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-dissolution-classer.md.
 # Sources :
 # - sel, sucre, colorant en poudre, sable, cafe moulu : programme de sciences du cycle 3, p. 4 ;
-# - gravier, billes de verre, limaille de fer, petits cailloux, trombones : solides mineraux ou metalliques
-#   insolubles dans l'eau ; programme de sciences du cycle 3, p. 4 (critere du filtre) ;
+# - gravier, petits cailloux, billes de verre (silice) et limaille, trombones (fer, acier) : insolubles dans l'eau,
+#   https://pubchem.ncbi.nlm.nih.gov/compound/24261 (silice) et /compound/23925 (fer), lus le 2027-01-02 ;
 # - sel : 36 g pour 100 g d'eau a 20 degres, https://fr.wikipedia.org/wiki/Chlorure_de_sodium ;
 # - sucre : environ 200 g pour 100 g d'eau a 20 degres https://fr.wikipedia.org/wiki/Saccharose
 #   (2,0047 g par g d'eau a 20 degres).

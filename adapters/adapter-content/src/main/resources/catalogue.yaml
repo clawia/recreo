@@ -1498,7 +1498,7 @@ jeux:
     nombreDeManches: 3
   - id: associer-musique-vocabulaire-cm1
     titre: "Les mots de la musique"
-    consigne: "Relie chaque phrase au mot de musique."
+    consigne: "Relie chaque description au mot de musique."
     mecanique: associer
     paquet: cm1-musique-vocabulaire-relier
     nombreDeManches: 3

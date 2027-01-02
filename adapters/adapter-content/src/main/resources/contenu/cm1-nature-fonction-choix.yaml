@@ -26,11 +26,11 @@ items:
     distracteurs: ["sa fonction"]
     indice: "« Verbe » dit quelle sorte de mot c'est."
     explication: "« Verbe » est la classe du mot : c'est sa nature."
-  - enonce: "Dans « Hugo lance la balle. », on dit que « la balle » est complément d'objet : qu'a-t-on donné ?"
+  - enonce: "Dans « Hugo regarde Nina. », on dit que « Nina » est complément d'objet : qu'a-t-on donné ?"
     bonneReponse: "sa fonction"
     distracteurs: ["sa nature"]
     indice: "Complément d'objet : c'est un rôle auprès du verbe."
-    explication: "« Complément d'objet » est un rôle dans la phrase : c'est la fonction."
+    explication: "« Complément d'objet » est un rôle : c'est la fonction. Dans une autre phrase, « Nina » peut être sujet."
   - enonce: "Quelle est la nature du mot « doucement » dans « Marie parle doucement. » ?"
     bonneReponse: "un adverbe"
     distracteurs: ["un adjectif", "le sujet"]

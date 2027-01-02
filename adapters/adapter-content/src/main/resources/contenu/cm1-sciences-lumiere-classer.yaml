@@ -9,47 +9,48 @@ descripteur:
 lignesDeReferentiel: ["SCI-CM1-24"]
 #
 # S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-lumiere-classer.md.
-# Sources :
-# - classement des materiaux : programme de sciences du cycle 3, cite au referentiel ;
-# - papier sulfurise translucide : https://fr.wikipedia.org/wiki/Papier_sulfuris%C3%A9 ; cellophane transparente :
-#   https://fr.wikipedia.org/wiki/Cellophane ;
-# - translucide : definition et exemples (verre depoli, papier calque, papier huile),
-#   https://fr.wikipedia.org/wiki/Translucidit%C3%A9 ;
-# - transparent : https://fr.wikipedia.org/wiki/Transparence_(physique) ;
-# - opaque : https://fr.wikipedia.org/wiki/Opacit%C3%A9.
+# Sources, lues le 2027-01-02 :
+# - definitions, verre depoli, papier calque et papier huile : https://fr.wikipedia.org/wiki/Translucidit%C3%A9,
+#   https://www.cnrtl.fr/definition/translucide, https://fr.wikipedia.org/wiki/Papier_calque ;
+# - papier sulfurise : https://fr.wikipedia.org/wiki/Papier_sulfuris%C3%A9 ;
+# - transparents : vitre et verre, teinte verte comprise, https://fr.wikipedia.org/wiki/Vitre et /wiki/Verre ; eau,
+#   https://www.cnrtl.fr/definition/transparent ; film alimentaire, https://fr.wikipedia.org/wiki/Film_%C3%A9tirable ;
+#   cellophane, https://fr.wikipedia.org/wiki/Cellophane ;
+# - opaques : mur et arbre, https://www.fondation-lamap.org/sequence-d-activites/ombres-et-lumiere ; acier, cuivre et
+#   aluminium, https://fr.wikipedia.org/wiki/M%C3%A9tal (opaques au-dela de quelques micrometres).
 plateaux:
   - indice: "Imagine un objet derrière : le vois-tu bien, flou, ou pas du tout ?"
-    explication: "À travers le verre lisse, on voit net. À travers le papier calque, la lumière passe mais on voit flou. Le bois arrête la lumière."
+    explication: "À travers le verre lisse, on voit net. À travers le papier calque, la lumière passe mais on voit flou. Le tronc d'arbre arrête la lumière."
     categories:
       - nom: "Transparent"
         elements: ["verre lisse", "eau claire"]
       - nom: "Translucide"
         elements: ["papier calque", "verre dépoli"]
       - nom: "Opaque"
-        elements: ["planche de bois", "carton épais"]
+        elements: ["tronc d'arbre", "mur de briques"]
   - indice: "La couleur ne décide pas : regarde si l'on voit à travers."
-    explication: "Le verre vert lisse est coloré et laisse voir net. Le plâtre est blanc et arrête la lumière."
+    explication: "Le verre vert lisse est coloré et laisse voir net. Le mur blanc est clair, mais il arrête la lumière."
     categories:
       - nom: "Transparent"
         elements: ["verre vert lisse", "film alimentaire"]
       - nom: "Translucide"
-        elements: ["papier sulfurisé", "verre givré"]
+        elements: ["papier sulfurisé", "vitre dépolie"]
       - nom: "Opaque"
-        elements: ["plâtre blanc", "brique", "tôle d'acier"]
+        elements: ["mur blanc", "tôle d'acier", "plaque de cuivre"]
   - indice: "Translucide : la lumière passe, mais les formes sont floues."
-    explication: "À travers l'eau claire ou la vitre lisse, on voit net. À travers le papier huilé, on voit flou. L'ardoise arrête la lumière."
+    explication: "À travers l'eau claire ou la vitre lisse, on voit net. À travers le papier huilé, on voit flou. La feuille d'aluminium arrête la lumière."
     categories:
       - nom: "Transparent"
         elements: ["vitre lisse", "cellophane incolore", "eau claire"]
       - nom: "Translucide"
-        elements: ["papier huilé", "verre sablé"]
+        elements: ["papier huilé", "papier calque"]
       - nom: "Opaque"
-        elements: ["ardoise", "feuille d'aluminium"]
+        elements: ["feuille d'aluminium", "mur de pierres"]
   - indice: "Demande-toi deux choses : la lumière passe-t-elle ? Voit-on net ?"
     explication: "La lumière passe et l'on voit net : transparent. Elle passe et l'on voit flou : translucide. Elle ne passe pas : opaque."
     categories:
       - nom: "Transparent"
-        elements: ["On voit nettement un oiseau derrière.", "On lit un titre à travers."]
+        elements: ["On voit nettement un oiseau derrière.", "On lit un panneau au loin."]
       - nom: "Translucide"
         elements: ["On voit une forme floue.", "La lumière passe, rien n'est net."]
       - nom: "Opaque"
