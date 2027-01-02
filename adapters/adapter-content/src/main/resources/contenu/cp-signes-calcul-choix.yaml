@@ -1,0 +1,73 @@
+schema: 1
+id: cp-signes-calcul-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Comprendre et utiliser les symboles +, - et ="
+lignesDeReferentiel: ["MAT-CP-15"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-signes-calcul-choix.md.
+# Distracteurs : l'autre operation, le signe =, les nombres dans l'ordre inverse.
+items:
+  - enonce: "6 ? 2 = 8"
+    bonneReponse: "+"
+    distracteurs: ["-", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "6 + 2 = 8 : on ajoute 2."
+  - enonce: "12 ? 5 = 17"
+    bonneReponse: "+"
+    distracteurs: ["-", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "12 + 5 = 17 : on ajoute 5."
+  - enonce: "30 ? 10 = 40"
+    bonneReponse: "+"
+    distracteurs: ["-", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "30 + 10 = 40 : on ajoute 10."
+  - enonce: "9 ? 4 = 5"
+    bonneReponse: "-"
+    distracteurs: ["+", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "9 - 4 = 5 : on retire 4."
+  - enonce: "15 ? 3 = 12"
+    bonneReponse: "-"
+    distracteurs: ["+", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "15 - 3 = 12 : on retire 3."
+  - enonce: "50 ? 20 = 30"
+    bonneReponse: "-"
+    distracteurs: ["+", "="]
+    indice: "Le résultat est-il plus grand ou plus petit que le premier nombre ?"
+    explication: "50 - 20 = 30 : on retire 20."
+  - enonce: "5 + 3 ? 4 + 4"
+    bonneReponse: "="
+    distracteurs: ["+", "-"]
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
+    explication: "Les deux côtés valent 8 : on écrit =."
+  - enonce: "9 ? 6 + 3"
+    bonneReponse: "="
+    distracteurs: ["+", "-"]
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
+    explication: "Les deux côtés valent 9 : on écrit =."
+  - enonce: "7 - 2 ? 5"
+    bonneReponse: "="
+    distracteurs: ["+", "-"]
+    indice: "Calcule chaque côté. Les deux côtés ont-ils la même valeur ?"
+    explication: "Les deux côtés valent 5 : on écrit =."
+  - enonce: "Léa a 6 billes. Elle en perd 2. Quel calcul ?"
+    bonneReponse: "6 - 2"
+    distracteurs: ["6 + 2", "2 - 6"]
+    indice: "Léa a-t-elle plus ou moins de billes après ?"
+    explication: "Léa perd des billes : on les retire."
+  - enonce: "Tom a 5 images. On lui en donne 3. Quel calcul ?"
+    bonneReponse: "5 + 3"
+    distracteurs: ["5 - 3", "3 - 5"]
+    indice: "Tom a-t-il plus ou moins d'images après ?"
+    explication: "Tom reçoit des images : on les ajoute."
+  - enonce: "Il y a 9 oiseaux. 4 s'envolent. Quel calcul ?"
+    bonneReponse: "9 - 4"
+    distracteurs: ["9 + 4", "4 - 9"]
+    indice: "Reste-t-il plus ou moins d'oiseaux après ?"
+    explication: "Des oiseaux partent : on les retire."

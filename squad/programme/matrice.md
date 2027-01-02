@@ -121,16 +121,16 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CP-09 | Se repérer dans les moments de la journée, leur associer une heure, lire sur une horloge à aiguilles une heure entière et positionner les aiguilles, et connaitre des outils de mesure du temps (sablier, pendule, montre, réveil). | validé sous réserve | cp-semaine, cp-semaine-glisser | en cours |
 | MAT-CP-10 | Se déplacer et décrire des déplacements dans la classe, avec des repères, un plan et une suite d'instructions. | en cours | cp-deplacements-quadrillage | en cours |
 | MAT-CP-11 | Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer. | validé sous réserve | cp-figures-planes, cp-figures-puzzle | en cours |
-| MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | - | non couverte |
-| MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | - | non couverte |
+| MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | cp-suites-nombres-saisie | non couverte |
+| MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | cp-rangs-choix | non couverte |
 | MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | - | non couverte |
-| MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | - | non couverte |
+| MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | cp-signes-calcul-choix | non couverte |
 | MAT-CP-16 | Poser et effectuer des additions en colonnes. | non couvert | - | non couverte |
 | MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | - | non couverte |
-| MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | - | non couverte |
-| MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | - | non couverte |
-| MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | - | non couverte |
-| MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | - | non couverte |
+| MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | cp-dizaines-relier | non couverte |
+| MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | cp-doubles-moities-relier | non couverte |
+| MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | cp-sommes-saisie | non couverte |
+| MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | cp-problemes-deux-etapes-choix | non couverte |
 | MAT-CP-22 | Comparer des segments selon leur longueur, et mesurer un segment avec une règle graduée. | non couvert | - | non couverte |
 | MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | - | non couverte |
 | MAT-CP-24 | Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé. | non couvert | - | non couverte |

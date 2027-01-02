@@ -20,6 +20,28 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| élément court | `cp-rangs-choix`, `cp-problemes-deux-etapes-choix` | **VALIDE** |
+| élément court, signe à placer | `cp-signes-calcul-choix` | **VALIDE** à `df7f067d` |
+
+- 51 parties, aucun défaut. Les 36 items trouvés du premier coup, corrigés après une erreur et révélés, à chaque fenêtre, jusqu'à la fin.
+- Verdict, bas le plus bas : 300 px sur 1024, 300 sur 1133 et 273 sur 551.
+- Les listes de `cp-rangs-choix` passent sur deux lignes, trois en paysage. L'ordre de lecture reste clair : accepté.
+
+**`P1625`, levé.** Refusé à `bec79413` : le « - » placé était souligné et se lisait « = ». Rejoué à `df7f067d`, 16 parties aux trois
+fenêtres : les 9 items à signe montrent « + », « - » ou « = » en gras sur fond jaune, sans trait, à la confirmation et à la révélation.
+Aucun défaut.
+
+À l'écran de fin, « 50 ? 20 = 30 » garde son « ? » avec « La réponse : - » dessous, comme tous les jeux à choix (`P0420`) : accepté.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `7cca7597` : français du CM1
 
 2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

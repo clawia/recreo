@@ -359,3 +359,17 @@ Mêmes règles que les paquets à associer.
 | cm1-classes-mots-classer | FRA-CM1-34 | validé | cm1-classes-mots-classer.md:7 | oui |
 | cm1-participe-etre-puzzle | FRA-CM1-40 | validé | cm1-participe-etre-puzzle.md:7 | oui |
 | cm1-passe-compose-choix | FRA-CM1-41 | validé | cm1-passe-compose-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP nombres et calcul (S8-3)
+
+Mêmes règles que les paquets à associer. Réserve `RAN-R1` de `cp-rangs-choix` : dans sa fiche.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-suites-nombres-saisie | MAT-CP-12 | validé | cp-suites-nombres-saisie.md:7 | oui |
+| cp-rangs-choix | MAT-CP-13 | validé sous réserve | cp-rangs-choix.md:7 | oui |
+| cp-signes-calcul-choix | MAT-CP-15 | validé | cp-signes-calcul-choix.md:7 | oui |
+| cp-dizaines-relier | MAT-CP-18 | validé | cp-dizaines-relier.md:7 | oui |
+| cp-doubles-moities-relier | MAT-CP-19 | validé | cp-doubles-moities-relier.md:7 | oui |
+| cp-sommes-saisie | MAT-CP-20 | validé | cp-sommes-saisie.md:7 | oui |
+| cp-problemes-deux-etapes-choix | MAT-CP-21 | validé | cp-problemes-deux-etapes-choix.md:7 | oui |

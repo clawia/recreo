@@ -10,6 +10,30 @@
 | saisie, élément court | `saisie-complements-10-cp` | **VALIDE** |
 | saisie, lecture par l'adulte | `saisie-mot-dicte-cp` | **VALIDE SOUS RESERVE** |
 
+## Sprint 8 : nombres et calcul du CP
+
+2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
+simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la fin. Une partie des captures relue. Aussi à 1024 x 360.
+
+| Couple au CP | Jeu (paquet) | Verdict |
+|---|---|---|
+| saisie d'un calcul | `cp-sommes-saisie` | **VALIDE** |
+| saisie d'une suite | `cp-suites-nombres-saisie` | **VALIDE** à `bec79413` |
+
+**`P1623`, levé.** Refusée à `c946c146` : la suite gardait son « ? » après la réponse. Rejouée à `bec79413`, 21 parties aux quatre
+fenêtres : les 12 suites se lisent « 14, 16, 18, 20 », 20 souligné, à la confirmation, à la révélation et à l'écran de fin. Aucun défaut.
+
+Tenu dans les deux jeux, à `c946c146` :
+
+- 44 parties, aucun défaut. Les 24 items trouvés du premier coup, corrigés après une erreur et révélés, à chacune des quatre fenêtres.
+- Verdict, bas le plus bas : 304 px sur 1024, 277 sur 1133 et sur 551.
+- M9l à 1024 x 360, deux refus de 20 chiffres, champ actif : l'énoncé reste visible, le champ finit à 285 px au plus.
+- Clavier numérique demandé (M9j). Champ vide et réponse déjà refusée : une phrase, pas d'erreur comptée (M9d). « 20+3 » est refusé, une
+  réponse avec des espaces est acceptée.
+- Consigne sur deux lignes dans `cp-sommes-saisie` : acceptée.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `01bd2df1`
 
 Verdicts maintenus : `fin.html` a changé (R14). Les 2 jeux aux trois fenêtres, une partie de réponses fausses chacun, 7 révélations, toutes

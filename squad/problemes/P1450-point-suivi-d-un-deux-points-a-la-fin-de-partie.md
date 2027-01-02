@@ -1,5 +1,5 @@
 # P1450 - L'écran de fin écrit « . : » après une phrase à relier ou à classer
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `lea-dev`, le 2027-01-02, au sprint 7 (S7-7)
 - Propriétaire : `lea-dev`, routage par `sofia-sm` ; séparateur jugé par `nadia-prof`
 
@@ -22,4 +22,5 @@ Le fragment écrit le même séparateur pour tous les éléments. Même fragment
 
 Correction faite : `templates/jeu/associer.html`, fragment `revision`, dessine la flèche `droite` de `commun/icones.html` à la
 place du deux-points, lue « va avec », et la garde sur la ligne du premier mot de la cible. Test dans `AssocierTest`
-(ES1 à ES3). Reste ES4, verdict de `nadia-prof` dans `ecran-associer.md`.
+(ES1 à ES3). ES4 : **VALIDE**, verdict de `nadia-prof` du 2027-01-02
+dans `ecran-associer.md`, sprint 8.
