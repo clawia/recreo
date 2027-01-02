@@ -1,25 +1,18 @@
 # Texte : cm2-relations-mots-choix
 
 - **Juge** : `nadia-prof`, 2027-01-02, sprint s07 (S7-7)
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-relations-mots-choix.yaml` et sa ligne de `catalogue.yaml`, `73b17394`.
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-relations-mots-choix.yaml` et sa ligne de `catalogue.yaml`, `73b17394`, puis `df42f303`.
   Contenu neuf (R9), relu en entier
 - **Critères** : `criteres-prealables.md` (sections 2, 3, 12 et 15, CC1 à CC5, ligne `-19`). Écran : `ecran-choix.md`
-- **Verdict** : **REFUSE, premier refus**
-- **Couverture** : `FRA-CM2-19`. Les six parts ont un item au moins. Rien n'est couvert avant la levée du refus.
+- **Verdict** : **VALIDE** le 2027-01-02, après un refus le même jour (`e8e19559`, qui garde les motifs complets)
+- **Couverture** : `FRA-CM2-19`. Les six parts ont un item au moins.
 
-## Motif du refus
+## Motif levé
 
-- **REL-1** (C3), item 6 : « Le ___ du village » est masculin, « mère » et « mer » sont féminins. L'article élimine les deux
-  distracteurs sans lire le sens. L'indice dit pourtant que « le sens de la phrase choisit l'écriture ». Aux items 5 et 7, les
-  trois mots conviennent à l'article : rien à changer.
+Textes de `df42f303` identiques aux textes acceptés d'avance, comparés par script, espaces comprises. Rien d'autre n'a changé dans le
+paquet. Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `63dc62a9`, sans défaut.
 
-## Textes acceptés d'avance
-
-Un champ absent ne change pas.
-
-| Item | Champ | Texte |
-|---|---|---|
-| 6 | `enonce` | "« Les habitants ont élu leur ___. » Quel homonyme convient ?" |
+- **REL-1** (C3) : « Les habitants ont élu leur ___. » Le déterminant « leur » convient à « maire », « mère » et « mer ». Seul le sens décide.
 
 ## Accepté
 

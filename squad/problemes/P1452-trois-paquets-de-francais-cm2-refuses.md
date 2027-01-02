@@ -1,5 +1,5 @@
 # P1452 - Trois paquets de français CM2 refusés
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, au sprint 7 (S7-7)
 - Propriétaire : `lea-dev`
 
@@ -20,5 +20,6 @@ item d'une autre ligne.
 ## Correction
 
 `lea-dev`, le 2027-01-02 : les textes acceptés d'avance des trois fiches et ceux de MOT-R1, MOT-R2 et PRO-R1 sont
-recopiés. Reste le nouveau verdict. Les réserves MOT-R1, MOT-R2 et PRO-R1 ont
-aussi leurs textes acceptés d'avance.
+recopiés (`df42f303`).
+
+`nadia-prof`, le 2027-01-02 : diff relu, cinq paquets rejoués à `63dc62a9`. Les cinq sont VALIDE, les réserves sont levées.

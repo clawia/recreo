@@ -48,12 +48,14 @@ sans défaut.
 
   | Bas limite | Catégories, à l'arrivée | Catégories, après une erreur | Paires, à l'arrivée | Paires, après une erreur |
   |---|---|---|---|---|
-  | 1024 | 897 | 1075 | 1160 | 1352 |
-  | 1133 | 837 | 1015 | 1129 | 1294 |
-  | 551 | 485 | 635 | 646 | 776 |
+  | 1024 | 897 | 1075 | 1191 | 1383 |
+  | 1133 | 837 | 1015 | 1129 | 1321 |
+  | 551 | 485 | 635 | 660 | 790 |
 
   Les cinq jeux à catégories tiennent sans défiler à l'arrivée. Après une erreur, il faut défiler en paysage, et à 640 px pour le
   plateau à 4 catégories. `cm2-mots-sens` est le plus long, avec 7 cibles au-dessus de 6 phrases.
+- `cm2-mots-sens` et `cm2-pronoms`, corrigés, rejoués en entier à `63dc62a9` : sans défaut. La consigne de `cm2-mots-sens` passe à deux
+  lignes à 640 et à 1024 px de large : le tableau donne le plus bas des deux passages, le défilement reste accepté.
 - En paysage, « Valider » reste en haut : 238 px au plus.
 - Verdict : 296 px sur 1024, 269 sur 1133 et 242 sur 551.
 - Réserve, 2027-01-02 : la fin de partie écrit « . : » ou « ? : » après une phrase (`P1450`). Parmi ces six jeux, elle n'apparaît que pour

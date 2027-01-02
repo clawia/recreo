@@ -1,25 +1,19 @@
 # Texte : cm2-mots-sens-associer
 
 - **Juge** : `nadia-prof`, 2027-01-02, sprint s07 (S7-7)
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-mots-sens-associer.yaml` et sa ligne de `catalogue.yaml`, `73b17394`.
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-mots-sens-associer.yaml` et sa ligne de `catalogue.yaml`, `73b17394`, puis `df42f303`.
   Contenu neuf (R9), relu en entier
 - **Critères** : `criteres-prealables.md` (sections 2, 3, 12 et 15, CC1 à CC5, ligne `-18`). Écran : `ecran-associer.md`
-- **Verdict** : **VALIDE SOUS RESERVE** (MOT-R1, MOT-R2)
+- **Verdict** : **VALIDE** le 2027-01-02, réserves MOT-R1 et MOT-R2 levées
 - **Couverture** : `FRA-CM2-18`. Neuf mots, deux sens chacun : toute la ligne.
 
-## Réserves
+## Réserves levées
 
-- **MOT-R1**, 2027-01-02 : trois mots reviennent dans chaque plateau, « le mot qui revient » n'en désigne pas un. Le mot est entre
-  guillemets depuis E1 (`P1451`), la consigne et l'indice ne le disent pas.
-- **MOT-R2**, 2027-01-02 : l'explication du plateau 3 redit que le sens change, sans dire pourquoi (M2i, CC5).
+Textes de `df42f303` identiques aux textes acceptés d'avance, comparés par script, espaces comprises. Rien d'autre n'a changé dans le
+paquet. Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `63dc62a9`, sans défaut.
 
-Textes acceptés d'avance :
-
-| Où | Champ | Texte |
-|---|---|---|
-| `catalogue.yaml` | `consigne` | "Relie chaque phrase au sens du mot entre guillemets." |
-| les trois plateaux | `indice` | "Lis toute la phrase, puis essaie chaque sens à la place du mot entre guillemets." |
-| plateau 3 | `explication` | "Le soleil qui brille envoie de la lumière. « Briller en calcul » est un sens figuré : être très bon." |
+- **MOT-R1** : la consigne et l'indice disent « le mot entre guillemets ».
+- **MOT-R2** : l'explication du plateau 3 oppose la lumière du soleil et le sens figuré de « briller ».
 
 ## Dictionnaire de chaque sens
 
