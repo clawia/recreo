@@ -576,15 +576,15 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM2-08 | Interpréter, lire et écrire des fractions décimales et des nombres décimaux, et passer d'une écriture à l'autre. | non couvert | - | non couverte |
 | MAT-CM2-09 | Utiliser les relations entre unités, dixièmes, centièmes et millièmes, et donner la partie entière et l'arrondi à l'entier d'un nombre décimal. | non couvert | - | non couverte |
 | MAT-CM2-10 | Comparer, encadrer, intercaler et ordonner des fractions décimales et des nombres décimaux, les placer et les repérer sur une demi-droite graduée. | non couvert | - | non couverte |
-| MAT-CM2-11 | Retrouver de mémoire des faits numériques : tables d'addition et de multiplication, moitié des nombres impairs jusqu'à 15, relations entre fractions usuelles, écriture décimale de fractions usuelles. | non couvert | - | non couverte |
-| MAT-CM2-12 | Multiplier et diviser un nombre décimal par 10, 100 ou 1 000. | non couvert | - | non couverte |
-| MAT-CM2-13 | Ajouter ou soustraire mentalement : un entier et un décimal, deux décimaux inférieurs à 10 à un chiffre après la virgule, ou 8, 9, 18, 19, ..., 98, 99 à un nombre. | non couvert | - | non couverte |
-| MAT-CM2-14 | Multiplier entre eux des nombres entiers de dizaines, de centaines ou de milliers, utiliser la distributivité dans des cas simples, diviser un entier par 4 ou par 8. | non couvert | - | non couverte |
-| MAT-CM2-15 | Calculer le double et la moitié d'un nombre décimal dans des cas simples, et multiplier un nombre décimal par 5 ou par 50. | non couvert | - | non couverte |
-| MAT-CM2-16 | Estimer le résultat d'une opération. | non couvert | - | non couverte |
-| MAT-CM2-17 | Effectuer un calcul contenant une ou deux paires de parenthèses. | non couvert | - | non couverte |
-| MAT-CM2-18 | Poser et effectuer la multiplication d'un nombre décimal par un nombre entier. | non couvert | - | non couverte |
-| MAT-CM2-19 | Poser et effectuer une division décimale par un diviseur à un chiffre, avec un dividende entier ou décimal. | non couvert | - | non couverte |
+| MAT-CM2-11 | Retrouver de mémoire des faits numériques : tables d'addition et de multiplication, moitié des nombres impairs jusqu'à 15, relations entre fractions usuelles, écriture décimale de fractions usuelles. | non couvert | cm2-faits-numeriques-associer | non couverte |
+| MAT-CM2-12 | Multiplier et diviser un nombre décimal par 10, 100 ou 1 000. | non couvert | cm2-decimaux-10-100-1000-associer | non couverte |
+| MAT-CM2-13 | Ajouter ou soustraire mentalement : un entier et un décimal, deux décimaux inférieurs à 10 à un chiffre après la virgule, ou 8, 9, 18, 19, ..., 98, 99 à un nombre. | non couvert | cm2-calcul-mental-associer | non couverte |
+| MAT-CM2-14 | Multiplier entre eux des nombres entiers de dizaines, de centaines ou de milliers, utiliser la distributivité dans des cas simples, diviser un entier par 4 ou par 8. | non couvert | cm2-calcul-reflechi-associer | non couverte |
+| MAT-CM2-15 | Calculer le double et la moitié d'un nombre décimal dans des cas simples, et multiplier un nombre décimal par 5 ou par 50. | non couvert | cm2-double-moitie-associer | non couverte |
+| MAT-CM2-16 | Estimer le résultat d'une opération. | non couvert | cm2-estimer-choix | non couverte |
+| MAT-CM2-17 | Effectuer un calcul contenant une ou deux paires de parenthèses. | non couvert | cm2-parentheses-choix | non couverte |
+| MAT-CM2-18 | Poser et effectuer la multiplication d'un nombre décimal par un nombre entier. | non couvert | cm2-multiplication-decimale-choix | non couverte |
+| MAT-CM2-19 | Poser et effectuer une division décimale par un diviseur à un chiffre, avec un dividende entier ou décimal. | non couvert | cm2-division-decimale-choix | non couverte |
 | MAT-CM2-20 | Résoudre des problèmes additifs en une ou plusieurs étapes et des problèmes mixtes en plusieurs étapes. | non couvert | - | non couverte |
 | MAT-CM2-21 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | - | non couverte |
 | MAT-CM2-22 | Résoudre des problèmes de dénombrement, d'optimisation, et des problèmes préparant à l'utilisation d'algorithmes. | non couvert | - | non couverte |
