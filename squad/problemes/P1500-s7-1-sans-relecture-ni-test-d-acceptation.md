@@ -1,6 +1,6 @@
 # P1500 - S7-1 livrée sans relecture ni test d'acceptation
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-01, au planning du sprint 7
 - Propriétaire : `sofia-sm`
 
@@ -36,5 +36,14 @@ faute de langue. Items 1, 3 et 5 : aucun écart.
 
 Les indices (F1 à F3) ne sont pas modifiés par S7-1. Le texte de F4 est fixé par la section 14 de
 `criteres-prealables.md` : le changer revient à `nadia-prof`. Toute correction demande un écart admis de plus dans
-`comparer-contenu.py`. F1 à F4 sont retenus en section 15 des critères, à appliquer en S7-8. Appliqués en S7-8. Restent à faire : les tests
-d'acceptation.
+`comparer-contenu.py`. F1 à F4 sont retenus en section 15 des critères, à appliquer en S7-8. Appliqués en S7-8.
+
+## Tests d'acceptation
+
+`yanis-qa`, le 2027-01-02 :
+
+- `5bca34f2` change les seuls `distracteurs` des items 1, 2, 3, 4, 5 et 9, égaux à la section 14.
+- `comparer-contenu.py` : code 0, 0 écart ; code 1 avec un distracteur de l'item 2 modifié ; son test : 39 verts.
+- `ControleDesItemsTest` sur le paquet : vert en local.
+- Verdict `VALIDE SOUS RESERVE` dans `conformite/cm1-sciences-chaine-alimentaire.md`.
+- CI : run [53199722493](https://github.com/clawia/recreo/actions/runs/53199722493) vert sur `0cff97ed`.
