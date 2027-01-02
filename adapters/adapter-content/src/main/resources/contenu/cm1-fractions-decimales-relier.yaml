@@ -37,7 +37,7 @@ plateaux:
       - element: "3/2"
         cible: "1,5"
     cibleEnTrop: "3,2"
-  - support: ["Ici, relie chaque écriture à la valeur égale."]
+  - support: ["Ici, relie les écritures qui ont la même valeur."]
     indice: "Pense à des parts d'un même tout : des quarts, des cinquièmes, des dixièmes."
     explication: "2/4 = 1/2 : deux quarts font une moitié. 2/10 = 1/5 : on groupe les dixièmes par deux."
     paires:

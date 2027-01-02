@@ -35,7 +35,7 @@ plateaux:
       - element: "0,8 ÷ 10"
         cible: "0,08"
     cibleEnTrop: "30,27"
-  - indice: "Tous les chiffres changent de rang, aussi ceux d'après la virgule."
+  - indice: "Tous les chiffres changent de rang, ceux d'après la virgule aussi."
     explication: "12,6 × 10 = 126 et 12,6 ÷ 10 = 1,26. Chaque chiffre change d'un rang."
     paires:
       - element: "12,6 × 10"

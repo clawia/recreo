@@ -16,7 +16,7 @@ items:
     bonneReponse: "multiplier par 2"
     distracteurs: ["ajouter 3", "ajouter 12"]
     indice: "Vérifie ta règle sur tous les passages, pas seulement sur le premier."
-    explication: "3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24. Ajouter 3 ne va que pour le premier passage."
+    explication: "3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24. Ajouter 3 ne marche que pour le premier passage."
   - enonce: "5 ; 9 ; 13 ; 17. Quelle est la règle ?"
     bonneReponse: "ajouter 4"
     distracteurs: ["soustraire 4", "ajouter 5"]
@@ -31,7 +31,7 @@ items:
     bonneReponse: "multiplier par 5"
     distracteurs: ["ajouter 8", "ajouter 200"]
     indice: "Vérifie ta règle sur tous les passages, pas seulement sur le premier."
-    explication: "2 × 5 = 10, 10 × 5 = 50, 50 × 5 = 250. Ajouter 8 ne va que pour le premier passage."
+    explication: "2 × 5 = 10, 10 × 5 = 50, 50 × 5 = 250. Ajouter 8 ne marche que pour le premier passage."
   - enonce: "7 ; 15 ; 23 ; 31. Quel est le nombre suivant ?"
     bonneReponse: "39"
     distracteurs: ["38", "23"]

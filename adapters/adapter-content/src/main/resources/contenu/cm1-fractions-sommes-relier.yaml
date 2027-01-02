@@ -38,7 +38,7 @@ plateaux:
         cible: "7/2"
     cibleEnTrop: "5/6"
   - support: ["Ici, relie chaque fraction à son encadrement."]
-    indice: "Compte combien d'unités entières tient la fraction."
+    indice: "Compte combien d'unités entières il y a dans la fraction."
     explication: "8/3 = 2 + 2/3 : la fraction est entre 2 et 3."
     paires:
       - element: "5/4"
@@ -51,7 +51,7 @@ plateaux:
         cible: "entre 4 et 5"
     cibleEnTrop: "entre 7 et 8"
   - support: ["Ici, relie chaque fraction à la somme égale."]
-    indice: "Fais des unités entières avec le dénominateur, puis garde le reste."
+    indice: "Regroupe les parts en unités entières, puis compte le reste."
     explication: "11/8 = 8/8 + 3/8 = 1 + 3/8. Huit huitièmes font une unité."
     paires:
       - element: "11/8"
