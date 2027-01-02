@@ -20,4 +20,6 @@ Le fragment écrit le même séparateur pour tous les éléments. Même fragment
 
 ## Correction
 
-À faire, avec `P1443`.
+Correction faite : `templates/jeu/associer.html`, fragment `revision`, dessine la flèche `droite` de `commun/icones.html` à la
+place du deux-points, lue « va avec », et la garde sur la ligne du premier mot de la cible. Test dans `AssocierTest`
+(ES1 à ES3). Reste ES4, verdict de `nadia-prof` dans `ecran-associer.md`.
