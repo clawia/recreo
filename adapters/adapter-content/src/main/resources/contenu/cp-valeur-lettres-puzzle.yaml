@@ -1,0 +1,67 @@
+schema: 1
+id: cp-valeur-lettres-puzzle
+type: tuiles
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Connaître la valeur de s, c et g et la forme de certains graphèmes selon la lettre qui suit (an ou am, en ou em, on ou om, in ou im)"
+lignesDeReferentiel: ["FRA-CP-33"]
+#
+# S8-5. Plateaux acceptes d'avance, section 16 des criteres prealables.
+plateaux:
+  - texteAVoixHaute: "Le mot est valise."
+    tuiles: ["va", "li", "se"]
+    enTrop: ["sse"]
+    indice: "Un seul s entre voyelles fait « z »."
+    explication: "Un seul s entre voyelles se lit z. On écrit : la valise."
+  - texteAVoixHaute: "Le mot est tasse."
+    tuiles: ["t", "a", "sse"]
+    enTrop: ["se"]
+    indice: "Entre deux voyelles : un s ou deux ?"
+    explication: "Entre deux voyelles, ss fait le son s. On écrit : la tasse."
+  - texteAVoixHaute: "Le mot est cinéma."
+    tuiles: ["ci", "né", "ma"]
+    enTrop: ["si"]
+    indice: "Devant i, le c fait « s »."
+    explication: "Devant e et i, c se lit s. On écrit : le cinéma."
+  - texteAVoixHaute: "Le mot est pigeon."
+    tuiles: ["p", "i", "ge", "on"]
+    enTrop: ["g"]
+    indice: "Devant o, qu'ajouter après le g ?"
+    explication: "Devant o, ge fait le son j. On écrit : le pigeon."
+  - texteAVoixHaute: "Le mot est gare."
+    tuiles: ["g", "a", "re"]
+    enTrop: ["ge"]
+    indice: "Devant a, g sonne comme dans « gâteau »."
+    explication: "Devant a, g se lit comme dans gâteau. On écrit : la gare."
+  - texteAVoixHaute: "Le mot est jambe."
+    tuiles: ["j", "am", "be"]
+    enTrop: ["an"]
+    indice: "Regarde la lettre suivante : un b ?"
+    explication: "Devant m, b et p, on écrit am. On écrit : la jambe."
+  - texteAVoixHaute: "Le mot est tempête."
+    tuiles: ["t", "em", "pê", "te"]
+    enTrop: ["en"]
+    indice: "Regarde la lettre suivante : un p ?"
+    explication: "Devant m, b et p, on écrit em. On écrit : la tempête."
+  - texteAVoixHaute: "Le mot est pompe."
+    tuiles: ["p", "om", "pe"]
+    enTrop: ["on"]
+    indice: "Regarde la lettre suivante : un p ?"
+    explication: "Devant m, b et p, on écrit om. On écrit : la pompe."
+  - texteAVoixHaute: "Le mot est timbre."
+    tuiles: ["t", "im", "bre"]
+    enTrop: ["in"]
+    indice: "Regarde la lettre suivante : un b ?"
+    explication: "Devant m, b et p, on écrit im. On écrit : le timbre."
+  - texteAVoixHaute: "Le mot est tente."
+    tuiles: ["t", "en", "te"]
+    enTrop: ["em"]
+    indice: "La lettre suivante est-elle m, b, p ?"
+    explication: "Devant t, on écrit en avec un n. On écrit : la tente."
+  - texteAVoixHaute: "Le mot est montagne."
+    tuiles: ["m", "on", "ta", "gne"]
+    enTrop: ["om"]
+    indice: "La lettre suivante est-elle m, b, p ?"
+    explication: "Devant t, on écrit on avec un n. On écrit : la montagne."

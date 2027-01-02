@@ -1,0 +1,42 @@
+schema: 1
+id: cp-types-phrases-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Reconnaître les trois types de phrases à l'aide de la ponctuation, et les formes négative et exclamative"
+lignesDeReferentiel: ["FRA-CP-35"]
+#
+# S8-5. Types et formes sur des plateaux distincts ; aucun point d'exclamation sur un plateau de types.
+plateaux:
+  - indice: "Regarde le signe. Que fait la phrase ?"
+    explication: "La phrase déclarative raconte. L'interrogative demande. L'impérative ordonne."
+    categories:
+      - {nom: "Elle raconte", elements: ["Le chat dort sur le lit.", "Lina mange une pomme."]}
+      - {nom: "Elle demande", elements: ["Où est mon sac ?", "As-tu faim ?"]}
+      - {nom: "Elle donne un ordre", elements: ["Range ta chambre.", "Ferme la porte."]}
+  - indice: "Regarde le signe. Que fait la phrase ?"
+    explication: "La phrase déclarative raconte. L'interrogative demande. L'impérative ordonne."
+    categories:
+      - {nom: "Elle raconte", elements: ["Il pleut ce matin.", "Papa lit le journal."]}
+      - {nom: "Elle demande", elements: ["Viens-tu avec nous ?", "Quel âge as-tu ?"]}
+      - {nom: "Elle donne un ordre", elements: ["Mets ton manteau.", "Lave tes mains."]}
+  - indice: "Regarde le signe. Que fait la phrase ?"
+    explication: "La phrase déclarative raconte. L'interrogative demande. L'impérative ordonne."
+    categories:
+      - {nom: "Elle raconte", elements: ["Mon frère joue au ballon.", "Les oiseaux chantent."]}
+      - {nom: "Elle demande", elements: ["Qui a pris mon vélo ?", "Est-ce que tu dors ?"]}
+      - {nom: "Elle donne un ordre", elements: ["Viens avec moi.", "Écoute bien la maîtresse."]}
+  - support: ["Ici, cherche les phrases qui disent non."]
+    indice: "Cherche « ne » avec « pas » ou « plus »."
+    explication: "La forme négative dit non. Exemple : « ne ... pas »."
+    categories:
+      - {nom: "Forme négative", elements: ["Je ne veux pas sortir.", "Tom n'a plus soif.", "Il ne pleut pas."]}
+      - {nom: "Pas négative", elements: ["Je veux sortir.", "Tom a soif.", "Le soleil brille."]}
+  - support: ["Ici, cherche les phrases qui s'écrient."]
+    indice: "Regarde le signe à la fin."
+    explication: "La forme exclamative montre une émotion. Elle finit par « ! »."
+    categories:
+      - {nom: "Forme exclamative", elements: ["Quel beau dessin !", "Comme il fait froid !", "Que c'est bon !"]}
+      - {nom: "Pas exclamative", elements: ["Le ciel est gris.", "Nina a un vélo.", "La nuit tombe."]}

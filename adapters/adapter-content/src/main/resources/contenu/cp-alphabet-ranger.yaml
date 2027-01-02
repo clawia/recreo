@@ -1,0 +1,37 @@
+schema: 1
+id: cp-alphabet-ranger
+type: rangement
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Vocabulaire"
+  competence: "Commencer à utiliser l'ordre alphabétique pour chercher dans un dictionnaire adapté"
+lignesDeReferentiel: ["FRA-CP-29"]
+#
+# S8-5. Non servi : manier un dictionnaire.
+plateaux:
+  - debut: "début de l'alphabet"
+    fin: "fin de l'alphabet"
+    elements: ["chat", "lune", "vélo"]
+    indice: "Dis l'alphabet. Regarde chaque première lettre."
+    explication: "C vient avant l. L vient avant v."
+  - debut: "début de l'alphabet"
+    fin: "fin de l'alphabet"
+    elements: ["ami", "moto", "robe", "sac"]
+    indice: "Dis l'alphabet. Regarde chaque première lettre."
+    explication: "L'ordre est : a, m, r, s."
+  - debut: "début de l'alphabet"
+    fin: "fin de l'alphabet"
+    elements: ["banane", "fraise", "kiwi", "orange", "poire"]
+    indice: "Dis l'alphabet. Regarde chaque première lettre."
+    explication: "L'ordre est : b, f, k, o, p."
+  - debut: "début de l'alphabet"
+    fin: "fin de l'alphabet"
+    elements: ["balle", "bus", "gomme", "jupe"]
+    indice: "Même première lettre ? Regarde la deuxième."
+    explication: "Balle et bus commencent par b. Ensuite, a vient avant u."
+  - debut: "début de l'alphabet"
+    fin: "fin de l'alphabet"
+    elements: ["dé", "feu", "main", "tapis"]
+    indice: "Dis l'alphabet. Regarde chaque première lettre."
+    explication: "L'ordre est : d, f, m, t."

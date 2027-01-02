@@ -1,0 +1,36 @@
+schema: 1
+id: cp-accents-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier et nommer les accents"
+lignesDeReferentiel: ["FRA-CP-32"]
+#
+# S8-5. Un seul accent par mot, aucun mot touche par les rectifications de 1990.
+plateaux:
+  - indice: "Regarde le petit signe. Où penche-t-il ?"
+    explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
+    categories:
+      - {nom: "accent aigu", elements: ["blé", "café"]}
+      - {nom: "accent grave", elements: ["père", "règle"]}
+      - {nom: "accent circonflexe", elements: ["âne", "tête"]}
+  - indice: "Regarde le petit signe. Où penche-t-il ?"
+    explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
+    categories:
+      - {nom: "accent aigu", elements: ["vélo", "école"]}
+      - {nom: "accent grave", elements: ["chèvre", "là"]}
+      - {nom: "accent circonflexe", elements: ["gâteau", "rêve"]}
+  - indice: "Regarde le petit signe. Où penche-t-il ?"
+    explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
+    categories:
+      - {nom: "accent aigu", elements: ["dé", "étoile"]}
+      - {nom: "accent grave", elements: ["zèbre", "voilà"]}
+      - {nom: "accent circonflexe", elements: ["fenêtre", "drôle"]}
+  - indice: "Regarde le petit signe. Où penche-t-il ?"
+    explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
+    categories:
+      - {nom: "accent aigu", elements: ["clé", "poupée"]}
+      - {nom: "accent grave", elements: ["flèche", "lièvre"]}
+      - {nom: "accent circonflexe", elements: ["fête", "forêt"]}
