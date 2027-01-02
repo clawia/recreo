@@ -1,0 +1,65 @@
+schema: 1
+id: cm1-fractions-sommes-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Fraction supérieure à 1 : somme et encadrement"
+lignesDeReferentiel: ["MAT-CM1-15"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-fractions-sommes-relier.md.
+# Cibles en trop : numerateur pris pour l'entier (7 + 1/4), 1 oublie, numerateur pris pour la borne.
+plateaux:
+  - support: ["Ici, relie chaque fraction à la somme égale."]
+    indice: "Cherche combien de fois le dénominateur entre dans le numérateur."
+    explication: "7/4 = 4/4 + 3/4 = 1 + 3/4. Quatre quarts font une unité."
+    paires:
+      - element: "7/4"
+        cible: "1 + 3/4"
+      - element: "9/4"
+        cible: "2 + 1/4"
+      - element: "7/3"
+        cible: "2 + 1/3"
+      - element: "5/3"
+        cible: "1 + 2/3"
+    cibleEnTrop: "7 + 1/4"
+  - support: ["Ici, relie chaque somme à la fraction égale."]
+    indice: "Écris d'abord l'entier en parts égales à celles de la fraction."
+    explication: "1 + 1/3 = 3/3 + 1/3 = 4/3. Une unité vaut trois tiers."
+    paires:
+      - element: "1 + 1/3"
+        cible: "4/3"
+      - element: "3 + 1/3"
+        cible: "10/3"
+      - element: "1 + 5/6"
+        cible: "11/6"
+      - element: "2 + 1/6"
+        cible: "13/6"
+    cibleEnTrop: "5/6"
+  - support: ["Ici, relie chaque fraction à son encadrement."]
+    indice: "Compte combien d'unités entières il y a dans la fraction."
+    explication: "8/3 = 2 + 2/3 : la fraction est entre 2 et 3."
+    paires:
+      - element: "5/4"
+        cible: "entre 1 et 2"
+      - element: "8/3"
+        cible: "entre 2 et 3"
+      - element: "7/2"
+        cible: "entre 3 et 4"
+      - element: "14/3"
+        cible: "entre 4 et 5"
+    cibleEnTrop: "entre 7 et 8"
+  - support: ["Ici, relie chaque fraction à la somme égale."]
+    indice: "Regroupe les parts en unités entières, puis compte le reste."
+    explication: "11/8 = 8/8 + 3/8 = 1 + 3/8. Huit huitièmes font une unité."
+    paires:
+      - element: "11/8"
+        cible: "1 + 3/8"
+      - element: "21/8"
+        cible: "2 + 5/8"
+      - element: "16/5"
+        cible: "3 + 1/5"
+      - element: "13/5"
+        cible: "2 + 3/5"
+    cibleEnTrop: "1 + 11/8"

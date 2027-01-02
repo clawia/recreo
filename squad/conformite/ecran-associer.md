@@ -102,6 +102,33 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 8 à `0dae7957` : calcul au CM1
+
+2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à l'arrivée, après chaque réponse et à
+la fin, sans défaut.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories | `cm1-multiples-diviseurs-classer` | **VALIDE** |
+| paires | `cm1-decimaux-fois-dix-relier` | **VALIDE** |
+| paires + texte support | `cm1-fractions-sommes-relier`, `cm1-fractions-decimales-relier` | **VALIDE** à `c1e3e4e6` |
+
+- Les 15 plateaux à chaque fenêtre : du premier coup, après une erreur, et révélés dès 4 cibles (`P0503`).
+- Bas le plus bas, à l'arrivée puis après une réponse, pour 1024, 1133 et 551 :
+
+  | Jeu | 640 x 1024 | 744 x 1133 | 1024 x 640 |
+  |---|---|---|---|
+  | `cm1-multiples-diviseurs-classer` | 743, 907 | 716, 880 | 414, 588 |
+  | `cm1-decimaux-fois-dix-relier` | 779, 936 | 752, 882 | 403, 519 |
+  | `cm1-fractions-sommes-relier` | 830, 987 | 803, 933 | 669, 799 |
+  | `cm1-fractions-decimales-relier` | 896, 1060 | 869, 1033 | 735, 872 |
+
+- Défilement en paysage avec un support : accepté (M2m). La phrase, les premières cibles et « Valider » sont visibles à l'arrivée.
+- Verdict : 269 px au plus en portrait, 242 en paysage. Trois révélations arrêtent la partie. L'écran de fin compte juste.
+- Rejoués à `c1e3e4e6` : `cm1-fractions-sommes-relier` et `cm1-fractions-decimales-relier`, 3 ou 4 parties par fenêtre, les 7 plateaux
+  après une erreur et révélés. Mêmes hauteurs, aucun défaut. `P1632` est levé. L'écran de fin montre la flèche de S8-2.
+- Non joué : le clavier, une vraie tablette, un enfant.
+
 ## Sprint 7 à `07441886` : paires au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE**, réserve `P1443` levée

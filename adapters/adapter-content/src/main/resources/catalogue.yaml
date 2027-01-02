@@ -1424,3 +1424,45 @@ jeux:
     mecanique: choix
     paquet: cp-problemes-deux-etapes-choix
     nombreDeManches: 10
+  - id: associer-multiples-diviseurs-cm1
+    titre: "Multiples et diviseurs"
+    consigne: "Range chaque nombre dans sa catégorie."
+    mecanique: associer
+    paquet: cm1-multiples-diviseurs-classer
+    nombreDeManches: 5
+  - id: associer-fractions-sommes-cm1
+    titre: "Les fractions plus grandes que 1"
+    consigne: "Lis la phrase, puis relie."
+    mecanique: associer
+    paquet: cm1-fractions-sommes-relier
+    nombreDeManches: 4
+  - id: associer-fractions-decimales-cm1
+    titre: "Fractions et nombres à virgule"
+    consigne: "Lis la phrase, puis relie."
+    mecanique: associer
+    paquet: cm1-fractions-decimales-relier
+    nombreDeManches: 3
+  - id: associer-decimaux-fois-dix-cm1
+    titre: "Fois 10, divisé par 10"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cm1-decimaux-fois-dix-relier
+    nombreDeManches: 3
+  - id: bandit-manchot-parentheses-cm1
+    titre: "Les parenthèses"
+    consigne: "Calcule, puis choisis le résultat."
+    mecanique: choix
+    paquet: cm1-calculs-parentheses-choix
+    nombreDeManches: 10
+  - id: saisie-programmes-calcul-cm1
+    titre: "Les programmes de calcul"
+    consigne: "Suis le programme, puis écris le résultat en chiffres."
+    mecanique: saisie
+    paquet: cm1-programmes-calcul-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-suites-regles-cm1
+    titre: "Les suites"
+    consigne: "Lis bien la suite, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-suites-regles-choix
+    nombreDeManches: 10
