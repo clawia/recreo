@@ -21,3 +21,5 @@ La consigne décrit la place du support, qui dépend de la fenêtre.
 ## Correction
 
 Consigne des deux jeux dans `catalogue.yaml` : « Lis la phrase, puis relie. »
+
+Rejoué par `nadia-prof` à `c1e3e4e6`, aux trois fenêtres, sans défaut.

@@ -60,7 +60,7 @@ la fin, sans défaut.
 |---|---|---|
 | catégories | `cm1-multiples-diviseurs-classer` | **VALIDE** |
 | paires | `cm1-decimaux-fois-dix-relier` | **VALIDE** |
-| paires + texte support | `cm1-fractions-sommes-relier`, `cm1-fractions-decimales-relier` | **VALIDE SOUS RESERVE** (`P1632`) |
+| paires + texte support | `cm1-fractions-sommes-relier`, `cm1-fractions-decimales-relier` | **VALIDE** à `c1e3e4e6` |
 
 - Les 15 plateaux à chaque fenêtre : du premier coup, après une erreur, et révélés dès 4 cibles (`P0503`).
 - Bas le plus bas, à l'arrivée puis après une réponse, pour 1024, 1133 et 551 :
@@ -74,7 +74,9 @@ la fin, sans défaut.
 
 - Défilement en paysage avec un support : accepté (M2m). La phrase, les premières cibles et « Valider » sont visibles à l'arrivée.
 - Verdict : 269 px au plus en portrait, 242 en paysage. Trois révélations arrêtent la partie. L'écran de fin compte juste.
-- Non joué : la flèche de fin de partie (S8-2), absente de cette branche, le clavier, une vraie tablette, un enfant.
+- Rejoués à `c1e3e4e6` : `cm1-fractions-sommes-relier` et `cm1-fractions-decimales-relier`, 3 ou 4 parties par fenêtre, les 7 plateaux
+  après une erreur et révélés. Mêmes hauteurs, aucun défaut. `P1632` est levé. L'écran de fin montre la flèche de S8-2.
+- Non joué : le clavier, une vraie tablette, un enfant.
 
 ## Sprint 7 à `07441886` : paires au CM2
 

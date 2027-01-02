@@ -20,3 +20,5 @@ Chaque dénominateur ne sert qu'à un élément du plateau. La section 16 des cr
 
 Paires et cibles en trop des plateaux 1, 2 et 4 remplacées par les textes acceptés d'avance dans
 `squad/conformite/cm1-fractions-sommes-relier.md`.
+
+Rejoué par `nadia-prof` à `c1e3e4e6`, aux trois fenêtres, sans défaut.
