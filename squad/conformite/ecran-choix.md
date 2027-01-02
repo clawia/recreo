@@ -20,6 +20,21 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 10 à `61a69759` : calendrier du CP (S10-2)
+
+2027-01-02, jar construit depuis `61a69759`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans
+défaut.
+
+| Couple au CP | Jeu joué (paquet) | Verdict |
+|---|---|---|
+| élément court, avec et sans tableau | `cp-qlm-calendrier-choix` | **VALIDE** |
+
+- 22 parties. Les 13 items à chaque fenêtre : du premier coup, après une erreur et révélés, jusqu'à la fin.
+- Le tableau de 5 lignes tient avec la question et les trois propositions. Propositions à l'arrivée : 613 px sur 1024, 252 sur 1133 et
+  252 sur 551. Après une erreur : 863, 315 et 315. Verdict : 273 px au plus.
+- À 0 cœur, la partie continue jusqu'à la dixième question (V4). À la fin, « Revoir le tableau » accompagne les items à tableau.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 9 à `51029d79` : français du CP (S9-1)
 
 2027-01-02, jar construit depuis `51029d79`, aux trois fenêtres d'`ADR-0009`. **VALIDE** pour `cp-lettre-muette`, `cp-niveaux-de-langue`,
@@ -58,6 +73,16 @@ script, une partie des captures relue. `controle-ecran.js` à chaque état joué
 - Cœurs et comptes de l'écran de fin : justes. Double appui, rechargement, clavier et abandon, joués sur `cp-suites-rang-choix` : tenus.
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 10 : S10-1 au CM1
+
+2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur
+`cm1-ordre-grandeur-choix` et `cm1-mot-inconnu-choix`.
+
+- Les 25 questions à chaque fenêtre : du premier coup, après une erreur, et révélées. De 13 à 24 parties par jeu et par fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 527 px sur 1024, 360 sur 1133 et 360 sur 551.
+- Une page de Chromium s'est arrêtée une fois pendant le script (`P1813`) ; la fenêtre a été rejouée en entier.
+- Une partie des captures relue. Non joué : clavier, vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
 ## Sprint 8 : nombres et calcul du CP
 
@@ -121,6 +146,16 @@ rejoué en entier à `d5a7f527` : sans défaut.
 - L'égalité est complétée par la réponse. Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
 - En paysage, « Combien y a-t-il » peut passer à la ligne après « a- » : accepté, le mot se lit.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 10 à `965c3e1e` : sciences et grammaire du CM1
+
+2027-01-02, jar construit sur les textes de `965c3e1e`, aux trois fenêtres d'`ADR-0009`. `ControleDesItemsTest` ciblé sur les
+sept paquets : vert, chaque item et chaque plateau dans chaque état.
+**Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur `cm1-sciences-espece-choix` et `cm1-nature-fonction-choix`.
+
+- Une partie de 10 questions par jeu et par fenêtre : du premier coup, corrigées après une erreur, et deux révélées. Bas le plus
+  bas des propositions à l'arrivée : 441 sur 1024, 288 sur 1133, 252 sur 551.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
 
 ## Sprint 9 à `11e3c664` : grammaire du CM1
 

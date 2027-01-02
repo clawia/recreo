@@ -1367,7 +1367,7 @@ une mécanique de la même liste.
 | `MAT-CM1-24` | saisie (écrire) | multiplier par 4, 5, 8, distributivité | |
 | `FRA-CM1-30` | choix (choisir) | reconnaître une tournure interrogative et passer à une autre | l'intonation |
 | `FRA-CM1-32` | choix (choisir) | complément d'objet direct, indirect ou circonstanciel, par manipulation | |
-| `FRA-CM1-35` | relier (classer) | groupe nominal et pronom qui le remplace, sujet ou complément | |
+| `FRA-CM1-35` | choix (choisir) | pronom sujet ou complément, et pronom qui remplace un groupe nominal | |
 | `FRA-CM1-36` | classer (classer) | déterminant, nom noyau, épithète | |
 | `FRA-CM1-38` | choix (choisir) | groupe nominal transformé en genre et en nombre | la justification rédigée |
 | `FRA-CM1-39` | classer (classer) | même mot, nom ou verbe selon la phrase | |
@@ -1377,11 +1377,11 @@ une mécanique de la même liste.
 | `MAT-CP-23` | choix (choisir) | mètre, centimètre, longueurs de référence | |
 | `MAT-CM1-28` | saisie (écrire) | problèmes « parties-tout » et « comparaison » | |
 | `MAT-CM1-29` | choix (choisir) | problèmes multiplicatifs et de comparaison | |
-| `MAT-CM1-31` | saisie (écrire) | nombre manquant dans une égalité à trou | |
+| `MAT-CM1-31` | saisie (écrire) | égalité à trous, nombre inconnu écrit par une lettre, problèmes algébriques | |
 | `MAT-CM1-50` | choix (choisir) | reconnaître la proportionnalité et résoudre | |
 
-Répartition des 28 : choisir 16, classer 7, écrire 5. Au catalogue final, « choisir » est à 61,8 % au CP (68 sur 110) et à
-62,5 % au CM1 (75 sur 120), sous le plafond de 70 % (`DEC-0003`), si les deux sprints sont servis en entier.
+Répartition des 28 : choisir 17, classer 6, écrire 5. Au catalogue final, « choisir » est à 61,8 % au CP (68 sur 110) et à
+63,3 % au CM1 (76 sur 120), sous le plafond de 70 % (`DEC-0003`), si les deux sprints sont servis en entier.
 
 La saisie ne prend qu'un nombre en chiffres, sans virgule ni signe (F1 du sprint 8).
 
@@ -1423,6 +1423,105 @@ Les lignes CM2 ; les lignes « en cours » du CP et du CM1 ; les lignes qui dema
 comprendre ; le memory ; la droite graduée, que la faisabilité du sprint 8 n'a pas examinée ; toute mécanique neuve ;
 `jeux-a-revoir.md`.
 
+## Sprint 10
+
+**Objectif** : 28 lignes neuves de plus au CP et au CM1 servies et « couvertes » (`DEC-0010`), dans toutes les matières.
+Les lignes des sprints 8 et 9 sont prises. Si elles sont toutes couvertes, le CP passe de 36 à 47 sur 106 atteignables et
+le CM1 de 48 à 65 sur 168. Mécaniques existantes, aucune image neuve, aucun texte à comprendre. Les lignes neuves
+servables suffisent : aucune ligne « en cours ».
+
+Contenu fusionné au plus tard à 16 h le 2027-01-02, sprint clos avant 18 h. Aucune question n'attend l'utilisatrice : un
+contenu qui en dépendrait est adapté, ou la part est nommée non servie.
+
+### Stories
+
+Un paquet par ligne, sans memory. En tant qu'élève, je veux m'exercer sur une compétence de mon niveau qui n'a pas encore
+de jeu.
+
+| Story | Lignes | Propriétaire proposé | Problèmes |
+|---|---|---|---|
+| S10-1, mathématiques et français du CM1 | `MAT-CM1-25`, `-34`, `-48`, `-49`, `FRA-CM1-26`, `-28`, `-37` | `marc-dev` | `P1810` à `P1819` |
+| S10-2, questionner le monde et EMC du CP | `QLM-CP-18`, `-20`, `-22`, `-24`, `-26`, `-28`, `EMC-CP-15` | `lea-dev` | `P1820` à `P1829` |
+| S10-3, EMC du CP et du CM1 | `EMC-CP-16`, `-19`, `-20`, `-21`, `EMC-CM1-13`, `-14`, `-15` | `marc-dev` | `P1830` à `P1839` |
+| S10-4, sciences, musique et grammaire du CM1 | `SCI-CM1-22`, `-24`, `-27`, `-29`, `-35`, `MUS-CM1-12`, `FRA-CM1-33` | `lea-dev` | `P1840` à `P1849` |
+| S10-5, matrice | celles des stories livrées | `camille-po` | `P1850` à `P1859` |
+
+Planning : `P1800` à `P1809`. `nadia-prof` en critères : `P1860` à `P1869`. `theo-archi` : `P1870` à `P1879`. `yanis-qa` :
+`P1880` à `P1889`. `sofia-sm` : `P1890` à `P1899`.
+
+Les mécaniques suivent la « Faisabilité » du sprint 8. `nadia-prof` peut les changer dans ses critères préalables, pour
+une mécanique de la même liste. « Part non servie » reprend le référentiel.
+
+| Ligne | Mécanique (famille) | Ce que le paquet fait faire | Part non servie |
+|---|---|---|---|
+| `MAT-CM1-25` | choix (choisir) | ordre de grandeur d'une somme, d'une différence, d'un produit | |
+| `MAT-CM1-34` | relier (classer) | objet et longueur ou masse plausible, avec son unité | |
+| `MAT-CM1-48` | classer (classer) | évènement impossible, possible ou certain ; issues d'un tirage ; une chance sur deux | |
+| `MAT-CM1-49` | ranger (ordonner) | évènements du moins probable au plus probable, équiprobabilité comprise | |
+| `FRA-CM1-26` | choix (choisir) | sens d'un mot inconnu par sa formation et sa phrase | |
+| `FRA-CM1-28` | puzzle (composer) | mot fréquent composé de radical, préfixe, suffixe | |
+| `FRA-CM1-37` | classer (classer) | mots variables ou invariables, critère qui varie | |
+| `QLM-CP-18` | relier (classer) | être vivant et milieu de vie | la sortie, le dessin d'observation |
+| `QLM-CP-20` | classer (classer) | geste qui protège ou qui abîme, seul ou à plusieurs | le geste réel |
+| `QLM-CP-22` | classer (classer) | aliments par catégorie et par origine | |
+| `QLM-CP-24` | classer (classer) | moments de la journée d'un personnage | l'observation de sa propre journée |
+| `QLM-CP-26` | ranger (ordonner) | jours, mois, durées | |
+| `QLM-CP-28` | relier (classer) | lieu de l'école ou de la commune et son usage | les repères réels de l'enfant |
+| `EMC-CP-15` | classer (classer) | droit et devoir qui va avec | |
+| `EMC-CP-16` | choix (choisir) | réponse au besoin dit par un personnage | le besoin de l'enfant |
+| `EMC-CP-19` | classer (classer) | situation dangereuse ou sûre | le comportement réel |
+| `EMC-CP-20` | classer (classer) | à soi ou à tous, et raison d'en prendre soin | le soin réel |
+| `EMC-CP-21` | choix (choisir) | règle d'intimité et adulte à qui parler | la conscience de soi |
+| `EMC-CM1-13` | classer (classer) | exemples de civisme en classe, en ligne, pour l'environnement | |
+| `EMC-CM1-14` | choix (choisir) | ce que la dignité demande dans une situation | |
+| `EMC-CM1-15` | choix (choisir) | ce que ressent un personnage et ce que l'empathie permet | l'empathie de l'enfant |
+| `SCI-CM1-22` | classer (classer) | se dissout ou non ; limite lue dans des mesures écrites | l'expérience |
+| `SCI-CM1-24` | classer (classer) | transparent, translucide, opaque, sur des matériaux connus | l'observation réelle |
+| `SCI-CM1-27` | choix (choisir) | même espèce ou non, d'après la descendance | |
+| `SCI-CM1-29` | classer (classer) | fécondation interne ou externe, ovipare ou vivipare | |
+| `SCI-CM1-35` | relier (classer) | contexte et réponse à un même besoin | |
+| `MUS-CM1-12` | relier (classer) | mot du vocabulaire musical et ce qu'il désigne | l'emploi sur un extrait entendu |
+| `FRA-CM1-33` | choix (choisir) | dire si l'on donne la nature ou la fonction d'un mot | |
+
+Répartition des 28 : choisir 8, classer 17, ordonner 2, composer 1. Si les sprints 8 à 10 sont servis en entier,
+« choisir » est à 57,9 % au CP (70 sur 121) et à 59,9 % au CM1 (82 sur 137), sous le plafond de 70 % (`DEC-0003`).
+
+### Critères et vérifications
+
+K-1 à K-6 et le Done technique du sprint 8, S8-7, K-7 et K-8 du sprint 9 valent ici, sur les lignes et les lots du
+sprint 10 ; K-7 compare aussi aux lignes du sprint 9. S'ajoutent :
+
+| Critère | Vérification | Par, sortie attendue |
+|---|---|---|
+| K-10. Les réserves `EMC-1`, `EMC-3`, `EMC-4` et `EMC-8` et les interdits des rubriques d'atteinte sont tenus : aucune question sur la vie, le foyer ou les repas de l'enfant | lecture du YAML contre `competences-c*.md` | `relecteur-pedagogique` : liste des écarts, ou « aucun » |
+| K-11. Chaque fait de sciences, d'EMC ou de questionner le monde a sa source citée en commentaire du YAML, ou figure dans le programme cité au référentiel | lecture du YAML | `nadia-prof` : verdict par paquet |
+
+### Ordre de repli
+
+Lots, dans l'ordre de priorité : S10-1, S10-2, S10-3, S10-4. Sortent dans l'ordre S10-4, puis S10-3, puis S10-2. Un lot
+commencé se termine ou sort entier. Trois lots sont lancés ; S10-4 ne l'est que si le premier jalon est tenu. Une ligne
+refusée par `nadia-prof` aux critères préalables sort sans remplacement.
+
+| Heure du 2027-01-02, visée | Jalon | Si le jalon est manqué |
+|---|---|---|
+| 13 h 45 | critères préalables fusionnés | S10-4 n'est pas lancée |
+| 14 h 45 | S10-1 et S10-2 rendues et relues | S10-3, si elle n'est pas lancée, ne l'est pas |
+| 15 h 30 | verdicts de S10-1 et S10-2 | un lot sans relecture sort |
+| 16 h 00 | dernière fusion de contenu, poussée | un lot sans verdict sort |
+| 17 h 00 | run du contenu vert, matrice poussée | plus aucune correction hors CI rouge |
+
+Un seul run de contenu, environ 45 min ; la marge avant 18 h en admet un second. Le repli vaut aussi à 1,4 million de
+tokens générés ; le sprint s'arrête à 2 millions.
+
+Le sprint 9 a la même heure de dernière fusion : `paquets.md`, `matrice.md` et `catalogue.yaml` sont communs, au conflit
+les deux ajouts restent.
+
+### Hors périmètre
+
+Les lignes CM2 ; les lignes « en cours » du CP et du CM1 ; les lignes qui demandent une image neuve, un dessin ou un texte à
+comprendre ; l'histoire-géographie, dont les faits et les dates allongent la relecture ; le memory ; toute mécanique
+neuve ; `jeux-a-revoir.md`.
+
 ## Sprints suivants
 
 | Sprint | Contenu |
@@ -1433,7 +1532,8 @@ comprendre ; le memory ; la droite graduée, que la faisabilité du sprint 8 n'a
 | 7 | Voir « Sprint 7 » |
 | 8 | Voir « Sprint 8 » |
 | 9 | Voir « Sprint 9 » |
-| 10 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
+| 10 | Voir « Sprint 10 » |
+| 11 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
 
 ### Compléter `MAT-CM2-02`, `-04`, `-05` et `-10` (`P1401`, `P1422`)
 

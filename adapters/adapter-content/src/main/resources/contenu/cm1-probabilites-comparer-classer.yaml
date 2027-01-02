@@ -1,0 +1,58 @@
+schema: 1
+id: cm1-probabilites-comparer-classer
+type: categories
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Organisation et gestion de données et probabilités"
+  competence: "Comparer des probabilités et reconnaître une situation d'équiprobabilité"
+lignesDeReferentiel: ["MAT-CM1-49"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-probabilites-comparer-classer.md.
+plateaux:
+  - support: ["Chaque étiquette est un sac de boules. On tire une boule sans voir."]
+    indice: "Dans chaque sac, compare le nombre de rouges et le nombre de bleues."
+    explication: "La couleur la plus nombreuse a le plus de chances. 1 contre 1 ou 5 contre 5 : autant de chances."
+    categories:
+      - nom: "Rouge a plus de chances"
+        elements: ["4 rouges et 2 bleues", "7 rouges et 3 bleues"]
+      - nom: "Bleu a plus de chances"
+        elements: ["1 rouge et 5 bleues", "3 rouges et 4 bleues"]
+      - nom: "Autant de chances"
+        elements: ["1 rouge et 1 bleue", "5 rouges et 5 bleues"]
+  - support: ["Chaque étiquette est un sac de boules. On tire une boule sans voir."]
+    indice: "Ce n'est pas le nombre total qui compte, mais la couleur la plus nombreuse."
+    explication: "2 rouges et 2 bleues, ou 8 et 8 : les deux couleurs ont autant de chances."
+    categories:
+      - nom: "Rouge a plus de chances"
+        elements: ["5 rouges et 1 bleue", "6 rouges et 4 bleues"]
+      - nom: "Bleu a plus de chances"
+        elements: ["2 rouges et 3 bleues", "4 rouges et 9 bleues"]
+      - nom: "Autant de chances"
+        elements: ["2 rouges et 2 bleues", "8 rouges et 8 bleues"]
+  - support: ["On lance un dé dont les six faces vont de 1 à 6."]
+    indice: "Une chance sur deux, c'est 3 faces sur 6."
+    explication: "Compte les faces : moins de 3, exactement 3, ou plus de 3."
+    categories:
+      - nom: "Moins d'une chance sur deux"
+        elements: ["faire 5", "faire plus de 4"]
+      - nom: "Une chance sur deux"
+        elements: ["faire un nombre impair", "faire plus de 3"]
+      - nom: "Plus d'une chance sur deux"
+        elements: ["faire moins de 5", "faire au moins 3"]
+  - support: ["Les dés et les pièces ne sont pas truqués. Les boules sont tirées sans voir."]
+    indice: "Chaque issue a-t-elle autant de façons d'arriver que les autres ?"
+    explication: "« 6 ou pas 6 » : deux issues, mais pas une chance sur deux. Une seule face donne 6, cinq ne le donnent pas."
+    categories:
+      - nom: "Même chance"
+        elements: ["Une pièce : pile ou face", "Un dé : de 1 à 6", "Sac : 3 noires, 3 blanches"]
+      - nom: "Pas la même chance"
+        elements: ["Sac : 2 noires, 7 blanches", "Un dé : 6 ou pas 6", "Sac : 9 noires, 1 blanche"]
+  - support: ["Les dés ne sont pas truqués. Les boules sont tirées sans voir."]
+    indice: "Avoir deux issues ne veut pas dire avoir une chance sur deux. Compte."
+    explication: "« 1 ou pas 1 » : deux issues, mais pas une chance sur deux. Pair ou impair : trois faces chacun."
+    categories:
+      - nom: "Même chance"
+        elements: ["Sac : 1 jaune, 1 verte, 1 noire", "Un dé : pair ou impair", "Sac : 4 jaunes, 4 vertes"]
+      - nom: "Pas la même chance"
+        elements: ["Sac : 6 jaunes, 1 verte", "Un dé : 1 ou pas 1", "Sac : 2 jaunes, 3 vertes"]

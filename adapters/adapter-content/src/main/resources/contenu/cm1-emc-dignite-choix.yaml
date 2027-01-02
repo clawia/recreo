@@ -1,0 +1,79 @@
+schema: 1
+id: cm1-emc-dignite-choix
+type: question
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CM1"
+  domaine: "Respecter autrui"
+  competence: "Comprendre ce qu'implique le principe de dignité de la personne"
+lignesDeReferentiel: ["EMC-CM1-14"]
+#
+# S10-3, section 18. Sources : programme d'EMC, « L'égalité dans la dignité », p. 11 ;
+# Déclaration universelle des droits de l'homme, 1948, article 1 (texte cité à l'item 1).
+# Items 1-5 : le principe ; 6-10 : en situation ; 11-13 : ce qui lui est contraire.
+items:
+  - enonce: "« Tous les êtres humains naissent libres et égaux en dignité et en droits. » Que dit ce texte de 1948 ?"
+    bonneReponse: "chaque personne a la même dignité"
+    distracteurs: ["les adultes en ont plus", "la dignité s'obtient peu à peu en grandissant"]
+    indice: "Regarde les mots « tous » et « égaux »."
+    explication: "L'article 1 de la Déclaration universelle de 1948 vaut pour tous les êtres humains, dès la naissance."
+  - enonce: "Faut-il mériter sa dignité ?"
+    bonneReponse: "non, chaque personne la possède dès sa naissance"
+    distracteurs: ["oui, en obéissant aux règles", "non, on la reçoit en devenant adulte"]
+    indice: "À quel moment la dignité commence-t-elle ?"
+    explication: "La dignité n'est pas une récompense : chacun l'a dès sa naissance."
+  - enonce: "Peut-on perdre sa dignité ?"
+    bonneReponse: "non, jamais"
+    distracteurs: ["oui, quand on échoue souvent", "non, sauf quand on est puni"]
+    indice: "La dignité dépend-elle de ce que l'on réussit ?"
+    explication: "Ni un échec ni une punition n'enlèvent la dignité."
+  - enonce: "À qui le principe de dignité s'applique-t-il ?"
+    bonneReponse: "à toute personne, sans condition"
+    distracteurs: ["seulement aux gentils", "surtout aux travailleurs"]
+    indice: "Le principe fait-il des exceptions ?"
+    explication: "Gentille ou non, au travail ou non, toute personne a la même dignité."
+  - enonce: "Un homme est arrêté pour un vol. Que garde-t-il ?"
+    bonneReponse: "sa dignité et le droit d'être bien traité"
+    distracteurs: ["rien, il a perdu ses droits", "sa dignité, seulement s'il s'excuse"]
+    indice: "Une faute efface-t-elle la dignité ?"
+    explication: "Il peut être jugé et puni, mais il garde sa dignité."
+  - enonce: "Un élève bégaie en récitant. Que demande le respect de sa dignité ?"
+    bonneReponse: "le laisser finir sans se moquer"
+    distracteurs: ["finir ses phrases à sa place", "lui conseiller de ne plus réciter devant la classe"]
+    indice: "Il doit pouvoir parler comme les autres."
+    explication: "L'écouter jusqu'au bout, c'est le traiter comme toute personne qui parle."
+  - enonce: "Une personne âgée a besoin d'aide pour manger. Comment l'aider avec dignité ?"
+    bonneReponse: "en lui parlant et en lui laissant des choix"
+    distracteurs: ["en décidant tout à sa place", "en lui parlant comme à un bébé"]
+    indice: "Avoir besoin d'aide n'empêche pas de décider."
+    explication: "Elle reste une adulte qui choisit, même quand on l'aide."
+  - enonce: "Un homme vit dans la rue. Quelle attitude respecte sa dignité ?"
+    bonneReponse: "le saluer comme toute autre personne"
+    distracteurs: ["le photographier pour montrer comment il vit", "faire comme s'il n'était pas là"]
+    indice: "Que fait-on avec n'importe quel voisin ?"
+    explication: "Le saluer, c'est reconnaître qu'il est une personne comme les autres."
+  - enonce: "Tom renverse son plateau à la cantine. Que demande le respect de sa dignité ?"
+    bonneReponse: "l'aider sans rire de lui"
+    distracteurs: ["filmer la scène pour la revoir ensemble", "lui trouver un surnom amusant"]
+    indice: "Il ne doit pas être ridiculisé."
+    explication: "Un accident n'autorise personne à humilier quelqu'un."
+  - enonce: "Un médecin examine un patient. Que fait-il s'il respecte sa dignité ?"
+    bonneReponse: "il lui explique ce qu'il va faire"
+    distracteurs: ["il parle de lui aux autres sans le regarder", "il l'appelle par le numéro de sa chambre"]
+    indice: "Le patient est une personne qui comprend."
+    explication: "Expliquer, c'est s'adresser à la personne et non à un dossier."
+  - enonce: "Laquelle de ces actions est contraire à la dignité ?"
+    bonneReponse: "humilier quelqu'un"
+    distracteurs: ["refuser poliment une invitation", "dire à un ami qu'on n'est pas d'accord"]
+    indice: "Laquelle rabaisse une personne ?"
+    explication: "Refuser ou contredire reste permis. Humilier rabaisse la personne."
+  - enonce: "Pourquoi vendre des personnes est-il contraire à la dignité ?"
+    bonneReponse: "une personne n'est pas une chose"
+    distracteurs: ["le prix d'une personne est trop difficile à fixer", "il faudrait partager l'argent avec elles"]
+    indice: "Qu'est-ce qu'on a le droit de vendre ?"
+    explication: "On vend des objets. Une personne n'a pas de prix."
+  - enonce: "Un élève a abîmé un livre exprès. Quelle punition serait contraire à sa dignité ?"
+    bonneReponse: "porter une pancarte « coupable »"
+    distracteurs: ["aider à réparer le livre pendant la récréation", "écrire des excuses à la personne chargée des livres"]
+    indice: "Laquelle l'expose aux moqueries des autres ?"
+    explication: "On peut lui faire réparer sa faute, jamais l'humilier devant les autres."

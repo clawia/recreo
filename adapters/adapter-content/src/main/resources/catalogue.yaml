@@ -1466,6 +1466,48 @@ jeux:
     mecanique: choix
     paquet: cm1-suites-regles-choix
     nombreDeManches: 10
+  - id: associer-sciences-dissolution-cm1
+    titre: "Se dissout ou non ?"
+    consigne: "Range chaque cas dans la bonne colonne."
+    mecanique: associer
+    paquet: cm1-sciences-dissolution-classer
+    nombreDeManches: 4
+  - id: associer-sciences-lumiere-cm1
+    titre: "À travers la matière"
+    consigne: "Range chaque matériau ou chaque observation."
+    mecanique: associer
+    paquet: cm1-sciences-lumiere-classer
+    nombreDeManches: 3
+  - id: bandit-manchot-sciences-espece-cm1
+    titre: "La même espèce ?"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-sciences-espece-choix
+    nombreDeManches: 10
+  - id: associer-sciences-reproduction-cm1
+    titre: "Comment naissent les animaux"
+    consigne: "Range chaque animal d'après ce que tu lis."
+    mecanique: associer
+    paquet: cm1-sciences-reproduction-classer
+    nombreDeManches: 3
+  - id: associer-sciences-besoins-cm1
+    titre: "Un besoin, des objets"
+    consigne: "Relie chaque situation à l'objet qui convient."
+    mecanique: associer
+    paquet: cm1-sciences-besoins-relier
+    nombreDeManches: 3
+  - id: associer-musique-vocabulaire-cm1
+    titre: "Les mots de la musique"
+    consigne: "Relie chaque description au mot de musique."
+    mecanique: associer
+    paquet: cm1-musique-vocabulaire-relier
+    nombreDeManches: 3
+  - id: bandit-manchot-nature-fonction-cm1
+    titre: "Nature ou fonction ?"
+    consigne: "Lis la phrase, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-nature-fonction-choix
+    nombreDeManches: 10
   - id: choix-lettre-muette-cp
     titre: "La lettre qu'on n'entend pas"
     consigne: "Lis la question, puis choisis la réponse."
@@ -1634,3 +1676,129 @@ jeux:
     mecanique: choix
     paquet: cm1-proportionnalite-choix
     nombreDeManches: 10
+  - id: bandit-manchot-ordre-grandeur-cm1
+    titre: "À peu près combien ?"
+    consigne: "Choisis la meilleure réponse."
+    mecanique: choix
+    paquet: cm1-ordre-grandeur-choix
+    nombreDeManches: 10
+  - id: associer-longueurs-masses-cm1
+    titre: "La bonne unité"
+    consigne: "Relie chaque objet ou trajet à sa mesure."
+    mecanique: associer
+    paquet: cm1-longueurs-masses-relier
+    nombreDeManches: 3
+  - id: associer-hasard-cm1
+    titre: "Possible ou certain ?"
+    consigne: "Range chaque étiquette dans la bonne case."
+    mecanique: associer
+    paquet: cm1-hasard-classer
+    nombreDeManches: 5
+  - id: associer-probabilites-cm1
+    titre: "Qui a le plus de chances ?"
+    consigne: "Range chaque étiquette dans la bonne case."
+    mecanique: associer
+    paquet: cm1-probabilites-comparer-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-mot-inconnu-cm1
+    titre: "Devine le sens du mot"
+    consigne: "Choisis le sens du mot."
+    mecanique: choix
+    paquet: cm1-mot-inconnu-choix
+    nombreDeManches: 10
+  - id: puzzle-mots-composer-cm1
+    titre: "Les mots en morceaux"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-mots-composer-puzzle
+    nombreDeManches: 5
+  - id: associer-variables-invariables-cm1
+    titre: "Les mots qui changent"
+    consigne: "Range chaque mot dans la bonne case."
+    mecanique: associer
+    paquet: cm1-variables-invariables-classer
+    nombreDeManches: 5
+  - id: bandit-manchot-besoins-cp
+    titre: "De quoi a-t-il besoin ?"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-emc-besoins-choix
+    nombreDeManches: 10
+  - id: associer-dangers-cp
+    titre: "Attention, prudence"
+    consigne: "Range chaque étiquette à sa place."
+    mecanique: associer
+    paquet: cp-emc-dangers-classer
+    nombreDeManches: 5
+  - id: associer-biens-communs-cp
+    titre: "À moi ou à tous ?"
+    consigne: "Range chaque étiquette à sa place."
+    mecanique: associer
+    paquet: cp-emc-biens-communs-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-intimite-cp
+    titre: "Mon intimité, la tienne"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cp-emc-intimite-choix
+    nombreDeManches: 10
+  - id: associer-civisme-cm1
+    titre: "Le civisme"
+    consigne: "Range chaque action dans sa catégorie."
+    mecanique: associer
+    paquet: cm1-emc-civisme-classer
+    nombreDeManches: 5
+  - id: bandit-manchot-dignite-cm1
+    titre: "La dignité de chacun"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-emc-dignite-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-empathie-cm1
+    titre: "Se mettre à l'écoute"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-emc-empathie-choix
+    nombreDeManches: 10
+  - id: associer-qlm-milieux-cp
+    titre: "Où vivent-ils\u00a0?"
+    consigne: "Range chaque être vivant dans son milieu."
+    mecanique: associer
+    paquet: cp-qlm-milieux-classer
+    nombreDeManches: 4
+  - id: associer-qlm-proteger-nature-cp
+    titre: "Prendre soin de la nature"
+    consigne: "Range chaque geste dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-proteger-nature-classer
+    nombreDeManches: 4
+  - id: associer-qlm-aliments-cp
+    titre: "Les familles d'aliments"
+    consigne: "Range chaque aliment dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-aliments-classer
+    nombreDeManches: 4
+  - id: associer-qlm-rythme-journee-cp
+    titre: "Bouger, réfléchir, dormir"
+    consigne: "Range chaque moment dans le bon groupe."
+    mecanique: associer
+    paquet: cp-qlm-rythme-journee-classer
+    nombreDeManches: 3
+  - id: bandit-manchot-calendrier-cp
+    titre: "Le calendrier et les heures"
+    consigne: "Lis bien, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-qlm-calendrier-choix
+    nombreDeManches: 10
+  - id: associer-qlm-lieux-cp
+    titre: "Les lieux et leur usage"
+    consigne: "Relie chaque phrase à son lieu."
+    mecanique: associer
+    paquet: cp-qlm-lieux-relier
+    nombreDeManches: 3
+  - id: associer-emc-droits-devoirs-cp
+    titre: "Un droit, un devoir à l'école"
+    consigne: "Range chaque phrase dans le bon groupe."
+    mecanique: associer
+    paquet: cp-emc-droits-devoirs-classer
+    nombreDeManches: 3

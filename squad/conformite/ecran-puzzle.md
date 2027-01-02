@@ -15,6 +15,15 @@
 
 Les noms de paquets sont écrits sans leur fin `-puzzle`.
 
+## Sprint 10 : tuiles, `cm1-mots-composer-puzzle`
+
+2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. **Tuiles : VALIDE, maintenu.**
+
+- Les 8 plateaux à chaque fenêtre : du premier coup, après une erreur, et révélés. `controle-ecran.js` à chaque état joué et à la fin,
+  sans défaut.
+- Plateau vide : 534 px sur 1024, 507 sur 1133 et 324 sur 551.
+- Une partie des captures relue. Non joué : clavier, vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `7cca7597` : tuiles, `cm1-participe-etre-puzzle`
 
 2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

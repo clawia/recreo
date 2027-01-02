@@ -19,6 +19,32 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 10 à `0637d66e` : questionner le monde et EMC du CP (S10-2)
+
+2027-01-02, jars construits depuis `0637d66e` et `305c7584`, puis depuis `61a69759` pour `cp-qlm-aliments` et `cp-emc-droits-devoirs`,
+corrigés et rejoués en entier. Les quatre autres paquets n'ont pas changé depuis. Trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories, avec et sans texte support | `cp-qlm-milieux`, `cp-qlm-aliments` (`-classer`) | **VALIDE** |
+| catégories, en phrases, avec et sans texte support | `cp-qlm-proteger-nature`, `cp-qlm-rythme-journee`, `cp-emc-droits-devoirs` (`-classer`) | **VALIDE** |
+| paires, en phrases | `cp-qlm-lieux-relier` | **VALIDE** |
+
+- 118 parties, puis 46 au rejeu. Les 26 plateaux à chaque fenêtre : du premier coup et après une ou plusieurs erreurs. Les 4 plateaux à relier : aussi
+  révélés. À trois catégories au plus, pas de révélation (`P0503`).
+- Bas le plus bas, « Valider » compris :
+
+  | Bas limite | Catégories, à l'arrivée | Catégories, après une erreur | Paires, à l'arrivée | Paires, après une erreur |
+  |---|---|---|---|---|
+  | 1024 | 793 | 937 | 911 | 1055 |
+  | 1133 | 766 | 910 | 884 | 1028 |
+  | 551 | 650 | 780 | 423 | 539 |
+
+- **Défilement : accepté.** En paysage, les plateaux à support dépassent dès l'arrivée, M2m l'admet. Sans support, tout tient à
+  l'arrivée. Après une erreur : 41 px à classer en paysage, 31 px à relier en portrait étroit. Le verdict et l'indice restent en
+  haut, à 269 px au plus (E7).
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 9 à `51029d79` : français du CP (S9-1)
 
 2027-01-02, jar construit depuis `51029d79`, aux trois fenêtres d'`ADR-0009`. **VALIDE** pour `cp-regrouper-classer` (catégories + texte support)
@@ -38,6 +64,24 @@ et `cp-sujet-verbe-associer` (paires). Les textes sont jugés dans les fiches.
   `cp-sujet-verbe-associer` finit à 403 px.
 - Vies et fin de partie : tenues. Les 13 paires révélées s'écrivent avec une flèche.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier, glissement.
+
+## Sprint 10 à `965c3e1e` : sciences et musique du CM1
+
+2027-01-02, jar construit sur les textes de `965c3e1e`, aux trois fenêtres d'`ADR-0009`. `ControleDesItemsTest` ciblé sur les
+sept paquets : vert, chaque item et chaque plateau dans chaque état.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories | `cm1-sciences-dissolution-classer`, `cm1-sciences-lumiere-classer` | **VALIDE** |
+| catégories, en phrases | `cm1-sciences-reproduction-classer` | **VALIDE** |
+| paires + texte support | `cm1-sciences-besoins-relier`, `cm1-musique-vocabulaire-relier` | **VALIDE** |
+
+- Une partie par jeu et par fenêtre, avec erreurs corrigées, jusqu'à la fin. Une révélation par partie à relier ; pas de
+  révélation avec 2 ou 3 catégories (`P0503`).
+- En paysage, les plateaux à relier demandent de défiler dès l'arrivée, page de 713 px, 843 après une erreur : M2m l'admet avec
+  un support, « Valider » reste en haut.
+- À 640 de large, le « p » d'« ovipare » touche le bord de son titre : lisible, `P1844`.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
 
 ## Sprint 9 à `11e3c664` : grammaire du CM1
 
@@ -164,6 +208,30 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 - En paysage, « moitié de 14 » passe sur deux lignes une fois posé : accepté, aucun mot coupé.
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
+## Sprint 10 : S10-1 au CM1
+
+2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| paires | `cm1-longueurs-masses-relier` | **VALIDE** |
+| catégories | `cm1-variables-invariables-classer` | **VALIDE** |
+| catégories + texte support | `cm1-hasard-classer`, `cm1-probabilites-comparer-classer` | **VALIDE** |
+
+- Les 22 plateaux à chaque fenêtre : du premier coup et après une erreur. Ceux à relier sont aussi révélés. Ceux à classer ont 2 ou 3
+  catégories : jamais de révélation, l'enfant finit toujours son plateau.
+- Bas le plus bas, à l'arrivée, pour 1024, 1133 et 551 :
+
+  | Jeu | 640 x 1024 | 744 x 1133 | 1024 x 640 |
+  |---|---|---|---|
+  | `cm1-longueurs-masses-relier` | 977 | 950 | 602 |
+  | `cm1-variables-invariables-classer` | 753 | 715 | 469 |
+  | `cm1-hasard-classer` | 831 | 804 | 602 |
+  | `cm1-probabilites-comparer-classer` | 831 | 777 | 624 |
+
+- Défilement en paysage : accepté (M2m), pour un support ou des éléments longs.
+- Une partie des captures relue. Non joué : clavier, vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
 ## Sprint 8 à `0dae7957` : calcul au CM1
 

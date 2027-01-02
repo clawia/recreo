@@ -1,0 +1,73 @@
+schema: 1
+id: cm1-emc-empathie-choix
+type: question
+descripteur:
+  matiere: "Enseignement moral et civique"
+  niveau: "CM1"
+  domaine: "Respecter autrui"
+  competence: "Comprendre ce qu'implique et permet l'empathie"
+lignesDeReferentiel: ["EMC-CM1-15"]
+#
+# S10-3, section 18. Source : programme d'EMC, « Comment faire société », p. 12.
+# Items 1-3 : la notion ; 4-6 : ressenti et indice ; 7-9 : écouter, demander ; 10-12 : ce qu'elle permet.
+items:
+  - enonce: "Qu'est-ce que l'empathie ?"
+    bonneReponse: "comprendre ce que l'autre ressent"
+    distracteurs: ["dire oui à tout", "avoir toujours de la peine pour les autres"]
+    indice: "Elle concerne les émotions d'une autre personne."
+    explication: "Avoir de l'empathie, c'est chercher à comprendre ce que vit l'autre."
+  - enonce: "Avoir de l'empathie, est-ce tout accepter ?"
+    bonneReponse: "non, on peut comprendre et refuser"
+    distracteurs: ["oui, sinon on blesse l'autre", "non, on refuse sans chercher à comprendre"]
+    indice: "Comprendre et être d'accord, est-ce pareil ?"
+    explication: "On peut comprendre une colère sans accepter un coup de pied dans la porte."
+  - enonce: "Pour avoir de l'empathie, faut-il ressentir la même émotion ?"
+    bonneReponse: "non, il faut chercher à comprendre"
+    distracteurs: ["oui, sinon on ne peut pas aider l'autre", "non, il suffit de deviner vite"]
+    indice: "L'autre peut réagir autrement que soi."
+    explication: "Chacun ressent à sa façon : il faut comprendre, pas copier."
+  - enonce: "Sami adore les chiens, mais Inès recule et serre les bras quand un chien approche. Que ressent-elle ?"
+    bonneReponse: "de la peur : elle recule"
+    distracteurs: ["de la joie, comme Sami qui aime les chiens", "de la colère, parce que Sami aime les chiens"]
+    indice: "Regarde le corps d'Inès, pas les goûts de Sami."
+    explication: "Inès recule : elle a peur, même si Sami aime les chiens."
+  - enonce: "Léa adore les exposés, mais Hugo a la voix qui tremble avant le sien. Quel indice montre qu'il a peur ?"
+    bonneReponse: "sa voix qui tremble"
+    distracteurs: ["ses notes posées sur la table", "le goût de Léa pour les exposés"]
+    indice: "Cherche ce qui se passe chez Hugo."
+    explication: "La voix qui tremble montre sa peur, même si Léa, elle, aime les exposés."
+  - enonce: "Noé montre son dessin à tout le monde en sautillant et en souriant. Que ressent-il ?"
+    bonneReponse: "de la fierté : il veut qu'on le voie"
+    distracteurs: ["de la honte : il se cache", "de la tristesse : il a besoin d'être seul"]
+    indice: "Que fait-il avec son dessin ?"
+    explication: "Sourire et montrer son travail sont des signes de fierté."
+  - enonce: "Aya a les larmes aux yeux. Que fait d'abord un camarade qui a de l'empathie ?"
+    bonneReponse: "il lui demande ce qui ne va pas"
+    distracteurs: ["il parle de ses propres malheurs", "il lui dit d'arrêter"]
+    indice: "Avant d'aider, il faut savoir."
+    explication: "Demander permet de comprendre ce qu'elle vit."
+  - enonce: "Tom parle de son chat perdu. Comment Lina l'écoute-t-elle avec empathie ?"
+    bonneReponse: "elle le laisse parler"
+    distracteurs: ["elle dit vite qu'il aura un autre chat", "elle parle aussitôt de son propre chien"]
+    indice: "Écouter, c'est laisser de la place."
+    explication: "Le laisser parler lui montre que sa peine compte."
+  - enonce: "Karim refuse de jouer et Max ne sait pas pourquoi. Que fait Max avec empathie ?"
+    bonneReponse: "il demande, puis il écoute"
+    distracteurs: ["il décide que Karim fait la tête", "il le tire vers le jeu pour l'égayer"]
+    indice: "Max ne peut pas deviner."
+    explication: "On demande et on écoute avant de juger."
+  - enonce: "Malo rougit en lisant à voix haute. Qu'est-ce que l'empathie permet à Zoé ?"
+    bonneReponse: "d'attendre sans rire de lui"
+    distracteurs: ["de lire à sa place sans rien demander", "de lui signaler chacune de ses erreurs"]
+    indice: "Que ressent Malo à ce moment ?"
+    explication: "Comprendre sa gêne permet de ne pas l'aggraver."
+  - enonce: "Une nouvelle élève regarde les autres jouer. Qu'est-ce que l'empathie permet à Hugo ?"
+    bonneReponse: "de comprendre qu'elle aimerait peut-être jouer"
+    distracteurs: ["de choisir le jeu que lui préfère", "de la laisser seule sans lui parler"]
+    indice: "Hugo se demande ce qu'elle vit."
+    explication: "En pensant à ce qu'elle vit, Hugo peut l'inviter à jouer."
+  - enonce: "Avant de rire d'une erreur, Sami pense à ce que ressentirait Maya. Qu'est-ce que cela permet ?"
+    bonneReponse: "de ne pas la blesser"
+    distracteurs: ["de réussir mieux qu'elle la prochaine fois", "de ne plus jamais se tromper soi-même"]
+    indice: "Il pense à Maya."
+    explication: "Penser à ce que l'autre ressent aide à ne pas blesser."

@@ -443,3 +443,59 @@ Mêmes règles que les paquets à associer.
 | cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
 | cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
 | cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 mathématiques et français (S10-1)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-ordre-grandeur-choix | MAT-CM1-25 | validé | cm1-ordre-grandeur-choix.md:7 | oui |
+| cm1-longueurs-masses-relier | MAT-CM1-34 | validé | cm1-longueurs-masses-relier.md:7 | oui |
+| cm1-hasard-classer | MAT-CM1-48 | validé | cm1-hasard-classer.md:7 | oui |
+| cm1-probabilites-comparer-classer | MAT-CM1-49 | validé | cm1-probabilites-comparer-classer.md:7 | oui |
+| cm1-mot-inconnu-choix | FRA-CM1-26 | validé | cm1-mot-inconnu-choix.md:7 | oui |
+| cm1-mots-composer-puzzle | FRA-CM1-28 | validé | cm1-mots-composer-puzzle.md:7 | oui |
+| cm1-variables-invariables-classer | FRA-CM1-37 | validé | cm1-variables-invariables-classer.md:7 | oui |
+
+## Paquets neufs de round-three, CP et CM1 EMC (S10-3)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-emc-besoins-choix | EMC-CP-16 | validé | cp-emc-besoins-choix.md:6 | oui |
+| cp-emc-dangers-classer | EMC-CP-19 | validé | cp-emc-dangers-classer.md:6 | oui |
+| cp-emc-biens-communs-classer | EMC-CP-20 | validé | cp-emc-biens-communs-classer.md:6 | oui |
+| cp-emc-intimite-choix | EMC-CP-21 | validé | cp-emc-intimite-choix.md:6 | oui |
+| cm1-emc-civisme-classer | EMC-CM1-13 | validé | cm1-emc-civisme-classer.md:6 | oui |
+| cm1-emc-dignite-choix | EMC-CM1-14 | validé | cm1-emc-dignite-choix.md:6 | oui |
+| cm1-emc-empathie-choix | EMC-CM1-15 | validé | cm1-emc-empathie-choix.md:6 | oui |
+
+## Paquets neufs de round-three, CM1 sciences, musique et grammaire (S10-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-sciences-dissolution-classer | SCI-CM1-22 | validé | cm1-sciences-dissolution-classer.md:7 | oui |
+| cm1-sciences-lumiere-classer | SCI-CM1-24 | validé | cm1-sciences-lumiere-classer.md:7 | oui |
+| cm1-sciences-espece-choix | SCI-CM1-27 | validé | cm1-sciences-espece-choix.md:7 | oui |
+| cm1-sciences-reproduction-classer | SCI-CM1-29 | validé | cm1-sciences-reproduction-classer.md:7 | oui |
+| cm1-sciences-besoins-relier | SCI-CM1-35 | validé | cm1-sciences-besoins-relier.md:7 | oui |
+| cm1-musique-vocabulaire-relier | MUS-CM1-12 | validé | cm1-musique-vocabulaire-relier.md:7 | oui |
+| cm1-nature-fonction-choix | FRA-CM1-33 | validé | cm1-nature-fonction-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP questionner le monde et EMC (S10-2)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-qlm-milieux-classer | QLM-CP-18 | validé | cp-qlm-milieux-classer.md:7 | oui |
+| cp-qlm-proteger-nature-classer | QLM-CP-20 | validé | cp-qlm-proteger-nature-classer.md:7 | oui |
+| cp-qlm-aliments-classer | QLM-CP-22 | validé | cp-qlm-aliments-classer.md:7 | oui |
+| cp-qlm-rythme-journee-classer | QLM-CP-24 | validé | cp-qlm-rythme-journee-classer.md:7 | oui |
+| cp-qlm-calendrier-choix | QLM-CP-26 | validé | cp-qlm-calendrier-choix.md:7 | oui |
+| cp-qlm-lieux-relier | QLM-CP-28 | validé | cp-qlm-lieux-relier.md:7 | oui |
+| cp-emc-droits-devoirs-classer | EMC-CP-15 | validé | cp-emc-droits-devoirs-classer.md:7 | oui |

@@ -1,0 +1,74 @@
+schema: 1
+id: cm1-sciences-reproduction-classer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Les êtres vivants dans leur environnement"
+  competence: "Relier le type de fécondation, interne ou externe, au mode de reproduction ovipare ou vivipare d'un animal."
+lignesDeReferentiel: ["SCI-CM1-29"]
+#
+# S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-reproduction-classer.md.
+# Sources, lues le 2027-01-02, sur https://fr.wikipedia.org/wiki/ :
+# - fecondation interne (mammiferes, oiseaux, reptiles, insectes) et externe (batraciens, poissons osseux) :
+#   F%C3%A9condation ; tortue : Tortue ; crapaud : Crapaud ;
+# - oeufs pondus : Lepidoptera, Coccinellidae, Mouche_domestique, Tortue, Cyprinus_carpio, Salmo_salar ;
+#   oiseaux : Oviparit%C3%A9 ; mammiferes vivipares : Viviparit%C3%A9.
+# "Ovipare" a le sens du programme, p. 11 : "pond des oeufs", fecondation externe comprise (P1840).
+plateaux:
+  - indice: "Cherche où l'ovule et le sperme se rencontrent : dans le corps ou dans l'eau."
+    explication: "Interne : la rencontre a lieu dans le corps de la femelle. Externe : elle a lieu dehors, ici dans l'eau."
+    categories:
+      - nom: "Fécondation interne"
+        elements:
+          - "Poule : ovule et sperme se joignent dans son corps."
+          - "Vache : le sperme rejoint l'ovule dans son ventre."
+          - "Papillon : le sperme rejoint l'ovule dans son corps."
+      - nom: "Fécondation externe"
+        elements:
+          - "Truite : ovule et sperme se joignent dans l'eau."
+          - "Grenouille : le sperme arrose les œufs dans la mare."
+          - "Carpe : le mâle répand son sperme sur les œufs."
+  - indice: "Le petit grandit-il dans un œuf pondu, ou dans le ventre de sa mère ?"
+    explication: "Ovipare : la femelle pond des œufs, fécondés avant ou après la ponte. Vivipare : le petit grandit dans le ventre et naît sans coquille."
+    categories:
+      - nom: "Ovipare"
+        elements:
+          - "Moineau : le petit grandit dans un œuf au nid."
+          - "Tortue : les œufs sont enterrés dans le sable."
+          - "Mouche domestique : la femelle dépose des œufs."
+      - nom: "Vivipare"
+        elements:
+          - "Chienne : les chiots grandissent dans son ventre."
+          - "Dauphin : le petit grandit dans le ventre."
+          - "Chauve-souris : le petit naît de son ventre."
+  - indice: "Regarde d'abord où se fait la rencontre, puis s'il y a des œufs pondus."
+    explication: "Les vivipares de ce plateau ont une fécondation interne. Le moineau aussi, mais il pond des œufs."
+    categories:
+      - nom: "Interne, ovipare"
+        elements:
+          - "Moineau : sperme reçu dans le corps, puis ponte."
+          - "Coccinelle : sperme reçu, puis œufs pondus."
+      - nom: "Interne, vivipare"
+        elements:
+          - "Jument : sperme reçu, le poulain grandit en elle."
+          - "Chatte : sperme reçu, les chatons grandissent en elle."
+      - nom: "Externe, ovipare"
+        elements:
+          - "Truite : œufs pondus, puis arrosés de sperme."
+          - "Crapaud : sperme versé sur les œufs, dans l'eau."
+  - indice: "Un animal qui pond peut avoir une fécondation interne ou externe."
+    explication: "Tous les vivipares de ce jeu ont une fécondation interne. La poule et le saumon pondent, mais pas avec la même fécondation."
+    categories:
+      - nom: "Interne, ovipare"
+        elements:
+          - "Poule : sperme reçu dans son corps, puis ponte."
+          - "Papillon : sperme reçu, puis œufs sur une feuille."
+      - nom: "Interne, vivipare"
+        elements:
+          - "Vache : sperme reçu, le veau grandit en elle."
+          - "Dauphin : sperme reçu, le petit grandit en elle."
+      - nom: "Externe, ovipare"
+        elements:
+          - "Saumon : œufs dans la rivière, arrosés de sperme."
+          - "Carpe : œufs pondus, puis couverts de sperme."
