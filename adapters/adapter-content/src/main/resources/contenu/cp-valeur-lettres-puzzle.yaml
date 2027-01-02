@@ -58,10 +58,10 @@ plateaux:
   - texteAVoixHaute: "Le mot est tente."
     tuiles: ["t", "en", "te"]
     enTrop: ["em"]
-    indice: "La lettre suivante est-elle m, b, p ?"
+    indice: "La lettre suivante est-elle m, b ou p ?"
     explication: "Devant t, on écrit en avec un n. On écrit : la tente."
   - texteAVoixHaute: "Le mot est montagne."
     tuiles: ["m", "on", "ta", "gne"]
     enTrop: ["om"]
-    indice: "La lettre suivante est-elle m, b, p ?"
+    indice: "La lettre suivante est-elle m, b ou p ?"
     explication: "Devant t, on écrit on avec un n. On écrit : la montagne."
