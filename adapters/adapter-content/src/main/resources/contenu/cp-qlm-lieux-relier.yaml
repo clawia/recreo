@@ -37,7 +37,7 @@ plateaux:
     explication: "On achète les médicaments à la pharmacie."
     paires:
       - {element: "On y achète des médicaments.", cible: "la pharmacie"}
-      - {element: "Des vendeurs y posent leurs étals dehors.", cible: "le marché"}
-      - {element: "Le camion rouge des pompiers y dort.", cible: "la caserne"}
+      - {element: "Des marchands y vendent dehors.", cible: "le marché"}
+      - {element: "Les camions des pompiers y sont garés.", cible: "la caserne"}
       - {element: "On y apprend à nager.", cible: "la piscine"}
     cibleEnTrop: "la gare"

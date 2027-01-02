@@ -5,7 +5,7 @@ descripteur:
   matiere: "Questionner le monde"
   niveau: "CP"
   domaine: "Le vivant, la matière et les objets"
-  competence: "Décrire un environnement proche : nommer des êtres vivants et leur milieu de vie (sol, mare)."
+  competence: "Décrire un environnement proche : nommer des êtres vivants et leur milieu de vie (sol, mare)."
 lignesDeReferentiel: ["QLM-CP-18"]
 #
 # S10-2. Programme de sciences du cycle 2, p. 5 (milieux : sol, mare).
@@ -17,7 +17,7 @@ lignesDeReferentiel: ["QLM-CP-18"]
 #   écureuil : Écureuil roux ; mésange : Mésange bleue ; chouette hulotte : Chouette hulotte ;
 #   pic : Pic épeiche ; sittelle : Sittelle torchepot
 plateaux:
-  - indice: "Pense à l'endroit où il trouve à manger."
+  - indice: "Pense à l'endroit où il vit."
     explication: "Chacun trouve là un abri et de quoi se nourrir."
     categories:
       - {nom: "Dans le sol", elements: ["le ver de terre"]}
@@ -28,7 +28,7 @@ plateaux:
     categories:
       - {nom: "Dans le sol", elements: ["la taupe"]}
       - {nom: "Dans la mare", elements: ["la carpe", "la lentille d'eau"]}
-      - {nom: "Dans les arbres", elements: ["le pic", "la chouette hulotte"]}
+      - {nom: "Dans les arbres", elements: ["le pic épeiche", "la chouette hulotte"]}
   - indice: "Pense à l'endroit où il se cache."
     explication: "Le ver blanc mange des racines. La sittelle cherche des insectes sur les troncs."
     categories:
@@ -40,4 +40,4 @@ plateaux:
     categories:
       - {nom: "Dans le sol", elements: ["la courtilière"]}
       - {nom: "Dans la mare", elements: ["l'élodée", "le têtard"]}
-      - {nom: "Dans les arbres", elements: ["la mésange", "le pic"]}
+      - {nom: "Dans les arbres", elements: ["la mésange", "le pic épeiche"]}

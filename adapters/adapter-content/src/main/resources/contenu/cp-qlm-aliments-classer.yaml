@@ -18,7 +18,7 @@ plateaux:
     categories:
       - {nom: "Fruits et légumes", elements: ["la pomme", "le poireau", "la banane"]}
       - {nom: "Viandes, poissons, œufs", elements: ["le poulet", "la truite", "l'œuf"]}
-  - indice: "Est-il fait avec du lait, ou donne-t-il de la force ?"
+  - indice: "Est-il fait avec du lait, ou avec des céréales ?"
     explication: "Le fromage vient du lait. Le riz et le pain viennent de céréales."
     categories:
       - {nom: "Produits laitiers", elements: ["le yaourt", "le fromage", "le petit-suisse"]}
@@ -28,19 +28,19 @@ plateaux:
     categories:
       - {nom: "Matières grasses", elements: ["l'huile d'olive", "le beurre", "la margarine"]}
       - {nom: "Boissons", elements: ["l'eau", "le thé", "la tisane"]}
-  - indice: "Un jardin, un animal, ou une céréale ?"
+  - indice: "Vient-il d'un jardin, d'un animal, ou d'une céréale ?"
     explication: "La courgette et la fraise poussent. La semoule vient du blé."
     categories:
       - {nom: "Fruits et légumes", elements: ["la courgette", "la fraise"]}
       - {nom: "Viandes, poissons, œufs", elements: ["le bœuf", "la truite"]}
       - {nom: "Féculents et céréales", elements: ["la semoule", "les pâtes"]}
-  - indice: "D'où vient-il : d'un animal, d'une plante, ou du sous-sol et de l'eau ?"
+  - indice: "Vient-il d'un animal, d'une plante, ou d'aucun être vivant ?"
     explication: "Le pain vient du blé. Le fromage vient du lait. L'eau et le sel sont minéraux."
     categories:
       - {nom: "Animal", elements: ["le fromage", "l'œuf"]}
       - {nom: "Plante", elements: ["le pain", "la pomme"]}
       - {nom: "Minéral", elements: ["l'eau", "le sel"]}
-  - indice: "Cherche ce que donne un animal, un champ, ou la nature sans vie."
+  - indice: "Cherche : un animal, une plante, ou rien de vivant ?"
     explication: "Le miel vient des abeilles. L'huile d'olive vient d'un fruit."
     categories:
       - {nom: "Animal", elements: ["le miel", "le yaourt"]}

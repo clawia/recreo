@@ -22,14 +22,14 @@ plateaux:
       - {nom: "Droit", elements: ["être à l'abri des coups", "donner son idée"]}
       - {nom: "Devoir", elements: ["ne pas pousser les autres", "respecter les affaires des autres"]}
   - indice: "Pense à ce que le geste protège chez les autres."
-    explication: "Je me tais, et les autres peuvent apprendre, être entendus et rester en sécurité."
+    explication: "Si je me tais, les autres apprennent. Si je ne lance rien, ils sont en sécurité."
     categories:
       - {nom: "Apprendre", elements: ["se taire quand la maîtresse explique", "laisser son voisin travailler"]}
-      - {nom: "Être en sécurité", elements: ["marcher dans le couloir", "ne pas lancer de cailloux"]}
+      - {nom: "Être en sécurité", elements: ["marcher sans courir dans le couloir", "ne pas lancer de cailloux"]}
       - {nom: "Donner son avis", elements: ["ne pas rire d'une idée", "laisser chacun parler à son tour"]}
   - indice: "Pense à ce que le geste permet aux autres."
     explication: "Quand chacun fait son devoir, les autres gardent leurs droits."
     categories:
       - {nom: "Apprendre", elements: ["ne pas déranger pendant la leçon", "prêter sa gomme à son voisin"]}
       - {nom: "Être en sécurité", elements: ["ne pas courir dans l'escalier", "ranger son cartable hors du passage"]}
-      - {nom: "Donner son avis", elements: ["écouter sans se moquer", "attendre la fin de la phrase"]}
+      - {nom: "Donner son avis", elements: ["écouter sans se moquer", "attendre que l'autre ait fini"]}
