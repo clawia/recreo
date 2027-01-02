@@ -373,3 +373,17 @@ Mêmes règles que les paquets à associer. Réserve `RAN-R1` de `cp-rangs-choix
 | cp-doubles-moities-relier | MAT-CP-19 | validé | cp-doubles-moities-relier.md:7 | oui |
 | cp-sommes-saisie | MAT-CP-20 | validé | cp-sommes-saisie.md:7 | oui |
 | cp-problemes-deux-etapes-choix | MAT-CP-21 | validé | cp-problemes-deux-etapes-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 nombres et calcul (S8-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-multiples-diviseurs-classer | MAT-CM1-14 | validé | cm1-multiples-diviseurs-classer.md:7 | oui |
+| cm1-fractions-sommes-relier | MAT-CM1-15 | validé | cm1-fractions-sommes-relier.md:7 | oui |
+| cm1-fractions-decimales-relier | MAT-CM1-21 | validé | cm1-fractions-decimales-relier.md:7 | oui |
+| cm1-decimaux-fois-dix-relier | MAT-CM1-22 | validé | cm1-decimaux-fois-dix-relier.md:7 | oui |
+| cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
+| cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
+| cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
