@@ -1,6 +1,6 @@
 # P1423 - L'intitulé de MAT-CM2-03 ne dit pas que « tous les diviseurs » s'arrête à 30
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 7 (S7-4)
 - Propriétaire : `nadia-prof`
 
@@ -20,5 +20,5 @@ Deux objectifs regroupés sous une seule borne, dans le référentiel puis dans 
 
 ## Correction
 
-Textes de remplacement dans `cm2-multiples-diviseurs.md` (MDI-R1), appliqués par `marc-dev` (`P1424`). Reste à corriger l'intitulé,
-dans `competences-cm2.md` et `matrice.md` ensemble, avec `P1402`.
+Textes de remplacement dans `cm2-multiples-diviseurs.md` (MDI-R1), appliqués par `marc-dev` (`P1424`). L'intitulé est corrigé le
+2027-01-02 dans `competences-cm2.md` et `matrice.md`, avec `P1402`, et la ligne `-03` de la section 15 des critères.

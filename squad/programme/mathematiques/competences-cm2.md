@@ -31,7 +31,7 @@ permet, motif à l'appui.
 - [MAT-CM2-02] Comparer, encadrer, intercaler et ordonner des nombres entiers jusqu'à 999 999 999, les placer et les repérer sur une demi-droite graduée.
   - Source : « Les nombres entiers », p. 9.
   - Atteignable : choix, ranger, droite graduée.
-- [MAT-CM2-03] Trouver des multiples et des diviseurs d'un nombre entier (critères de divisibilité par 2, 5 et 10 ; diviseurs d'un nombre jusqu'à 100 ; diviseurs communs à deux nombres jusqu'à 30 ; multiples communs à deux nombres inférieurs à 15).
+- [MAT-CM2-03] Trouver des multiples et des diviseurs d'un nombre entier (critères de divisibilité par 2, 5 et 10 ; des diviseurs d'un nombre jusqu'à 100 ; tous les diviseurs d'un nombre jusqu'à 30 ; diviseurs communs à deux nombres jusqu'à 30 ; multiples communs à deux nombres inférieurs à 15).
   - Source : « Les nombres entiers », p. 9.
   - Atteignable : choix, classer.
 
@@ -74,7 +74,7 @@ Les nombres vont jusqu'aux millièmes (p. 10).
 - [MAT-CM2-12] Multiplier et diviser un nombre décimal par 10, 100 ou 1 000.
   - Source : « Le calcul mental », p. 11.
   - Atteignable : choix, relier.
-- [MAT-CM2-13] Ajouter ou soustraire mentalement : un entier et un décimal, deux décimaux inférieurs à 10 à un chiffre après la virgule, ou 8, 9, 18, 19, ..., 98, 99 à un nombre.
+- [MAT-CM2-13] Calculer mentalement : ajouter un entier à un décimal, soustraire un entier d'un décimal sans retenue, ajouter deux décimaux inférieurs à 10 à un chiffre au plus après la virgule, ajouter ou soustraire 8, 9, 18, 19, ..., 98, 99 à un nombre.
   - Source : « Le calcul mental », p. 11.
   - Atteignable : choix, relier.
 - [MAT-CM2-14] Multiplier entre eux des nombres entiers de dizaines, de centaines ou de milliers, utiliser la distributivité dans des cas simples, diviser un entier par 4 ou par 8.

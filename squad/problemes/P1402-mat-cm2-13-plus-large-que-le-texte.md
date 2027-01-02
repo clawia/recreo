@@ -1,6 +1,6 @@
 # P1402 - L'intitulé de MAT-CM2-13 demande plus que le programme
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-01, sprint 7 (S7-2)
 - Propriétaire : `nadia-prof`
 
@@ -20,7 +20,7 @@ Trois objectifs regroupés sous un seul verbe.
 
 ## Correction
 
-S7-6 suit le texte (section 15 de `criteres-prealables.md`, ligne `-13`). Reste à corriger l'intitulé, dans
-`competences-cm2.md` et `matrice.md` ensemble.
+S7-6 suit le texte (section 15 de `criteres-prealables.md`, ligne `-13`). L'intitulé est corrigé le
+2027-01-02 dans `competences-cm2.md` et `matrice.md` (section 16 des critères).
 
-S7-9 : `MAT-CM2-13` reste « en cours » tant que l'intitulé n'est pas corrigé.
+Le statut de `MAT-CM2-13` et sa ligne dans « en cours » de `matrice.md` reviennent à `camille-po` (S8-2).

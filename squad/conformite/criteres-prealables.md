@@ -7,7 +7,7 @@ découvre en plus devient une réserve datée, jamais un refus. M9 (saisie) et M
 2026-12-30, avant le code du sprint 3. M7g à M7q, M8c à M8f, A5 à A9 et la section 10 sont ajoutés le 2026-12-31, avant le
 code du sprint 4. Les sections 11 et 12 et la précision de L3 sont ajoutées le 2027-01-01, avant le code du sprint 5.
 La section 14 est ajoutée le 2027-01-01, avant la correction de S7-1. La section 15 est ajoutée le 2027-01-01, avant le code et
-les contenus de S7-3 à S7-8.
+les contenus de S7-3 à S7-8. La section 16 est ajoutée le 2027-01-02, avant les contenus de S8-3 à S8-6.
 
 Les sections 1 à 5 citent le CP et le CM1. Les valeurs du CM2 sont en sections 12 et 15.
 
@@ -142,7 +142,7 @@ Les sections 1 à 4 s'appliquent à toutes. Aucune n'est refusée, **toutes sont
 | M6 | Texte à trou | CP, CM1 | mot juste, accord, conjugaison, homophones, compréhension d'une phrase |
 | M7 | Droite graduée | CP, CM1 | situer un nombre ; une fraction au CM1 |
 | M8 | Quiz aventure | CP, CM1 | question en phrase, texte support, document, image |
-| M9 | Saisie | CP | écrire un mot dicté, écrire le résultat d'un calcul |
+| M9 | Saisie | CP ; CM1 pour un nombre (section 16) | écrire un mot dicté, écrire le résultat d'un calcul |
 | M10 | Désignation | CP | situer un objet sur un plan, un moment sur une frise |
 | M11 | Dénombrer | CP | compter une collection en formant des paquets de dix |
 
@@ -1166,7 +1166,7 @@ Ils sont dans `lesDroitesSontBornees` et dans `unRefusDeBornesDeDroitesOuDeDenom
 |---|---|---|---|
 | `-01` | la classe des millions | lire, écrire, décomposer, valeur d'un chiffre | Un paquet sans zéro intercalé, comme 30 005 060. Une faute d'accord : « deux cents millions » et « quatre-vingts millions », mais « deux cent mille ». Deux conventions de trait d'union dans un paquet |
 | `-02` | les nombres de 7 à 9 chiffres | comparer, encadrer, intercaler, ordonner | Un encadrement sans sa précision (« entre deux millions qui se suivent »). Un rangement où le nombre de chiffres suffit |
-| `-03` | diviseurs d'un nombre jusqu'à 100, diviseurs communs jusqu'à 30, multiples communs de deux nombres inférieurs à 15 | multiples, diviseurs, diviseurs communs, multiples communs | Un critère de divisibilité autre que 2, 5 et 10. Un élément à classer juste dans deux catégories : 20 avec « multiples de 2 » et « multiples de 5 » |
+| `-03` | des diviseurs d'un nombre jusqu'à 100, tous les diviseurs d'un nombre jusqu'à 30, diviseurs communs jusqu'à 30, multiples communs de deux nombres inférieurs à 15 | multiples, diviseurs, diviseurs communs, multiples communs | Un critère de divisibilité autre que 2, 5 et 10. Un élément à classer juste dans deux catégories : 20 avec « multiples de 2 » et « multiples de 5 » |
 | `-04` | les dénominateurs de 21 à 60 | représenter, lire ou écrire ; fraction vers entier et fraction ; l'inverse | Un dessin dont les parts ne sont pas égales, ou dont l'unité n'est pas identifiable quand la fraction dépasse 1 |
 | `-05`, hors droite | les dénominateurs de 21 à 60 | comparer, encadrer entre deux entiers | Une comparaison qui exige un calcul hors du CM2. Sont admis : même dénominateur, même numérateur, un dénominateur multiple de l'autre, position par rapport à 1/2 ou à un entier |
 | `-06` | les dénominateurs de 21 à 60 et le calcul par un multiple commun | additionner, soustraire | Un paquet où tous les dénominateurs d'un même calcul sont égaux. L'erreur « 1/2 + 1/3 = 2/5 » doit servir de distracteur une fois au moins |
@@ -1274,3 +1274,146 @@ Dans les trois paquets du million, `competence` devient "Lire, écrire, décompo
 
 Aucun élève de CM2 n'a joué. Les seuils de cette section (moitié, quart, tiers, deux items, 3 fois l'écart) sont des
 jugements d'enseignante, pas des mesures.
+
+## 16. Sprint 8 : lignes neuves du CP et du CM1, dettes de S8-2
+
+Écrit le 2027-01-02, avant tout contenu de S8-3 à S8-6. Base : « Sprint 8 » de
+[`backlog.md`](../programme/backlog.md), les quatre référentiels et les PDF qu'ils citent, relus ce jour (SHA-256
+identiques ; maths CP p. 4 à 9, CM1 p. 5 à 9 ; français CP p. 16, 17 et 20, CM1 p. 14 et 16 à 18), `Paquet.java`,
+`QuestionAAssocier.java`, `QuestionAOrdonner.java`, `LecturePlateaux.java` à `c76ffeaa`. Rien n'est joué. Les sections 1 à 5
+s'appliquent ; ce qui suit s'y ajoute.
+
+### Mécaniques changées
+
+| Ligne | Proposé | Décision |
+|---|---|---|
+| `MAT-CP-12` | ranger | **Saisie** : « De 2 en 2 : 14, 16, 18, ? ». Ranger 14, 16, 18, 20 se fait en comparant les nombres, sans compter de 2 en 2 : c'est `MAT-CP-02`. À défaut, choix |
+| `FRA-CM1-29` | classer | **Choix**. Classer ne fait pas passer d'un type ou d'une forme à l'autre, que la ligne demande |
+| `FRA-CM1-41` | ranger | **Choix**. Ranger ne sert que la négation : rien à l'écran ne demande l'infinitif |
+| `MAT-CM1-32` | saisie | **Saisie acceptée au CM1, pour un nombre seulement**. `P1167` ne la fermait que pour l'orthographe. `Paquet` la refuse encore (`P1681`). Si elle n'est pas ouverte à temps, choix, sans repasser devant moi |
+
+Les 24 autres mécaniques sont acceptées. « choisir » passe à 61 jeux sur 100 au CP et 66 sur 102 au CM1 (64,7 %), sous le
+plafond de 70 % (`DEC-0003`), si tous les paquets sont servis.
+
+### Critères communs aux 28 paquets
+
+| N° | Critère |
+|---|---|
+| CS1 | CC3, CC4, CC5 et CC7 (section 15) valent ici, et CC6 au CM1 |
+| CS2 | Choix et saisie : 12 items au moins, 10 joués. Plateaux : le nombre minimal de la ligne, 3 à 5 joués. Un paquet peut en avoir plus que la partie |
+| CS3 | Chaque part de la ligne a le nombre d'items ou d'éléments écrit ci-dessous. Une ligne sans ce compte n'est pas couverte |
+| CS4 | Aucun item déjà présent dans un paquet du même niveau. Un mot peut revenir, pas la même question |
+| CS5 | La consigne est unique pour tout le jeu. Si le lien demandé change d'un plateau à l'autre, l'élément le dit (« double de 6 ») ou un `support` d'une phrase le dit (« Ici, relie chaque mot à son contraire. »). L'indice ne suffit pas : il n'arrive qu'après une erreur |
+| CS6 | Saisie d'un nombre : la consigne dit « en chiffres ». M9b n'exige alors ni l'écriture en lettres, ni le zéro initial au-delà de 9 |
+| CS7 | Au CP, une phrase à lire fait 8 mots au plus, sauf un énoncé de problème. Consigne : C4 |
+| CS8 | La bonne réponse n'est pas toujours la plus longue, la plus grande ou la première de la liste écrite |
+
+### S8-3 : nombres et calcul du CP
+
+Nombres et résultats de 0 à 100.
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `MAT-CP-12`, saisie | De 1 en 1, de 2 en 2, de 10 en 10, à rebours de 1 en 1 : 3 items chacun. Le pas et le sens sont écrits, 3 nombres sont donnés, un seul « ? » | Partir toujours de 0, d'un nombre pair ou d'une dizaine : 2 suites de 2 en 2 partent d'un nombre impair, 2 suites de 10 en 10 d'un nombre comme 7. Moins de 4 items au-delà de 60. Moins de 3 passages de dizaine | La suite récitée à l'oral |
+| `MAT-CP-13`, choix | Donner le rang dans une liste ou une file : 6. Nombre d'éléments qui précèdent : 4. Lire ou écrire un ordinal : 2. Dont 4 items au-delà de « dixième » et « vingtième » une fois | Une file sans origine ni sens. Demander l'élément qui occupe un rang : c'est `MAT-CP-14`. **Exigé** : pour le nombre de personnes devant, le rang lui-même est un distracteur | Rien |
+| `MAT-CP-15`, choix | « + », « - », « = » à placer : 3 chacun. Calcul qui va avec une petite histoire : 3. Dont 2 égalités avec un calcul des deux côtés, ou le calcul à droite : 5 + 3 = 4 + 4, 9 = 6 + 3 | Un nombre 0 avec « + » ou « - » : 7 + 0 et 7 - 0 sont égaux. Deux signes possibles. Une suite « 47 + 3 = 50 + 5 », fausse d'après le programme, comme réponse juste | Rien |
+| `MAT-CP-18`, relier | 3 plateaux de 4 paires. Ajouter : 5. Soustraire : 5. Six dizaines différentes au moins, dont une de 60 ou plus | Plus de 3 calculs sur une dizaine entière. Deux calculs de même résultat. Un plateau où le chiffre des unités suffit à relier. **Exigé** : la cible en trop vient d'une dizaine prise pour une unité (34 + 20 donne 36) ou du mauvais sens | Rien |
+| `MAT-CP-19`, relier | 3 plateaux de 4 paires, éléments « double de 6 », « moitié de 46 ». Doubles de 1 à 10 : 3. Doubles de 20 à 50 : 2. Moitiés de 2 à 20 : 3. Moitiés de 40, 60, 80, 100 : 1. Moitié d'un autre nombre pair, à décomposer : 3 | Moitié d'un nombre impair. Au-delà de 20, moitié d'un nombre dont le chiffre des dizaines est impair (36, 50) : le CP n'apprend pas la moitié de 30. Dire qu'un double « ajoute 2 ». **Exigé** : chaque plateau mêle doubles et moitiés | Rien |
+| `MAT-CP-20`, saisie | Nombre à deux chiffres plus un nombre de 1 à 9 : 6, dont 3 qui changent de dizaine et 2 avec 9. Deux nombres à deux chiffres : 6, dont 3 avec retenue | Une somme au-delà de 100. Plus de 2 items avec une dizaine entière. Une somme déjà dans les tables (7 + 8) | Rien |
+| `MAT-CP-21`, choix | 12 problèmes, trois structures au moins : deux changements dans le même sens, deux changements de sens contraires, un tout dont on cherche une partie. 3 items chacune | Une donnée, un résultat intermédiaire ou final au-delà de 30. Plus de 35 mots. Un problème qui se résout en une étape, une donnée inutile. **Exigé** : à chaque fois, un distracteur est le résultat après une seule étape et l'autre vient d'une opération prise pour l'autre | Rien |
+
+`MAT-CP-21` : l'adulte peut lire l'énoncé (E12). Les prénoms varient, filles et garçons.
+
+### S8-4 : nombres et calcul du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `MAT-CM1-14`, classer | 5 plateaux de 6 à 8. Multiples de 2, de 5, de 10 : 3 plateaux. Multiple ou diviseur : 2 plateaux, par exemple « Multiple de 8 », « Diviseur de 8 », « Ni l'un ni l'autre ». La moitié des nombres des 3 premiers ont 3 chiffres ou plus | Les catégories « multiple de 2 » et « multiple de 10 » ensemble : 20 va dans les deux. Le nombre de la catégorie (8) et 0 comme éléments. « Multiple de 12 » : 10 au plus. Un diviseur à reconnaître au-delà de 10. Un autre critère que 2, 5 et 10. **Exigé** : des catégories séparées, « Multiple de 2, pas de 10 », « Multiple de 5, pas de 10 », « Multiple de 10 », et 3 nombres pièges, comme 507 ou 251 | Rien |
+| `MAT-CM1-15`, relier | 4 plateaux de 4 à 6. Fraction vers somme, somme vers fraction, encadrement (« entre 1 et 2 ») : 4 paires chacun. 4 dénominateurs au moins, 20 au plus | Une fraction égale à un entier (8/4). Deux éléments de même valeur sur un plateau. Un encadrement qui convient à deux éléments. **Exigé** : l'erreur « 7/4 = 7 + 1/4 » ou « 1 + 4/3 » sert une fois | Rien |
+| `MAT-CM1-21`, relier | 3 plateaux de 4 à 6. Écriture décimale : 8 paires, dont 1/2, 1/4, 3/4, 1/10 et 1/5. Relations : 5 paires, comme 1/2 et 2/4, ou 1/4 + 1/4 et 1/2 | 1/3 = 0,33, faux. 1/8 : 0,125 dépasse les centièmes. Un dénominateur au-delà de 20, sauf 100. 1/2 et 5/10 parmi les éléments d'un plateau. **Exigé** : l'erreur « 1/4 = 1,4 » ou « 0,4 » sert une fois | Rien |
+| `MAT-CM1-22`, relier | 3 plateaux de 4 à 6. Multiplier : 6. Diviser : 6. Chaque plateau mêle les deux, avec des chiffres communs : 4,5 × 10 et 4,5 ÷ 10 | Un résultat au-delà des centièmes. Plus de 2 nombres entiers à diviser. 3,4 et 3,40 sur un plateau. **Exigé** : un résultat avec un zéro après la virgule, comme 0,5 ÷ 10 = 0,05, 2 fois | Rien |
+| `MAT-CM1-26`, choix | Une paire de parenthèses. Trois formes au moins : a - (b + c), a - (b - c), a × (b + c), a ÷ (b × c)... 3 items chacune | Un calcul dont le résultat ne change pas sans les parenthèses, de gauche à droite : (2 + 3) × 4. Un calcul qui suppose la priorité de × : 3 + 4 × (2 + 1). Une division qui ne tombe pas juste. Deux paires : c'est le CM2. **Exigé** : le résultat sans les parenthèses est un distracteur | Rien |
+| `MAT-CM1-32`, saisie | 12 programmes de 2 à 4 étapes, la moitié à 3 ou plus. Nombre de départ donné. Chaque étape agit sur « le résultat ». Un même programme sert avec deux nombres, 2 fois. Entiers de 0 à 1 000, quatre opérations présentes | Chercher le nombre de départ : c'est `MAT-CM1-31`. Une étape qui peut se lire de deux façons (« ajoute le double »). Un résultat négatif. **Exigé**, en choix : les distracteurs sont une étape oubliée et deux étapes inversées | Rien |
+| `MAT-CM1-33`, choix | Dire la règle : 4. Nombre suivant : 5. Motif suivant : 3, écrit en lettres (AB, AABB, AAABBB). Règles : ajouter, soustraire, multiplier. 4 termes donnés au moins, 3 pour un motif | 1, 2, 4 : deux règles conviennent. Un distracteur défendable. Un motif raconté par des mots ou des quantités : c'est une suite de nombres. **Exigé** : un distracteur vrai pour les deux premiers termes seulement (3, 6, 12, 24 et « ajouter 3 ») sert 2 fois | Les motifs dessinés : aucune image neuve ce sprint |
+
+### S8-5 : français du CP
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `FRA-CP-29`, ranger | 5 plateaux de 3 à 5 mots. Bouts : « début de l'alphabet », « fin de l'alphabet ». 3 plateaux ont des premières lettres toutes différentes, 1 a deux mots de même première lettre | Deux mots qu'on ne sépare qu'à la troisième lettre. Un mot qui commence par une lettre accentuée ou par œ. Quatre lettres qui se suivent (a, b, c, d) sur plus d'un plateau | Manier un dictionnaire |
+| `FRA-CP-31`, relier | 4 plateaux de 3 ou 4. Mots de même sens : 6 paires. Contraires : 6 paires. CS5 : l'élément le dit (« contraire de lourd »), ou un plateau n'a qu'un lien et un `support` le dit | Une cible en trop qui convient à un élément. Deux synonymes parmi les cibles. Un mot à plusieurs contraires sans contexte : « clair », « doux ». « synonyme » ou « antonyme » dans la consigne | Rien |
+| `FRA-CP-32`, classer | 4 plateaux de 4 à 6, catégories « accent aigu », « accent grave », « accent circonflexe ». 4 mots pour chacune. é ; è et à ; deux de â, ê, ô | Un mot à deux accents (« élève »). ç, ë, ï : ce ne sont pas des accents du programme. Un mot écrit avec ou sans accent selon les rectifications de 1990 (« boîte », « île », « goût »). Le signe montré dans le nom de la catégorie : l'enfant comparerait deux dessins | Rien |
+| `FRA-CP-33`, puzzle | 11 plateaux, 5 joués, tableau ci-dessous : s, c, g, puis am, em, om, im, et deux mots en n | Une tuile en trop sans rapport avec la règle. Seulement des mots en m : l'enfant répondrait toujours m. « bonbon ». Un mot écrit dans la consigne ou l'indice (M4i) | Rien |
+| `FRA-CP-35`, classer | 5 plateaux de 4 à 6. Types : 3 plateaux, 4 phrases pour chacun. Forme négative, oui ou non : 1. Forme exclamative, oui ou non : 1 | Un type et une forme dans les mêmes catégories : « Tu ne viens pas ? » va dans les deux. Une phrase en « ! » sur un plateau de types. « Tu ranges. » et « Range. » sans que l'explication les distingue. Catégories : « Elle raconte », « Elle demande », « Elle donne un ordre » admises, le terme exact est alors dans l'explication | Rien |
+| `FRA-CP-36`, classer | 4 plateaux de 4 à 6. Un plateau avec « un » ou « une », deux sans déterminant, un avec des adjectifs (petit, petite) | « l' » et « les » devant le nom. Un mot qui a les deux genres : « élève », « livre », « tour ». Un adjectif de même forme aux deux genres (« rouge »). Un métier ou un jouet attaché à un sexe. Une règle fausse : « un mot en e est féminin ». **Exigé** : 2 noms masculins en e | Rien |
+| `FRA-CP-39`, relier | 4 plateaux de 3 ou 4. être et avoir, les six personnes chacun : 12 paires | Deux pronoms de même forme sur un plateau (il et elle, il et on). être et avoir sur un plateau, sauf si l'élément a un trou qui n'en admet qu'un (« Ils ... faim. »). Une cible en trop qui convient à un élément : avec « tu », « est » convient si ni il, ni elle, ni on n'y sont | Rien |
+
+Plateaux acceptés d'avance pour `FRA-CP-33`. La voix de l'adulte donne le mot (« Le mot est valise. »).
+
+| Part | Mot | Tuiles | En trop |
+|---|---|---|---|
+| s | valise | va, li, se | sse |
+| s | tasse | t, a, sse | se |
+| c | cinéma | ci, né, ma | si |
+| g | pigeon | p, i, ge, on | g |
+| g | gare | g, a, re | ge |
+| am | jambe | j, am, be | an |
+| em | tempête | t, em, pê, te | en |
+| om | pompe | p, om, pe | on |
+| im | timbre | t, im, bre | in |
+| en | tente | t, en, te | em |
+| on | montagne | m, on, ta, gne | om |
+
+Un autre mot est admis s'il sert la même part. L'explication dit la règle : « Devant m, b et p, on écrit am. » ; « Entre deux
+voyelles, un seul s se lit z. »
+
+### S8-6 : français du CM1
+
+Chaque mot à analyser est donné dans sa phrase, entre guillemets.
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `FRA-CM1-25`, choix | 6 mots au moins, deux disciplines chacun : « sommet », « produit », « racine », « milieu », « opération », « volume »... Sens dans une phrase : 8 items. Phrase où le mot a le sens d'une discipline : 4 items | Un sens sans dictionnaire cité en commentaire du YAML. Deux sens possibles dans la phrase. Un distracteur qui n'est pas un sens du mot, plus d'une fois par item | L'emploi dans ses propres phrases |
+| `FRA-CM1-27`, relier | 5 plateaux de 4 à 6 : familles, préfixes, suffixes, et sens (du mot précis au mot général, « marteau » et « outil ») ; un cinquième au choix. CS5 par un `support` | Synonymes et contraires : c'est `FRA-CM1-11`. Un faux préfixe (« image »), une fausse famille (« mer » et « merci ») comme réponse juste. Un sens de préfixe faux pour le mot : « revenir » n'est pas toujours « venir de nouveau » | Rien |
+| `FRA-CM1-29`, choix | Reconnaître les trois types : 3. Les deux formes : 2. Effet sur le lecteur : 3. Passer d'un type ou d'une forme à l'autre : 4 | Un type et une forme parmi les propositions d'une même question. Une transformation qui change aussi le temps, la personne ou le sens. Une négation sans « ne » comme réponse juste | La transformation dite à l'oral |
+| `FRA-CM1-31`, choix | Verbe conjugué : 4. Groupe sujet entier : 4. Type du sujet : 4, les trois types présents | Un sujet inversé : c'est le CM2. Un impératif. Un verbe toujours à la deuxième place. **Exigé** : 2 phrases avec un infinitif, et un distracteur qui coupe le groupe sujet | Rien |
+| `FRA-CM1-34`, classer | 4 plateaux de 6. « article », « possessif », « démonstratif » : 2 plateaux. « déterminant », « conjonction de coordination », « adverbe » : 2 plateaux, avec 3 conjonctions et 4 adverbes différents | « le », « la », « les », « leur » pronoms. « du », « des » et « au » venus de « de » ou « à ». « donc », classé aussi adverbe. « fort » ou « bien » s'ils ont une autre nature dans la phrase. « son », « car », « or » hors phrase | Rien |
+| `FRA-CM1-40`, puzzle | 5 plateaux, 3 emplacements : le radical en deux tuiles, la terminaison en une (é, ée, és, ées ; i, ie... ; u, ue...), plus deux autres terminaisons en trop. Les quatre accords sont présents | Une tuile « s » seule : le nombre de places donnerait l'accord. Sujet je, tu, nous, vous, on. Un verbe pronominal. Un participe avec avoir. Plus d'un sujet fille et garçon ensemble | Rien |
+| `FRA-CM1-41`, choix | Auxiliaire et participe passé : 4. Infinitif : 4, dont 2 du troisième groupe. Négation bien placée : 4, avec « ne ... pas » et une autre (jamais, plus). être et avoir servent tous les deux | « personne », qui suit le participe. Deux ordres justes. Une question de négation qui ne dit pas « à l'écrit » | Rien |
+
+`FRA-CM1-40` : M4i est levé pour la famille du mot. L'énoncé donne l'infinitif, par exemple « Les filles sont ... à l'heure.
+(arriver) ». La forme à écrire n'y est pas.
+
+### S8-2 : séparateur à l'écran de fin (`P1443`, `P1450`)
+
+Entre un élément et sa cible, **une flèche vers la droite** remplace le deux-points : le dessin `droite` de
+`commun/icones.html`, pour relier comme pour classer. « = » et le tiret sont refusés : ce sont des signes d'opération.
+
+| N° | Critère | Vérification |
+|---|---|---|
+| ES1 | Aucun deux-points ajouté après un élément, texte ou image. Le texte de l'élément et celui de la cible ne changent pas : le point final d'une phrase reste | Test sur le HTML servi |
+| ES2 | La flèche est un dessin, masqué au lecteur d'écran, qui entend « va avec » à la place. Une espace sépare ce texte de l'élément et de la cible | Test sur le HTML servi |
+| ES3 | La flèche n'est jamais seule en fin de ligne : elle reste avec le premier mot de la cible (`P0884`). Contraste de 3 au moins | Jeu |
+| ES4 | D5 aux trois fenêtres, à la fin de `cm2-double-moitie-associer` et de `cm2-mots-sens-associer`, toutes réponses fausses | Jeu, verdict dans `ecran-associer.md` |
+
+### S8-2 : intitulés (`P1402`, `P1423`)
+
+Textes retenus, d'après les p. 9 et 11 du programme. Ils sont écrits dans `competences-cm2.md` et `matrice.md` avec cette section.
+
+| Ligne | Intitulé |
+|---|---|
+| `MAT-CM2-03` | Trouver des multiples et des diviseurs d'un nombre entier (critères de divisibilité par 2, 5 et 10 ; des diviseurs d'un nombre jusqu'à 100 ; tous les diviseurs d'un nombre jusqu'à 30 ; diviseurs communs à deux nombres jusqu'à 30 ; multiples communs à deux nombres inférieurs à 15). |
+| `MAT-CM2-13` | Calculer mentalement : ajouter un entier à un décimal, soustraire un entier d'un décimal sans retenue, ajouter deux décimaux inférieurs à 10 à un chiffre au plus après la virgule, ajouter ou soustraire 8, 9, 18, 19, ..., 98, 99 à un nombre. |
+
+Les paquets servis tiennent ces deux intitulés en entier, d'après leurs fiches. Le statut de `-13` revient à `camille-po`.
+
+### Questions non posées à l'utilisatrice
+
+Aucune ne bloque : le contenu retenu n'en dépend pas.
+
+| Question | Choix fait |
+|---|---|
+| Orthographe de 1990 ou orthographe d'avant pour les accents | Aucun mot dont l'accent change |
+| Les motifs dessinés de `MAT-CM1-33` suffisent-ils à laisser la ligne « en cours » ? | Motifs évolutifs écrits en lettres : la part est servie, les dessins sont nommés non servis |
+
+Les minimums de cette section sont des jugements d'enseignante, pas des mesures. Aucun élève n'a joué ces paquets.
