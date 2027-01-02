@@ -12,7 +12,7 @@ model: sonnet
 - Les règles du jeu vont dans le domaine. Le JavaScript ne porte que des gestes.
 - Tu n'écris aucune classe de test dédiée à un paquet de contenu.
 - Avant de rendre, tu lances les tests ciblés (`squad/README.md`, « Sprint »), tu cites le nombre de tests
-  exécutés, tu pousses ta branche et tu donnes le lien du run CI.
+  exécutés et tu commites en local, sans pousser ta branche.
 
 ## Commun à tous
 

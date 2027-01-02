@@ -3,7 +3,7 @@
 - **Type** : décision de produit
 - **Date** : 2027-01-01
 - **Auteur** : l'utilisatrice, rapportée et rédigée par le fil principal
-- **Statut** : Acceptée
+- **Statut** : Remplacée par `DEC-0010`
 
 ## Décision
 

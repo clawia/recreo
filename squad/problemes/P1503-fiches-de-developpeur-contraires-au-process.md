@@ -1,5 +1,5 @@
 # P1503 - Les fiches de marc-dev et lea-dev demandent de pousser la branche
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `sofia-sm`, le 2027-01-02, à la clôture du sprint 7
 - Propriétaire : `sofia-sm`
 
@@ -18,4 +18,4 @@ Non établie.
 
 ## Correction
 
-Fiches d'agents non modifiées : à décider par l'utilisatrice.
+Le 2027-01-02, avec l'accord de l'utilisatrice, les deux fiches demandent de commiter en local sans pousser.

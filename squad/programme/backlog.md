@@ -1177,7 +1177,7 @@ En tant qu'élève de CM1, je veux qu'aucune réponse juste ne soit comptée fau
 | 5 | Voir « Sprint 5 » |
 | 6 | Voir « Sprint 6 » |
 | 7 | Voir « Sprint 7 » |
-| 8 et suivants | Les lignes CM2 restantes, puis les lignes neuves du CP et du CM1 (`DEC-0009`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
+| 8 et suivants | Les lignes neuves du CP et du CM1, puis les lignes CM2 restantes (`DEC-0010`) ; les jeux de `jeux-a-revoir.md` au fil des sprints (`DEC-0008`) |
 
 ### Compléter `MAT-CM2-02`, `-04`, `-05` et `-10` (`P1401`, `P1422`)
 
