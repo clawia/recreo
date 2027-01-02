@@ -443,3 +443,17 @@ Mêmes règles que les paquets à associer.
 | cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
 | cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
 | cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 sciences, musique et grammaire (S10-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-sciences-dissolution-classer | SCI-CM1-22 | validé | cm1-sciences-dissolution-classer.md:7 | oui |
+| cm1-sciences-lumiere-classer | SCI-CM1-24 | validé | cm1-sciences-lumiere-classer.md:7 | oui |
+| cm1-sciences-espece-choix | SCI-CM1-27 | validé | cm1-sciences-espece-choix.md:7 | oui |
+| cm1-sciences-reproduction-classer | SCI-CM1-29 | validé | cm1-sciences-reproduction-classer.md:7 | oui |
+| cm1-sciences-besoins-relier | SCI-CM1-35 | validé | cm1-sciences-besoins-relier.md:7 | oui |
+| cm1-musique-vocabulaire-relier | MUS-CM1-12 | validé | cm1-musique-vocabulaire-relier.md:7 | oui |
+| cm1-nature-fonction-choix | FRA-CM1-33 | validé | cm1-nature-fonction-choix.md:7 | oui |

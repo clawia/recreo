@@ -404,7 +404,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | cm1-interrogation-choix | non couverte |
 | FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | cm1-verbe-sujet-choix | couverte |
 | FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | cm1-complements-choix | non couverte |
-| FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | - | non couverte |
+| FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | cm1-nature-fonction-choix | non couverte |
 | FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | cm1-classes-mots-classer | couverte |
 | FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | cm1-pronoms-choix | non couverte |
 | FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | cm1-groupe-nominal-classer | non couverte |
@@ -505,7 +505,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MUS-CM1-09 | Imaginer des représentations graphiques pour organiser une succession de sons. | non couvrable | - | non couverte |
 | MUS-CM1-10 | Exprimer ses goûts au-delà du ressenti immédiat, argumenter un jugement sur une musique, écouter et respecter le point de vue des autres. | non couvrable | - | non couverte |
 | MUS-CM1-11 | Identifier et nommer des ressemblances et des différences dans deux extraits musicaux. | non couvrable | - | non couverte |
-| MUS-CM1-12 | Connaître un vocabulaire simple pour décrire la musique et le son : nuances, tempo, caractère, hauteur, timbre, durée, intensité, interprétation. | non couvert | - | non couverte |
+| MUS-CM1-12 | Connaître un vocabulaire simple pour décrire la musique et le son : nuances, tempo, caractère, hauteur, timbre, durée, intensité, interprétation. | non couvert | cm1-musique-vocabulaire-relier | non couverte |
 | MUS-CM1-13 | Argumenter un choix d'interprétation collective et respecter les règles du travail musical collectif. | non couvrable | - | non couverte |
 
 ## Éducation physique et sportive CM1
@@ -581,20 +581,20 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | SCI-CM1-19 | Mener une démarche d'investigation : formuler une hypothèse, proposer une expérience pour la tester, interpréter le résultat et communiquer sa démarche. | non couvrable | - | non couverte |
 | SCI-CM1-20 | Interpréter les données d'un document scientifique (texte, tableau, graphique, diagramme, schéma), et passer d'un mode de représentation à un autre. | validé | cm1-sciences-extraire-information | en cours |
 | SCI-CM1-21 | Comparer et mesurer des masses avec une balance, en tenant compte de la masse du récipient. | non couvert | - | non couverte |
-| SCI-CM1-22 | Savoir que certains solides se dissolvent dans l'eau, et qu'au-delà d'une certaine quantité ils ne se dissolvent plus. | non couvert | - | non couverte |
+| SCI-CM1-22 | Savoir que certains solides se dissolvent dans l'eau, et qu'au-delà d'une certaine quantité ils ne se dissolvent plus. | non couvert | cm1-sciences-dissolution-classer | non couverte |
 | SCI-CM1-23 | Mesurer la distance et la durée du déplacement d'un objet. | non couvert | - | non couverte |
-| SCI-CM1-24 | Classer des matériaux selon qu'ils sont transparents, translucides ou opaques. | non couvert | - | non couverte |
+| SCI-CM1-24 | Classer des matériaux selon qu'ils sont transparents, translucides ou opaques. | non couvert | cm1-sciences-lumiere-classer | non couverte |
 | SCI-CM1-25 | Distinguer ombre propre et ombre portée, et relier la position et la taille d'une ombre à celles de la source et de l'objet. | non couvert | - | non couverte |
 | SCI-CM1-26 | Nommer les phases de la Lune. | non couvert | - | non couverte |
-| SCI-CM1-27 | Définir une espèce comme un ensemble d'individus interféconds. | non couvert | - | non couverte |
+| SCI-CM1-27 | Définir une espèce comme un ensemble d'individus interféconds. | non couvert | cm1-sciences-espece-choix | non couverte |
 | SCI-CM1-28 | Identifier une espèce avec une clé de détermination. | non couvert | - | non couverte |
-| SCI-CM1-29 | Relier le type de fécondation, interne ou externe, au mode de reproduction ovipare ou vivipare d'un animal. | non couvert | - | non couverte |
+| SCI-CM1-29 | Relier le type de fécondation, interne ou externe, au mode de reproduction ovipare ou vivipare d'un animal. | non couvert | cm1-sciences-reproduction-classer | non couverte |
 | SCI-CM1-30 | Exploiter des mesures météorologiques (température, pluie, vent), et décrire leurs variations selon le moment et la saison. | non couvert | - | non couverte |
 | SCI-CM1-31 | Localiser le cerveau et savoir qu'il intervient dans la perception, le mouvement, le langage, la mémoire, les émotions et les rêves. | non couvert | - | non couverte |
 | SCI-CM1-32 | Comprendre que notre perception peut être différente de la réalité physique. | non couvert | - | non couverte |
 | SCI-CM1-33 | Connaître des stratégies pour fixer son attention et pour mémoriser. | non couvert | - | non couverte |
 | SCI-CM1-34 | Identifier les changements du corps à la puberté, et savoir qu'ils sont normaux et n'arrivent pas au même âge pour tous. | non couvert | - | non couverte |
-| SCI-CM1-35 | Comparer les réponses à un même besoin dans différents contextes (boire à table, à l'école, en randonnée). | non couvert | - | non couverte |
+| SCI-CM1-35 | Comparer les réponses à un même besoin dans différents contextes (boire à table, à l'école, en randonnée). | non couvert | cm1-sciences-besoins-relier | non couverte |
 | SCI-CM1-36 | Représenter par un croquis les éléments et le fonctionnement d'un objet technique. | non couvrable | - | non couverte |
 | SCI-CM1-37 | Traduire un programme simple en langage naturel. | non couvert | - | non couverte |
 | SCI-CM1-38 | Utiliser un programme pour agir sur le comportement d'un objet technique. | non couvert | - | non couverte |
