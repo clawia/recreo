@@ -24,12 +24,16 @@ public record Segment(String texte, Marque marque) {
     private static final Pattern INCONNUE =
             Pattern.compile("(?:(?<![^ ])|(?<=[=+\\-×÷][ \u00a0]))[?](?![^ ])");
 
+    /** Un "?" qui termine une suite, après une virgule, ou qui tient la place d'un signe entre deux nombres. */
+    private static final Pattern MANQUANT =
+            Pattern.compile("(?<=,[ \u00a0])[?](?![^ ])|(?<=\\d[ \u00a0])[?](?=[ \u00a0]\\d)");
+
     private record Passage(int debut, int fin, String texte, Marque marque) {
     }
 
     /**
      * L'énoncé découpé : le mot désigné et, quand {@code reponse} est donnée, la réponse à la place de "___", ou du
-     * "?" d'une égalité.
+     * "?" d'une égalité, d'une suite ou d'un signe à trouver.
      */
     static List<Segment> decouper(String enonce, Optional<String> partDesignee, Optional<String> reponse) {
         var passages = new ArrayList<Passage>();
@@ -88,10 +92,13 @@ public record Segment(String texte, Marque marque) {
                     : reponse;
             return Optional.of(new Passage(trou.start(), trou.end(), mot, Marque.REPONSE));
         }
-        var inconnue = INCONNUE.matcher(enonce);
-        if (enonce.contains("=") && inconnue.find()) {
-            return Optional.of(new Passage(inconnue.start(), inconnue.end(), reponse, Marque.REPONSE));
+        var inconnue = MANQUANT.matcher(enonce);
+        if (!inconnue.find()) {
+            inconnue = INCONNUE.matcher(enonce);
+            if (!enonce.contains("=") || !inconnue.find()) {
+                return Optional.empty();
+            }
         }
-        return Optional.empty();
+        return Optional.of(new Passage(inconnue.start(), inconnue.end(), reponse, Marque.REPONSE));
     }
 }

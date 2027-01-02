@@ -1,0 +1,74 @@
+schema: 1
+id: cp-suites-nombres-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Compter de un en un, de deux en deux, de dix en dix, à rebours"
+lignesDeReferentiel: ["MAT-CP-12"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-suites-nombres-saisie.md.
+# Un pas et un sens ecrits, trois nombres donnes.
+exigenceDeForme: libre
+items:
+  - enonce: "De 1 en 1, en montant : 27, 28, 29, ?"
+    formeDeReference: "30"
+    formesAcceptees: []
+    indice: "On avance de 1 à chaque fois. Pars de 29 et ajoute 1."
+    explication: "De 29, on avance de 1 : on arrive à 30."
+  - enonce: "De 1 en 1, en montant : 67, 68, 69, ?"
+    formeDeReference: "70"
+    formesAcceptees: []
+    indice: "On avance de 1 à chaque fois. Pars de 69 et ajoute 1."
+    explication: "De 69, on avance de 1 : on arrive à 70."
+  - enonce: "De 1 en 1, en montant : 83, 84, 85, ?"
+    formeDeReference: "86"
+    formesAcceptees: []
+    indice: "On avance de 1 à chaque fois. Pars de 85 et ajoute 1."
+    explication: "De 85, on avance de 1 : on arrive à 86."
+  - enonce: "De 2 en 2, en montant : 14, 16, 18, ?"
+    formeDeReference: "20"
+    formesAcceptees: []
+    indice: "On avance de 2 à chaque fois. Pars de 18 et ajoute 2."
+    explication: "De 18, on avance de 2 : on arrive à 20."
+  - enonce: "De 2 en 2, en montant : 35, 37, 39, ?"
+    formeDeReference: "41"
+    formesAcceptees: []
+    indice: "On avance de 2 à chaque fois. Pars de 39 et ajoute 2."
+    explication: "De 39, on avance de 2 : on arrive à 41."
+  - enonce: "De 2 en 2, en montant : 71, 73, 75, ?"
+    formeDeReference: "77"
+    formesAcceptees: []
+    indice: "On avance de 2 à chaque fois. Pars de 75 et ajoute 2."
+    explication: "De 75, on avance de 2 : on arrive à 77."
+  - enonce: "De 10 en 10, en montant : 7, 17, 27, ?"
+    formeDeReference: "37"
+    formesAcceptees: []
+    indice: "On avance de 10 à chaque fois. Pars de 27 et ajoute 10."
+    explication: "De 27, on avance de 10 : on arrive à 37."
+  - enonce: "De 10 en 10, en montant : 43, 53, 63, ?"
+    formeDeReference: "73"
+    formesAcceptees: []
+    indice: "On avance de 10 à chaque fois. Pars de 63 et ajoute 10."
+    explication: "De 63, on avance de 10 : on arrive à 73."
+  - enonce: "De 10 en 10, en montant : 20, 30, 40, ?"
+    formeDeReference: "50"
+    formesAcceptees: []
+    indice: "On avance de 10 à chaque fois. Pars de 40 et ajoute 10."
+    explication: "De 40, on avance de 10 : on arrive à 50."
+  - enonce: "De 1 en 1, à rebours : 43, 42, 41, ?"
+    formeDeReference: "40"
+    formesAcceptees: []
+    indice: "On recule de 1 à chaque fois. Pars de 41 et retire 1."
+    explication: "De 41, on recule de 1 : on arrive à 40."
+  - enonce: "De 1 en 1, à rebours : 72, 71, 70, ?"
+    formeDeReference: "69"
+    formesAcceptees: []
+    indice: "On recule de 1 à chaque fois. Pars de 70 et retire 1."
+    explication: "De 70, on recule de 1 : on arrive à 69."
+  - enonce: "De 1 en 1, à rebours : 15, 14, 13, ?"
+    formeDeReference: "12"
+    formesAcceptees: []
+    indice: "On recule de 1 à chaque fois. Pars de 13 et retire 1."
+    explication: "De 13, on recule de 1 : on arrive à 12."
