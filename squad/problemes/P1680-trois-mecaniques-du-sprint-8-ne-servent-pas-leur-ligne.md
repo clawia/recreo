@@ -1,6 +1,6 @@
 # P1680 - Trois mécaniques proposées au sprint 8 ne servent pas leur ligne
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (K-1)
 - Propriétaire : `camille-po`
 
@@ -23,5 +23,6 @@ La mécanique a été choisie avant la liste des parts de chaque ligne.
 
 ## Correction
 
-Section 16 de `criteres-prealables.md` : saisie pour `MAT-CP-12`, choix pour les deux autres. Reste à corriger le tableau et la
-répartition par famille de `backlog.md` : choisir 9, classer 13, ordonner 1, composer 2, écrire 3.
+Section 16 de `criteres-prealables.md` : saisie pour `MAT-CP-12`, choix pour les deux autres. Au planning du sprint 9,
+`camille-po` a corrigé le tableau « Sprint 8 » de `backlog.md` et sa répartition : choisir 9, classer 13, ordonner 1,
+composer 2, écrire 3.

@@ -5,6 +5,12 @@
     const vue = document.documentElement.clientWidth;
     const visible = (e) => e.checkVisibility({visibilityProperty: true});
     const nom = (e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') ?? ''} "${e.textContent.trim().slice(0, 30)}"`;
+    // ADR-0019 : un texte pour le lecteur d'écran, réduit à 1 px et entièrement découpé, n'affiche rien.
+    const pourLecteur = (e) => {
+        const vocal = e.closest('.vocal');
+        const boite = vocal?.getBoundingClientRect();
+        return vocal && boite.width <= 1 && boite.height <= 1 && getComputedStyle(vocal).clipPath === 'inset(50%)';
+    };
     const croisent = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
         && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
 
@@ -72,7 +78,7 @@
     const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let texte = marcheur.nextNode(); texte; texte = marcheur.nextNode()) {
         const parent = texte.parentElement;
-        if (!texte.textContent.trim() || parent.closest('script') || !visible(parent)) {
+        if (!texte.textContent.trim() || parent.closest('script') || !visible(parent) || pourLecteur(parent)) {
             continue;
         }
         const taille = parseFloat(getComputedStyle(parent).fontSize);
@@ -206,7 +212,7 @@
         const style = getComputedStyle(e);
         // Le champ de saisie fait défiler une réponse longue : elle se lit en entier dans la liste des refus (M9k).
         const defile = e.matches('input[data-saisie]');
-        if (visible(e) && !e.closest('.bande')
+        if (visible(e) && !e.closest('.bande') && !pourLecteur(e)
                 && ((!defile && style.overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1)
                 || (style.overflowY !== 'visible' && e.scrollHeight > e.clientHeight + 1))) {
             defauts.push(`contenu masque : ${nom(e)}`);
