@@ -1,0 +1,39 @@
+schema: 1
+id: cm2-circonstanciels-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Différencier les compléments circonstanciels de temps, de lieu et de cause"
+lignesDeReferentiel: ["FRA-CM2-25"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-circonstanciels-classer.md.
+plateaux:
+  - indice: "Demande à la phrase « quand ? », « où ? » ou « pourquoi ? »."
+    explication: "« À midi » dit quand, « chez Mamie » dit où, « de froid » dit pourquoi."
+    categories:
+      - nom: "Temps"
+        elements: ["« Depuis lundi », il pleut.", "Le bus passe « à midi »."]
+      - nom: "Lieu"
+        elements: ["Le chien dort « sous la table ».", "Nous dînons « chez Mamie »."]
+      - nom: "Cause"
+        elements: ["Le match est annulé « à cause de l'orage ».", "Elle tremble « de froid »."]
+  - indice: "Demande à la phrase « quand ? », « où ? » ou « pourquoi ? »."
+    explication: "Le même petit mot peut changer de sens : « dans une heure » dit quand, « après le pont » dit où."
+    categories:
+      - nom: "Temps"
+        elements: ["« Pendant le film », Tom a bâillé.", "« Dans une heure », nous partirons."]
+      - nom: "Lieu"
+        elements: ["Des fleurs poussent « le long du mur ».", "« Après le pont », tournez à droite."]
+      - nom: "Cause"
+        elements: ["Il reste au lit « parce qu'il tousse ».", "« Grâce à ton aide », j'ai fini."]
+  - indice: "Demande à la phrase « quand ? », « où ? » ou « pourquoi ? »."
+    explication: "« De faim » et « comme il neige » donnent la raison de ce qui arrive."
+    categories:
+      - nom: "Temps"
+        elements: ["« Chaque matin », Zoé court.", "Les feuilles tombent « en automne »."]
+      - nom: "Lieu"
+        elements: ["Un nid est caché « dans la haie ».", "Le car attend « devant l'école »."]
+      - nom: "Cause"
+        elements: ["Le bébé pleure « de faim ».", "« Comme il neige », le car est en retard."]

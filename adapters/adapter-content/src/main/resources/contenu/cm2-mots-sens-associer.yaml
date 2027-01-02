@@ -1,0 +1,60 @@
+schema: 1
+id: cm2-mots-sens-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Vocabulaire"
+  competence: "Comprendre les différents sens d'un mot selon le contexte"
+lignesDeReferentiel: ["FRA-CM2-18"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-mots-sens-associer.md.
+plateaux:
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
+    explication: "Dévorer, racine et clé ont un sens propre et un sens figuré : on dévore un repas, mais aussi un roman."
+    paires:
+      - element: "Le lion dévore sa proie."
+        cible: "manger avec avidité"
+      - element: "Lina dévore ce roman."
+        cible: "lire avec passion"
+      - element: "Cet arbre a de longues racines."
+        cible: "la partie d'une plante sous la terre"
+      - element: "Cherchons la racine du problème."
+        cible: "l'origine, la cause"
+      - element: "Papa a perdu la clé du garage."
+        cible: "un objet qui ouvre une serrure"
+      - element: "Le travail est la clé du succès."
+        cible: "le moyen de réussir"
+    cibleEnTrop: "un signe au début d'une portée de musique"
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
+    explication: "Sommet, froid et poids s'emploient pour des choses qu'on touche, et aussi au sens figuré."
+    paires:
+      - element: "La neige couvre le sommet."
+        cible: "le haut d'une montagne"
+      - element: "Ce chanteur est au sommet de sa gloire."
+        cible: "le plus haut degré"
+      - element: "L'eau de la rivière est froide."
+        cible: "à basse température"
+      - element: "Il m'a lancé un regard froid."
+        cible: "sans amitié"
+      - element: "Quel est le poids de ce colis ?"
+        cible: "ce que pèse un objet"
+      - element: "Son avis a du poids dans l'équipe."
+        cible: "de l'importance"
+    cibleEnTrop: "une boule de métal qu'on lance au stade"
+  - indice: "Lis toute la phrase, puis essaie chaque sens à la place du mot qui revient."
+    explication: "Fruit, briller et cœur changent de sens avec la phrase."
+    paires:
+      - element: "La pêche est un fruit sucré."
+        cible: "la partie d'une plante qui contient les graines"
+      - element: "Ce jardin est le fruit de ses efforts."
+        cible: "le résultat d'un travail"
+      - element: "Le soleil brille dans le ciel."
+        cible: "envoyer de la lumière"
+      - element: "Nour brille en calcul mental."
+        cible: "être très bon"
+      - element: "Son cœur bat très vite."
+        cible: "l'organe qui envoie le sang"
+      - element: "Le marché est au cœur de la ville."
+        cible: "le centre"
+    cibleEnTrop: "une des couleurs d'un jeu de cartes"

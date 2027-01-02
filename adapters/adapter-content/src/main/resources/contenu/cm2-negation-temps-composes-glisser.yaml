@@ -1,0 +1,44 @@
+schema: 1
+id: cm2-negation-temps-composes-glisser
+type: phrase
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Composer le passé composé et le plus-que-parfait et les mettre à la forme négative"
+lignesDeReferentiel: ["FRA-CM2-34"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-negation-temps-composes-glisser.md.
+plateaux:
+  - elements: ["Je", "n'avais", "pas", "compris", "."]
+    enTrop: ["comprendre"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Plus-que-parfait : « n'avais pas » puis le participe « compris »."
+  - elements: ["Il", "n'est", "pas", "venu", "."]
+    enTrop: ["n'a"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Venir se conjugue avec être : il n'est pas venu."
+  - elements: ["Nous", "n'avions", "jamais", "vu", "la mer", "."]
+    enTrop: ["voir"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Plus-que-parfait : « jamais » se place entre l'auxiliaire et le participe « vu »."
+  - elements: ["Tu", "n'as", "rien", "mangé", "."]
+    enTrop: ["manger"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Passé composé : « rien » se place avant le participe."
+  - elements: ["Elle", "n'était", "pas", "partie", "."]
+    enTrop: ["n'avait"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Partir se conjugue avec être : elle n'était pas partie."
+  - elements: ["Ils", "n'avaient", "plus", "parlé", "."]
+    enTrop: ["parler"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Plus-que-parfait : « plus » se place entre l'auxiliaire et le participe."
+  - elements: ["Léo", "n'a", "pas", "fini", "son dessin", "."]
+    enTrop: ["finir"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Passé composé : « n'a pas » puis le participe « fini »."
+  - elements: ["Les filles", "n'étaient", "pas", "sorties", "."]
+    enTrop: ["n'avaient"]
+    indice: "La négation entoure l'auxiliaire : le participe passé vient après."
+    explication: "Sortir se conjugue ici avec être : elles n'étaient pas sorties."

@@ -1171,3 +1171,75 @@ jeux:
     mecanique: droite-graduee
     paquet: cm2-droite-decimaux
     nombreDeManches: 10
+  - id: associer-sens-des-mots-cm2
+    titre: "Un mot, plusieurs sens"
+    consigne: "Relie chaque phrase au sens du mot qui revient."
+    mecanique: associer
+    paquet: cm2-mots-sens-associer
+    nombreDeManches: 3
+  - id: choix-relations-mots-cm2
+    titre: "La famille des mots"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-relations-mots-choix
+    nombreDeManches: 10
+  - id: choix-groupes-phrase-cm2
+    titre: "Les groupes de la phrase"
+    consigne: "Lis la phrase, puis choisis le bon groupe."
+    mecanique: choix
+    paquet: cm2-groupes-phrase-choix
+    nombreDeManches: 10
+  - id: classer-attribut-objet-cm2
+    titre: "Attribut ou complément ?"
+    consigne: "Range chaque phrase selon la fonction du groupe entre guillemets."
+    mecanique: associer
+    paquet: cm2-attribut-objet-classer
+    nombreDeManches: 3
+  - id: classer-circonstanciels-cm2
+    titre: "Quand, où, pourquoi ?"
+    consigne: "Range chaque phrase selon le complément entre guillemets : temps, lieu ou cause."
+    mecanique: associer
+    paquet: cm2-circonstanciels-classer
+    nombreDeManches: 3
+  - id: classer-nature-mots-cm2
+    titre: "La nature des mots"
+    consigne: "Range chaque phrase selon la nature du mot entre guillemets."
+    mecanique: associer
+    paquet: cm2-nature-mots-classer
+    nombreDeManches: 3
+  - id: classer-pronoms-cm2
+    titre: "Les pronoms personnels"
+    consigne: "Range chaque phrase selon le pronom entre guillemets."
+    mecanique: associer
+    paquet: cm2-pronoms-classer
+    nombreDeManches: 3
+  - id: classer-phrases-cm2
+    titre: "Phrase simple ou complexe ?"
+    consigne: "Range chaque phrase : simple ou complexe."
+    mecanique: associer
+    paquet: cm2-phrase-simple-complexe-classer
+    nombreDeManches: 3
+  - id: choix-accords-cm2
+    titre: "Les accords autour du nom"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm2-accords-nom-choix
+    nombreDeManches: 10
+  - id: trou-accord-sujet-cm2
+    titre: "Accorde avec le sujet"
+    consigne: "Quel mot complète la phrase ?"
+    mecanique: texte-a-trou
+    paquet: cm2-accord-sujet-attribut-trou
+    nombreDeManches: 10
+  - id: trou-passe-simple-cm2
+    titre: "Passé simple et plus-que-parfait"
+    consigne: "Quel verbe complète la phrase ?"
+    mecanique: texte-a-trou
+    paquet: cm2-passe-simple-trou
+    nombreDeManches: 10
+  - id: glisser-negation-cm2
+    titre: "La négation aux temps composés"
+    consigne: "Remets la phrase dans l'ordre : un mot reste en trop."
+    mecanique: glisser-deposer
+    paquet: cm2-negation-temps-composes-glisser
+    nombreDeManches: 5

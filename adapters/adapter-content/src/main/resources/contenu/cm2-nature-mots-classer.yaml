@@ -1,0 +1,41 @@
+schema: 1
+id: cm2-nature-mots-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier la nature des mots, dont les prépositions et les conjonctions de subordination"
+lignesDeReferentiel: ["FRA-CM2-27"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-nature-mots-classer.md.
+plateaux:
+  - indice: "Essaie de remplacer le mot entre guillemets par un autre, puis regarde ce qu'il introduit ou accompagne."
+    explication: "La préposition introduit un groupe, la conjonction de subordination une proposition avec un verbe conjugué. L'adverbe précise le verbe."
+    categories:
+      - nom: "Préposition"
+        elements: ["Il joue « avec » son chien.", "Le vélo est « contre » le mur."]
+      - nom: "Conjonction de subordination"
+        elements: ["Je sors « quand » la pluie cesse.", "Elle rit « lorsque » Paul chante."]
+      - nom: "Adverbe"
+        elements: ["Tu parles « doucement ».", "Nous partirons « demain »."]
+  - indice: "Essaie de remplacer le mot entre guillemets par un autre, puis regarde ce qu'il introduit ou accompagne."
+    explication: "La préposition introduit un groupe, la conjonction de subordination une proposition avec un verbe conjugué. Le déterminant accompagne un nom."
+    categories:
+      - nom: "Préposition"
+        elements: ["Un merle niche « derrière » la haie.", "Je lis « pendant » le trajet."]
+      - nom: "Conjonction de subordination"
+        elements: ["Assieds-toi « si » tu es fatigué.", "Je crois « que » tu as raison."]
+      - nom: "Déterminant"
+        elements: ["« Cette » rue est calme.", "Il range « ses » billes."]
+  - indice: "Essaie de remplacer le mot entre guillemets par un autre, puis regarde ce qu'il introduit ou accompagne."
+    explication: "La préposition introduit un groupe, la conjonction de subordination une proposition avec un verbe conjugué. L'adjectif qualifie un nom, le verbe se conjugue."
+    categories:
+      - nom: "Préposition"
+        elements: ["Le sac « de » Lina est lourd.", "Il marche « vers » la gare."]
+      - nom: "Conjonction de subordination"
+        elements: ["Viens, « puisque » tu es prêt.", "Nous rentrons « dès que » la nuit tombe."]
+      - nom: "Adjectif"
+        elements: ["Le ciel est « gris »."]
+      - nom: "Verbe"
+        elements: ["Les poules « picorent » du grain."]

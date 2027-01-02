@@ -1,0 +1,35 @@
+schema: 1
+id: cm2-pronoms-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Reconnaître les pronoms personnels sujets et compléments, leur personne et leur nombre"
+lignesDeReferentiel: ["FRA-CM2-28"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-pronoms-classer.md.
+plateaux:
+  - indice: "Le pronom sujet commande l'accord du verbe."
+    explication: "Le sujet fait l'action et commande le verbe. Le pronom complément la reçoit, souvent placé avant le verbe."
+    categories:
+      - nom: "Pronom sujet"
+        elements: ["« Tu » chantes juste.", "Demain, viendras-« tu » ?", "« Ils » nous saluent."]
+      - nom: "Pronom complément"
+        elements: ["Mon frère « me » prête son vélo.", "Papa « nous » attend.", "Le maître « leur » parle."]
+  - indice: "La première personne parle, à la deuxième on parle, de la troisième on parle."
+    explication: "« Me » et « nous » désignent celui qui parle, « te » et « tu » celui à qui on parle, « lui » et « elles » les autres."
+    categories:
+      - nom: "1re personne"
+        elements: ["« Nous » jouons aux cartes.", "Il « me » regarde."]
+      - nom: "2e personne"
+        elements: ["« Tu » dessines bien.", "Je « te » remercie."]
+      - nom: "3e personne"
+        elements: ["« Elles » rient fort.", "Je « lui » écris une lettre."]
+  - indice: "Demande-toi combien de personnes ou de choses le pronom remplace."
+    explication: "« Lui » remplace une seule personne, « leur » et « les » en remplacent plusieurs."
+    categories:
+      - nom: "Singulier"
+        elements: ["« Je » lace mes chaussures.", "Je « le » connais bien.", "Tu « lui » offres des fleurs."]
+      - nom: "Pluriel"
+        elements: ["« Nous » partons tôt.", "Le chien « les » suit.", "Je « leur » montre la photo."]
