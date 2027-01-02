@@ -1,0 +1,74 @@
+schema: 1
+id: cm1-egalites-inconnues-saisie
+type: saisie
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Nombre manquant, nombre inconnu écrit par une lettre, problèmes algébriques"
+lignesDeReferentiel: ["MAT-CM1-31"]
+#
+# S9-4, contenu neuf. Verdict : squad/conformite/cm1-egalites-inconnues-saisie.md.
+# Cinq egalites a trou, quatre lettres, trois problemes.
+exigenceDeForme: libre
+items:
+  - enonce: "? + 257 = 600"
+    formeDeReference: "343"
+    formesAcceptees: []
+    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    explication: "600 - 257 = 343, donc 343 + 257 = 600."
+  - enonce: "8 × ? = 72"
+    formeDeReference: "9"
+    formesAcceptees: []
+    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    explication: "8 × 9 = 72\u00a0: on cherche combien de fois 8 dans 72."
+  - enonce: "178 - ? = 6 × 8"
+    formeDeReference: "130"
+    formesAcceptees: []
+    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    explication: "6 × 8 = 48. Il faut retirer 178 - 48 = 130."
+  - enonce: "45 + ? = 9 × 9"
+    formeDeReference: "36"
+    formesAcceptees: []
+    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    explication: "9 × 9 = 81, et 81 - 45 = 36."
+  - enonce: "? - 135 = 265"
+    formeDeReference: "400"
+    formesAcceptees: []
+    indice: "Les deux côtés du signe = ont la même valeur. Calcule d'abord le côté complet."
+    explication: "Le nombre de départ est 265 + 135 = 400."
+  - enonce: "a + 15 = 40. Combien vaut a\u00a0?"
+    formeDeReference: "25"
+    formesAcceptees: []
+    indice: "La lettre tient la place d'un nombre. Fais le calcul à l'envers."
+    explication: "40 - 15 = 25, donc a vaut 25."
+  - enonce: "b - 27 = 63. Combien vaut b\u00a0?"
+    formeDeReference: "90"
+    formesAcceptees: []
+    indice: "La lettre tient la place d'un nombre. Fais le calcul à l'envers."
+    explication: "63 + 27 = 90, donc b vaut 90."
+  - enonce: "7 × n = 56. Combien vaut n\u00a0?"
+    formeDeReference: "8"
+    formesAcceptees: []
+    indice: "La lettre tient la place d'un nombre. Fais le calcul à l'envers."
+    explication: "56 ÷ 7 = 8, car 7 × 8 = 56."
+  - enonce: "120 - m = 45. Combien vaut m\u00a0?"
+    formeDeReference: "75"
+    formesAcceptees: []
+    indice: "La lettre tient la place d'un nombre. Fais le calcul à l'envers."
+    explication: "120 - 45 = 75, donc m vaut 75."
+  - enonce: "Je pense à un nombre, je lui ajoute 18 et j'obtiens 50. Quel est ce nombre\u00a0?"
+    formeDeReference: "32"
+    formesAcceptees: []
+    indice: "Pars du résultat et remonte le calcul."
+    explication: "Avant d'ajouter 18, le nombre était 50 - 18 = 32."
+  - enonce: "Je multiplie un nombre par 6 et je trouve 42. Quel est ce nombre\u00a0?"
+    formeDeReference: "7"
+    formesAcceptees: []
+    indice: "Pars du résultat et remonte le calcul."
+    explication: "On cherche combien de fois 6 dans 42\u00a0: 7 × 6 = 42."
+  - enonce: "Deux cahiers au même prix et un stylo à 3 € coûtent 11 €. Quel est le prix d'un cahier, en euros\u00a0?"
+    formeDeReference: "4"
+    formesAcceptees: []
+    indice: "Enlève d'abord le prix du stylo."
+    explication: "Les deux cahiers coûtent 11 - 3 = 8 €, donc un cahier coûte 4 €."
