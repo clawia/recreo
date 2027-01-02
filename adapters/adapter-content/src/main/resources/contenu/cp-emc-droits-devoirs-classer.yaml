@@ -21,13 +21,15 @@ plateaux:
     categories:
       - {nom: "Droit", elements: ["être à l'abri des coups", "donner son idée"]}
       - {nom: "Devoir", elements: ["ne pas pousser les autres", "respecter les affaires des autres"]}
-  - indice: "Ce geste protège quel droit des autres ?"
+  - support: ["Ici, cherche le droit que le geste protège."]
+    indice: "Ce geste protège quel droit des autres ?"
     explication: "Je me tais, et les autres apprennent. Je marche, et personne n'est bousculé."
     categories:
       - {nom: "Apprendre", elements: ["se taire quand la maîtresse explique", "laisser son voisin travailler"]}
       - {nom: "Être en sécurité", elements: ["marcher sans courir dans le couloir", "ne pas lancer de cailloux"]}
       - {nom: "Donner son avis", elements: ["ne pas rire d'une idée", "laisser chacun parler à son tour"]}
-  - indice: "Grâce à ce geste, que peuvent les autres ?"
+  - support: ["Ici, cherche le droit que le geste protège."]
+    indice: "Grâce à ce geste, que peuvent les autres ?"
     explication: "J'écoute, et l'autre peut donner son avis. Je range, et personne ne trébuche."
     categories:
       - {nom: "Apprendre", elements: ["ne pas déranger pendant la leçon", "ne pas faire de bruit avec sa chaise"]}

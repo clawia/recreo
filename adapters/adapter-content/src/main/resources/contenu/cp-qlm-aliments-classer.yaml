@@ -34,13 +34,15 @@ plateaux:
       - {nom: "Fruits et légumes", elements: ["la courgette", "la fraise"]}
       - {nom: "Viandes, poissons, œufs", elements: ["le bœuf", "la truite"]}
       - {nom: "Féculents et céréales", elements: ["la semoule", "les pâtes"]}
-  - indice: "Animal, plante, ou aucun des deux ?"
+  - support: ["Ici, cherche d'où vient l'aliment."]
+    indice: "Animal, plante, ou aucun des deux ?"
     explication: "Le pain vient du blé. Le fromage vient du lait. L'eau et le sel sont minéraux."
     categories:
       - {nom: "Animal", elements: ["le fromage", "l'œuf"]}
       - {nom: "Plante", elements: ["le pain", "la pomme"]}
       - {nom: "Minéral", elements: ["l'eau", "le sel"]}
-  - indice: "Cherche : animal, plante, ou rien de vivant ?"
+  - support: ["Ici, cherche d'où vient l'aliment."]
+    indice: "Cherche : animal, plante, ou rien de vivant ?"
     explication: "Le beurre vient du lait. L'huile d'olive vient d'un fruit."
     categories:
       - {nom: "Animal", elements: ["le beurre", "le yaourt"]}
