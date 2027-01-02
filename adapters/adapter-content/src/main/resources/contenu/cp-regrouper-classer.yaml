@@ -1,0 +1,37 @@
+schema: 1
+id: cp-regrouper-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Vocabulaire"
+  competence: "Regrouper des mots par thème, classe, famille ou forme"
+lignesDeReferentiel: ["FRA-CP-30"]
+#
+# S9-1, section 17. Un critere par plateau, nomme par le support. Non servi : la justification.
+plateaux:
+  - support: ["Ici, range selon le sujet."]
+    indice: "Est-ce un animal ou un habit ?"
+    explication: "On range ensemble les mots du même sujet."
+    categories:
+      - {nom: "Les animaux", elements: ["lapin", "cheval", "renard"]}
+      - {nom: "Les habits", elements: ["manteau", "jupe", "bonnet"]}
+  - support: ["Ici, range selon la sorte de mot."]
+    indice: "Une chose, une action ou une qualité ?"
+    explication: "Nom : une chose. Verbe : une action. Adjectif : comment."
+    categories:
+      - {nom: "Nom", elements: ["fenêtre", "arbre"]}
+      - {nom: "Verbe", elements: ["courir", "dormir"]}
+      - {nom: "Adjectif", elements: ["joli", "lourd"]}
+  - support: ["Ici, range selon la famille."]
+    indice: "Le mot parle-t-il d'un chat ou d'un chant ?"
+    explication: "Les mots d'une famille ont un sens proche."
+    categories:
+      - {nom: "Famille de « chat »", elements: ["chaton", "chatière"]}
+      - {nom: "Famille de « chant »", elements: ["chanter", "chanteur", "chanson"]}
+  - support: ["Ici, range selon la fin du mot."]
+    indice: "Dis chaque mot. Écoute la fin."
+    explication: "Des mots peuvent finir de la même façon."
+    categories:
+      - {nom: "Finit par « ette »", elements: ["fourchette", "assiette", "trompette"]}
+      - {nom: "Finit par « on »", elements: ["ballon", "mouton", "savon"]}

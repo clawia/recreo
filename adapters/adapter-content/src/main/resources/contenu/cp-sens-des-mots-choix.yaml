@@ -1,0 +1,75 @@
+schema: 1
+id: cp-sens-des-mots-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Vocabulaire"
+  competence: "Comprendre les différents sens d'un mot"
+lignesDeReferentiel: ["FRA-CP-28"]
+# S9-1, section 17. Items 1 a 6 : un mot, deux sens ; 7 a 12 : expressions.
+# Sens verifies dans le Tresor de la langue francaise (cnrtl.fr/definition) : « tomber » (arriver, la nuit ;
+# faire une chute), « glace » (creme glacee ; miroir), « feuille » (vegetal ; morceau de papier),
+# « peur » (vert de peur), « vert » (avoir la main verte), « chat » (un chat dans la gorge ; donner sa langue
+# au chat), « pleuvoir » (il pleut des cordes), « faim » (faim de loup).
+items:
+  - enonce: "« La nuit tombe. » Que veut dire « tombe » ?"
+    bonneReponse: "arrive"
+    distracteurs: ["fait une chute", "se casse"]
+    indice: "La nuit peut-elle glisser par terre ?"
+    explication: "La nuit tombe : la nuit arrive."
+  - enonce: "« Léo tombe de vélo. » Que veut dire « tombe » ?"
+    bonneReponse: "fait une chute"
+    distracteurs: ["arrive", "se couche"]
+    indice: "Que se passe-t-il pour Léo sur son vélo ?"
+    explication: "Léo tombe : il fait une chute."
+  - enonce: "« Je lèche ma glace. » Qu'est-ce que la glace ?"
+    bonneReponse: "un dessert froid"
+    distracteurs: ["un miroir", "une vitre"]
+    indice: "On la lèche : on peut la manger."
+    explication: "Ici, la glace se mange. Elle est froide."
+  - enonce: "« Je me vois dans la glace. » Qu'est-ce que la glace ?"
+    bonneReponse: "un miroir"
+    distracteurs: ["un dessert froid", "un frigo"]
+    indice: "Où peux-tu voir ton visage ?"
+    explication: "Ici, la glace est un miroir."
+  - enonce: "« La feuille jaunit. » De quelle feuille parle-t-on ?"
+    bonneReponse: "celle de l'arbre"
+    distracteurs: ["celle du cahier", "celle du four"]
+    indice: "Qu'est-ce qui change de couleur en automne ?"
+    explication: "En automne, la feuille de l'arbre jaunit."
+  - enonce: "« J'écris sur ma feuille. » Quelle feuille est-ce ?"
+    bonneReponse: "un papier"
+    distracteurs: ["un morceau de plante", "une ardoise"]
+    indice: "Sur quoi écris-tu à l'école ?"
+    explication: "Ici, la feuille est un papier."
+  - enonce: "« Léa est verte de peur. » Que veut-on dire ?"
+    bonneReponse: "Elle a très peur."
+    distracteurs: ["Elle est peinte en vert.", "Elle a mal au ventre."]
+    indice: "Personne n'a peint Léa."
+    explication: "La peur est forte : Léa est très pâle."
+  - enonce: "« Tom a un chat dans la gorge. » Que veut-on dire ?"
+    bonneReponse: "Il est enroué."
+    distracteurs: ["Un chat est dans sa bouche.", "Il aime les chats."]
+    indice: "Écoute la voix de Tom : est-elle claire ?"
+    explication: "Quand on est enroué, la voix est rauque."
+  - enonce: "« Papa a la main verte. » Que veut-on dire ?"
+    bonneReponse: "Ses plantes poussent bien."
+    distracteurs: ["Sa main est peinte en vert.", "Il a mal à la main."]
+    indice: "On dit cela au jardin."
+    explication: "Avoir la main verte : réussir avec les plantes."
+  - enonce: "« Il pleut des cordes. » Que veut-on dire ?"
+    bonneReponse: "Il pleut très fort."
+    distracteurs: ["Des cordes tombent du ciel.", "Il fait du vent."]
+    indice: "La pluie dessine de longs traits."
+    explication: "La pluie forte ressemble à des cordes."
+  - enonce: "« Maya donne sa langue au chat. » Que veut-on dire ?"
+    bonneReponse: "Elle demande la réponse."
+    distracteurs: ["Un chat mange sa langue.", "Elle tire la langue."]
+    indice: "On le dit après une devinette."
+    explication: "Maya ne trouve pas : elle veut la réponse."
+  - enonce: "« Noé a une faim de loup. » Que veut-on dire ?"
+    bonneReponse: "Il a très faim."
+    distracteurs: ["Il veut manger un loup.", "Il a peur du loup."]
+    indice: "Un loup mange beaucoup."
+    explication: "La faim de loup est une très grande faim."

@@ -1,0 +1,72 @@
+schema: 1
+id: cp-accords-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer les marques de genre et de nombre"
+lignesDeReferentiel: ["FRA-CP-37"]
+# S9-1, section 17. Items 1 a 4 : nombre ; 5 a 8 : genre ; 9 a 12 : sujet et verbe. Marques -e, -s, -ent seules.
+# Chaque distracteur oublie une marque, ou en met une de trop, et une seule.
+items:
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "les petits chats"
+    distracteurs: ["les petit chats", "les petits chat"]
+    indice: "Il y en a plusieurs. Regarde chaque mot."
+    explication: "Plusieurs chats : « petits » et « chats » prennent un s."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "mes jolis dessins"
+    distracteurs: ["mes joli dessins", "mes jolis dessin"]
+    indice: "« Mes » annonce plusieurs choses."
+    explication: "Avec « mes », les deux mots prennent un s."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "trois grands arbres"
+    distracteurs: ["trois grand arbres", "trois grands arbre"]
+    indice: "« Trois » annonce plusieurs choses."
+    explication: "Trois arbres : « grands » et « arbres » prennent un s."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "des petites balles"
+    distracteurs: ["des petite balles", "des petites balle"]
+    indice: "« Des » annonce plusieurs choses."
+    explication: "Avec « des », les deux mots prennent un s."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "une petite maison"
+    distracteurs: ["un petite maison", "une petit maison"]
+    indice: "Une maison : c'est féminin."
+    explication: "Au féminin : « une » et « petite »."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "une grande porte"
+    distracteurs: ["une grand porte", "un grande porte"]
+    indice: "Une porte : c'est féminin."
+    explication: "Au féminin, « grand » prend un e."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "la jolie fleur"
+    distracteurs: ["la joli fleur", "le jolie fleur"]
+    indice: "Une fleur : c'est féminin."
+    explication: "Au féminin : « la » et « jolie »."
+  - enonce: "Quel groupe est bien écrit ?"
+    bonneReponse: "une veste verte"
+    distracteurs: ["un veste verte", "une veste vert"]
+    indice: "Une veste : c'est féminin."
+    explication: "Au féminin, « vert » prend un e."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Les petits chats sautent."
+    distracteurs: ["Les petits chats saute.", "Les petits chat sautent."]
+    indice: "Plusieurs chats font l'action."
+    explication: "Plusieurs : un s à « chats », « ent » au verbe."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Les filles chantent."
+    distracteurs: ["Les filles chante.", "Les fille chantent."]
+    indice: "Plusieurs filles font l'action."
+    explication: "Plusieurs filles : « chantent » finit par « ent »."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Les chiens jouent."
+    distracteurs: ["Les chiens joue.", "Les chien jouent."]
+    indice: "Plusieurs chiens font l'action."
+    explication: "Plusieurs chiens : « jouent » finit par « ent »."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Mes amis dansent."
+    distracteurs: ["Mes amis danse.", "Mes ami dansent."]
+    indice: "Compte les amis : un ou plusieurs ?"
+    explication: "Plusieurs amis : « amis » et « dansent »."

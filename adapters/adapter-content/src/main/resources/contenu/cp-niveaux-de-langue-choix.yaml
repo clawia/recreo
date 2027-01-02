@@ -1,0 +1,72 @@
+schema: 1
+id: cp-niveaux-de-langue-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Oral"
+  competence: "Choisir le niveau de langue adapté à la situation"
+lignesDeReferentiel: ["FRA-CP-27"]
+# S9-1, section 17. Items 1 a 6 : quel mot ou quelle phrase ; 7 a 12 : la situation. Deux propositions (section 17).
+# Le mot familier n'est jamais presente comme une faute.
+items:
+  - enonce: "Quel mot dit-on plutôt entre amis ?"
+    bonneReponse: "rigoler"
+    distracteurs: ["rire"]
+    indice: "Pense à ce que tu dis en jouant."
+    explication: "« Rigoler » va entre amis. « Rire » va partout."
+  - enonce: "Quel mot écrit-on plutôt en classe ?"
+    bonneReponse: "livre"
+    distracteurs: ["bouquin"]
+    indice: "Pense au mot de la maîtresse."
+    explication: "En classe, on écrit plutôt « livre »."
+  - enonce: "Quel mot dit-on plutôt entre copains ?"
+    bonneReponse: "bagnole"
+    distracteurs: ["voiture"]
+    indice: "L'un des deux mots est plus familier."
+    explication: "« Bagnole » va entre copains. « Voiture » va partout."
+  - enonce: "Dans un exposé, quel mot dit-on plutôt ?"
+    bonneReponse: "travail"
+    distracteurs: ["boulot"]
+    indice: "Un exposé se dit devant toute la classe."
+    explication: "Devant la classe, on dit plutôt « travail »."
+  - enonce: "Dans la cour, quel mot dit-on plutôt ?"
+    bonneReponse: "marrant"
+    distracteurs: ["amusant"]
+    indice: "Dans la cour, on parle entre amis."
+    explication: "« Marrant » va entre amis. « Amusant » va partout."
+  - enonce: "Quelle phrase dit-on plutôt entre amis ?"
+    bonneReponse: "Je vais bosser un peu."
+    distracteurs: ["Je vais travailler un peu."]
+    indice: "Cherche le mot le plus familier."
+    explication: "« Bosser » va entre amis. « Travailler » va partout."
+  - enonce: "Tu joues avec ton ami. Tu dis plutôt :"
+    bonneReponse: "On se marre bien !"
+    distracteurs: ["Nous nous amusons beaucoup."]
+    indice: "Pense à la façon de parler en jouant."
+    explication: "Entre amis, on peut dire « on se marre »."
+  - enonce: "Tu fais un exposé. Tu dis plutôt :"
+    bonneReponse: "Ce livre parle des chats."
+    distracteurs: ["Ce bouquin cause des chats."]
+    indice: "Devant la classe, choisis les mots de l'école."
+    explication: "En classe, on dit plutôt « livre » et « parle »."
+  - enonce: "Tu parles à la directrice. Tu dis plutôt :"
+    bonneReponse: "J'ai bien ri."
+    distracteurs: ["J'ai bien rigolé."]
+    indice: "Pense aux mots qu'on dit à l'école."
+    explication: "À la directrice, on dit plutôt « ri »."
+  - enonce: "Tu montres ton vélo à un copain. Tu dis :"
+    bonneReponse: "Regarde ma super bécane !"
+    distracteurs: ["Regarde ma belle bicyclette."]
+    indice: "Entre copains, quel mot choisis-tu ?"
+    explication: "« Bécane » va entre copains. « Bicyclette » va partout."
+  - enonce: "Tu réponds à la maîtresse. Tu dis plutôt :"
+    bonneReponse: "Oui, j'ai fini mon travail."
+    distracteurs: ["Ouais, j'ai fini mon boulot."]
+    indice: "À la maîtresse, choisis les mots de l'école."
+    explication: "En classe, on dit plutôt « oui » et « travail »."
+  - enonce: "Tu proposes un jeu à un copain. Tu dis :"
+    bonneReponse: "Tu viens jouer, mon pote ?"
+    distracteurs: ["Souhaites-tu jouer avec moi ?"]
+    indice: "Quelle phrase est la plus familière ?"
+    explication: "À un copain, on parle plus simplement."
