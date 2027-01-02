@@ -1592,3 +1592,45 @@ jeux:
     mecanique: associer
     paquet: cm1-marques-verbe-classer
     nombreDeManches: 5
+  - id: bandit-manchot-suites-rang-cp
+    titre: "Le bon rang"
+    consigne: "Lis la suite, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-suites-rang-choix
+    nombreDeManches: 10
+  - id: saisie-problemes-multiplicatifs-cp
+    titre: "Des groupes égaux"
+    consigne: "Écoute ou lis, puis écris le nombre en chiffres."
+    mecanique: saisie
+    paquet: cp-problemes-multiplicatifs-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-metre-centimetre-cp
+    titre: "Mètre ou centimètre\u00a0?"
+    consigne: "Écoute ou lis, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-metre-centimetre-choix
+    nombreDeManches: 10
+  - id: saisie-problemes-additifs-cm1
+    titre: "Les problèmes\u00a0: ajouter ou retirer"
+    consigne: "Lis le problème, puis écris le résultat en chiffres."
+    mecanique: saisie
+    paquet: cm1-problemes-additifs-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-multiplicatifs-cm1
+    titre: "Les problèmes\u00a0: fois et partages"
+    consigne: "Lis le problème, puis choisis la réponse."
+    mecanique: choix
+    paquet: cm1-problemes-multiplicatifs-choix
+    nombreDeManches: 10
+  - id: saisie-egalites-inconnues-cm1
+    titre: "Le nombre caché"
+    consigne: "Trouve le nombre, puis écris-le en chiffres."
+    mecanique: saisie
+    paquet: cm1-egalites-inconnues-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-proportionnalite-cm1
+    titre: "Est-ce proportionnel\u00a0?"
+    consigne: "Lis bien la situation, puis choisis."
+    mecanique: choix
+    paquet: cm1-proportionnalite-choix
+    nombreDeManches: 10

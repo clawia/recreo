@@ -123,16 +123,16 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CP-11 | Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer. | validé sous réserve | cp-figures-planes, cp-figures-puzzle | en cours |
 | MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | cp-suites-nombres-saisie | non couverte |
 | MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | cp-rangs-choix | non couverte |
-| MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | - | non couverte |
+| MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | cp-suites-rang-choix | non couverte |
 | MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | cp-signes-calcul-choix | non couverte |
 | MAT-CP-16 | Poser et effectuer des additions en colonnes. | non couvert | - | non couverte |
-| MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | - | non couverte |
+| MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | cp-problemes-multiplicatifs-saisie | non couverte |
 | MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | cp-dizaines-relier | non couverte |
 | MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | cp-doubles-moities-relier | non couverte |
 | MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | cp-sommes-saisie | non couverte |
 | MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | cp-problemes-deux-etapes-choix | non couverte |
 | MAT-CP-22 | Comparer des segments selon leur longueur, et mesurer un segment avec une règle graduée. | non couvert | - | non couverte |
-| MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | - | non couverte |
+| MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | cp-metre-centimetre-choix | non couverte |
 | MAT-CP-24 | Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé. | non couvert | - | non couverte |
 | MAT-CP-25 | Construire des cubes, des pavés et des assemblages de solides, d'après un modèle ou une représentation. | non couvrable | - | non couverte |
 | MAT-CP-26 | Décrire un carré, un rectangle ou un triangle avec les mots « sommet » et « côté ». | non couvert | - | non couverte |
@@ -332,10 +332,10 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-25 | Estimer le résultat d'une opération. | non couvert | - | non couverte |
 | MAT-CM1-26 | Effectuer un calcul contenant des parenthèses. | non couvert | cm1-calculs-parentheses-choix | non couverte |
 | MAT-CM1-27 | Poser et effectuer des additions et des soustractions de nombres décimaux, et des multiplications d'un nombre décimal par un entier inférieur à 10. | non couvert | - | non couverte |
-| MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | - | non couverte |
-| MAT-CM1-29 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | - | non couverte |
+| MAT-CM1-28 | Résoudre des problèmes additifs en une étape, des types « parties-tout » et « comparaison ». | non couvert | cm1-problemes-additifs-saisie | non couverte |
+| MAT-CM1-29 | Résoudre des problèmes multiplicatifs de type « parties-tout » en une étape et des problèmes de comparaison multiplicative. | non couvert | cm1-problemes-multiplicatifs-choix | non couverte |
 | MAT-CM1-30 | Résoudre des problèmes de dénombrement et des problèmes d'optimisation. | non couvert | - | non couverte |
-| MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | - | non couverte |
+| MAT-CM1-31 | Trouver le nombre manquant dans une égalité à trous, trouver un nombre inconnu représenté par un symbole ou une lettre, et résoudre des problèmes algébriques. | non couvert | cm1-egalites-inconnues-saisie | non couverte |
 | MAT-CM1-32 | Exécuter un programme de calcul. | non couvert | cm1-programmes-calcul-saisie | non couverte |
 | MAT-CM1-33 | Trouver la règle d'une suite de nombres ou de motifs, et la poursuivre. | non couvert | cm1-suites-regles-choix | non couverte |
 | MAT-CM1-34 | Choisir une unité adaptée, connaître quelques longueurs et masses de référence, et estimer une longueur, une distance ou une masse. | non couvert | - | non couverte |
@@ -354,7 +354,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CM1-47 | Lire et interpréter un tableau à simple ou double entrée, un diagramme en barres ou une courbe, et résoudre des problèmes avec ces données. | non couvert | - | non couverte |
 | MAT-CM1-48 | Identifier une expérience aléatoire et toutes ses issues possibles, et employer les mots impossible, possible, certain, probable, peu probable et une chance sur deux. | non couvert | - | non couverte |
 | MAT-CM1-49 | Comparer des issues ou des évènements selon leur probabilité, reconnaître une situation d'équiprobabilité, et comprendre que deux issues possibles n'ont pas toujours une chance sur deux chacune. | non couvert | - | non couverte |
-| MAT-CM1-50 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs. | non couvert | - | non couverte |
+| MAT-CM1-50 | Identifier une situation de proportionnalité et résoudre un problème de proportionnalité entre des grandeurs. | non couvert | cm1-proportionnalite-choix | non couverte |
 
 ## Français CM1
 

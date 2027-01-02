@@ -40,6 +40,25 @@
 - Fin : comptes exacts, chaque réponse révélée est relue.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
 
+## Sprint 9 : problèmes et mesures
+
+2027-01-02, jar construit depuis le contenu de `6fda0ade`, aux trois fenêtres d'`ADR-0009`. Chromium sans fenêtre, piloté par
+script, une partie des captures relue. `controle-ecran.js` à chaque état joué et à la fin : aucun défaut.
+
+| Jeu (paquet) | Verdict |
+|---|---|
+| `cp-suites-rang-choix` | **VALIDE** |
+| `cp-metre-centimetre-choix` | **VALIDE** |
+| `cm1-problemes-multiplicatifs-choix` | **VALIDE** |
+| `cm1-proportionnalite-choix` | **VALIDE** |
+
+- 83 parties, 2 062 écrans. Les 48 items sont trouvés du premier coup, corrigés après chaque distracteur et révélés, aux trois fenêtres. Avec deux
+  propositions, la première erreur révèle la réponse, avec l'indice.
+- Propositions, bas le plus bas à l'arrivée : 537 px sur 1024, 348 sur 1133 et sur 551. Verdict : 358, 358 et 331 px.
+- Cœurs et comptes de l'écran de fin : justes. Double appui, rechargement, clavier et abandon, joués sur `cp-suites-rang-choix` : tenus.
+
+Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 : nombres et calcul du CP
 
 2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt
