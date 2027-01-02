@@ -36,6 +36,19 @@
 - **`P1444`, levé** : les 12 opérations de `cm2-estimer` tiennent sur une ligne aux trois fenêtres.
 - Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 7 à `73b17394` : français du CM2
+
+2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Élément court et phrase, au CM2 : VALIDE.** Joué sur `cm2-relations-mots`, `cm2-groupes-phrase` et `cm2-accords-nom`.
+
+- Les 37 questions à chaque fenêtre : du premier coup, après chacune des deux erreurs, et révélées.
+- Propositions à l'arrivée : 515 px sur 1024, 348 sur 1133 et 348 sur 551. Après une erreur : 637, 479 et 392. Verdict : 300, 300 et 273.
+- Une proposition de plus de 20 caractères est écrite plus petit que les autres. Dans ces trois paquets, ce n'est jamais la bonne réponse.
+- Les trois paquets, corrigés, rejoués en entier à `63dc62a9` : sans défaut, aucune hauteur au-dessus de celles-ci.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

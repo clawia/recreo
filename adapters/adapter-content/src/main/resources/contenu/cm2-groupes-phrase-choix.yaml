@@ -1,0 +1,72 @@
+schema: 1
+id: cm2-groupes-phrase-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier le groupe sujet, dont le sujet inversé, le groupe verbal et le groupe circonstanciel"
+lignesDeReferentiel: ["FRA-CM2-23"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-groupes-phrase-choix.md.
+items:
+  - enonce: "« Au fond du jardin pousse un cerisier. » Quel est le sujet ?"
+    bonneReponse: "un cerisier"
+    distracteurs: ["Au fond du jardin", "pousse"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "C'est un cerisier qui pousse. Le sujet est placé après le verbe."
+  - enonce: "« Dans la nuit brillent les étoiles. » Quel est le sujet ?"
+    bonneReponse: "les étoiles"
+    distracteurs: ["Dans la nuit", "brillent"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "Ce sont les étoiles qui brillent. Le sujet est placé après le verbe."
+  - enonce: "« Sur le toit miaule le chat du voisin. » Quel est le sujet ?"
+    bonneReponse: "le chat du voisin"
+    distracteurs: ["Sur le toit", "le voisin"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "C'est le chat du voisin qui miaule. Le groupe sujet se prend en entier."
+  - enonce: "« Bientôt viendra le printemps. » Quel est le sujet ?"
+    bonneReponse: "le printemps"
+    distracteurs: ["Bientôt", "viendra"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "C'est le printemps qui viendra."
+  - enonce: "« Où habite ton cousin ? » Quel est le sujet ?"
+    bonneReponse: "ton cousin"
+    distracteurs: ["Où", "habite"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "C'est ton cousin qui habite. Dans une question, le sujet peut suivre le verbe."
+  - enonce: "« Ce matin, mon petit frère a préparé le repas. » Quel est le sujet ?"
+    bonneReponse: "mon petit frère"
+    distracteurs: ["Ce matin", "le repas"]
+    indice: "Pose la question « qui est-ce qui » ou « qu'est-ce qui » devant le verbe."
+    explication: "C'est mon petit frère qui a préparé le repas."
+  - enonce: "« Mon voisin répare son vélo dans la cour. » Quel est le groupe verbal ?"
+    bonneReponse: "répare son vélo"
+    distracteurs: ["Mon voisin", "dans la cour"]
+    indice: "Le groupe verbal contient le verbe conjugué et ses compléments d'objet."
+    explication: "Le groupe verbal dit ce que fait le sujet : il répare son vélo."
+  - enonce: "« Pendant la récréation, les élèves jouent aux billes. » Quel est le groupe verbal ?"
+    bonneReponse: "jouent aux billes"
+    distracteurs: ["les élèves", "Pendant la récréation"]
+    indice: "Le groupe verbal contient le verbe conjugué et ses compléments d'objet."
+    explication: "Le verbe « jouent » et « aux billes » forment le groupe verbal."
+  - enonce: "« Depuis lundi, la voisine arrose nos plantes. » Quel est le groupe verbal ?"
+    bonneReponse: "arrose nos plantes"
+    distracteurs: ["la voisine", "Depuis lundi"]
+    indice: "Le groupe verbal contient le verbe conjugué et ses compléments d'objet."
+    explication: "Le verbe « arrose » et son complément d'objet forment le groupe verbal."
+  - enonce: "« Les canards nagent sur l'étang. » Quel est le groupe circonstanciel ?"
+    bonneReponse: "sur l'étang"
+    distracteurs: ["Les canards", "nagent"]
+    indice: "Cherche le groupe qu'on peut supprimer ou déplacer, et qui précise les circonstances."
+    explication: "« Sur l'étang » précise le lieu et peut se supprimer."
+  - enonce: "« Chaque soir, Inès lit une histoire. » Quel est le groupe circonstanciel ?"
+    bonneReponse: "Chaque soir"
+    distracteurs: ["Inès", "lit une histoire"]
+    indice: "Cherche le groupe qu'on peut supprimer ou déplacer, et qui précise les circonstances."
+    explication: "« Chaque soir » précise le moment et peut se déplacer."
+  - enonce: "« Le jardinier taille les rosiers avec patience. » Quel est le groupe circonstanciel ?"
+    bonneReponse: "avec patience"
+    distracteurs: ["Le jardinier", "les rosiers"]
+    indice: "Cherche le groupe qu'on peut supprimer ou déplacer, et qui précise les circonstances."
+    explication: "« Avec patience » précise la manière et peut se supprimer."

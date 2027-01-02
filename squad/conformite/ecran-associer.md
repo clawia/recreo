@@ -32,6 +32,36 @@ Les noms de paquets sont écrits sans leur fin `-associer`.
 - Rejoués à `6f1ee87e` : `cm2-faits-numeriques` et `cm2-double-moitie`, cinq parties au moins par fenêtre, les 8 plateaux après une
   erreur et révélés. Mêmes hauteurs, aucun défaut.
 
+## Sprint 7 à `73b17394` : plateaux de phrases au CM2
+
+2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CM2 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories, en phrases | `cm2-attribut-objet`, `cm2-circonstanciels`, `cm2-nature-mots`, `cm2-phrase-simple-complexe`, `cm2-pronoms` (`-classer`) | **VALIDE SOUS RESERVE** (`P1450`) |
+| paires, en phrases | `cm2-mots-sens` | **VALIDE SOUS RESERVE** (`P1450`) |
+
+- Les 18 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles
+  (`P0503`).
+- **Défilement (T-6) : accepté.** M2m l'admet pour les plateaux de phrases. Bas le plus bas, « Valider » compris :
+
+  | Bas limite | Catégories, à l'arrivée | Catégories, après une erreur | Paires, à l'arrivée | Paires, après une erreur |
+  |---|---|---|---|---|
+  | 1024 | 897 | 1075 | 1191 | 1383 |
+  | 1133 | 837 | 1015 | 1129 | 1321 |
+  | 551 | 485 | 635 | 660 | 790 |
+
+  Les cinq jeux à catégories tiennent sans défiler à l'arrivée. Après une erreur, il faut défiler en paysage, et à 640 px pour le
+  plateau à 4 catégories. `cm2-mots-sens` est le plus long, avec 7 cibles au-dessus de 6 phrases.
+- `cm2-mots-sens` et `cm2-pronoms`, corrigés, rejoués en entier à `63dc62a9` : sans défaut. La consigne de `cm2-mots-sens` passe à deux
+  lignes à 640 et à 1024 px de large : le tableau donne le plus bas des deux passages, le défilement reste accepté.
+- En paysage, « Valider » reste en haut : 238 px au plus.
+- Verdict : 296 px sur 1024, 269 sur 1133 et 242 sur 551.
+- Réserve, 2027-01-02 : la fin de partie écrit « . : » ou « ? : » après une phrase (`P1450`). Parmi ces six jeux, elle n'apparaît que pour
+  `cm2-mots-sens` et le plateau 3 de `cm2-nature-mots`, les seuls à pouvoir être révélés.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

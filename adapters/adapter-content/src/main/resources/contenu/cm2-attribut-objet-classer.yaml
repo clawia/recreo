@@ -1,0 +1,39 @@
+schema: 1
+id: cm2-attribut-objet-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Différencier l'attribut du sujet, le complément d'objet direct et le complément d'objet indirect"
+lignesDeReferentiel: ["FRA-CM2-24"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-attribut-objet-classer.md.
+plateaux:
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
+    explication: "L'attribut suit un verbe d'état et décrit le sujet. Le complément d'objet indirect est relié au verbe par « à » ou « de »."
+    categories:
+      - nom: "Attribut du sujet"
+        elements: ["Ce chien semble « très doux ».", "Mon oncle devient « le maire »."]
+      - nom: "Complément d'objet direct"
+        elements: ["Nora lave « sa trottinette ».", "Le chat guette « l'oiseau »."]
+      - nom: "Complément d'objet indirect"
+        elements: ["Tom parle « à sa grand-mère ».", "Je me souviens « de ce voyage »."]
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
+    explication: "« Rester » et « être » relient l'attribut au sujet. « Appeler » se construit sans préposition, « obéir » avec « à »."
+    categories:
+      - nom: "Attribut du sujet"
+        elements: ["La soupe est « brûlante ».", "Ma tante reste « une grande amie »."]
+      - nom: "Complément d'objet direct"
+        elements: ["Hugo appelle « son meilleur ami ».", "Les maçons montent « un mur »."]
+      - nom: "Complément d'objet indirect"
+        elements: ["Elle obéit « à son père ».", "Nous rêvons « de la mer »."]
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
+    explication: "« Ma voisine » désigne la même personne que « cette fille » : c'est un attribut. Dans « des abeilles », « des » contient « de »."
+    categories:
+      - nom: "Attribut du sujet"
+        elements: ["Ces élèves paraissent « fatigués ».", "Cette fille est « ma voisine »."]
+      - nom: "Complément d'objet direct"
+        elements: ["La pluie mouille « la cour ».", "Lina entend « une sirène »."]
+      - nom: "Complément d'objet indirect"
+        elements: ["Il ressemble « à son frère ».", "Papi s'occupe « des abeilles »."]

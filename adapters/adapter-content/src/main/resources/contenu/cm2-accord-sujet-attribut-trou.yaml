@@ -1,0 +1,72 @@
+schema: 1
+id: cm2-accord-sujet-attribut-trou
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Accorder le verbe avec son sujet, y compris inversé, et l'attribut avec le sujet"
+lignesDeReferentiel: ["FRA-CM2-32"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-accord-sujet-attribut-trou.md.
+items:
+  - enonce: "Dans le ciel ___ deux cerfs-volants."
+    bonneReponse: "volent"
+    distracteurs: ["vole", "voles"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Le sujet « deux cerfs-volants » est après le verbe : volent."
+  - enonce: "Au bout du chemin ___ une vieille ferme."
+    bonneReponse: "se dresse"
+    distracteurs: ["se dressent", "se dresses"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Le sujet est « une vieille ferme » : se dresse."
+  - enonce: "Sous les arbres ___ un promeneur."
+    bonneReponse: "marche"
+    distracteurs: ["marchent", "marches"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Le sujet est « un promeneur », et non « les arbres »."
+  - enonce: "Que ___ tes parents ?"
+    bonneReponse: "font"
+    distracteurs: ["fait", "fais"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Le sujet « tes parents » est au pluriel : font."
+  - enonce: "Au loin ___ les cloches du village."
+    bonneReponse: "sonnent"
+    distracteurs: ["sonne", "sonnes"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Ce sont les cloches qui sonnent, et non le village."
+  - enonce: "Le chien des voisins ___ toute la nuit."
+    bonneReponse: "aboie"
+    distracteurs: ["aboient", "aboies"]
+    indice: "Trouve d'abord qui fait l'action, même s'il est placé après le verbe."
+    explication: "Le sujet est « le chien des voisins » : c'est le chien qui aboie."
+  - enonce: "Ces fleurs sont ___."
+    bonneReponse: "blanches"
+    distracteurs: ["blancs", "blanche"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "Fleurs est féminin pluriel : blanches."
+  - enonce: "Ma sœur semble ___."
+    bonneReponse: "contente"
+    distracteurs: ["content", "contentes"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "Sœur est féminin singulier : contente."
+  - enonce: "Les deux frères restent ___."
+    bonneReponse: "calmes"
+    distracteurs: ["calme", "calment"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "Frères est pluriel : calmes."
+  - enonce: "La porte du garage est ___."
+    bonneReponse: "ouverte"
+    distracteurs: ["ouvert", "ouverts"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "C'est la porte qui est ouverte, et non le garage."
+  - enonce: "Léa et Inès paraissent ___."
+    bonneReponse: "surprises"
+    distracteurs: ["surpris", "surprise"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "Deux filles : l'attribut est au féminin pluriel."
+  - enonce: "Les rues de la ville deviennent ___."
+    bonneReponse: "désertes"
+    distracteurs: ["déserte", "déserts"]
+    indice: "L'attribut s'accorde avec le sujet : cherche son genre et son nombre."
+    explication: "Ce sont les rues qui deviennent désertes : féminin pluriel."

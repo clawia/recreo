@@ -1,0 +1,72 @@
+schema: 1
+id: cm2-accords-nom-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer les classes de mots qui varient et réaliser les accords dans le groupe nominal"
+lignesDeReferentiel: ["FRA-CM2-31"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-accords-nom-choix.md.
+items:
+  - enonce: "« Les marchés ___ attirent du monde. » (local)"
+    bonneReponse: "locaux"
+    distracteurs: ["locals", "local"]
+    indice: "Pense au pluriel des mots terminés par -al."
+    explication: "Local fait locaux au masculin pluriel."
+  - enonce: "« Des journaux ___ sont posés là. » (régional)"
+    bonneReponse: "régionaux"
+    distracteurs: ["régionals", "régional"]
+    indice: "Pense au pluriel des mots terminés par -al."
+    explication: "Régional fait régionaux au masculin pluriel."
+  - enonce: "« Le village organise deux ___ cet été. » (bal)"
+    bonneReponse: "bals"
+    distracteurs: ["baux", "bal"]
+    indice: "Quelques noms en -al ne suivent pas la règle habituelle."
+    explication: "Bal fait bals, comme carnaval fait carnavals."
+  - enonce: "« Ces deux ___ galopent dans le pré. » (cheval)"
+    bonneReponse: "chevaux"
+    distracteurs: ["chevals", "cheval"]
+    indice: "Pense au pluriel des mots terminés par -al."
+    explication: "Cheval fait chevaux au pluriel."
+  - enonce: "« De ___ vélos sont arrivés. » (nouveau)"
+    bonneReponse: "nouveaux"
+    distracteurs: ["nouveaus", "nouveau"]
+    indice: "Pense au pluriel des mots terminés par -au, -eau ou -eu."
+    explication: "Les mots en -eau prennent un x au pluriel."
+  - enonce: "« Le plombier change les ___ percés. » (tuyau)"
+    bonneReponse: "tuyaux"
+    distracteurs: ["tuyaus", "tuyau"]
+    indice: "Pense au pluriel des mots terminés par -au, -eau ou -eu."
+    explication: "Tuyau prend un x au pluriel."
+  - enonce: "« Ils habitent une ___ maison. » (beau)"
+    bonneReponse: "belle"
+    distracteurs: ["beau", "beaux"]
+    indice: "Cherche le nom accompagné, puis son genre et son nombre."
+    explication: "Maison est féminin singulier : beau devient belle."
+  - enonce: "« C'est une fille très ___. » (courageux)"
+    bonneReponse: "courageuse"
+    distracteurs: ["courageux", "courageuses"]
+    indice: "Cherche le nom accompagné, puis son genre et son nombre."
+    explication: "Courageux devient courageuse au féminin, comme joyeux devient joyeuse."
+  - enonce: "« Des joueuses ___ lèvent la coupe. » (heureux)"
+    bonneReponse: "heureuses"
+    distracteurs: ["heureux", "heureuse"]
+    indice: "Cherche le nom accompagné, puis son genre et son nombre."
+    explication: "Joueuses est féminin pluriel : heureuses."
+  - enonce: "« Ces garçons ___ chantent sous le préau. » (joyeux)"
+    bonneReponse: "joyeux"
+    distracteurs: ["joyeuxs", "joyeuses"]
+    indice: "Cherche le nom accompagné, puis son genre et son nombre."
+    explication: "Un mot terminé par x ne change pas au masculin pluriel."
+  - enonce: "« Ces chiens aboient souvent. » Quel mot ne s'accorde jamais ?"
+    bonneReponse: "souvent"
+    distracteurs: ["Ces", "aboient"]
+    indice: "Mets toute la phrase au singulier : un mot ne bouge pas."
+    explication: "« Souvent » est un adverbe : il est invariable. Le déterminant et le verbe varient."
+  - enonce: "« Nos jolies poules pondent beaucoup. » Quel mot ne s'accorde jamais ?"
+    bonneReponse: "beaucoup"
+    distracteurs: ["Nos", "jolies"]
+    indice: "Mets toute la phrase au singulier : un mot ne bouge pas."
+    explication: "« Beaucoup » est un adverbe : il est invariable. Le déterminant et l'adjectif varient."

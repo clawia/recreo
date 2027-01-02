@@ -1,0 +1,33 @@
+schema: 1
+id: cm2-phrase-simple-complexe-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer la phrase simple de la phrase complexe en repérant les verbes conjugués"
+lignesDeReferentiel: ["FRA-CM2-30"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-phrase-simple-complexe-classer.md.
+plateaux:
+  - indice: "Compte les verbes conjugués. Un infinitif ne compte pas, un temps composé compte pour un seul verbe."
+    explication: "« Veux apprendre à nager » n'a qu'un verbe conjugué. « Quand tu ris, je ris » en a deux."
+    categories:
+      - nom: "Phrase simple"
+        elements: ["Le vieux boulanger du village prépare son pain.", "Je veux apprendre à nager.", "Nous avons visité un château.", "Ma cousine a cueilli des mûres."]
+      - nom: "Phrase complexe"
+        elements: ["Il pleut et je reste ici.", "Quand tu ris, je ris."]
+  - indice: "Compte les verbes conjugués. Un infinitif ne compte pas, un temps composé compte pour un seul verbe."
+    explication: "« A oublié » est un seul verbe. « Je chante, tu danses » en a deux."
+    categories:
+      - nom: "Phrase simple"
+        elements: ["Tom a oublié son sac dans le bus.", "Lina espère gagner la course.", "Au bord du lac, deux grands hérons gris attendent."]
+      - nom: "Phrase complexe"
+        elements: ["Je chante, tu danses.", "Elle dort car elle a sommeil.", "Viens voir ce que j'ai trouvé."]
+  - indice: "Compte les verbes conjugués. Un infinitif ne compte pas, un temps composé compte pour un seul verbe."
+    explication: "La longueur ne compte pas : seul le nombre de verbes conjugués décide."
+    categories:
+      - nom: "Phrase simple"
+        elements: ["Les enfants ont fini leurs devoirs.", "Il faut ranger la chambre avant de sortir.", "Dans le grenier dort une malle pleine de vieux jouets."]
+      - nom: "Phrase complexe"
+        elements: ["Je sais que tu viens.", "Le vent souffle, la porte claque.", "J'ai lu le livre que tu aimes."]

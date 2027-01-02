@@ -1,0 +1,92 @@
+schema: 1
+id: cm2-passe-simple-trou
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM2"
+  domaine: "Orthographe et grammaire"
+  competence: "Conjuguer au passé simple et au plus-que-parfait les verbes du programme"
+lignesDeReferentiel: ["FRA-CM2-33"]
+#
+# S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-passe-simple-trou.md.
+items:
+  - enonce: "Soudain, le roi ___ furieux. (être, passé simple)"
+    bonneReponse: "fut"
+    distracteurs: ["était", "a été"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Être, au passé simple : il fut."
+  - enonce: "La veille, il ___ malade. (être, plus-que-parfait)"
+    bonneReponse: "avait été"
+    distracteurs: ["a été", "était"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Imparfait de « avoir » et participe « été » : il avait été."
+  - enonce: "Les marins ___ très peur. (avoir, passé simple)"
+    bonneReponse: "eurent"
+    distracteurs: ["avaient", "ont eu"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Avoir, au passé simple : ils eurent."
+  - enonce: "Nous ___ de la chance. (avoir, plus-que-parfait)"
+    bonneReponse: "avions eu"
+    distracteurs: ["avons eu", "avions"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Imparfait de « avoir » et participe « eu » : nous avions eu."
+  - enonce: "Elle ___ la porte sans bruit. (pousser, passé simple)"
+    bonneReponse: "poussa"
+    distracteurs: ["poussai", "poussait"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Verbe en -er au passé simple : elle poussa."
+  - enonce: "Vous ___ la table. (préparer, plus-que-parfait)"
+    bonneReponse: "aviez préparé"
+    distracteurs: ["avez préparé", "aviez préparer"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Imparfait de « avoir » et participe en -é : vous aviez préparé."
+  - enonce: "Les élèves ___ leur travail. (finir, passé simple)"
+    bonneReponse: "finirent"
+    distracteurs: ["finissaient", "finissent"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Finir, au passé simple : ils finirent."
+  - enonce: "Tu ___ beaucoup en un an. (grandir, plus-que-parfait)"
+    bonneReponse: "avais grandi"
+    distracteurs: ["as grandi", "avais grandit"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Le participe de grandir finit par i : tu avais grandi."
+  - enonce: "Il ___ un grand feu. (faire, passé simple)"
+    bonneReponse: "fit"
+    distracteurs: ["faisa", "fis"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Faire, au passé simple : il fit."
+  - enonce: "Elles ___ au marché. (aller, passé simple)"
+    bonneReponse: "allèrent"
+    distracteurs: ["allaient", "allirent"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Aller, au passé simple : elles allèrent."
+  - enonce: "Tu ___ la vérité. (dire, plus-que-parfait)"
+    bonneReponse: "avais dit"
+    distracteurs: ["as dit", "avais dis"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Le participe de dire est « dit » : tu avais dit."
+  - enonce: "Mon oncle ___ nous voir. (venir, passé simple)"
+    bonneReponse: "vint"
+    distracteurs: ["venit", "venait"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Venir, au passé simple : il vint."
+  - enonce: "Elle ne ___ pas dormir. (pouvoir, passé simple)"
+    bonneReponse: "put"
+    distracteurs: ["pouva", "pouvait"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Pouvoir, au passé simple : elle put."
+  - enonce: "Nous ___ ce film. (voir, plus-que-parfait)"
+    bonneReponse: "avions vu"
+    distracteurs: ["avons vu", "avions voyé"]
+    indice: "Au plus-que-parfait, l'auxiliaire est à l'imparfait et il est suivi du participe passé."
+    explication: "Le participe de voir est « vu » : nous avions vu."
+  - enonce: "Les enfants ___ rester. (vouloir, passé simple)"
+    bonneReponse: "voulurent"
+    distracteurs: ["voulèrent", "voulaient"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Vouloir, au passé simple : ils voulurent."
+  - enonce: "Je ___ mon sac et je sortis. (prendre, passé simple)"
+    bonneReponse: "pris"
+    distracteurs: ["prenai", "prenais"]
+    indice: "Au passé simple, cherche la terminaison qui va avec le sujet. Ce n'est pas l'imparfait."
+    explication: "Prendre, au passé simple : je pris."

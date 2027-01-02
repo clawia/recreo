@@ -312,3 +312,22 @@ Mêmes règles que les paquets à associer. Un paquet refusé est « non validé
 | cm2-parentheses-choix | MAT-CM2-17 | validé | cm2-parentheses-choix.md:6 | oui |
 | cm2-multiplication-decimale-choix | MAT-CM2-18 | validé sous réserve | cm2-multiplication-decimale-choix.md:7 | oui |
 | cm2-division-decimale-choix | MAT-CM2-19 | validé sous réserve | cm2-division-decimale-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM2 français (S7-7)
+
+Mêmes règles que les paquets à associer. Un paquet refusé est « non validé ».
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm2-mots-sens-associer | FRA-CM2-18 | validé | cm2-mots-sens-associer.md:7 | oui |
+| cm2-relations-mots-choix | FRA-CM2-19 | validé | cm2-relations-mots-choix.md:7 | oui |
+| cm2-groupes-phrase-choix | FRA-CM2-23 | validé | cm2-groupes-phrase-choix.md:7 | oui |
+| cm2-attribut-objet-classer | FRA-CM2-24 | validé | cm2-attribut-objet-classer.md:7 | oui |
+| cm2-circonstanciels-classer | FRA-CM2-25 | validé | cm2-circonstanciels-classer.md:7 | oui |
+| cm2-nature-mots-classer | FRA-CM2-27 | validé | cm2-nature-mots-classer.md:7 | oui |
+| cm2-pronoms-classer | FRA-CM2-28 | validé | cm2-pronoms-classer.md:7 | oui |
+| cm2-phrase-simple-complexe-classer | FRA-CM2-30 | validé | cm2-phrase-simple-complexe-classer.md:7 | oui |
+| cm2-accords-nom-choix | FRA-CM2-31 | validé | cm2-accords-nom-choix.md:7 | oui |
+| cm2-accord-sujet-attribut-trou | FRA-CM2-32 | validé | cm2-accord-sujet-attribut-trou.md:7 | oui |
+| cm2-passe-simple-trou | FRA-CM2-33 | validé | cm2-passe-simple-trou.md:7 | oui |
+| cm2-negation-temps-composes-glisser | FRA-CM2-34 | validé | cm2-negation-temps-composes-glisser.md:7 | oui |

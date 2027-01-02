@@ -208,7 +208,7 @@ class TexteATrouTest {
     void laPhraseEtSesPropositionsSontVisiblesSansDefiler() {
         var jeux = catalogue.jeux().stream()
                 .filter(jeu -> !jeu.id().equals(FAUTIF) && !jeu.id().equals(LARGEURS)).toList();
-        assertEquals(8, jeux.size());
+        assertEquals(10, jeux.size());
         var ecarts = new ArrayList<String>();
 
         for (var jeu : jeux) {
