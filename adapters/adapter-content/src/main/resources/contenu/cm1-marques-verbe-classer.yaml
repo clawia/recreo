@@ -1,0 +1,56 @@
+schema: 1
+id: cm1-marques-verbe-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier les marques de temps et de personne, et les variations du radical"
+lignesDeReferentiel: ["FRA-CM1-42"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-marques-verbe-classer.md.
+plateaux:
+  - support: ["tu chantais", "nous jouerons"]
+    indice: "Le radical porte le sens, la marque de temps vient ensuite, la marque de personne finit le verbe."
+    explication: "Imparfait : chant + ai + s. Futur : joue + r + ons."
+    categories:
+      - nom: "Radical"
+        elements: ["chant", "joue"]
+      - nom: "Marque de temps"
+        elements: ["ai", "r"]
+      - nom: "Marque de personne"
+        elements: ["s", "ons"]
+  - support: ["nous dansions", "ils marcheront"]
+    indice: "Le radical porte le sens, la marque de temps vient ensuite, la marque de personne finit le verbe."
+    explication: "Imparfait : dans + i + ons. Futur : marche + r + ont."
+    categories:
+      - nom: "Radical"
+        elements: ["dans", "marche"]
+      - nom: "Marque de temps"
+        elements: ["i", "r"]
+      - nom: "Marque de personne"
+        elements: ["ons", "ont"]
+  - support: ["je parlerai", "vous sautiez"]
+    indice: "Change de sujet dans ta tête : la fin qui change est la marque de personne."
+    explication: "Futur : parle + r + ai. Imparfait : saut + i + ez."
+    categories:
+      - nom: "Radical"
+        elements: ["parle", "saut"]
+      - nom: "Marque de temps"
+        elements: ["r", "i"]
+      - nom: "Marque de personne"
+        elements: ["ai", "ez"]
+  - indice: "Compare le début du verbe conjugué avec l'infinitif, lettre par lettre."
+    explication: "« Nous lançons » prend une cédille, « j'appelle » double le « l », « il nettoie » change « y » en « i »."
+    categories:
+      - nom: "Radical de l'infinitif"
+        elements: ["vous lancez (lancer)", "nous appelons (appeler)", "nous nettoyons (nettoyer)"]
+      - nom: "Radical qui change"
+        elements: ["nous lançons (lancer)", "j'appelle (appeler)", "il nettoie (nettoyer)"]
+  - indice: "Compare le début du verbe conjugué avec l'infinitif, lettre par lettre."
+    explication: "« Nous mangeons » ajoute un « e », « tu jettes » double le « t », « je pèse » prend un accent grave."
+    categories:
+      - nom: "Radical de l'infinitif"
+        elements: ["vous mangez (manger)", "vous jetez (jeter)", "nous pesons (peser)"]
+      - nom: "Radical qui change"
+        elements: ["nous mangeons (manger)", "tu jettes (jeter)", "je pèse (peser)"]

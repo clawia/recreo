@@ -1,0 +1,84 @@
+schema: 1
+id: cm1-calcul-mental-decimaux-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Calcul mental : ajouter et soustraire"
+lignesDeReferentiel: ["MAT-CM1-23"]
+#
+# S9-2, contenu neuf. Verdict : squad/conformite/cm1-calcul-mental-decimaux-choix.md.
+# Distracteurs : chiffre ajoute ou retire au mauvais rang, correction faite dans le mauvais sens
+# (+ 20 + 1 pour + 19, - 30 - 1 pour - 29), nombre entier lu comme des dixiemes ou des centiemes.
+items:
+  - enonce: "23,45 + 4 = ?"
+    bonneReponse: "27,45"
+    distracteurs: ["23,49", "63,45"]
+    indice: "Cherche le rang à changer : les unités."
+    explication: "On ajoute 4 unités : 3 unités et 4 unités font 7 unités."
+  - enonce: "8,6 + 30 = ?"
+    bonneReponse: "38,6"
+    distracteurs: ["11,6", "8,9"]
+    indice: "30, ce sont 3 dizaines."
+    explication: "On ajoute 3 dizaines. Les unités et les dixièmes ne changent pas."
+  - enonce: "57,28 - 5 = ?"
+    bonneReponse: "52,28"
+    distracteurs: ["57,23", "7,28"]
+    indice: "Cherche le rang à changer : les unités."
+    explication: "On retire 5 unités : 7 unités moins 5 unités font 2 unités."
+  - enonce: "345,7 - 200 = ?"
+    bonneReponse: "145,7"
+    distracteurs: ["343,7", "325,7"]
+    indice: "200, ce sont 2 centaines."
+    explication: "On retire 2 centaines : il reste 1 centaine. Les autres rangs ne changent pas."
+  - enonce: "3,45 + 0,2 = ?"
+    bonneReponse: "3,65"
+    distracteurs: ["3,47", "5,45"]
+    indice: "0,2, ce sont 2 dixièmes."
+    explication: "On ajoute 2 dixièmes : 4 dixièmes et 2 dixièmes font 6 dixièmes."
+  - enonce: "12,31 + 0,05 = ?"
+    bonneReponse: "12,36"
+    distracteurs: ["12,81", "17,31"]
+    indice: "0,05, ce sont 5 centièmes."
+    explication: "On ajoute 5 centièmes : 1 centième et 5 centièmes font 6 centièmes."
+  - enonce: "7,86 - 0,5 = ?"
+    bonneReponse: "7,36"
+    distracteurs: ["7,81", "2,86"]
+    indice: "0,5, ce sont 5 dixièmes."
+    explication: "On retire 5 dixièmes : 8 dixièmes moins 5 dixièmes font 3 dixièmes."
+  - enonce: "4,79 - 0,04 = ?"
+    bonneReponse: "4,75"
+    distracteurs: ["4,39", "0,79"]
+    indice: "0,04, ce sont 4 centièmes."
+    explication: "On retire 4 centièmes : 9 centièmes moins 4 centièmes font 5 centièmes."
+  - enonce: "46 + 19 = ?"
+    bonneReponse: "65"
+    distracteurs: ["67", "55"]
+    indice: "19, c'est 20 moins 1."
+    explication: "46 + 20 = 66, puis on retire 1 : 65."
+  - enonce: "5,7 + 29 = ?"
+    bonneReponse: "34,7"
+    distracteurs: ["36,7", "8,6"]
+    indice: "29, c'est 30 moins 1."
+    explication: "5,7 + 30 = 35,7, puis on retire 1 : 34,7."
+  - enonce: "63 - 29 = ?"
+    bonneReponse: "34"
+    distracteurs: ["32", "46"]
+    indice: "29, c'est 30 moins 1."
+    explication: "63 - 30 = 33. On a retiré 1 de trop, on le rend : 34."
+  - enonce: "12,4 - 8 = ?"
+    bonneReponse: "4,4"
+    distracteurs: ["0,4", "11,6"]
+    indice: "8, c'est 10 moins 2."
+    explication: "12,4 - 10 = 2,4. On a retiré 2 de trop, on les rend : 4,4."
+  - enonce: "7,35 + 38 = ?"
+    bonneReponse: "45,35"
+    distracteurs: ["49,35", "7,73"]
+    indice: "38, c'est 40 moins 2."
+    explication: "7,35 + 40 = 47,35, puis on retire 2 : 45,35."
+  - enonce: "54,8 - 18 = ?"
+    bonneReponse: "36,8"
+    distracteurs: ["32,8", "53"]
+    indice: "18, c'est 20 moins 2."
+    explication: "54,8 - 20 = 34,8. On a retiré 2 de trop, on les rend : 36,8."

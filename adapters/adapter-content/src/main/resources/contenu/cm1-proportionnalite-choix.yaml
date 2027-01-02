@@ -1,0 +1,73 @@
+schema: 1
+id: cm1-proportionnalite-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Résolution de problèmes"
+  competence: "Reconnaître et résoudre une situation de proportionnalité"
+lignesDeReferentiel: ["MAT-CM1-50"]
+#
+# S9-4, contenu neuf. Verdict : squad/conformite/cm1-proportionnalite-choix.md.
+# Cinq situations a reconnaitre, sept problemes ; distracteur additif dans chaque probleme.
+items:
+  - enonce: "Chaque baguette coûte 1,20 €. Le prix payé est-il proportionnel au nombre de baguettes\u00a0?"
+    bonneReponse: "oui"
+    distracteurs: ["non"]
+    indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
+    explication: "2 fois plus de baguettes coûtent 2 fois plus cher."
+  - enonce: "Un manège coûte 3 € un tour et 10 € les 5 tours. Le prix est-il proportionnel au nombre de tours\u00a0?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
+    explication: "Si le prix était proportionnel, 5 tours coûteraient 15 €, pas 10 €."
+  - enonce: "Un taxi coûte 4 € au départ, puis 2 € par kilomètre. Le prix est-il proportionnel à la distance\u00a0?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
+    explication: "1 km coûte 6 €, mais 2 km coûtent 8 €\u00a0: pas le double."
+  - enonce: "Tous les tickets ont le même prix. Le prix total est-il proportionnel au nombre de tickets\u00a0?"
+    bonneReponse: "oui"
+    distracteurs: ["non"]
+    indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
+    explication: "3 fois plus de tickets coûtent 3 fois plus cher."
+  - enonce: "Un arbre mesure 2 m à 5 ans et 3 m à 10 ans. Sa taille est-elle proportionnelle à son âge\u00a0?"
+    bonneReponse: "non"
+    distracteurs: ["oui"]
+    indice: "Quand il y a 2 fois plus d'un côté, y a-t-il toujours 2 fois plus de l'autre\u00a0?"
+    explication: "Son âge a doublé, mais pas sa taille."
+  - enonce: "4 pains au même prix coûtent 7 €. Combien coûtent 12 pains\u00a0?"
+    bonneReponse: "21 €"
+    distracteurs: ["15 €", "19 €"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "12 pains, c'est 3 fois 4 pains\u00a0: 3 × 7 = 21."
+  - enonce: "3 cahiers au même prix coûtent 5 €. Combien coûtent 9 cahiers\u00a0?"
+    bonneReponse: "15 €"
+    distracteurs: ["11 €", "14 €"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "9 cahiers, c'est 3 fois 3 cahiers\u00a0: 3 × 5 = 15."
+  - enonce: "Une recette pour 4 personnes demande 6 œufs. Combien d'œufs faut-il pour 12 personnes\u00a0?"
+    bonneReponse: "18"
+    distracteurs: ["14", "72"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "3 fois plus de personnes\u00a0: 3 × 6 = 18 œufs."
+  - enonce: "4 billets au même prix coûtent 30 €. Combien coûtent 16 billets\u00a0?"
+    bonneReponse: "120 €"
+    distracteurs: ["42 €", "480 €"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "16 billets, c'est 4 fois 4 billets\u00a0: 4 × 30 = 120."
+  - enonce: "6 stylos au même prix coûtent 9 €. Combien coûtent 18 stylos\u00a0?"
+    bonneReponse: "27 €"
+    distracteurs: ["21 €", "162 €"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "18 stylos, c'est 3 fois 6 stylos\u00a0: 3 × 9 = 27."
+  - enonce: "12 roses au même prix coûtent 18 €. Combien coûtent 4 roses\u00a0?"
+    bonneReponse: "6 €"
+    distracteurs: ["10 €", "54 €"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "4 roses, c'est 3 fois moins que 12\u00a0: 18 ÷ 3 = 6."
+  - enonce: "Une recette pour 20 crêpes demande 300 g de farine. Combien en faut-il pour 5 crêpes\u00a0?"
+    bonneReponse: "75 g"
+    distracteurs: ["285 g", "1\u00a0200 g"]
+    indice: "Cherche combien de fois plus, ou moins, il y a d'objets. Le prix ou la quantité suit."
+    explication: "4 fois moins de crêpes\u00a0: 300 ÷ 4 = 75 g."

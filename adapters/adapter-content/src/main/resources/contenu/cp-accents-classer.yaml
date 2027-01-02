@@ -10,25 +10,25 @@ lignesDeReferentiel: ["FRA-CP-32"]
 #
 # S8-5. Un seul accent par mot, aucun mot touche par les rectifications de 1990.
 plateaux:
-  - indice: "L'accent aigu monte. L'accent grave descend."
+  - indice: "L'accent aigu monte. L'accent grave descend. Le circonflexe ressemble à un chapeau."
     explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
     categories:
       - {nom: "accent aigu", elements: ["blé", "café"]}
       - {nom: "accent grave", elements: ["père", "règle"]}
       - {nom: "accent circonflexe", elements: ["âne", "tête"]}
-  - indice: "L'accent aigu monte. L'accent grave descend."
+  - indice: "L'accent aigu monte. L'accent grave descend. Le circonflexe ressemble à un chapeau."
     explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
     categories:
       - {nom: "accent aigu", elements: ["vélo", "école"]}
       - {nom: "accent grave", elements: ["chèvre", "là"]}
       - {nom: "accent circonflexe", elements: ["gâteau", "rêve"]}
-  - indice: "L'accent aigu monte. L'accent grave descend."
+  - indice: "L'accent aigu monte. L'accent grave descend. Le circonflexe ressemble à un chapeau."
     explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
     categories:
       - {nom: "accent aigu", elements: ["dé", "étoile"]}
       - {nom: "accent grave", elements: ["zèbre", "voilà"]}
       - {nom: "accent circonflexe", elements: ["fenêtre", "drôle"]}
-  - indice: "L'accent aigu monte. L'accent grave descend."
+  - indice: "L'accent aigu monte. L'accent grave descend. Le circonflexe ressemble à un chapeau."
     explication: "L'accent aigu monte. L'accent grave descend. Le circonflexe fait un chapeau."
     categories:
       - {nom: "accent aigu", elements: ["clé", "poupée"]}

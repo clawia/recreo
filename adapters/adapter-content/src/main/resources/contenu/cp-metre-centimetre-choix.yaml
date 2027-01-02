@@ -1,0 +1,73 @@
+schema: 1
+id: cp-metre-centimetre-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Grandeurs et mesures"
+  competence: "Mètre et centimètre, longueurs de référence"
+lignesDeReferentiel: ["MAT-CP-23"]
+#
+# S9-4, contenu neuf. Verdict : squad/conformite/cp-metre-centimetre-choix.md.
+# Choix d'unite ou de longueur plausible, 1 m = 100 cm, longueurs de reference.
+items:
+  - enonce: "Quelle est la hauteur d'une porte\u00a0?"
+    bonneReponse: "2 m"
+    distracteurs: ["20 cm", "20 m"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Une porte est plus haute qu'un adulte\u00a0: 2 m."
+  - enonce: "Quelle est la longueur d'une gomme\u00a0?"
+    bonneReponse: "4 cm"
+    distracteurs: ["40 cm", "4 m"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Une gomme tient dans la main\u00a0: 4 cm."
+  - enonce: "Quelle est la longueur d'un crayon neuf\u00a0?"
+    bonneReponse: "18 cm"
+    distracteurs: ["2 cm", "2 m"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Un crayon neuf dépasse de ta main\u00a0: 18 cm."
+  - enonce: "Comment mesure-t-on la longueur de la cour\u00a0?"
+    bonneReponse: "en mètres"
+    distracteurs: ["en centimètres"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "La cour est très longue\u00a0: on compte en mètres."
+  - enonce: "Comment mesure-t-on la longueur d'un timbre\u00a0?"
+    bonneReponse: "en centimètres"
+    distracteurs: ["en mètres"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Un timbre est tout petit\u00a0: on compte en centimètres."
+  - enonce: "Combien de centimètres y a-t-il dans 1 mètre\u00a0?"
+    bonneReponse: "100"
+    distracteurs: ["10", "1000"]
+    indice: "Pense au grand mètre de la classe."
+    explication: "1 mètre, c'est 100 centimètres."
+  - enonce: "100 centimètres, c'est la même longueur que…"
+    bonneReponse: "1 mètre"
+    distracteurs: ["10 mètres", "100 mètres"]
+    indice: "Pense au grand mètre de la classe\u00a0: quels nombres sont écrits dessus\u00a0?"
+    explication: "100 cm et 1 m sont la même longueur."
+  - enonce: "Un ruban mesure 1 m. On coupe 60 cm\u00a0: combien reste-t-il\u00a0?"
+    bonneReponse: "40 cm"
+    distracteurs: ["60 cm", "50 cm"]
+    indice: "Dans 1 mètre, il y a 100 centimètres."
+    explication: "1 m, c'est 100 cm. Il reste 100 - 60 = 40 cm."
+  - enonce: "Quelle longueur est la plus grande\u00a0?"
+    bonneReponse: "1 m"
+    distracteurs: ["90 cm", "les deux sont égales"]
+    indice: "Dans 1 mètre, il y a 100 centimètres."
+    explication: "1 m, c'est 100 cm\u00a0: c'est plus que 90 cm."
+  - enonce: "Qu'est-ce qui mesure à peu près 1 mètre\u00a0?"
+    bonneReponse: "la largeur d'une porte"
+    distracteurs: ["la longueur d'une gomme", "la largeur d'un timbre"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Une porte est large d'environ 1 m."
+  - enonce: "Qu'est-ce qui mesure à peu près 1 centimètre\u00a0?"
+    bonneReponse: "la largeur d'un doigt"
+    distracteurs: ["la largeur d'une porte", "la longueur d'un cahier"]
+    indice: "Pense à ta règle\u00a0: 1 cm est tout petit. 1 m est un grand pas."
+    explication: "Ton doigt est large d'environ 1 cm."
+  - enonce: "Quelle est la longueur d'un grand pas d'adulte\u00a0?"
+    bonneReponse: "1 m"
+    distracteurs: ["1 cm", "10 m"]
+    indice: "Un doigt est large d'environ 1 cm. Un bus mesure plus de 10 m."
+    explication: "Un grand pas d'adulte mesure environ 1 m."
