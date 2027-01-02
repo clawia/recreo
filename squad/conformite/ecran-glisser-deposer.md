@@ -16,6 +16,20 @@
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
 
+## Sprint 8 à `6a96fb05` : des mots au CP (S8-5)
+
+2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Ordre, en Rang, au CP, avec des mots : VALIDE SOUS RESERVE (`P1642`).** Joué sur `cp-alphabet-ranger`.
+
+- Les 5 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés dès 4 mots (`P0503`).
+- Réserve : aux trois fenêtres, le bloc de « gomme » dépasse de 1 px l'intérieur de la bordure de sa tuile. Le mot se lit. Les autres mots laissent 10 px
+  au moins. `controle-ecran.js` ne mesure cet écart qu'au puzzle. Levée avec ALP-R1 de la fiche du paquet.
+- Plateau vide : 803 px sur 1024, 776 sur 1133 et 480 sur 551. Après une erreur : 898, 871 et 575. Verdict : 242, 215 et 215.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+- Les textes acceptés d'avance des fiches ne sont pas joués : à rejouer à la levée.
+
 ## Sprint 7 à `73b17394` : une phrase au CM2
 
 2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

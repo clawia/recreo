@@ -19,6 +19,35 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 8 à `6a96fb05` : français du CP (S8-5)
+
+2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CP | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| paires + texte support | `cp-synonymes-contraires`, `cp-etre-avoir` (`-associer`) | **VALIDE** |
+| catégories | `cp-accents`, `cp-genre` (`-classer`) | **VALIDE** |
+| catégories, en phrases, avec et sans texte support | `cp-types-phrases-classer` | **VALIDE** |
+
+Ces verdicts portent sur l'écran. Les textes sont jugés dans les fiches des paquets.
+
+- Les 21 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles (`P0503`).
+- Bas le plus bas, « Valider » compris :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 793 | 937 | 269 |
+  | 1133 | 766 | 910 | 242 |
+  | 551 | 536 | 659 | 215 |
+
+  Tous les plateaux vides tiennent sans défiler, ceux de phrases compris. Après une erreur, il faut défiler en paysage : accepté, le verdict et
+  « Valider » restent en haut.
+- Vies : au CP, un cœur rendu à chaque plateau trouvé du premier coup, partie menée au bout à 0 cœur.
+- La fin de partie écrit encore « je : suis » : la branche ne contient pas `45dce05b` (`P1443`). À revoir après l'intégration de `round-three`.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+- Les textes acceptés d'avance des fiches ne sont pas joués : à rejouer à la levée.
+
 ## Sprint 7 à `07441886` : paires au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Paires au CM2 : VALIDE SOUS RESERVE (`P1443`).**

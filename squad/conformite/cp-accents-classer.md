@@ -1,0 +1,20 @@
+# Texte : cp-accents-classer
+
+- **Juge** : `nadia-prof`, 2027-01-02, sprint s08 (S8-5)
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-accents-classer.yaml` et sa ligne de `catalogue.yaml`, `6a96fb05`.
+  Contenu neuf (R9), relu en entier
+- **Critères** : `criteres-prealables.md` (sections 2, 3, 5 et 16). Écran : `ecran-associer.md`
+- **Verdict** : **VALIDE SOUS RESERVE** (ACC-R1)
+- **Couverture** : `FRA-CP-32`. 8 mots pour chaque accent.
+
+## Réserve
+
+- **ACC-R1** (M2h, E1, `P1643`) : « Quelle est sa forme ? » ne dit pas quelle forme a l'accent aigu ou l'accent grave. L'enfant qui ne connaît
+  pas les noms, ce que la ligne demande, ne peut pas se corriger avec l'indice. Texte accepté d'avance, `indice` des 4 plateaux :
+  "L'accent aigu monte. L'accent grave descend."
+
+## Accepté
+
+- Les 24 mots sont dans la bonne case. Un seul accent par mot, aucun mot touché par les rectifications de 1990.
+- é ; è et à ; â, ê et ô sont présents. Aucun signe n'est montré dans le nom d'une catégorie.
+- L'explication, lue de gauche à droite, est exacte. Titre et consigne : acceptés.
