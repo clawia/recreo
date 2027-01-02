@@ -1,6 +1,6 @@
 # P1681 - Le code refuse au CM1 la saisie d'un nombre
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (K-1)
 - Propriétaire : `theo-archi` (F1), puis `marc-dev`
 
@@ -21,5 +21,8 @@ concerné.
 ## Correction
 
 M9 est ouverte au CM1 quand toutes les réponses de référence sont des nombres en chiffres (section 16 de
-`criteres-prealables.md`). Un mot reste refusé au CM1, et toute saisie au CM2. Si `theo-archi` ne l'ouvre pas à temps,
-`MAT-CM1-32` se sert par le jeu à choix.
+`criteres-prealables.md`). Un mot reste refusé au CM1, et toute saisie au CM2.
+
+Fait dans `Paquet.java`. `PaquetTest.laSaisieDUnNombreEstOuverteAuCm1EtPasAuCm2`, rouge avant, vert après. Un paquet de
+saisie fictif du CM1, ajouté au catalogue servi puis retiré, passe `JeuxJouablesTest` et le contrôle d'écran de ses items.
+L'écran de saisie au CM1 reste à juger par `nadia-prof` avec le paquet de `MAT-CM1-32` (K-6).
