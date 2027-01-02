@@ -443,3 +443,17 @@ Mêmes règles que les paquets à associer.
 | cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
 | cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
 | cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP questionner le monde et EMC (S10-2)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-qlm-milieux-classer | QLM-CP-18 | validé | cp-qlm-milieux-classer.md:7 | oui |
+| cp-qlm-proteger-nature-classer | QLM-CP-20 | validé | cp-qlm-proteger-nature-classer.md:7 | oui |
+| cp-qlm-aliments-classer | QLM-CP-22 | validé | cp-qlm-aliments-classer.md:7 | oui |
+| cp-qlm-rythme-journee-classer | QLM-CP-24 | validé | cp-qlm-rythme-journee-classer.md:7 | oui |
+| cp-qlm-calendrier-choix | QLM-CP-26 | validé | cp-qlm-calendrier-choix.md:7 | oui |
+| cp-qlm-lieux-relier | QLM-CP-28 | validé | cp-qlm-lieux-relier.md:7 | oui |
+| cp-emc-droits-devoirs-classer | EMC-CP-15 | validé | cp-emc-droits-devoirs-classer.md:7 | oui |

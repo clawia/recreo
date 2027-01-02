@@ -217,17 +217,17 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | QLM-CP-13 | Nommer et ordonner les mois de l'année et les saisons, et donner des caractéristiques de chaque saison. | validé | cp-qlm-saisons, cp-qlm-saisons-glisser | en cours |
 | QLM-CP-14 | Situer des événements les uns par rapport aux autres sur une frise chronologique simple (avant, après, en même temps). | validé sous réserve | cp-frise-de-la-journee, cp-frise-glisser | couverte |
 | QLM-CP-17 | Lire une température en degrés Celsius sur un thermomètre à liquide. | non couvert | - | non couverte |
-| QLM-CP-18 | Décrire un environnement proche : nommer des êtres vivants qu'on y trouve et leur milieu de vie (sol, mare). | non couvert | - | non couverte |
+| QLM-CP-18 | Décrire un environnement proche : nommer des êtres vivants qu'on y trouve et leur milieu de vie (sol, mare). | non couvert | cp-qlm-milieux-classer | non couverte |
 | QLM-CP-19 | Constater des modifications de l'environnement proche dues à des activités humaines. | non couvert | - | non couverte |
-| QLM-CP-20 | Identifier des gestes simples qui protègent l'environnement proche de l'école, et savoir qu'on peut agir seul ou ensemble. | non couvert | - | non couverte |
+| QLM-CP-20 | Identifier des gestes simples qui protègent l'environnement proche de l'école, et savoir qu'on peut agir seul ou ensemble. | non couvert | cp-qlm-proteger-nature-classer | non couverte |
 | QLM-CP-21 | Développer un rapport sensible à la nature. | non couvrable | - | non couverte |
-| QLM-CP-22 | Nommer les catégories d'aliments (fruits et légumes, viandes, poissons et œufs, produits laitiers, féculents et céréales, matières grasses, boissons) et leur origine. | non couvert | - | non couverte |
+| QLM-CP-22 | Nommer les catégories d'aliments (fruits et légumes, viandes, poissons et œufs, produits laitiers, féculents et céréales, matières grasses, boissons) et leur origine. | non couvert | cp-qlm-aliments-classer | non couverte |
 | QLM-CP-23 | Repérer ce qui permet un mouvement du corps, et distinguer une articulation qui tourne d'une articulation qui se plie. | non couvert | - | non couverte |
-| QLM-CP-24 | Observer un rythme d'activité quotidien : sommeil, activité physique, activité intellectuelle, repos. | non couvert | - | non couverte |
+| QLM-CP-24 | Observer un rythme d'activité quotidien : sommeil, activité physique, activité intellectuelle, repos. | non couvert | cp-qlm-rythme-journee-classer | non couverte |
 | QLM-CP-25 | Expliquer l'alternance du jour et de la nuit par la rotation de la Terre. | non couvert | - | non couverte |
-| QLM-CP-26 | Connaître la structure du calendrier (année, mois, semaine, jour, heure) et se servir de ses représentations (calendrier, emploi du temps, roue des jours). | non couvert | - | non couverte |
+| QLM-CP-26 | Connaître la structure du calendrier (année, mois, semaine, jour, heure) et se servir de ses représentations (calendrier, emploi du temps, roue des jours). | non couvert | cp-qlm-calendrier-choix | non couverte |
 | QLM-CP-27 | Comprendre que le temps passé ne revient pas, et se repérer dans la vie d'une personne et entre les générations. | non couvert | - | non couverte |
-| QLM-CP-28 | Connaître l'usage des lieux de l'école, et identifier des repères de son quartier ou de sa commune. | non couvert | - | non couverte |
+| QLM-CP-28 | Connaître l'usage des lieux de l'école, et identifier des repères de son quartier ou de sa commune. | non couvert | cp-qlm-lieux-relier | non couverte |
 | QLM-CP-29 | Comprendre comment et pourquoi passer du globe au planisphère. | non couvert | - | non couverte |
 | QLM-CP-30 | Savoir que le monde est peuplé, et localiser les grands foyers de peuplement. | non couvert | - | non couverte |
 
@@ -307,7 +307,7 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | EMC-CP-10 | Savoir que les enfants ont des droits (Convention internationale des droits de l'enfant, 1989). | validé sous réserve | cp-emc-droits-enfant | couverte |
 | EMC-CP-12 | Participer à une discussion réglée : écouter, poser des questions, distinguer ce qu'un autre dit ou fait de ses propres réactions et jugements. | non couvrable | - | non couverte |
 | EMC-CP-13 | Identifier le rôle des différents adultes de l'école et les respecter. | validé | cp-emc-roles-ecole-commune | en cours |
-| EMC-CP-15 | Savoir que les droits de l'élève à l'école, comme la sécurité physique ou le droit d'apprendre, impliquent des devoirs. | non couvert | - | non couverte |
+| EMC-CP-15 | Savoir que les droits de l'élève à l'école, comme la sécurité physique ou le droit d'apprendre, impliquent des devoirs. | non couvert | cp-emc-droits-devoirs-classer | non couverte |
 | EMC-CP-16 | Trouver une réponse appropriée à un besoin exprimé. | non couvert | - | non couverte |
 | EMC-CP-17 | Consolider sa confiance en soi et acquérir une estime de soi. | non couvrable | - | non couverte |
 | EMC-CP-18 | Développer son autonomie, prendre des initiatives et faire des choix sans craindre de se tromper. | non couvrable | - | non couverte |
