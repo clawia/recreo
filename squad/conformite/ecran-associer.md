@@ -29,7 +29,8 @@ Les noms de paquets sont écrits sans leur fin `-associer`.
   300 et 273 px.
 - Révélation à la troisième erreur, avec l'explication. Un cœur perdu par plateau révélé, fin de partie après le troisième.
 - Réserve, 2027-01-02 : l'écran de fin écrit « 24 ÷ 100 : 0,24 » (`P1443`).
-- `cm2-faits-numeriques-associer` est refusé pour deux textes (voir sa fiche), pas pour l'écran.
+- Rejoués à `6f1ee87e` : `cm2-faits-numeriques` et `cm2-double-moitie`, cinq parties au moins par fenêtre, les 8 plateaux après une
+  erreur et révélés. Mêmes hauteurs, aucun défaut.
 
 ## Sprint 4 à `545edc3d` : marque rabaissée (`P0881`)
 

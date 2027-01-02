@@ -22,8 +22,7 @@
 
 ## Sprint 7 à `07441886` : élément court au CM2
 
-2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE SOUS RESERVE
-(`P1444`).** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
+2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
 `cm2-division-decimale`).
 
 - De 21 à 27 parties par jeu et par fenêtre : une erreur par question, que des réponses fausses, sans faute. Les 51 questions sont
@@ -32,7 +31,9 @@
   551. Après une réponse : 706, 348 et 348. Verdict : 300, 300 et 273 px.
 - **Vies au CM2 (R12)**, `cm2-parentheses`, partie mêlée à 1024 x 640 : un cœur perdu par révélation, aucun pour une erreur
   corrigée, aucun rendu par une réponse du premier coup, fin après la troisième révélation et « Continuer ». V1 à V4 sont tenus.
-- Réserve, 2027-01-02 : à 1024 x 640, quatre énoncés de `cm2-estimer` coupent l'opération après son signe (`P1444`).
+- Rejoués à `6f1ee87e` : `cm2-estimer`, `cm2-multiplication-decimale` et `cm2-division-decimale`, 19 à 27 parties par fenêtre. Les
+  37 questions sont jouées après une erreur à chaque fenêtre et révélées à une au moins. Mêmes hauteurs, aucun défaut.
+- **`P1444`, levé** : les 12 opérations de `cm2-estimer` tiennent sur une ligne aux trois fenêtres.
 - Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
 ## Sprint 4 à `01bd2df1`

@@ -1,16 +1,16 @@
 # Texte : cm2-double-moitie-associer
 
 - **Juge** : `nadia-prof`, 2027-01-02, sprint s07 (S7-6)
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-double-moitie-associer.yaml`, `07441886`. Contenu neuf (R9), relu en entier
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cm2-double-moitie-associer.yaml`, relu en entier à `07441886` (R9),
+  puis le diff de `6f1ee87e`
 - **Critères** : `criteres-prealables.md` (sections 2, 3, 12 et 15). Écran : `ecran-associer.md`
-- **Verdict** : **VALIDE SOUS RESERVE**
+- **Verdict** : **VALIDE**, réserve levée le 2027-01-02
 - **Couverture** : `MAT-CM2-15`, les quatre parts : double, moitié, × 5, × 50. Aucune part non servie
 
-## Réserve
+## Réserve levée (R8)
 
-- **DOU-R1**, 2027-01-02 (CC5), plateau 1, `indice` : « double la partie après la virgule » est juste, mais l'élève qui a
-  répondu 6,12 a doublé 3 puis 6 et croit l'avoir fait. Seule l'explication lui montre son erreur. Texte accepté d'avance :
-  "Double la partie entière, puis les dixièmes ou les centièmes. Dix dixièmes font une unité."
+- **DOU-R1** (CC5), plateau 1, `indice` : « double la partie après la virgule » ramenait à 6,12 l'élève qui avait doublé 3 puis 6.
+  `6f1ee87e` écrit le texte accepté d'avance, qui rappelle que dix dixièmes font une unité.
 
 ## Relu
 
