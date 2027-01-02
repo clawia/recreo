@@ -1,5 +1,5 @@
 # P1811 - Relecture des textes de S10-1
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 10 (S10-1)
 - Propriétaire : `marc-dev`, verdict `nadia-prof`
 
@@ -38,4 +38,7 @@ Corrigé dans le commit de cette fiche :
 - `cm1-mot-inconnu-choix` : phrase commençant par « chevrier » ; source consultée.
 - `cm1-longueurs-masses-relier` : commentaire des sources.
 
-R1 à R4 : à traiter.
+Tranché par `nadia-prof`, appliqué dans `897dd751` :
+
+- R1, R2, R3 : textes proposés retenus. R2 tient sur trois lignes à 640 px et deux en paysage, sans coupure de mot.
+- R4 : porte à 2 m gardée sans source, ordre de grandeur.
