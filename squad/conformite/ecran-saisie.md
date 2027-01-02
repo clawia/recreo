@@ -50,6 +50,22 @@ Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enf
 - M9f : l'énoncé est une phrase, le « ? » n'y est pas remplacé. La bonne réponse et les étapes s'écrivent dans le verdict. Accepté.
 - Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 9 à `d229a4fc` : un nombre au CM1 (S9-2)
+
+2027-01-02, jar construit depuis `d229a4fc`, aux trois fenêtres d'`ADR-0009` et à 1024 x 360. **Saisie d'un nombre au CM1 : VALIDE**, avec
+`cm1-fraction-quantite-saisie` et `cm1-multiplier-4-5-8-saisie`.
+
+- De 15 à 27 parties par jeu et par fenêtre. Les 27 questions sont trouvées du premier coup, corrigées après une erreur et révélées à la
+  troisième, à chaque fenêtre. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+- À l'arrivée, « Valider » finit à 361 px au plus sur 1024, 334 sur 1133 et 334 sur 551. Après une erreur : 518, 491 et 491. Verdict :
+  304, 277 et 277 px.
+- M9l à 1024 x 360, deux refus affichés : l'énoncé reste visible, le champ finit à 248 px au plus. La réserve F2 reste ouverte.
+- M9f : « 7 × 12 = (7 × 10) + 14 » et les autres égalités sont complétées à la confirmation et à la révélation.
+- Dans `cm1-multiplier-4-5-8-saisie` : un champ vide ou une réponse répétée ne compte pas. « 92. » et « 2 40 » sont acceptés, « 17+1 »,
+  « 96,0 » et « 0612 » refusés, comme au sprint 8.
+- Un cœur perdu par révélation, fin après la troisième. L'écran de fin compte juste.
+- Une partie des captures relue. Non joué : vraie tablette et son clavier, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 4 à `01bd2df1`
 
 Verdicts maintenus : `fin.html` a changé (R14). Les 2 jeux aux trois fenêtres, une partie de réponses fausses chacun, 7 révélations, toutes

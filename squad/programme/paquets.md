@@ -401,3 +401,17 @@ Mêmes règles que les paquets à associer.
 | cp-phrase-bien-ecrite-choix | FRA-CP-34 | validé | cp-phrase-bien-ecrite-choix.md:7 | oui |
 | cp-accords-choix | FRA-CP-37 | validé | cp-accords-choix.md:7 | oui |
 | cp-sujet-verbe-associer | FRA-CP-38 | validé | cp-sujet-verbe-associer.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 nombres et calcul (S9-2)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-unites-numeration-choix | MAT-CM1-13 | validé | cm1-unites-numeration-choix.md:7 | oui |
+| cm1-fractions-calculs-choix | MAT-CM1-16 | validé | cm1-fractions-calculs-choix.md:7 | oui |
+| cm1-fraction-quantite-saisie | MAT-CM1-17 | validé | cm1-fraction-quantite-saisie.md:7 | oui |
+| cm1-ecritures-decimales-relier | MAT-CM1-18 | validé | cm1-ecritures-decimales-relier.md:7 | oui |
+| cm1-partie-entiere-arrondi-choix | MAT-CM1-19 | validé | cm1-partie-entiere-arrondi-choix.md:7 | oui |
+| cm1-calcul-mental-decimaux-choix | MAT-CM1-23 | validé | cm1-calcul-mental-decimaux-choix.md:7 | oui |
+| cm1-multiplier-4-5-8-saisie | MAT-CM1-24 | validé | cm1-multiplier-4-5-8-saisie.md:7 | oui |

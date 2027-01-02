@@ -65,6 +65,26 @@ Ces verdicts portent sur l'écran. `cm1-formation-mots-associer`, corrigé (`P16
 - En paysage, « Valider » reste en haut, à 211 px au plus. Verdict : 269, 242 et 242 px.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 9 à `d229a4fc` : écritures décimales au CM1 (S9-2)
+
+2027-01-02, jar construit depuis `d229a4fc`, aux trois fenêtres d'`ADR-0009`. **Paires au CM1 : VALIDE**, avec
+`cm1-ecritures-decimales-relier`.
+
+- Les 4 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés. 13 parties.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+- Bas le plus bas, « Valider » compris :
+
+  | Bas limite | À l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|
+  | 1024 | 845 | 1009 | 269 |
+  | 1133 | 818 | 982 | 242 |
+  | 551 | 536 | 659 | 215 |
+
+- Les plateaux vides tiennent sans défiler. Après une erreur, il faut défiler en paysage : accepté, le verdict et « Valider » restent en
+  haut.
+- Un cœur perdu par révélation, fin après la troisième. L'écran de fin relit les paires avec une flèche.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 8 à `6a96fb05` : français du CP (S8-5)
 
 2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
