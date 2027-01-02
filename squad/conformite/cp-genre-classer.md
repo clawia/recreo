@@ -1,23 +1,18 @@
 # Texte : cp-genre-classer
 
 - **Juge** : `nadia-prof`, 2027-01-02, sprint s08 (S8-5)
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-genre-classer.yaml` et sa ligne de `catalogue.yaml`, `6a96fb05`.
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-genre-classer.yaml` et sa ligne de `catalogue.yaml`, `6a96fb05`, puis `ee1589cc`.
   Contenu neuf (R9), relu en entier
 - **Critères** : `criteres-prealables.md` (sections 2, 3, 5 et 16). Écran : `ecran-associer.md`
-- **Verdict** : **VALIDE SOUS RESERVE** (GEN-R1)
+- **Verdict** : **VALIDE** le 2027-01-02, réserve GEN-R1 levée
 - **Couverture** : `FRA-CP-36`. Noms avec déterminant (1 plateau), sans déterminant (2), adjectifs (1).
 
-## Réserve
+## Réserve levée
 
-- **GEN-R1** (M2h, E1, `P1643`) : l'indice fait dire « un » ou « une », mais ne relie pas « un » à « masculin » ni « une » à « féminin ».
-  L'enfant qui confond les deux termes ne peut pas se corriger avec lui. Textes acceptés d'avance, champ `indice` :
+Textes de `ee1589cc` identiques aux textes acceptés d'avance, diff relu, espaces comprises. Rien d'autre n'a changé dans le paquet.
+Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `ee1589cc`, sans défaut.
 
-| Plateau | Texte |
-|---|---|
-| 1, 2 et 3 | "Avec « un » : masculin. Avec « une » : féminin." |
-| 4 | "« Un sac » : masculin. « Une table » : féminin. Essaie." |
-
-Espaces insécables avant « : » et à l'intérieur des guillemets.
+- **GEN-R1** (M2h, E1, `P1643`) : l'indice relie « un » à « masculin » et « une » à « féminin ».
 
 ## Accepté
 

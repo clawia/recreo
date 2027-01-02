@@ -19,5 +19,5 @@ Le mot est plus large que l'intérieur de la tuile. `controle-ecran.js` exige 2 
 
 ## Correction
 
-Faite : « gant » à la place de « gomme » (ALP-R1, `cp-alphabet-ranger.md`). Étendre le contrôle au rangement n'est pas exigé pour lever la
+Faite : « gant » à la place de « gomme » (ALP-R1, `cp-alphabet-ranger.md`), rejouée à `ee1589cc`. Étendre le contrôle au rangement n'est pas exigé pour lever la
 réserve : à router par `sofia-sm`.

@@ -1,6 +1,6 @@
 # P1643 - Français du CP : stéréotypes dans les phrases, indices sans critère
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par, le, dans quel sprint : `nadia-prof`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 
@@ -19,4 +19,4 @@ Rédaction.
 
 ## Correction
 
-Textes acceptés d'avance des trois fiches recopiés par `lea-dev`. Reste le nouveau verdict de `nadia-prof`.
+Textes acceptés d'avance des trois fiches recopiés par `lea-dev`. `nadia-prof`, le 2027-01-02 : rejoués à `ee1589cc`, les trois sont VALIDE.

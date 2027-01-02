@@ -1,17 +1,18 @@
 # Texte : cp-accents-classer
 
 - **Juge** : `nadia-prof`, 2027-01-02, sprint s08 (S8-5)
-- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-accents-classer.yaml` et sa ligne de `catalogue.yaml`, `6a96fb05`.
+- **Objet** : `adapters/adapter-content/src/main/resources/contenu/cp-accents-classer.yaml` et sa ligne de `catalogue.yaml`, `6a96fb05`, puis `ee1589cc`.
   Contenu neuf (R9), relu en entier
 - **Critères** : `criteres-prealables.md` (sections 2, 3, 5 et 16). Écran : `ecran-associer.md`
-- **Verdict** : **VALIDE SOUS RESERVE** (ACC-R1)
+- **Verdict** : **VALIDE** le 2027-01-02, réserve ACC-R1 levée
 - **Couverture** : `FRA-CP-32`. 8 mots pour chaque accent.
 
-## Réserve
+## Réserve levée
 
-- **ACC-R1** (M2h, E1, `P1643`) : « Quelle est sa forme ? » ne dit pas quelle forme a l'accent aigu ou l'accent grave. L'enfant qui ne connaît
-  pas les noms, ce que la ligne demande, ne peut pas se corriger avec l'indice. Texte accepté d'avance, `indice` des 4 plateaux :
-  "L'accent aigu monte. L'accent grave descend."
+Textes de `ee1589cc` identiques aux textes acceptés d'avance, diff relu, espaces comprises. Rien d'autre n'a changé dans le paquet.
+Rejoué en entier aux trois fenêtres le 2027-01-02, jar construit depuis `ee1589cc`, sans défaut.
+
+- **ACC-R1** (M2h, E1, `P1643`) : l'indice dit la forme de l'accent aigu et de l'accent grave.
 
 ## Accepté
 
