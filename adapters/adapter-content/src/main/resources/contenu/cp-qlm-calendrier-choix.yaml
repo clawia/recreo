@@ -37,7 +37,7 @@ items:
     distracteurs: ["une semaine", "un jour"]
     indice: "Un jour entier en contient beaucoup."
     explication: "Un jour contient 24 heures."
-  - enonce: "Quelle liste est rangée du court au long ?"
+  - enonce: "Du plus court au plus long : quelle liste ?"
     bonneReponse: "jour, semaine, mois"
     distracteurs: ["mois, semaine, jour", "semaine, jour, mois"]
     indice: "Un mois contient plusieurs semaines."

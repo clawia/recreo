@@ -34,7 +34,7 @@ plateaux:
       - {nom: "Fruits et légumes", elements: ["la courgette", "la fraise"]}
       - {nom: "Viandes, poissons, œufs", elements: ["le bœuf", "la truite"]}
       - {nom: "Féculents et céréales", elements: ["la semoule", "les pâtes"]}
-  - indice: "Vient-il d'un animal, d'une plante, d'aucun des deux ?"
+  - indice: "Animal, plante, ou aucun des deux ?"
     explication: "Le pain vient du blé. Le fromage vient du lait. L'eau et le sel sont minéraux."
     categories:
       - {nom: "Animal", elements: ["le fromage", "l'œuf"]}
