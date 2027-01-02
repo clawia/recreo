@@ -1,0 +1,47 @@
+schema: 1
+id: cm1-nom-ou-verbe-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer les variations du verbe de celles du nom"
+lignesDeReferentiel: ["FRA-CM1-39"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-nom-ou-verbe-classer.md.
+plateaux:
+  - indice: "Un verbe change avec le temps : hier, il chantait. Un nom ne change pas ainsi."
+    explication: "« Porte », « ferme » et « marche » sont ici des noms ou des verbes : seul le verbe se conjugue."
+    categories:
+      - nom: "Nom"
+        elements: ["Ouvre la « porte ».", "Voici une « ferme ».", "Monte la « marche »."]
+      - nom: "Verbe"
+        elements: ["Il « porte » un sac.", "Il « ferme » le volet.", "Elle « marche » vite."]
+  - indice: "Un verbe change avec le temps : hier, il chantait. Un nom ne change pas ainsi."
+    explication: "Le verbe se conjugue : « il montrait », « il livrait », « on dansait »."
+    categories:
+      - nom: "Nom"
+        elements: ["La « montre » avance.", "Je lis un « livre ».", "La « danse » est finie."]
+      - nom: "Verbe"
+        elements: ["Il me « montre » un nid.", "Il « livre » un colis.", "On « danse » en rond."]
+  - indice: "Un verbe change avec le temps : hier, tu chantais. « Les » se place devant un nom ou devant un verbe."
+    explication: "Dans « Tu les portes », « les » est un pronom et « portes » est le verbe."
+    categories:
+      - nom: "Nom"
+        elements: ["Ouvre les « portes ».", "Je vois les « fermes ».", "Les « élèves » lisent."]
+      - nom: "Verbe"
+        elements: ["Tu les « portes ».", "Tu les « fermes ».", "Tu « élèves » la voix."]
+  - indice: "La fin d'un nom marque le nombre, celle d'un verbe change avec le sujet."
+    explication: "Le « s » de « chats » marque plusieurs chats ; « -es » et « -ent » suivent le sujet."
+    categories:
+      - nom: "Pluriel du nom"
+        elements: ["Des « chats » dorment.", "Ces « arbres » poussent.", "Mes « billes » roulent."]
+      - nom: "Personne du verbe"
+        elements: ["Tu « chantes » bien.", "Ils « sautent » haut.", "Elles « courent » vite."]
+  - indice: "La fin d'un nom marque le nombre, celle d'un verbe change avec le sujet."
+    explication: "« Avions », « nids », « trains » sont au pluriel ; « tu » appelle « -es », « elles » appelle « -ent »."
+    categories:
+      - nom: "Pluriel du nom"
+        elements: ["Trois « avions » volent.", "Je vois des « nids ».", "Des « trains » passent."]
+      - nom: "Personne du verbe"
+        elements: ["Tu « lances » la balle.", "Elles « rangent » tout.", "Tu « sautes » loin."]

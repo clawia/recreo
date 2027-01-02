@@ -1,0 +1,72 @@
+schema: 1
+id: cp-phrase-bien-ecrite-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CP"
+  domaine: "Orthographe et grammaire"
+  competence: "Reconnaître une phrase : majuscule, ponctuation finale et sens"
+lignesDeReferentiel: ["FRA-CP-34"]
+# S9-1, section 17. Items 1 a 3 : majuscule ; 4 a 6 : ponctuation ; 7 a 9 : sens ; 10 a 12 : les trois meles.
+# Un seul defaut par distracteur ; la virgule finale sert une fois (item 4).
+items:
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Le lapin dort."
+    distracteurs: ["le lapin dort.", "Le Lapin dort."]
+    indice: "Regarde les majuscules."
+    explication: "Une seule majuscule ici : au début."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "La petite fille lit."
+    distracteurs: ["la petite fille lit.", "La Petite fille lit."]
+    indice: "Regarde la première lettre de chaque mot."
+    explication: "La phrase commence par une majuscule."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Mon frère joue dehors."
+    distracteurs: ["mon frère joue dehors.", "Mon frère Joue dehors."]
+    indice: "Où faut-il la majuscule ?"
+    explication: "On met la majuscule au premier mot seulement."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Le bébé pleure."
+    distracteurs: ["Le bébé pleure", "Le bébé pleure,"]
+    indice: "Regarde la fin de la phrase."
+    explication: "La phrase finit par un point."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Aimes-tu les pommes ?"
+    distracteurs: ["Aimes-tu les pommes", "Aimes-tu les pommes."]
+    indice: "La phrase demande quelque chose."
+    explication: "Une question finit par « ? »."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Que tu es gentil !"
+    distracteurs: ["Que tu es gentil", "Que tu es gentil ?"]
+    indice: "La phrase montre une émotion."
+    explication: "Une émotion forte finit par « ! »."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Le poisson nage dans l'eau."
+    distracteurs: ["Poisson le dans nage l'eau.", "Le dans poisson l'eau nage."]
+    indice: "Lis tout haut. Comprends-tu ?"
+    explication: "Les mots sont dans l'ordre : on comprend."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Le facteur apporte une lettre."
+    distracteurs: ["Facteur le une apporte lettre.", "Lettre apporte le une facteur."]
+    indice: "Lis chaque phrase. Laquelle a un sens ?"
+    explication: "Une phrase doit vouloir dire quelque chose."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Le train entre en gare."
+    distracteurs: ["Gare train en le entre.", "En le gare entre train."]
+    indice: "Lis tout haut. Est-ce clair ?"
+    explication: "Les mots dans l'ordre donnent un sens."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Les enfants mangent."
+    distracteurs: ["les enfants mangent.", "Les enfants mangent"]
+    indice: "Regarde le début et la fin."
+    explication: "Une majuscule au début, un point à la fin."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "La lune brille la nuit."
+    distracteurs: ["La nuit lune la brille.", "La lune brille la nuit"]
+    indice: "Vérifie le sens et la fin."
+    explication: "Il faut un sens et un point."
+  - enonce: "Quelle phrase est bien écrite ?"
+    bonneReponse: "Papa prépare le repas."
+    distracteurs: ["papa prépare le repas.", "Le prépare repas papa."]
+    indice: "Vérifie la majuscule et le sens."
+    explication: "Il faut une majuscule et un sens."
