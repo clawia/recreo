@@ -24,7 +24,7 @@ Faite le 2027-01-02 par `relecteur-pedagogique` : diffs des sept YAML depuis le 
 Aucune faute d'orthographe, d'accent ni de ponctuation, aucun texte corrigé. Les paires changées de
 `cm1-fractions-sommes-relier` sont justes.
 
-Reste, doutes de clarté signalés à `nadia-prof`, textes non modifiés :
+Doutes de clarté signalés à `nadia-prof`, tranchés et corrigés par elle le 2027-01-02 (fiches des deux paquets) :
 
 - `cp-genre-classer`, plateau 4, indice « « Un sac » : masculin. « Une table » : féminin. Essaie. » : « Essaie » ne dit pas
   quoi essayer. Proposition : « Essaie avec « un sac » (masculin) ou « une table » (féminin). »
