@@ -42,6 +42,22 @@ Aucun défaut.
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 8 à `7cca7597` : français du CM1
+
+2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur `cm1-mots-disciplines`, `cm1-types-phrases`, `cm1-verbe-sujet` et
+`cm1-passe-compose`. `cm1-mots-disciplines`, corrigé (`P1652`),
+rejoué en entier à `d5a7f527` : sans défaut.
+
+- Les 48 questions à chaque fenêtre : du premier coup, après l'une puis l'autre erreur, et révélées. Trois questions de
+  `cm1-types-phrases` n'ont que deux propositions : révélées dès la première erreur, avec l'indice.
+- Propositions à l'arrivée : 419 px sur 1024, 308 sur 1133 et 270 sur 551. Après une erreur : 561, 479 et 392. Verdict : 331, 358 et 331.
+- Un cœur perdu par révélation, fin après la troisième. Double appui, rechargement, « Entrée » et abandon joués sur
+  `cm1-verbe-sujet` : tenus.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,

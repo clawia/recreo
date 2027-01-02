@@ -121,16 +121,16 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | MAT-CP-09 | Se repérer dans les moments de la journée, leur associer une heure, lire sur une horloge à aiguilles une heure entière et positionner les aiguilles, et connaitre des outils de mesure du temps (sablier, pendule, montre, réveil). | validé sous réserve | cp-semaine, cp-semaine-glisser | en cours |
 | MAT-CP-10 | Se déplacer et décrire des déplacements dans la classe, avec des repères, un plan et une suite d'instructions. | en cours | cp-deplacements-quadrillage | en cours |
 | MAT-CP-11 | Reconnaitre le disque, le carré, le rectangle et le triangle dans un assemblage et dans son environnement proche, et les nommer. | validé sous réserve | cp-figures-planes, cp-figures-puzzle | en cours |
-| MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | - | non couverte |
-| MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | - | non couverte |
+| MAT-CP-12 | Connaitre la suite écrite et la suite orale des nombres jusqu'à cent : compter de un en un, de deux en deux, de dix en dix, et à rebours de un en un. | non couvert | cp-suites-nombres-saisie | non couverte |
+| MAT-CP-13 | Connaitre et utiliser les nombres ordinaux jusqu'à « vingtième », repérer un rang dans une file ou une liste, et le relier au nombre d'éléments qui précèdent. | non couvert | cp-rangs-choix | non couverte |
 | MAT-CP-14 | Trouver le symbole, la forme, la lettre ou le nombre qui occupe un rang donné dans une suite. | non couvert | - | non couverte |
-| MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | - | non couverte |
+| MAT-CP-15 | Comprendre et utiliser les symboles « + », « - » et « = ». | non couvert | cp-signes-calcul-choix | non couverte |
 | MAT-CP-16 | Poser et effectuer des additions en colonnes. | non couvert | - | non couverte |
 | MAT-CP-17 | Comprendre le sens de la multiplication et résoudre des problèmes multiplicatifs en une étape (nombres jusqu'à 30). | non couvert | - | non couverte |
-| MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | - | non couverte |
-| MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | - | non couverte |
-| MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | - | non couverte |
-| MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | - | non couverte |
+| MAT-CP-18 | Ajouter ou soustraire 10, 20, 30, ..., 90 à un nombre. | non couvert | cp-dizaines-relier | non couverte |
+| MAT-CP-19 | Connaitre les doubles et les moitiés de nombres usuels, et déterminer la moitié d'un nombre pair. | non couvert | cp-doubles-moities-relier | non couverte |
+| MAT-CP-20 | Ajouter à un nombre un nombre inférieur à 10, et ajouter deux nombres inférieurs à 100. | non couvert | cp-sommes-saisie | non couverte |
+| MAT-CP-21 | Résoudre des problèmes additifs en deux étapes (nombres jusqu'à 30). | non couvert | cp-problemes-deux-etapes-choix | non couverte |
 | MAT-CP-22 | Comparer des segments selon leur longueur, et mesurer un segment avec une règle graduée. | non couvert | - | non couverte |
 | MAT-CP-23 | Connaitre et utiliser le mètre et le centimètre (m et cm), savoir qu'un mètre est égal à cent centimètres, et connaitre quelques longueurs de référence. | non couvert | - | non couverte |
 | MAT-CP-24 | Reconnaitre le cube, la boule, le cône, le cylindre et le pavé, nommer le cube, le pavé et la boule, et décrire les faces d'un cube ou d'un pavé. | non couvert | - | non couverte |
@@ -382,23 +382,23 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM1-22 | Produire un oral clair et organisé, et faire vivre un texte par une lecture expressive devant un public. | non couvrable | - | non couverte |
 | FRA-CM1-23 | Participer à un échange en respectant les codes de la communication, en ajustant son propos, et porter un regard critique sur l'oral produit. | non couvrable | - | non couverte |
 | FRA-CM1-24 | Approfondir le vocabulaire du cycle 2, mémoriser des mots et des expressions de toutes les disciplines, et les employer à bon escient. | non couvert | - | non couverte |
-| FRA-CM1-25 | Employer à bon escient un mot polysémique dans différentes disciplines. | non couvert | - | non couverte |
+| FRA-CM1-25 | Employer à bon escient un mot polysémique dans différentes disciplines. | non couvert | cm1-mots-disciplines-choix | non couverte |
 | FRA-CM1-26 | Chercher le sens d'un mot inconnu à l'aide de sa formation et du contexte. | non couvert | - | non couverte |
-| FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | - | non couverte |
+| FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | cm1-formation-mots-associer | non couverte |
 | FRA-CM1-28 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et sur la formation des mots. | non couvert | - | non couverte |
-| FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | - | non couverte |
+| FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | cm1-types-phrases-choix | non couverte |
 | FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | - | non couverte |
-| FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | - | non couverte |
+| FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | cm1-verbe-sujet-choix | non couverte |
 | FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | - | non couverte |
 | FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | - | non couverte |
-| FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | - | non couverte |
+| FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | cm1-classes-mots-classer | non couverte |
 | FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | - | non couverte |
 | FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | - | non couverte |
 | FRA-CM1-37 | Identifier les classes de mots qui varient, leurs critères de variation (genre, nombre, personne, temps) et les variations des déterminants. | non couvert | - | non couverte |
 | FRA-CM1-38 | Repérer le nom noyau qui commande l'accord, transformer le genre et le nombre d'un groupe nominal et justifier les variations. | non couvert | - | non couverte |
 | FRA-CM1-39 | Distinguer les variations du verbe de celles du nom (tu élèves, des élèves). | non couvert | - | non couverte |
-| FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | - | non couverte |
-| FRA-CM1-41 | Connaître la composition du passé composé, retrouver l'infinitif du verbe et le mettre à la forme négative en plaçant bien la négation. | non couvert | - | non couverte |
+| FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | cm1-participe-etre-puzzle | non couverte |
+| FRA-CM1-41 | Connaître la composition du passé composé, retrouver l'infinitif du verbe et le mettre à la forme négative en plaçant bien la négation. | non couvert | cm1-passe-compose-choix | non couverte |
 | FRA-CM1-42 | Identifier dans la terminaison la marque de temps et la marque de personne, et repérer les variations du radical de certains verbes du premier groupe. | non couvert | - | non couverte |
 
 ## Histoire-géographie CM1
