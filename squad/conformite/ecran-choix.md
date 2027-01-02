@@ -103,6 +103,24 @@ rejoué en entier à `d5a7f527` : sans défaut.
 - En paysage, « Combien y a-t-il » peut passer à la ligne après « a- » : accepté, le mot se lit.
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 9 à `11e3c664` : grammaire du CM1
+
+2027-01-02, jar construit sur les textes de `11e3c664`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE,
+maintenu.** Joué sur `cm1-interrogation`, `cm1-complements`, `cm1-pronoms` et `cm1-accords-transformer`.
+
+- Les 48 questions à chaque fenêtre : du premier coup, corrigées après une erreur, et révélées. Les 12 questions à deux propositions
+  sont révélées dès la première erreur, avec l'indice.
+- `controle-ecran.js` à chaque état joué et à la fin : aucun défaut. Bas le plus bas :
+
+  | Bas limite | À l'arrivée | Après une réponse | Verdict |
+  |---|---|---|---|
+  | 1024 | 419 | 695 | 331 |
+  | 1133 | 252 | 315 | 385 |
+  | 551 | 252 | 315 | 331 |
+
+- Un cœur perdu par révélation, fin après la troisième. Comptes de fin exacts, réponses révélées relues.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
 ## Sprint 7 à `07441886` : élément court au CM2
 
 2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,

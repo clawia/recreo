@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-pronoms-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Distinguer les pronoms sujets et compléments, et remplacer un groupe nominal"
+lignesDeReferentiel: ["FRA-CM1-35"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-pronoms-choix.md.
+items:
+  - enonce: "« Tu me regardes. » Quel rôle joue « me » ?"
+    bonneReponse: "complément"
+    distracteurs: ["sujet"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe."
+    explication: "Qui est-ce qui regarde ? Toi. « Me » n'est pas le sujet : il complète le verbe."
+  - enonce: "« Nous chantons fort. » Quel rôle joue « Nous » ?"
+    bonneReponse: "sujet"
+    distracteurs: ["complément"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe."
+    explication: "Qui est-ce qui chante ? Nous : le verbe s'accorde avec ce pronom."
+  - enonce: "« Je la vois. » Quel rôle joue « la » ?"
+    bonneReponse: "complément"
+    distracteurs: ["sujet"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe."
+    explication: "Le sujet est « je ». « La » dit qui je vois : c'est un complément."
+  - enonce: "« Elle dort déjà. » Quel rôle joue « Elle » ?"
+    bonneReponse: "sujet"
+    distracteurs: ["complément"]
+    indice: "Demande « qui est-ce qui ? » devant le verbe."
+    explication: "Qui est-ce qui dort ? Elle : c'est le sujet."
+  - enonce: "« Le chien dort. » Remplace « Le chien » par un pronom."
+    bonneReponse: "Il dort."
+    distracteurs: ["Le dort.", "Elle dort."]
+    indice: "Le groupe est sujet : pense au genre et au nombre du nom."
+    explication: "« Le chien » est sujet, masculin singulier : « il »."
+  - enonce: "« Je vois le chien. » Remplace « le chien » par un pronom."
+    bonneReponse: "Je le vois."
+    distracteurs: ["Je il vois.", "Je lui vois."]
+    indice: "Ici, le groupe n'est pas le sujet, et le pronom passe devant le verbe."
+    explication: "« Le chien » est complément direct : « le », placé devant le verbe."
+  - enonce: "« Les fleurs sentent bon. » Remplace « Les fleurs » par un pronom."
+    bonneReponse: "Elles sentent bon."
+    distracteurs: ["Les sentent bon.", "Ils sentent bon."]
+    indice: "Le groupe est sujet : pense au genre et au nombre du nom."
+    explication: "« Les fleurs » est sujet, féminin pluriel : « elles »."
+  - enonce: "« Tu cueilles les fleurs. » Remplace « les fleurs » par un pronom."
+    bonneReponse: "Tu les cueilles."
+    distracteurs: ["Tu elles cueilles.", "Tu leur cueilles."]
+    indice: "Ici, le groupe n'est pas le sujet, et le pronom passe devant le verbe."
+    explication: "« Les fleurs » est complément direct au pluriel : « les »."
+  - enonce: "« Paul et moi jouons. » Remplace « Paul et moi » par un pronom."
+    bonneReponse: "Nous jouons."
+    distracteurs: ["Ils jouons.", "Vous jouons."]
+    indice: "Celui qui parle fait partie du groupe."
+    explication: "« Paul et moi », c'est « nous », comme le montre la terminaison « -ons »."
+  - enonce: "« J'ouvre la fenêtre. » Remplace « la fenêtre » par un pronom."
+    bonneReponse: "Je l'ouvre."
+    distracteurs: ["Je la ouvre.", "Je lui ouvre."]
+    indice: "Le verbe commence par une voyelle : regarde ce que devient le pronom."
+    explication: "« La » devient « l' » devant un verbe qui commence par une voyelle."
+  - enonce: "« Léo parle à sa voisine. » Remplace « à sa voisine » par un pronom."
+    bonneReponse: "Léo lui parle."
+    distracteurs: ["Léo la parle.", "Léo leur parle."]
+    indice: "On parle « à » quelqu'un : compte aussi combien de personnes."
+    explication: "Pour une seule personne après « à », on emploie « lui », au féminin comme au masculin."
+  - enonce: "« Nous écrivons aux correspondants. » Remplace « aux correspondants » par un pronom."
+    bonneReponse: "Nous leur écrivons."
+    distracteurs: ["Nous les écrivons.", "Nous lui écrivons."]
+    indice: "On écrit « à » quelqu'un : compte aussi combien de personnes."
+    explication: "« Aux » contient « à », et il y a plusieurs personnes : « leur »."

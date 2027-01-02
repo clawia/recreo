@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-accords-transformer-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Repérer le nom noyau et transformer le genre et le nombre d'un groupe nominal"
+lignesDeReferentiel: ["FRA-CM1-38"]
+#
+# S9-3, contenu neuf (R9). Verdict : squad/conformite/cm1-accords-transformer-choix.md.
+items:
+  - enonce: "« Les portes du garage de ma tante » Quel nom commande l'accord de « Les » ?"
+    bonneReponse: "portes"
+    distracteurs: ["garage", "tante"]
+    indice: "Cherche le nom dont parle tout le groupe."
+    explication: "On parle des portes : « portes » est le nom noyau, au pluriel."
+  - enonce: "« La couverture des livres de Léo est bleue. » Quel nom commande l'accord de « bleue » ?"
+    bonneReponse: "couverture"
+    distracteurs: ["livres", "Léo"]
+    indice: "Demande-toi ce qui est bleu."
+    explication: "C'est la couverture qui est bleue : « bleue » est au féminin singulier."
+  - enonce: "« Un panier de pommes mûres sur la table » Quel nom commande l'accord de « mûres » ?"
+    bonneReponse: "pommes"
+    distracteurs: ["panier", "table"]
+    indice: "Demande-toi ce qui est mûr, et regarde la fin de l'adjectif."
+    explication: "Ce sont les pommes qui sont mûres : « mûres » est au féminin pluriel."
+  - enonce: "« Les feuilles du chêne de la cour sont jaunes. » Quel nom commande l'accord de « jaunes » ?"
+    bonneReponse: "feuilles"
+    distracteurs: ["chêne", "cour"]
+    indice: "Demande-toi ce qui est jaune."
+    explication: "Ce sont les feuilles qui sont jaunes : « jaunes » est au pluriel."
+  - enonce: "Mets au féminin : « un voisin poli »."
+    bonneReponse: "une voisine polie"
+    distracteurs: ["une voisine poli", "une voisin polie"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au féminin : « une », « voisine », « polie »."
+  - enonce: "Mets au masculin : « une amie contente »."
+    bonneReponse: "un ami content"
+    distracteurs: ["un ami contente", "un amie content"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au masculin : « un », « ami », « content »."
+  - enonce: "Mets au masculin : « une cousine absente »."
+    bonneReponse: "un cousin absent"
+    distracteurs: ["un cousin absente", "un cousine absent"]
+    indice: "Change le déterminant, le nom et l'adjectif."
+    explication: "Les trois mots passent au masculin : « un », « cousin », « absent »."
+  - enonce: "Mets au pluriel : « le joli dessin »."
+    bonneReponse: "les jolis dessins"
+    distracteurs: ["les joli dessins", "les jolis dessin"]
+    indice: "Tous les mots du groupe prennent la marque du pluriel."
+    explication: "Le déterminant, l'adjectif et le nom passent au pluriel."
+  - enonce: "Mets au singulier : « les grandes fenêtres ouvertes »."
+    bonneReponse: "la grande fenêtre ouverte"
+    distracteurs: ["la grande fenêtre ouvertes", "la grandes fenêtre ouverte"]
+    indice: "N'oublie aucun des adjectifs, avant et après le nom."
+    explication: "Au singulier, le nom et les deux adjectifs perdent leur « s »."
+  - enonce: "Mets au pluriel : « un journal illustré »."
+    bonneReponse: "des journaux illustrés"
+    distracteurs: ["des journal illustrés", "des journaux illustré"]
+    indice: "Certains noms en « -al » changent de fin au pluriel."
+    explication: "« Journal » devient « journaux », et l'adjectif prend un « s »."
+  - enonce: "Mets au singulier : « Les petits chiens courent. »"
+    bonneReponse: "Le petit chien court."
+    distracteurs: ["Le petit chien courent.", "Le petits chien court."]
+    indice: "Le verbe change aussi, avec le sujet."
+    explication: "Le sujet est au singulier : le verbe ne prend pas « -ent »."
+  - enonce: "Mets au pluriel : « La fleur blanche tombe. »"
+    bonneReponse: "Les fleurs blanches tombent."
+    distracteurs: ["Les fleurs blanches tombe.", "Les fleurs blanche tombent."]
+    indice: "Le verbe change aussi, avec le sujet."
+    explication: "Le sujet est au pluriel : le verbe prend « -ent »."

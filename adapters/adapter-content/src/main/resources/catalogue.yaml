@@ -1550,3 +1550,45 @@ jeux:
     mecanique: saisie
     paquet: cm1-multiplier-4-5-8-saisie
     nombreDeManches: 10
+  - id: bandit-manchot-interrogation-cm1
+    titre: "Poser une question"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-interrogation-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-complements-cm1
+    titre: "Les compléments"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-complements-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-pronoms-cm1
+    titre: "Les pronoms"
+    consigne: "Lis la phrase, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-pronoms-choix
+    nombreDeManches: 10
+  - id: classer-groupe-nominal-cm1
+    titre: "Le groupe nominal"
+    consigne: "Range chaque mot ou groupe à sa place."
+    mecanique: associer
+    paquet: cm1-groupe-nominal-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-accords-transformer-cm1
+    titre: "Change le genre et le nombre"
+    consigne: "Lis bien, puis choisis la bonne réponse."
+    mecanique: choix
+    paquet: cm1-accords-transformer-choix
+    nombreDeManches: 10
+  - id: classer-nom-ou-verbe-cm1
+    titre: "Le même mot, nom ou verbe"
+    consigne: "Range chaque phrase selon le mot entre guillemets."
+    mecanique: associer
+    paquet: cm1-nom-ou-verbe-classer
+    nombreDeManches: 5
+  - id: classer-marques-verbe-cm1
+    titre: "Les morceaux du verbe"
+    consigne: "Range chaque morceau ou chaque verbe à sa place."
+    mecanique: associer
+    paquet: cm1-marques-verbe-classer
+    nombreDeManches: 5
