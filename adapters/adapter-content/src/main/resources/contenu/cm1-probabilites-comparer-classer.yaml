@@ -34,11 +34,11 @@ plateaux:
     indice: "Une chance sur deux, c'est 3 faces sur 6."
     explication: "Compte les faces : moins de 3, exactement 3, ou plus de 3."
     categories:
-      - nom: "Moins d'une sur deux"
+      - nom: "Moins d'une chance sur deux"
         elements: ["faire 5", "faire plus de 4"]
       - nom: "Une chance sur deux"
         elements: ["faire un nombre impair", "faire plus de 3"]
-      - nom: "Plus d'une sur deux"
+      - nom: "Plus d'une chance sur deux"
         elements: ["faire moins de 5", "faire au moins 3"]
   - support: ["Les dés et les pièces ne sont pas truqués. Les boules sont tirées sans voir."]
     indice: "Chaque issue a-t-elle autant de façons d'arriver que les autres ?"

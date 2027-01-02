@@ -11,12 +11,12 @@ lignesDeReferentiel: ["MAT-CM1-48"]
 # S10-1, contenu neuf. Verdict : squad/conformite/cm1-hasard-classer.md.
 plateaux:
   - indice: "Peut-on connaître le résultat avant de commencer ?"
-    explication: "Au dé, à la pièce et à la carte cachée, on ne peut pas savoir à l'avance. Un calcul ou un choix, si."
+    explication: "Au dé, à la pièce et à la carte cachée, on ne peut pas savoir à l'avance. Un calcul ou le calendrier, si."
     categories:
       - nom: "Dû au hasard"
         elements: ["La face d'un dé lancé", "Le côté d'une pièce lancée", "Une carte tirée sans la voir"]
       - nom: "Pas dû au hasard"
-        elements: ["Le résultat de 3 + 4", "Le feutre que Léa choisit", "Le jour qui suit lundi"]
+        elements: ["Le résultat de 3 + 4", "Le nombre de jours d'une semaine", "Le jour qui suit lundi"]
   - support: ["Un sac contient 3 billes rouges, 1 bleue et 2 vertes. On en tire une sans voir."]
     indice: "Cherche les couleurs qui sont dans le sac."
     explication: "On ne peut tirer que rouge, bleu ou vert : ce sont les trois issues."

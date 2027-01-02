@@ -18,7 +18,7 @@ plateaux:
   - enonce: "Le moment où un avion quitte le sol."
     tuiles: ["dé", "coll", "age"]
     enTrop: ["col", "aje"]
-    indice: "Pense au mot « coller » pour le milieu."
+    indice: "Au milieu du mot, faut-il un « l » ou deux ?"
     explication: "C'est le « décollage », de la même famille que « décoller »."
   - enonce: "La montée des passagers à bord d'un bateau ou d'un avion."
     tuiles: ["em", "barque", "ment"]

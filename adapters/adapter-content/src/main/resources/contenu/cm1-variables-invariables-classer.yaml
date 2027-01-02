@@ -51,7 +51,7 @@ plateaux:
         elements: ["« La » lune", "« Ma » sœur"]
       - nom: "Pluriel"
         elements: ["« Les » rois", "« Ces » nids"]
-  - indice: "Essaie de mettre « le » ou « la » à la place du mot."
+  - indice: "Essaie de mettre « le », « la » ou « les » à la place du mot."
     explication: "« des » et « ses » sont au pluriel. « une », « cette » et « ta » vont avec un nom féminin."
     categories:
       - nom: "Masculin singulier"
