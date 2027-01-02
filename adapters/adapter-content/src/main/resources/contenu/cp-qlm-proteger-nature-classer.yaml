@@ -17,7 +17,7 @@ plateaux:
       - {nom: "Protège la nature", elements: ["Aya ferme le robinet.", "Tom met son papier à la poubelle.", "Lina installe un nichoir."]}
       - {nom: "Abîme la nature", elements: ["Léo laisse l'eau couler.", "Nina jette un papier dans l'herbe.", "Sam casse un nid d'oiseau."]}
   - indice: "Pense aux plantes, aux animaux, aux déchets."
-    explication: "Un sac reste longtemps dans la forêt. Une fleur écrasée ne pousse plus."
+    explication: "Un sac reste longtemps dans la forêt. Une fleur écrasée est abîmée."
     categories:
       - {nom: "Protège la nature", elements: ["Jade arrose avec l'eau de pluie.", "Hugo met le carton au tri.", "Noé laisse l'escargot dans l'herbe."]}
       - {nom: "Abîme la nature", elements: ["Maya laisse un sac dans la forêt.", "Lina marche sur les fleurs.", "Malo arrache des branches."]}
