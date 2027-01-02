@@ -28,18 +28,15 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 | Couple au CP | Jeux joués (paquet) | Verdict |
 |---|---|---|
 | élément court | `cp-rangs-choix`, `cp-problemes-deux-etapes-choix` | **VALIDE** |
-| élément court, signe à placer | `cp-signes-calcul-choix` | **REFUSE** à `bec79413` (`P1625`) |
+| élément court, signe à placer | `cp-signes-calcul-choix` | **VALIDE** à `df7f067d` |
 
 - 51 parties, aucun défaut. Les 36 items trouvés du premier coup, corrigés après une erreur et révélés, à chaque fenêtre, jusqu'à la fin.
 - Verdict, bas le plus bas : 300 px sur 1024, 300 sur 1133 et 273 sur 551.
 - Les listes de `cp-rangs-choix` passent sur deux lignes, trois en paysage. L'ordre de lecture reste clair : accepté.
 
-**Motif du refus, un seul, `P1625`.** Rejoué à `bec79413`, 15 parties aux trois fenêtres : le signe prend la place du « ? », mais souligné.
-Le « - » souligné montre deux traits et se lit « = » : « 9 = 4 = 5 » au lieu de « 9 - 4 = 5 ». Dans un jeu qui apprend ces signes, c'est
-une erreur de fait. Même décision que `P0303`. Le « = » est juste, sur fond jaune sans trait.
-
-**Correction attendue** : « + » et « - » placés comme « = », en gras sur fond jaune, sans soulignement, à la confirmation et à la
-révélation. Un nombre placé reste souligné. Je rejouerai ces deux états.
+**`P1625`, levé.** Refusé à `bec79413` : le « - » placé était souligné et se lisait « = ». Rejoué à `df7f067d`, 16 parties aux trois
+fenêtres : les 9 items à signe montrent « + », « - » ou « = » en gras sur fond jaune, sans trait, à la confirmation et à la révélation.
+Aucun défaut.
 
 À l'écran de fin, « 50 ? 20 = 30 » garde son « ? » avec « La réponse : - » dessous, comme tous les jeux à choix (`P0420`) : accepté.
 

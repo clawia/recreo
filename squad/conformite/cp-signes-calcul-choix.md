@@ -14,4 +14,4 @@
 - Une seule réponse possible à chaque item, aucun 0 avec « + » ou « - », aucune chaîne « 47 + 3 = 50 + 5 ».
 - Distracteurs : l'autre opération, le signe « = », les nombres dans l'ordre inverse (« 2 - 6 »).
 - Les égalités des explications sont recalculées par script, justes.
-- Couverture : `MAT-CP-15` en entier, quand l'écran sera validé. Il est **refusé** à `bec79413` (`P1625`).
+- Couverture : `MAT-CP-15` en entier. Écran validé à `df7f067d`.

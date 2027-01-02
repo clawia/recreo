@@ -7,7 +7,7 @@
 ## Symptôme
 
 Dans `cp-signes-calcul-choix`, à la confirmation et à la révélation, « 9 - 4 = 5 » montre un « - » avec un trait dessous : deux traits,
-comme « = ». Le « + » est souligné aussi. **Écran refusé** (`ecran-choix.md`, sprint 8).
+comme « = ». Le « + » est souligné aussi. Écran refusé à `bec79413`.
 
 ## Preuve
 
@@ -20,5 +20,5 @@ Jar construit depuis `bec79413`, capture à 640 x 1024 de la révélation de « 
 
 ## Correction
 
-`supports.html` pose `reponse-placee--signe` pour « + » et « - ». Cas « plus » et « moins » dans `ReponsePlaceeTest`. Reste à
-`nadia-prof` de rejouer la confirmation et la révélation des items à signe.
+`supports.html` pose `reponse-placee--signe` pour « + » et « - ». Cas « plus » et « moins » dans `ReponsePlaceeTest`. Vérifié par
+`nadia-prof` en jouant à `df7f067d`, aux trois fenêtres (`ecran-choix.md`).
