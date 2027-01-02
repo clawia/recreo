@@ -1,0 +1,77 @@
+schema: 1
+id: cm1-ordre-grandeur-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Estimer le résultat d'une opération"
+lignesDeReferentiel: ["MAT-CM1-25"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-ordre-grandeur-choix.md.
+items:
+  - enonce: "Combien font à peu près 398 + 203 ?"
+    bonneReponse: "600"
+    distracteurs: ["60", "6 000"]
+    indice: "Remplace chaque nombre par un nombre rond tout proche."
+    explication: "398 est proche de 400 et 203 de 200 : 400 + 200 = 600."
+  - enonce: "Combien font à peu près 1 995 + 3 010 ?"
+    bonneReponse: "5 000"
+    distracteurs: ["50 000", "500 000"]
+    indice: "Arrondis chaque nombre au millier le plus proche."
+    explication: "2 000 + 3 000 = 5 000."
+  - enonce: "Combien font à peu près 19,8 + 30,4 ?"
+    bonneReponse: "50"
+    distracteurs: ["500", "5 000"]
+    indice: "Arrondis chaque nombre à la dizaine la plus proche."
+    explication: "19,8 est proche de 20 et 30,4 de 30 : 20 + 30 = 50."
+  - enonce: "Combien font à peu près 902 - 397 ?"
+    bonneReponse: "500"
+    distracteurs: ["50", "5"]
+    indice: "Remplace chaque nombre par la centaine la plus proche."
+    explication: "900 - 400 = 500."
+  - enonce: "Combien font à peu près 8 015 - 1 980 ?"
+    bonneReponse: "6 000"
+    distracteurs: ["600", "60"]
+    indice: "Arrondis chaque nombre au millier le plus proche."
+    explication: "8 000 - 2 000 = 6 000."
+  - enonce: "Combien font à peu près 60,3 - 9,7 ?"
+    bonneReponse: "50"
+    distracteurs: ["5", "500"]
+    indice: "Arrondis chaque nombre à la dizaine la plus proche."
+    explication: "60 - 10 = 50."
+  - enonce: "Combien font à peu près 39 × 21 ?"
+    bonneReponse: "800"
+    distracteurs: ["80", "8 000"]
+    indice: "Arrondis chaque nombre à la dizaine, puis multiplie."
+    explication: "40 × 20 = 800."
+  - enonce: "Combien font à peu près 51 × 98 ?"
+    bonneReponse: "5 000"
+    distracteurs: ["150", "500"]
+    indice: "Arrondis 51 à la dizaine et 98 à la centaine."
+    explication: "50 × 100 = 5 000."
+  - enonce: "Combien font à peu près 302 × 4 ?"
+    bonneReponse: "1 200"
+    distracteurs: ["300", "12 000"]
+    indice: "Remplace 302 par un nombre rond tout proche."
+    explication: "300 × 4 = 1 200."
+  - enonce: "Combien font à peu près 812 ÷ 4 ?"
+    bonneReponse: "200"
+    distracteurs: ["800", "2 000"]
+    indice: "Remplace 812 par un nombre rond, puis partage-le en 4."
+    explication: "800 ÷ 4 = 200."
+  - enonce: "Sans calculer, quel résultat est beaucoup trop petit pour 52 × 19 ?"
+    bonneReponse: "98"
+    distracteurs: ["988", "1 008"]
+    indice: "Estime d'abord avec des dizaines."
+    explication: "50 × 20 = 1 000 : 98 est environ dix fois trop petit."
+  - enonce: "Sans calculer, quel résultat est beaucoup trop grand pour 603 - 298 ?"
+    bonneReponse: "901"
+    distracteurs: ["305", "295"]
+    indice: "Quand on retire, le résultat est plus petit que le nombre de départ."
+    explication: "901 dépasse 603. 600 - 300 = 300 : le résultat est proche de 300."
+  - enonce: "Combien font à peu près 6,9 × 8 ?"
+    bonneReponse: "56"
+    distracteurs: ["15", "560"]
+    indice: "Remplace 6,9 par le nombre entier le plus proche."
+    explication: "7 × 8 = 56."

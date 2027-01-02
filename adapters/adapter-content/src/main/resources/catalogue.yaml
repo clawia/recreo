@@ -1634,3 +1634,45 @@ jeux:
     mecanique: choix
     paquet: cm1-proportionnalite-choix
     nombreDeManches: 10
+  - id: bandit-manchot-ordre-grandeur-cm1
+    titre: "À peu près combien ?"
+    consigne: "Choisis la meilleure réponse."
+    mecanique: choix
+    paquet: cm1-ordre-grandeur-choix
+    nombreDeManches: 10
+  - id: associer-longueurs-masses-cm1
+    titre: "La bonne unité"
+    consigne: "Relie chaque objet ou trajet à sa mesure."
+    mecanique: associer
+    paquet: cm1-longueurs-masses-relier
+    nombreDeManches: 3
+  - id: associer-hasard-cm1
+    titre: "Possible ou certain ?"
+    consigne: "Range chaque étiquette dans la bonne case."
+    mecanique: associer
+    paquet: cm1-hasard-classer
+    nombreDeManches: 5
+  - id: associer-probabilites-cm1
+    titre: "Qui a le plus de chances ?"
+    consigne: "Range chaque étiquette dans la bonne case."
+    mecanique: associer
+    paquet: cm1-probabilites-comparer-classer
+    nombreDeManches: 4
+  - id: bandit-manchot-mot-inconnu-cm1
+    titre: "Devine le sens du mot"
+    consigne: "Choisis le sens du mot."
+    mecanique: choix
+    paquet: cm1-mot-inconnu-choix
+    nombreDeManches: 10
+  - id: puzzle-mots-composer-cm1
+    titre: "Les mots en morceaux"
+    consigne: "Lis la définition, puis écris le mot avec les tuiles."
+    mecanique: puzzle
+    paquet: cm1-mots-composer-puzzle
+    nombreDeManches: 5
+  - id: associer-variables-invariables-cm1
+    titre: "Les mots qui changent"
+    consigne: "Range chaque mot dans la bonne case."
+    mecanique: associer
+    paquet: cm1-variables-invariables-classer
+    nombreDeManches: 5

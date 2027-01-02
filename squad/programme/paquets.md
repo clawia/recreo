@@ -443,3 +443,17 @@ Mêmes règles que les paquets à associer.
 | cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
 | cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
 | cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 mathématiques et français (S10-1)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-ordre-grandeur-choix | MAT-CM1-25 | validé | cm1-ordre-grandeur-choix.md:7 | oui |
+| cm1-longueurs-masses-relier | MAT-CM1-34 | validé | cm1-longueurs-masses-relier.md:7 | oui |
+| cm1-hasard-classer | MAT-CM1-48 | validé | cm1-hasard-classer.md:7 | oui |
+| cm1-probabilites-comparer-classer | MAT-CM1-49 | validé | cm1-probabilites-comparer-classer.md:7 | oui |
+| cm1-mot-inconnu-choix | FRA-CM1-26 | validé | cm1-mot-inconnu-choix.md:7 | oui |
+| cm1-mots-composer-puzzle | FRA-CM1-28 | validé | cm1-mots-composer-puzzle.md:7 | oui |
+| cm1-variables-invariables-classer | FRA-CM1-37 | validé | cm1-variables-invariables-classer.md:7 | oui |

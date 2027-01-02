@@ -59,6 +59,16 @@ script, une partie des captures relue. `controle-ecran.js` à chaque état joué
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 10 : S10-1 au CM1
+
+2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. **Élément court et phrase, au CM1 : VALIDE, maintenu.** Joué sur
+`cm1-ordre-grandeur-choix` et `cm1-mot-inconnu-choix`.
+
+- Les 25 questions à chaque fenêtre : du premier coup, après une erreur, et révélées. De 13 à 24 parties par jeu et par fenêtre.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 527 px sur 1024, 360 sur 1133 et 360 sur 551.
+- Une page de Chromium s'est arrêtée une fois pendant le script (`P1813`) ; la fenêtre a été rejouée en entier.
+- Une partie des captures relue. Non joué : clavier, vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 : nombres et calcul du CP
 
 2027-01-02, jar construit depuis `c946c146` (`s08-cp-nombres` et `round-three` à `b4379f88`), aux trois fenêtres d'`ADR-0009`, doigt

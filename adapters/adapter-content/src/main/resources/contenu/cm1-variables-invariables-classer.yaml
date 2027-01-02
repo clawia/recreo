@@ -1,0 +1,62 @@
+schema: 1
+id: cm1-variables-invariables-classer
+type: categories
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Identifier les mots variables, leurs critères de variation et les variations des déterminants"
+lignesDeReferentiel: ["FRA-CM1-37"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-variables-invariables-classer.md.
+plateaux:
+  - indice: "Essaie de changer la phrase : le mot entre guillemets change-t-il d'écriture ?"
+    explication: "« petit », « chante » et « les » changent. « toujours », « dans » et « et » ne changent jamais."
+    categories:
+      - nom: "Variable"
+        elements: ["Un « petit » chat.", "Elle « chante ».", "« Les » pommes."]
+      - nom: "Invariable"
+        elements: ["Il vient « toujours ».", "Je suis « dans » l'eau.", "Toi « et » moi."]
+  - indice: "Un mot qui finit par « s » n'est pas forcément un pluriel."
+    explication: "« rouges », « partons » et « cette » changent. « lentement », « avec » et « mais » ne changent pas."
+    categories:
+      - nom: "Variable"
+        elements: ["Des fleurs « rouges ».", "Nous « partons ».", "« Cette » route."]
+      - nom: "Invariable"
+        elements: ["Il marche « lentement ».", "Il joue « avec » Tom.", "Lent « mais » sûr."]
+  - indice: "Un verbe change avec la personne et le temps. Un adjectif change avec le genre et le nombre."
+    explication: "« lourd » et « un » suivent le genre et le nombre. « cours » et « riront » sont des verbes."
+    categories:
+      - nom: "Genre et nombre"
+        elements: ["Un sac « lourd ».", "« Un » vélo."]
+      - nom: "Personne et temps"
+        elements: ["Tu « cours » vite.", "Ils « riront »."]
+      - nom: "Ne varie pas"
+        elements: ["Il dort « souvent ».", "« Sous » la table."]
+  - indice: "Demande-toi : est-ce un verbe, un mot qui va avec un nom, ou un mot qui ne change pas ?"
+    explication: "« verte » et « ce » suivent le nom. « lisais » et « finirez » changent avec la personne et le temps."
+    categories:
+      - nom: "Genre et nombre"
+        elements: ["Une robe « verte ».", "« Ce » pont."]
+      - nom: "Personne et temps"
+        elements: ["Je « lisais ».", "Vous « finirez »."]
+      - nom: "Ne varie pas"
+        elements: ["Venez « demain ».", "Un pain « sans » sel."]
+  - indice: "Le nom qui suit dit s'il y en a un ou plusieurs, et s'il est masculin ou féminin."
+    explication: "Au pluriel, « les » et « ces » servent pour le masculin comme pour le féminin."
+    categories:
+      - nom: "Masculin singulier"
+        elements: ["« Le » chien", "« Mon » vélo", "« Cet » arbre"]
+      - nom: "Féminin singulier"
+        elements: ["« La » lune", "« Ma » sœur"]
+      - nom: "Pluriel"
+        elements: ["« Les » rois", "« Ces » nids"]
+  - indice: "Essaie de mettre « le », « la » ou « les » à la place du mot."
+    explication: "« des » et « ses » sont au pluriel. « une », « cette » et « ta » vont avec un nom féminin."
+    categories:
+      - nom: "Masculin singulier"
+        elements: ["« Un » lac", "« Ce » mur"]
+      - nom: "Féminin singulier"
+        elements: ["« Une » clé", "« Cette » nuit", "« Ta » main"]
+      - nom: "Pluriel"
+        elements: ["« Des » œufs", "« Ses » gants"]

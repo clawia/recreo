@@ -165,6 +165,30 @@ simulé sauf à 744 x 1133. `controle-ecran.js` à chaque état joué et à la f
 
 Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
+## Sprint 10 : S10-1 au CM1
+
+2027-01-02, jar construit depuis le contenu de `897dd751`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| paires | `cm1-longueurs-masses-relier` | **VALIDE** |
+| catégories | `cm1-variables-invariables-classer` | **VALIDE** |
+| catégories + texte support | `cm1-hasard-classer`, `cm1-probabilites-comparer-classer` | **VALIDE** |
+
+- Les 22 plateaux à chaque fenêtre : du premier coup et après une erreur. Ceux à relier sont aussi révélés. Ceux à classer ont 2 ou 3
+  catégories : jamais de révélation, l'enfant finit toujours son plateau.
+- Bas le plus bas, à l'arrivée, pour 1024, 1133 et 551 :
+
+  | Jeu | 640 x 1024 | 744 x 1133 | 1024 x 640 |
+  |---|---|---|---|
+  | `cm1-longueurs-masses-relier` | 977 | 950 | 602 |
+  | `cm1-variables-invariables-classer` | 753 | 715 | 469 |
+  | `cm1-hasard-classer` | 831 | 804 | 602 |
+  | `cm1-probabilites-comparer-classer` | 831 | 777 | 624 |
+
+- Défilement en paysage : accepté (M2m), pour un support ou des éléments longs.
+- Une partie des captures relue. Non joué : clavier, vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `0dae7957` : calcul au CM1
 
 2027-01-02, jar construit depuis `0dae7957`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à l'arrivée, après chaque réponse et à

@@ -1,0 +1,76 @@
+schema: 1
+id: cm1-mot-inconnu-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Vocabulaire"
+  competence: "Chercher le sens d'un mot inconnu par sa formation et son contexte"
+lignesDeReferentiel: ["FRA-CM1-26"]
+#
+# S10-1, contenu neuf. Verdict : squad/conformite/cm1-mot-inconnu-choix.md.
+# Sens : Dictionnaire de l'Academie francaise, 9e edition, entree de chaque mot, consultee le 2027-01-02 sur
+# cnrtl.fr/definition/academie9/<mot>, et sur dictionnaire-academie.fr pour penaud (A9P1306), vetuste (A9V0642) et
+# transvaser (A9T1990).
+# Items 1 a 4 par la formation, 5 a 8 par la phrase, 9 a 12 par les deux.
+items:
+  - enonce: "Que veut dire le mot « dépaver » ?"
+    bonneReponse: "enlever les pavés"
+    distracteurs: ["poser des pavés", "marcher sur les pavés"]
+    indice: "Cherche le petit mot que tu connais, puis regarde le début."
+    explication: "Dans « dépaver », il y a « pavé », et « dé- » veut dire qu'on enlève."
+  - enonce: "Que veut dire le mot « bimensuel » ?"
+    bonneReponse: "qui paraît deux fois par mois"
+    distracteurs: ["qui paraît tous les deux mois", "qui dure deux semaines de suite"]
+    indice: "Regarde le début et pense au mot « mois »."
+    explication: "« bi- » veut dire deux fois, et « mensuel » se rapporte au mois. Tous les deux mois se dit « bimestriel »."
+  - enonce: "Que veut dire le mot « inaudible » ?"
+    bonneReponse: "qu'on ne peut pas entendre"
+    distracteurs: ["qu'on ne peut pas voir", "qu'on entend très bien"]
+    indice: "Pense à « audio », et regarde le début du mot."
+    explication: "« in- » veut dire « ne pas », et « audible » veut dire « que l'on peut entendre »."
+  - enonce: "Que veut dire le mot « chênaie » ?"
+    bonneReponse: "un bois planté de chênes"
+    distracteurs: ["le fruit du chêne", "une table en chêne"]
+    indice: "La fin du mot est la même que dans « roseraie »."
+    explication: "La terminaison « -aie » désigne un lieu planté d'arbres ou de plantes : « chêne », « chênaie »."
+  - enonce: "« La foule en liesse chantait et dansait après la victoire. » Que veut dire « liesse » ?"
+    bonneReponse: "une grande joie"
+    distracteurs: ["une longue file", "un lien entre les gens"]
+    indice: "Que font les gens de la foule, et à quel moment ?"
+    explication: "On chante et on danse après une victoire : la liesse est une grande joie."
+  - enonce: "« Le chien a volé un biscuit et baisse la tête, tout penaud. » Que veut dire « penaud » ?"
+    bonneReponse: "honteux et gêné"
+    distracteurs: ["fier et content", "blessé au cou"]
+    indice: "Comment se sent-on quand on est pris en faute ?"
+    explication: "Le chien a fait une bêtise et baisse la tête : il a honte."
+  - enonce: "« La maison était vétuste : le toit fuyait et les murs se fendaient. » Que veut dire « vétuste » ?"
+    bonneReponse: "vieille et abîmée"
+    distracteurs: ["couverte comme d'un vêtement", "très grande et claire"]
+    indice: "Lis ce qui arrive au toit et aux murs."
+    explication: "Un toit qui fuit et des murs fendus montrent une maison vieille et abîmée."
+  - enonce: "« Son repas fut frugal : un bout de pain et une pomme. » Que veut dire « frugal » ?"
+    bonneReponse: "très simple et léger"
+    distracteurs: ["fait seulement de fruits", "plein de bonnes choses"]
+    indice: "Regarde tout ce que contient le repas."
+    explication: "Du pain et une pomme : c'est un repas simple et léger. Il n'y a pas que des fruits."
+  - enonce: "« Le chevrier mène ses bêtes dans la montagne et les trait. » Que veut dire « chevrier » ?"
+    bonneReponse: "celui qui garde les chèvres"
+    distracteurs: ["celui qui soigne les chevaux", "l'abri où dorment les chèvres"]
+    indice: "Cherche l'animal dans le mot, puis ce que fait la personne."
+    explication: "Le mot « chevrier » vient de « chèvre » : « -ier » désigne la personne qui s'en occupe."
+  - enonce: "« À l'usine, une machine va ensacher le riz avant le départ. » Que veut dire « ensacher » ?"
+    bonneReponse: "mettre dans des sacs"
+    distracteurs: ["vider les sacs", "faire cuire à l'eau"]
+    indice: "Quel objet vois-tu au milieu du mot ?"
+    explication: "Dans « ensacher », il y a « sac », et « en- » veut dire « dans »."
+  - enonce: "« Une fumée blanchâtre sortait du tuyau. » Que veut dire « blanchâtre » ?"
+    bonneReponse: "d'un blanc pas très net"
+    distracteurs: ["d'un blanc éclatant", "d'un noir très foncé"]
+    indice: "La fin « -âtre » change un peu la couleur."
+    explication: "« -âtre » dit que la couleur n'est pas franche : « blanchâtre » tire sur le blanc."
+  - enonce: "« Il faut transvaser la soupe de la casserole dans un bocal. » Que veut dire « transvaser » ?"
+    bonneReponse: "verser d'un récipient dans un autre"
+    distracteurs: ["réchauffer dans un vase", "remuer avec une cuillère"]
+    indice: "Pense à « vase » et au début du mot, comme dans « transporter »."
+    explication: "« trans- » veut dire « d'un endroit à un autre » : on fait passer la soupe dans un autre récipient."
