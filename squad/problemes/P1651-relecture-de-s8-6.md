@@ -1,5 +1,5 @@
 # P1651 - Écarts de relecture de S8-6
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par : `relecteur-pedagogique`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 ## Symptôme
@@ -11,7 +11,8 @@ Deux écarts de `67e314e5` restent à corriger : une question à deux réponses 
 ## Cause
 Non recherchée.
 ## Correction
-Textes proposés.
+Textes proposés, appliqués par `lea-dev`. Tests ciblés et contrôle d'écran des 7 paquets verts après intégration de
+`round-three`.
 
 Dernier item de `cm1-verbe-sujet-choix`, distracteurs et indice inchangés :
 - énoncé : « Les grosses pommes rouges mûrissent. » Quel est le type du sujet ?

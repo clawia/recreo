@@ -10,7 +10,7 @@ lignesDeReferentiel: ["FRA-CM1-34"]
 #
 # S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-classes-mots-classer.md.
 plateaux:
-  - indice: "Un possessif dit à qui c'est, un démonstratif montre."
+  - indice: "Un possessif dit à qui c'est, un démonstratif montre. L'article ne fait ni l'un ni l'autre."
     explication: "« Le » et « une » sont des articles, « mon » et « ses » disent à qui c'est, « ce » et « cette » montrent."
     categories:
       - nom: "Article"
@@ -19,7 +19,7 @@ plateaux:
         elements: ["« Mon » vélo est rouge.", "« Ses » bottes brillent."]
       - nom: "Démonstratif"
         elements: ["« Ce » pain est chaud.", "« Cette » rue est calme."]
-  - indice: "Un possessif dit à qui c'est, un démonstratif montre."
+  - indice: "Un possessif dit à qui c'est, un démonstratif montre. L'article ne fait ni l'un ni l'autre."
     explication: "« Un » et « les » sont des articles, « notre » et « ta » disent à qui c'est, « cet » et « ces » montrent."
     categories:
       - nom: "Article"

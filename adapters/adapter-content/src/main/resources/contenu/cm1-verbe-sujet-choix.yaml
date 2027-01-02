@@ -65,8 +65,8 @@ items:
     distracteurs: ["un pronom personnel", "un groupe nominal"]
     indice: "Trouve d'abord le sujet, puis regarde de quels mots il est fait."
     explication: "Le sujet « Paul et Zoé » est fait de deux noms."
-  - enonce: "« Les pommes du verger mûrissent. » Quel est le type du sujet ?"
+  - enonce: "« Les grosses pommes rouges mûrissent. » Quel est le type du sujet ?"
     bonneReponse: "un groupe nominal"
     distracteurs: ["un pronom personnel", "plusieurs noms"]
     indice: "Trouve d'abord le sujet, puis cherche son nom principal."
-    explication: "« Les pommes du verger » est un groupe nominal : « du verger » précise le nom « pommes »."
+    explication: "« Les grosses pommes rouges » est un groupe nominal : « grosses » et « rouges » précisent le nom « pommes »."
