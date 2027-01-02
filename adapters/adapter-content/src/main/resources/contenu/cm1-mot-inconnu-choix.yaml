@@ -9,7 +9,9 @@ descripteur:
 lignesDeReferentiel: ["FRA-CM1-26"]
 #
 # S10-1, contenu neuf. Verdict : squad/conformite/cm1-mot-inconnu-choix.md.
-# Sens : Dictionnaire de l'Academie francaise, 9e edition, entree de chaque mot (citee de memoire, non consultee).
+# Sens : Dictionnaire de l'Academie francaise, 9e edition, entree de chaque mot, consultee le 2027-01-02 sur
+# cnrtl.fr/definition/academie9/<mot>, et sur dictionnaire-academie.fr pour penaud (A9P1306), vetuste (A9V0642) et
+# transvaser (A9T1990).
 # Items 1 a 4 par la formation, 5 a 8 par la phrase, 9 a 12 par les deux.
 items:
   - enonce: "Que veut dire le mot « dépaver » ?"
@@ -56,7 +58,7 @@ items:
     bonneReponse: "celui qui garde les chèvres"
     distracteurs: ["celui qui soigne les chevaux", "l'abri où dorment les chèvres"]
     indice: "Cherche l'animal dans le mot, puis ce que fait la personne."
-    explication: "« chevrier » vient de « chèvre » : « -ier » désigne la personne qui s'en occupe."
+    explication: "Le mot « chevrier » vient de « chèvre » : « -ier » désigne la personne qui s'en occupe."
   - enonce: "« À l'usine, une machine va ensacher le riz avant le départ. » Que veut dire « ensacher » ?"
     bonneReponse: "mettre dans des sacs"
     distracteurs: ["vider les sacs", "faire cuire à l'eau"]

@@ -28,7 +28,7 @@ items:
   - enonce: "Combien font à peu près 902 - 397 ?"
     bonneReponse: "500"
     distracteurs: ["50", "5"]
-    indice: "Remplace chaque nombre par un nombre de centaines tout rond."
+    indice: "Remplace chaque nombre par la centaine la plus proche."
     explication: "900 - 400 = 500."
   - enonce: "Combien font à peu près 8 015 - 1 980 ?"
     bonneReponse: "6 000"
@@ -60,12 +60,12 @@ items:
     distracteurs: ["800", "2 000"]
     indice: "Remplace 812 par un nombre rond, puis partage-le en 4."
     explication: "800 ÷ 4 = 200."
-  - enonce: "Sans calculer, quel nombre est beaucoup trop petit pour 52 × 19 ?"
+  - enonce: "Sans calculer, quel résultat est beaucoup trop petit pour 52 × 19 ?"
     bonneReponse: "98"
     distracteurs: ["988", "1 008"]
     indice: "Estime d'abord avec des dizaines."
     explication: "50 × 20 = 1 000 : 98 est environ dix fois trop petit."
-  - enonce: "Sans calculer, quel nombre est beaucoup trop grand pour 603 - 298 ?"
+  - enonce: "Sans calculer, quel résultat est beaucoup trop grand pour 603 - 298 ?"
     bonneReponse: "901"
     distracteurs: ["305", "295"]
     indice: "Quand on retire, le résultat est plus petit que le nombre de départ."

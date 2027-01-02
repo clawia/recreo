@@ -35,7 +35,7 @@ plateaux:
         elements: ["un dix", "un sept", "un joker"]
   - support: ["On lance un dé dont les six faces vont de 1 à 6."]
     indice: "Certain : cela arrive à chaque fois. Impossible : cela n'arrive jamais."
-    explication: "Le 7 et le 0 n'existent pas. Tous les nombres du dé sont plus petits que 7."
+    explication: "Le 7 et le 0 ne sont pas sur le dé. Tous les nombres du dé sont plus petits que 7."
     categories:
       - nom: "Impossible"
         elements: ["faire 7", "faire 0"]

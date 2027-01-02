@@ -49,7 +49,7 @@ plateaux:
       - nom: "Pas la même chance"
         elements: ["Sac : 2 noires, 7 blanches", "Un dé : 6 ou pas 6", "Sac : 9 noires, 1 blanche"]
   - support: ["Les dés ne sont pas truqués. Les boules sont tirées sans voir."]
-    indice: "Deux issues ne veut pas dire une chance sur deux. Compte."
+    indice: "Avoir deux issues ne veut pas dire avoir une chance sur deux. Compte."
     explication: "« 1 ou pas 1 » : deux issues, mais pas une chance sur deux. Pair ou impair : trois faces chacun."
     categories:
       - nom: "Même chance"

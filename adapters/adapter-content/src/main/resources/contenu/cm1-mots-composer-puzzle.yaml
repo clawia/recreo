@@ -24,13 +24,13 @@ plateaux:
     tuiles: ["em", "barque", "ment"]
     enTrop: ["en", "man"]
     indice: "Regarde la lettre qui suit la première syllabe."
-    explication: "On écrit « em » devant un « b ». « embarquement » est de la même famille que « barque »."
+    explication: "On écrit « em » devant un « b ». Le mot « embarquement » est de la même famille que « barque »."
   - enonce: "En ayant du mal à attendre."
     tuiles: ["im", "pati", "emment"]
     enTrop: ["amment", "in"]
     indice: "La fin se prononce « a-ment », mais comment s'écrit-elle ici ?"
     explication: "C'est « impatiemment » : il vient de « impatient », qui finit par « -ent »."
-  - enonce: "Qui a beaucoup de chagrin."
+  - enonce: "Se dit d'un garçon qui a beaucoup de chagrin."
     tuiles: ["mal", "heur", "eux"]
     enTrop: ["eur", "euse"]
     indice: "Une lettre muette se cache au milieu."
@@ -44,7 +44,7 @@ plateaux:
     tuiles: ["plon", "ge", "on"]
     enTrop: ["gon", "plom"]
     indice: "Quelle lettre faut-il ajouter pour garder le son « j » devant « o » ?"
-    explication: "C'est un « plongeon » : le « e » garde le son du « g ». Même famille que « plonger »."
+    explication: "C'est un « plongeon » : le « e » donne au « g » le son « j ». Même famille que « plonger »."
   - enonce: "Le plus gros animal qui vit sur la terre ferme."
     tuiles: ["é", "lé", "phant"]
     enTrop: ["phan", "fant"]
