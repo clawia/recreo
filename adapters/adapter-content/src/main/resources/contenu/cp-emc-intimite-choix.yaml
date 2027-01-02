@@ -15,7 +15,7 @@ items:
     bonneReponse: "il attend son tour dehors"
     distracteurs: ["il ouvre pour voir", "il secoue la poignée"]
     indice: "La porte fermée dit : « Attends. »"
-    explication: "Derrière une porte fermée, chacun a droit au calme."
+    explication: "Derrière la porte, on a droit au calme."
   - enonce: "Nina se change au vestiaire. Que fait Sam ?"
     bonneReponse: "il la laisse se changer"
     distracteurs: ["il reste à côté d'elle", "il vient lui parler de près"]
@@ -31,17 +31,17 @@ items:
     distracteurs: ["elle lui parle à travers la porte", "elle entrouvre un peu la porte"]
     indice: "Paul a besoin d'être seul ici."
     explication: "On attend que l'autre sorte."
-  - enonce: "Aya ne veut pas faire la bise. Que peut-elle faire ?"
+  - enonce: "Aya ne veut pas faire la bise. Comment peut-elle refuser ?"
     bonneReponse: "dire non et faire un signe"
     distracteurs: ["se forcer", "se cacher sans rien dire"]
-    indice: "On a le droit de dire non."
+    indice: "Aya peut saluer sans faire la bise."
     explication: "Aya a le droit de dire non. Un signe de la main salue aussi."
-  - enonce: "Hugo ne veut pas de photo. Que peut-il dire ?"
+  - enonce: "Hugo ne veut pas de photo. Comment peut-il refuser ?"
     bonneReponse: "« Non, merci. »"
     distracteurs: ["« Bon, si tu veux vraiment. »", "« Je n'ai pas le choix. »"]
-    indice: "C'est son image."
+    indice: "Quelle phrase dit qu'il ne veut pas ?"
     explication: "Hugo a le droit de refuser une photo."
-  - enonce: "Malo veut s'habiller seul. Que peut-il dire ?"
+  - enonce: "Malo veut s'habiller seul. Comment le demander ?"
     bonneReponse: "« Je veux être seul. »"
     distracteurs: ["« Bon, reste. »", "« Je dois te laisser regarder. »"]
     indice: "Il a le droit de demander."
@@ -56,18 +56,18 @@ items:
     distracteurs: ["à personne", "à un élève plus petit"]
     indice: "Cherche un adulte."
     explication: "Un adulte peut agir. Noé peut en parler à sa maîtresse."
-  - enonce: "La porte des toilettes ferme mal. Maya est gênée. Que faire ?"
-    bonneReponse: "le dire au directeur"
-    distracteurs: ["ne plus jamais aller aux toilettes", "attendre"]
+  - enonce: "Aux toilettes, la porte ferme mal. Que fait Maya ?"
+    bonneReponse: "elle le dit au directeur"
+    distracteurs: ["elle n'y va plus", "elle attend sans rien dire"]
     indice: "Un adulte peut faire réparer."
     explication: "Le directeur peut faire réparer la porte."
   - enonce: "Au vestiaire, Paul se sent gêné. À qui parler ?"
     bonneReponse: "à l'infirmière"
     distracteurs: ["à personne, ce n'est rien", "à un copain, en secret"]
     indice: "Un adulte écoute ce qui gêne."
-    explication: "L'infirmière écoute. On a le droit de dire ce qui gêne."
+    explication: "L'infirmière écoute. On a le droit d'en parler."
   - enonce: "Zoé a été gênée il y a longtemps. Peut-elle en parler ?"
     bonneReponse: "oui, à un adulte"
     distracteurs: ["non, c'est trop tard", "oui, mais le jour même"]
     indice: "Est-ce qu'il est trop tard ?"
-    explication: "On peut en parler à un adulte, même longtemps après."
+    explication: "On peut en parler, même longtemps après. Un adulte écoute."

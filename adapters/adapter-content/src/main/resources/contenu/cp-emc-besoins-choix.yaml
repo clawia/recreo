@@ -48,7 +48,7 @@ items:
     explication: "Parler plus bas donne du calme."
   - enonce: "« J'ai besoin d'être seule », dit Maya. Que fait Hugo ?"
     bonneReponse: "il la laisse un peu tranquille"
-    distracteurs: ["il s'assoit tout contre elle", "il appelle la bande"]
+    distracteurs: ["il s'assoit tout contre elle", "il appelle les autres"]
     indice: "Écoute ce qu'elle demande."
     explication: "Maya demande à être seule. L'écouter, c'est l'aider."
   - enonce: "« Laisse-moi seul un moment », dit Noé. Que fait Zoé ?"

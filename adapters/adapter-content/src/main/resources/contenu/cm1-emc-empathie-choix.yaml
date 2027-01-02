@@ -26,12 +26,12 @@ items:
     distracteurs: ["oui, sinon on ne peut pas aider l'autre", "non, il suffit de deviner vite"]
     indice: "L'autre peut réagir autrement que soi."
     explication: "Chacun ressent à sa façon : il faut comprendre, pas copier."
-  - enonce: "Sami adore les chiens. Inès recule et serre les bras quand un chien approche. Que ressent-elle ?"
+  - enonce: "Sami adore les chiens, mais Inès recule et serre les bras quand un chien approche. Que ressent-elle ?"
     bonneReponse: "de la peur : elle recule"
     distracteurs: ["de la joie, comme Sami qui aime les chiens", "de la colère, parce que Sami aime les chiens"]
     indice: "Regarde le corps d'Inès, pas les goûts de Sami."
     explication: "Inès recule : elle a peur, même si Sami aime les chiens."
-  - enonce: "Léa adore les exposés. Hugo, lui, a la voix qui tremble avant le sien. Quel indice montre qu'il a peur ?"
+  - enonce: "Léa adore les exposés, mais Hugo a la voix qui tremble avant le sien. Quel indice montre qu'il a peur ?"
     bonneReponse: "sa voix qui tremble"
     distracteurs: ["ses notes posées sur la table", "le goût de Léa pour les exposés"]
     indice: "Cherche ce qui se passe chez Hugo."
@@ -62,7 +62,7 @@ items:
     indice: "Que ressent Malo à ce moment ?"
     explication: "Comprendre sa gêne permet de ne pas l'aggraver."
   - enonce: "Une nouvelle élève regarde les autres jouer. Qu'est-ce que l'empathie permet à Hugo ?"
-    bonneReponse: "de comprendre qu'elle aimerait être invitée"
+    bonneReponse: "de comprendre qu'elle aimerait peut-être jouer"
     distracteurs: ["de choisir le jeu que lui préfère", "de la laisser seule sans lui parler"]
     indice: "Hugo se demande ce qu'elle vit."
     explication: "En pensant à ce qu'elle vit, Hugo peut l'inviter à jouer."

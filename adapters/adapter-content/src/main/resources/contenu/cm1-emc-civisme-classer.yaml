@@ -34,7 +34,7 @@ plateaux:
       - nom: "gêne les autres"
         elements: ["Max tape son stylo pendant la dictée.", "Jade coupe la parole pendant un exposé."]
   - indice: "Demande-toi qui profite du geste, et qui il dérange."
-    explication: "Dehors aussi, un geste peut servir le bien de tous, ne concerner que soi, ou déranger."
+    explication: "Une canette ramassée rend le parc propre pour tous. Dessiner ne concerne que soi. Une musique très forte dérange tout le bus."
     categories:
       - nom: "agit pour tous"
         elements: ["Noé ramasse une canette vide au parc.", "Aya tient la porte à un voisin chargé."]
@@ -43,11 +43,11 @@ plateaux:
       - nom: "gêne les autres"
         elements: ["Paul met sa musique très fort dans le bus.", "Zoé laisse ses emballages sur la pelouse."]
   - indice: "En ligne aussi, cherche qui profite du geste."
-    explication: "En ligne aussi, on peut aider, s'occuper de soi, ou gêner les autres."
+    explication: "Corriger le journal sert à toute l'école. Un jeu de calcul ne concerne que soi. Vingt fois le même message, cela gêne le groupe."
     categories:
       - nom: "agit pour tous"
         elements: ["Sami corrige une erreur du journal en ligne de l'école.", "Maya alerte un adulte sur un message blessant."]
       - nom: "agit pour soi, sans gêner"
-        elements: ["Malo fait un jeu de calcul sur l'ordinateur.", "Nina regarde une vidéo sur les baleines au casque."]
+        elements: ["Malo fait un jeu de calcul sur l'ordinateur.", "Nina regarde au casque une vidéo sur les baleines."]
       - nom: "gêne les autres"
         elements: ["Tom envoie vingt fois le même message au groupe.", "Léa publie la photo d'un camarade sans son accord."]

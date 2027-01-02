@@ -69,7 +69,7 @@ items:
     explication: "Refuser ou contredire reste permis. Humilier rabaisse la personne."
   - enonce: "Pourquoi vendre des personnes est-il contraire à la dignité ?"
     bonneReponse: "une personne n'est pas une chose"
-    distracteurs: ["le prix d'une personne est trop difficile à fixer", "certaines personnes préfèrent rester chez elles"]
+    distracteurs: ["le prix d'une personne est trop difficile à fixer", "il faudrait partager l'argent avec elles"]
     indice: "Qu'est-ce qu'on a le droit de vendre ?"
     explication: "On vend des objets. Une personne n'a pas de prix."
   - enonce: "Un élève a abîmé un livre exprès. Quelle punition serait contraire à sa dignité ?"

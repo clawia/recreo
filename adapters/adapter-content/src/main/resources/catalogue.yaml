@@ -1474,13 +1474,13 @@ jeux:
     nombreDeManches: 10
   - id: associer-dangers-cp
     titre: "Attention, prudence"
-    consigne: "Range chaque phrase à sa place."
+    consigne: "Range chaque étiquette à sa place."
     mecanique: associer
     paquet: cp-emc-dangers-classer
     nombreDeManches: 5
   - id: associer-biens-communs-cp
     titre: "À moi ou à tous ?"
-    consigne: "Range chaque phrase à sa place."
+    consigne: "Range chaque étiquette à sa place."
     mecanique: associer
     paquet: cp-emc-biens-communs-classer
     nombreDeManches: 4

@@ -18,24 +18,24 @@ plateaux:
       - nom: "pas de danger"
         elements: ["un livre sur la table", "un coussin sur le lit", "des crayons dans la trousse"]
   - indice: "Est-ce que quelque chose peut faire mal ?"
-    explication: "On s'éloigne du feu et des fenêtres ouvertes. Les médicaments, on les laisse et on prévient un adulte."
+    explication: "On s'éloigne du feu et des fenêtres ouvertes. Les médicaments, on les laisse. On prévient un adulte."
     categories:
       - nom: "danger"
         elements: ["une casserole d'eau qui bout", "une fenêtre ouverte près du lit", "des médicaments par terre"]
       - nom: "pas de danger"
         elements: ["un verre d'eau fraîche", "un doudou dans le lit"]
   - indice: "Que fait l'enfant pour rester en sécurité ?"
-    explication: "Au passage piéton, on attend le bonhomme vert et on regarde. Près de l'eau, on prévient un adulte."
+    explication: "On attend le bonhomme vert et on regarde. Près de l'eau, on reste avec un adulte."
     categories:
       - nom: "prudent"
-        elements: ["Léa attend le bonhomme vert et regarde.", "Sami donne la main près des voitures.", "Nina prévient un adulte avant de nager."]
+        elements: ["Léa attend le bonhomme vert et regarde.", "Sami donne la main près des voitures.", "Nina nage avec un adulte à côté d'elle."]
       - nom: "pas prudent"
         elements: ["Tom court sur la route après son ballon.", "Lina traverse entre deux voitures garées."]
   - indice: "Que fait l'enfant pour rester en sécurité ?"
-    explication: "On demande à un adulte avant de prendre un sirop. On reste loin du feu."
+    explication: "Un sirop, c'est un adulte qui le donne. On reste loin du feu."
     categories:
       - nom: "prudent"
-        elements: ["Max demande avant de prendre un sirop.", "Zoé reste loin du feu de camp."]
+        elements: ["Max laisse un adulte lui donner son sirop.", "Zoé reste loin du feu de camp."]
       - nom: "pas prudent"
         elements: ["Paul pose un torchon près du feu.", "Jade saute du haut d'un mur."]
   - indice: "Que fait l'enfant pour rester en sécurité ?"
