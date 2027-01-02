@@ -1,0 +1,49 @@
+schema: 1
+id: cm2-fractions-quantites-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Calculer le produit d'un entier et d'une fraction, et une fraction d'une quantité ou d'une grandeur"
+lignesDeReferentiel: ["MAT-CM2-07"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-quantites-associer.md.
+# Cibles en trop : entier ajouté au numérateur, une seule part comptée.
+plateaux:
+  - indice: "3 × 2/7, c'est 3 fois 2 septièmes."
+    explication: "Le nombre de parts est multiplié, la taille des parts ne change pas."
+    paires:
+      - element: "3 × 2/7"
+        cible: "6/7"
+      - element: "2 × 4/7"
+        cible: "8/7"
+      - element: "4 × 3/7"
+        cible: "12/7"
+      - element: "5 × 2/7"
+        cible: "10/7"
+    cibleEnTrop: "5/7"
+  - indice: "Calcule d'abord une part : divise par le dénominateur."
+    explication: "2/3 de 12 euros : un tiers vaut 4 euros, deux tiers valent 8 euros."
+    paires:
+      - element: "2/3 de 12 euros"
+        cible: "8 euros"
+      - element: "3/4 de 20 euros"
+        cible: "15 euros"
+      - element: "3/5 de 35 euros"
+        cible: "21 euros"
+      - element: "5/6 de 30 euros"
+        cible: "25 euros"
+    cibleEnTrop: "4 euros"
+  - indice: "Calcule d'abord une part : divise par le dénominateur."
+    explication: "3/4 de 100 mètres : un quart vaut 25 mètres, trois quarts valent 75 mètres."
+    paires:
+      - element: "3/4 de 100 mètres"
+        cible: "75 mètres"
+      - element: "2/5 de 200 mètres"
+        cible: "80 mètres"
+      - element: "7/10 de 90 mètres"
+        cible: "63 mètres"
+      - element: "4/9 de 81 mètres"
+        cible: "36 mètres"
+    cibleEnTrop: "25 mètres"

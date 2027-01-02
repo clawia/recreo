@@ -1,0 +1,79 @@
+schema: 1
+id: cm2-fractions-ecrire
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Interpréter, lire et écrire des fractions, et passer d'une fraction à la somme d'un entier et d'une fraction"
+lignesDeReferentiel: ["MAT-CM2-04"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-ecrire.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # numérateur et dénominateur échangés / dénominateur tronqué
+  - enonce: "Comment se lit la fraction 7/25 ?"
+    bonneReponse: "sept vingt-cinquièmes"
+    distracteurs: ["vingt-cinq septièmes", "sept vingtièmes"]
+    indice: "Le numérateur compte les parts prises, le dénominateur nomme les parts."
+    explication: "25 parts égales : des vingt-cinquièmes. On en prend 7."
+  # numérateur et dénominateur échangés / dénominateur tronqué
+  - enonce: "Comment se lit la fraction 9/43 ?"
+    bonneReponse: "neuf quarante-troisièmes"
+    distracteurs: ["quarante-trois neuvièmes", "neuf quarantièmes"]
+    indice: "Le numérateur compte les parts prises, le dénominateur nomme les parts."
+    explication: "43 parts égales : des quarante-troisièmes. On en prend 9."
+  # numérateur et dénominateur échangés / trentièmes lu comme tiers
+  - enonce: "Écris en chiffres : treize trentièmes."
+    bonneReponse: "13/30"
+    distracteurs: ["30/13", "13/3"]
+    indice: "Le numérateur compte les parts prises, le dénominateur nomme les parts."
+    explication: "Trentièmes donne le dénominateur 30."
+  # numérateur et dénominateur échangés / cinquantièmes lu comme cinquièmes
+  - enonce: "Écris en chiffres : quarante-sept cinquantièmes."
+    bonneReponse: "47/50"
+    distracteurs: ["50/47", "47/5"]
+    indice: "Le numérateur compte les parts prises, le dénominateur nomme les parts."
+    explication: "Cinquantièmes donne le dénominateur 50."
+  # parts coloriées sur parts blanches / numérateur et dénominateur échangés
+  - enonce: "Une bande est partagée en 24 parts égales. On en colorie 11. Quelle fraction de la bande est coloriée ?"
+    bonneReponse: "11/24"
+    distracteurs: ["11/13", "24/11"]
+    indice: "Le numérateur compte les parts prises, le dénominateur nomme les parts."
+    explication: "11 parts sur 24 parts égales : 11/24."
+  # les deux bandes prises pour l'unité / bande entière oubliée
+  - enonce: "L'unité est une bande de 32 parts égales. Une bande entière et 5 parts d'une autre bande identique sont coloriées. Quelle fraction est coloriée ?"
+    bonneReponse: "37/32"
+    distracteurs: ["37/64", "5/32"]
+    indice: "Chaque part vaut un trente-deuxième de l'unité."
+    explication: "32 parts et 5 parts font 37 trente-deuxièmes."
+  # chiffres du numérateur séparés / une unité oubliée
+  - enonce: "Quelle somme est égale à 58/27 ?"
+    bonneReponse: "2 + 4/27"
+    distracteurs: ["5 + 8/27", "1 + 4/27"]
+    indice: "Cherche combien d'unités entières la fraction contient."
+    explication: "58/27, c'est 54/27 et encore 4/27, soit 2 unités et 4/27."
+  # entier ajouté au numérateur / entier écrit devant le numérateur
+  - enonce: "Quelle fraction est égale à 1 + 9/22 ?"
+    bonneReponse: "31/22"
+    distracteurs: ["10/22", "19/22"]
+    indice: "Écris d'abord 1 avec le dénominateur 22."
+    explication: "1 vaut 22/22, et 22 + 9 = 31."
+  # entier ajouté au numérateur / entier écrit devant le numérateur
+  - enonce: "Quelle fraction est égale à 3 + 4/21 ?"
+    bonneReponse: "67/21"
+    distracteurs: ["7/21", "34/21"]
+    indice: "Écris d'abord 3 avec le dénominateur 21."
+    explication: "3 vaut 63/21, et 63 + 4 = 67."
+  # une seule unité comptée / 2 ajouté à 45
+  - enonce: "Combien de quarante-cinquièmes y a-t-il dans 2 unités ?"
+    bonneReponse: "90"
+    distracteurs: ["45", "47"]
+    indice: "Compte d'abord combien il y en a dans 1 unité."
+    explication: "1 unité vaut 45/45, donc 2 unités valent 90/45."
+  # unité comptée sans retirer ses parts / chiffres de 43 séparés
+  - enonce: "Des unités identiques sont partagées en 36 parts égales. On prend 43 parts. Quelle somme est égale à la fraction obtenue ?"
+    bonneReponse: "1 + 7/36"
+    distracteurs: ["1 + 43/36", "4 + 3/36"]
+    indice: "Cherche combien d'unités entières la fraction contient."
+    explication: "36 parts font 1 unité, et il reste 7 parts."

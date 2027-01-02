@@ -1,0 +1,32 @@
+schema: 1
+id: cm2-entiers-glisser
+type: rangement
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer, encadrer, intercaler et ordonner des nombres entiers jusqu'à 999 999 999"
+lignesDeReferentiel: ["MAT-CM2-02"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-entiers-glisser.md.
+plateaux:
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["9 090 000", "9 900 000", "90 000 000", "90 900 000", "99 000 000"]
+    indice: "Compte les chiffres, puis compare rang par rang depuis la gauche."
+    explication: "Les nombres à sept chiffres viennent avant ceux à huit chiffres."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["45 060 000", "405 060 000", "405 600 000", "450 006 000", "450 060 000"]
+    indice: "Compte les chiffres, puis compare rang par rang depuis la gauche."
+    explication: "405 millions est plus petit que 450 millions."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["999 999", "1 000 000", "1 000 010", "1 001 000", "1 100 000"]
+    indice: "Compte les chiffres, puis compare rang par rang depuis la gauche."
+    explication: "1 000 000 vient juste après 999 999, puis on compare rang par rang."
+  - debut: "le plus petit"
+    fin: "le plus grand"
+    elements: ["7 070 707", "7 070 770", "7 077 000", "7 700 007", "7 707 000"]
+    indice: "Compte les chiffres, puis compare rang par rang depuis la gauche."
+    explication: "Ces nombres ont sept chiffres : le premier rang différent décide."

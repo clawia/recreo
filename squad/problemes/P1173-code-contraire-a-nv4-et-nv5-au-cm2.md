@@ -1,6 +1,6 @@
 # P1173 - Le code ne suit pas NV4 et NV5 au CM2
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `camille-po`, 2027-01-01, au relevé de S5-3, après le sprint 5
 - Propriétaire : `sofia-sm`
 
@@ -25,5 +25,5 @@ Pourquoi le code ne l'a pas suivi après l'écriture du référentiel : non éta
 
 ## Correction
 
-F1 et F2 : au sprint 6, avant le premier paquet de droite CM2 (NV5), après avis de `nadia-prof` sur la lecture des lignes. F3 :
-fait.
+F1 et F2 : corrigés en S7-3 sur `s07-droite-regles`. Au CM2, `Paquet` applique DC1 à DC8 (`ADR-0018`) à la place de M7b
+et M7q ; `CatalogueYamlTest.lesDroitesDuCm2SontBornees` juge la droite limite de chaque règle. F3 : fait.

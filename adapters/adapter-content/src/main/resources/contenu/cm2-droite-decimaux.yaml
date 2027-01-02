@@ -1,0 +1,53 @@
+schema: 1
+id: cm2-droite-decimaux
+type: droite
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Placer sur une droite des décimaux et des fractions décimales, jusqu'aux millièmes"
+lignesDeReferentiel: ["MAT-CM2-10"]
+# S7-5, DL4 à DL6 : centièmes et millièmes, des droites au-delà de 1, trois fractions décimales, pas de zéro final.
+droites:
+  - reperes: ["0,3", "0,4"]
+    pas: "0,01"
+    nombres:
+      - nombre: "37/100"
+        explication: "37/100 s'écrit 0,37. 0,37 est à 3 sauts d'un centième avant 0,4."
+      - nombre: "0,32"
+        explication: "0,32 est à 2 sauts d'un centième après 0,3."
+  - reperes: ["2,3", "2,4"]
+    pas: "0,01"
+    nombres:
+      - nombre: "2,34"
+        explication: "2,34 est à 4 sauts d'un centième après 2,3."
+      - nombre: "238/100"
+        explication: "238/100 s'écrit 2,38. 2,38 est à 2 sauts d'un centième avant 2,4."
+  - reperes: ["12,34", "12,35"]
+    pas: "0,001"
+    nombres:
+      - nombre: "12,347"
+        explication: "12,347 est à 3 sauts d'un millième avant 12,35."
+      - nombre: "12,342"
+        explication: "12,342 est à 2 sauts d'un millième après 12,34."
+  - reperes: ["0,05", "0,06"]
+    pas: "0,001"
+    nombres:
+      - nombre: "0,053"
+        explication: "0,053 est à 3 sauts d'un millième après 0,05."
+      - nombre: "0,058"
+        explication: "0,058 est à 2 sauts d'un millième avant 0,06."
+  - reperes: ["7,995", "8", "8,005"]
+    pas: "0,001"
+    nombres:
+      - nombre: "7,998"
+        explication: "7,998 est à 2 sauts d'un millième avant 8."
+      - nombre: "8,003"
+        explication: "8,003 est à 3 sauts d'un millième après 8."
+  - reperes: ["3", "4"]
+    pas: "0,1"
+    nombres:
+      - nombre: "3,6"
+        explication: "3,6 est à 4 sauts d'un dixième avant 4."
+      - nombre: "32/10"
+        explication: "32/10 s'écrit 3,2. 3,2 est à 2 sauts d'un dixième après 3."

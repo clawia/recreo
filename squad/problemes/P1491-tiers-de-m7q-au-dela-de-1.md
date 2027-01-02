@@ -1,6 +1,6 @@
 # P1491 - Le tiers de M7q ne contrôle plus rien sur une droite qui dépasse 1
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `theo-archi`, le 2027-01-01, au planning du sprint 7
 - Propriétaire : `marc-dev`, en S7-3
 
@@ -22,4 +22,5 @@ De 0 à 1, les parts de la droite et celles de l'unité sont en même nombre.
 
 ## Correction
 
-En S7-3 : comparer au nombre de parts de l'unité, avec le cas fautif.
+Corrigé en S7-3 sur `s07-droite-regles` : le dénominateur est comparé à 1 divisé par le pas, au CM1 comme au CM2. Le cas
+fautif est dans `CatalogueYamlTest.lesDroitesDuCm2SontBornees`.

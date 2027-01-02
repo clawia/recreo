@@ -1,0 +1,85 @@
+schema: 1
+id: cm2-decimaux-unites
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Utiliser les relations entre unités, dixièmes, centièmes et millièmes, et donner la partie entière et l'arrondi"
+lignesDeReferentiel: ["MAT-CM2-09"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-decimaux-unites.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # un seul rang compté / millièmes d'une unité
+  - enonce: "Combien de millièmes y a-t-il dans 1 dixième ?"
+    bonneReponse: "100"
+    distracteurs: ["10", "1 000"]
+    indice: "Chaque rang vaut 10 fois le rang placé à sa droite."
+    explication: "1 dixième vaut 10 centièmes, donc 100 millièmes."
+  # dixièmes comptés / millièmes comptés
+  - enonce: "Combien de centièmes y a-t-il dans 1 unité ?"
+    bonneReponse: "100"
+    distracteurs: ["10", "1 000"]
+    indice: "Chaque rang vaut 10 fois le rang placé à sa droite."
+    explication: "1 unité vaut 10 dixièmes, donc 100 centièmes."
+  # deux rangs comptés / millièmes d'une unité
+  - enonce: "Combien de millièmes y a-t-il dans 1 centième ?"
+    bonneReponse: "10"
+    distracteurs: ["100", "1 000"]
+    indice: "Chaque rang vaut 10 fois le rang placé à sa droite."
+    explication: "Le centième est juste à gauche du millième."
+  # centièmes comptés / un rang de trop
+  - enonce: "7 dixièmes, c'est combien de millièmes ?"
+    bonneReponse: "700"
+    distracteurs: ["70", "7 000"]
+    indice: "Chaque rang vaut 10 fois le rang placé à sa droite."
+    explication: "1 dixième vaut 100 millièmes."
+  # centièmes pris pour des unités / rangs décalés vers la droite
+  - enonce: "Que valent 35 centièmes ?"
+    bonneReponse: "3 dixièmes et 5 centièmes"
+    distracteurs: ["3 dizaines et 5 unités", "3 centièmes et 5 millièmes"]
+    indice: "Chaque rang vaut 10 fois le rang placé à sa droite."
+    explication: "10 centièmes font 1 dixième : 35 centièmes font 3 dixièmes et 5 centièmes."
+  # partie après la virgule / arrondi au dixième
+  - enonce: "Quelle est la partie entière de 47,085 ?"
+    bonneReponse: "47"
+    distracteurs: ["85", "47,1"]
+    indice: "La partie entière est le nombre écrit avant la virgule."
+    explication: "Avant la virgule, on lit 47."
+  # arrondi à l'entier / partie après la virgule
+  - enonce: "Quelle est la partie entière de 9,96 ?"
+    bonneReponse: "9"
+    distracteurs: ["10", "96"]
+    indice: "La partie entière est le nombre écrit avant la virgule."
+    explication: "Avant la virgule, on lit 9."
+  # partie entière / chiffre coupé
+  - enonce: "Quel est l'arrondi à l'entier de 9,96 ?"
+    bonneReponse: "10"
+    distracteurs: ["9", "9,9"]
+    indice: "Regarde de quel entier le nombre est le plus proche."
+    explication: "9,96 est à 4 centièmes de 10 et à 96 centièmes de 9."
+  # arrondi toujours au-dessus / arrondi au dixième
+  - enonce: "Quel est l'arrondi à l'entier de 6,38 ?"
+    bonneReponse: "6"
+    distracteurs: ["7", "6,4"]
+    indice: "Regarde de quel entier le nombre est le plus proche."
+    explication: "6,38 est plus près de 6 que de 7."
+  # partie entière / arrondi au dixième
+  - enonce: "Quel est l'arrondi à l'entier de 12,503 ?"
+    bonneReponse: "13"
+    distracteurs: ["12", "12,5"]
+    indice: "Regarde de quel entier le nombre est le plus proche."
+    explication: "12,503 dépasse 12,5, le milieu entre 12 et 13."
+  # partie entière / arrondi au dixième
+  - enonce: "Quel est l'arrondi à l'entier de 0,809 ?"
+    bonneReponse: "1"
+    distracteurs: ["0", "0,8"]
+    indice: "Regarde de quel entier le nombre est le plus proche."
+    explication: "0,809 est plus près de 1 que de 0."
+  # arrondis successifs, chiffre après chiffre / arrondi au dixième
+  - enonce: "Quel est l'arrondi à l'entier de 23,499 ?"
+    bonneReponse: "23"
+    distracteurs: ["24", "23,5"]
+    indice: "Regarde de quel entier le nombre est le plus proche."
+    explication: "23,499 n'atteint pas 23,5, le milieu entre 23 et 24."

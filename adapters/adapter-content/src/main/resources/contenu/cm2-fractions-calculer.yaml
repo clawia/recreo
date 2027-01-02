@@ -1,0 +1,85 @@
+schema: 1
+id: cm2-fractions-calculer
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Additionner et soustraire des fractions"
+lignesDeReferentiel: ["MAT-CM2-06"]
+#
+# S7-4, contenu neuf (R9). Verdict : squad/conformite/cm2-fractions-calculer.md.
+# Le commentaire de chaque item nomme l'erreur de chaque distracteur (CC4).
+items:
+  # numérateurs et dénominateurs additionnés / dénominateur commun trouvé, numérateurs non changés
+  - enonce: "Combien font 1/2 + 1/3 ?"
+    bonneReponse: "5/6"
+    distracteurs: ["2/5", "2/6"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "3/6 + 2/6 = 5/6."
+  # numérateurs et dénominateurs additionnés / numérateurs non changés
+  - enonce: "Combien font 1/4 + 1/3 ?"
+    bonneReponse: "7/12"
+    distracteurs: ["2/7", "2/12"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "3/12 + 4/12 = 7/12."
+  # numérateurs et dénominateurs additionnés / numérateur de 3/4 non changé
+  - enonce: "Combien font 3/4 + 1/8 ?"
+    bonneReponse: "7/8"
+    distracteurs: ["4/12", "4/8"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "3/4 vaut 6/8, et 6/8 + 1/8 = 7/8."
+  # numérateurs et dénominateurs soustraits / numérateurs non changés
+  - enonce: "Combien font 2/3 - 1/4 ?"
+    bonneReponse: "5/12"
+    distracteurs: ["1/1", "1/12"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "8/12 - 3/12 = 5/12."
+  # numérateurs et dénominateurs soustraits / numérateur de 1/2 non changé
+  - enonce: "Combien font 5/6 - 1/2 ?"
+    bonneReponse: "2/6"
+    distracteurs: ["4/4", "4/6"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "1/2 vaut 3/6, et 5/6 - 3/6 = 2/6."
+  # numérateurs et dénominateurs additionnés / numérateur de 2/5 non changé
+  - enonce: "Combien font 2/5 + 3/10 ?"
+    bonneReponse: "7/10"
+    distracteurs: ["5/15", "5/10"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "2/5 vaut 4/10, et 4/10 + 3/10 = 7/10."
+  # numérateurs et dénominateurs soustraits / numérateur de 1/4 non changé
+  - enonce: "Combien font 7/8 - 1/4 ?"
+    bonneReponse: "5/8"
+    distracteurs: ["6/4", "6/8"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "1/4 vaut 2/8, et 7/8 - 2/8 = 5/8."
+  # numérateurs et dénominateurs additionnés / numérateur de 5/12 non changé
+  - enonce: "Combien font 5/12 + 1/24 ?"
+    bonneReponse: "11/24"
+    distracteurs: ["6/36", "6/24"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "5/12 vaut 10/24, et 10/24 + 1/24 = 11/24."
+  # numérateurs et dénominateurs additionnés / numérateurs non changés
+  - enonce: "Combien font 2/5 + 1/3 ?"
+    bonneReponse: "11/15"
+    distracteurs: ["3/8", "3/15"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "6/15 + 5/15 = 11/15."
+  # numérateurs et dénominateurs soustraits / numérateurs non changés
+  - enonce: "Combien font 9/10 - 3/4 ?"
+    bonneReponse: "3/20"
+    distracteurs: ["6/6", "6/20"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "18/20 - 15/20 = 3/20."
+  # numérateurs et dénominateurs additionnés / numérateur de 7/30 non changé
+  - enonce: "Combien font 7/30 + 5/60 ?"
+    bonneReponse: "19/60"
+    distracteurs: ["12/90", "12/60"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "7/30 vaut 14/60, et 14/60 + 5/60 = 19/60."
+  # numérateurs et dénominateurs soustraits / numérateurs non changés
+  - enonce: "Combien font 4/7 - 1/2 ?"
+    bonneReponse: "1/14"
+    distracteurs: ["3/5", "3/14"]
+    indice: "Écris les deux fractions avec le même dénominateur."
+    explication: "8/14 - 7/14 = 1/14."

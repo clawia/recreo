@@ -1,0 +1,51 @@
+schema: 1
+id: cm2-droite-grands-nombres
+type: droite
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Comparer, intercaler et placer les nombres entiers jusqu'à 999 999 999"
+lignesDeReferentiel: ["MAT-CM2-02"]
+# S7-5, DL1 : cinq pas, une seule droite part de 0, tous les nombres dépassent 999 999. T-2 : 10 graduations au-delà de 9 caractères.
+droites:
+  - reperes: ["0", "900 000 000"]
+    pas: "100 000 000"
+    nombres:
+      - nombre: "200 000 000"
+        explication: "200 000 000 est à 2 sauts de cent millions après 0."
+      - nombre: "700 000 000"
+        explication: "700 000 000 est à 2 sauts de cent millions avant 900 000 000."
+  - reperes: ["300 000 000", "390 000 000"]
+    pas: "10 000 000"
+    nombres:
+      - nombre: "320 000 000"
+        explication: "320 000 000 est à 2 sauts de dix millions après 300 000 000."
+      - nombre: "370 000 000"
+        explication: "370 000 000 est à 2 sauts de dix millions avant 390 000 000."
+  - reperes: ["45 000 000", "45 900 000"]
+    pas: "100 000"
+    nombres:
+      - nombre: "45 200 000"
+        explication: "45 200 000 est à 2 sauts de cent mille après 45 000 000."
+      - nombre: "45 700 000"
+        explication: "45 700 000 est à 2 sauts de cent mille avant 45 900 000."
+  - reperes: ["6 000 000", "7 000 000"]
+    pas: "100 000"
+    nombres:
+      - nombre: "6 300 000"
+        explication: "6 300 000 est à 3 sauts de cent mille après 6 000 000."
+      - nombre: "6 800 000"
+        explication: "6 800 000 est à 2 sauts de cent mille avant 7 000 000."
+  - reperes: ["40 000 000", "40 090 000"]
+    pas: "10 000"
+    nombres:
+      - nombre: "40 030 000"
+        explication: "40 030 000 est à 3 sauts de dix mille après 40 000 000."
+      - nombre: "40 080 000"
+        explication: "40 080 000 est à 1 saut de dix mille avant 40 090 000."
+  - reperes: ["999 999 990", "999 999 999"]
+    pas: "1"
+    nombres:
+      - nombre: "999 999 994"
+        explication: "999 999 994 est à 4 sauts d'une unité après 999 999 990."

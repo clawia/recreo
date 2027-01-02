@@ -63,7 +63,7 @@ items:
   - enonce: "Dans la forêt, qui mange l'écureuil ?"
     bonneReponse: "le renard"
     distracteurs: ["le lapin", "le chevreuil"]
-    indice: "Ce prédateur chasse aussi bien au sol que près des arbres."
+    indice: "Ce prédateur chasse au sol, dans la forêt."
   - enonce: "Dans la forêt, que mange le lapin ?"
     bonneReponse: "de l'herbe"
     distracteurs: ["des vers de terre", "des chenilles"]
@@ -71,7 +71,7 @@ items:
   - enonce: "Dans la forêt, qui mange le lapin ?"
     bonneReponse: "le renard"
     distracteurs: ["le chevreuil", "la mésange"]
-    indice: "Ce même prédateur chasse aussi bien le lapin que l'écureuil."
+    indice: "Ce prédateur chasse le lapin, et aussi l'écureuil."
   - enonce: "Dans la forêt, que mange la chouette ?"
     bonneReponse: "le mulot"
     distracteurs: ["le renard", "les glands"]
@@ -90,12 +90,12 @@ items:
     indice: "Un être vivant ne peut pas se nourrir facilement d'autre chose que ce qu'il mange d'habitude."
   - enonce: "Si le renard disparaissait de la forêt, que risquerait-il d'arriver aux lapins ?"
     bonneReponse: "ils risqueraient de devenir plus nombreux"
-    distracteurs: ["ils resteraient aussi peu nombreux qu'avant", "ils disparaîtraient à leur tour"]
-    indice: "Sans ce qui les chasse, des animaux peuvent se multiplier davantage."
+    distracteurs: ["ils resteraient aussi nombreux qu'avant", "ils disparaîtraient à leur tour"]
+    indice: "Sans celui qui les chasse, des animaux peuvent se multiplier davantage."
   - enonce: "Si la chouette disparaissait de la forêt, que risquerait-il d'arriver aux mulots ?"
     bonneReponse: "ils risqueraient de devenir plus nombreux"
-    distracteurs: ["ils resteraient aussi peu nombreux qu'avant", "ils quitteraient la forêt à leur tour"]
-    indice: "Sans ce qui les chasse la nuit, des animaux peuvent se multiplier davantage."
+    distracteurs: ["ils resteraient aussi nombreux qu'avant", "ils quitteraient la forêt à leur tour"]
+    indice: "Sans celle qui les chasse la nuit, des animaux peuvent se multiplier davantage."
   - enonce: "Si toutes les chenilles disparaissaient de la forêt, que risquerait-il d'arriver à la mésange ?"
     bonneReponse: "elle risquerait de devoir chercher d'autres petites proies pour se nourrir"
     distracteurs: ["elle resterait aussi nombreuse sans que rien ne change pour elle", "elle disparaîtrait aussitôt de la forêt"]

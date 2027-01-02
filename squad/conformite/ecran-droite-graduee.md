@@ -11,6 +11,40 @@
 
 Les textes ont leur fiche. `MAT-CM1-06` : la moitié « droite numérique » a son verdict de texte et d'écran.
 
+## S7-8 à `c06df2dc`
+
+2027-01-02, jar construit depuis `c06df2dc`, aux trois fenêtres d'`ADR-0009` : `cm1-droite-entiers`, dont la première droite a 10
+graduations de 0 à 900 000. Arrivée, chaque mauvaise graduation de ses trois nombres, révélation et fin. `controle-ecran.js` sans
+défaut. « 800 000 » placé ne touche pas « 900 000 » (M7m), et « 900 000 » tient dans la carte à 640 px. 7 captures relues. Bas de la
+droite et de « Valider » au plus, arrivée puis erreur : 499 et 621 px sur 1024, 472 et 567 sur 1133, 422 et 517 sur 551.
+Verdict maintenu.
+
+## S7-5 à `55a93e5e` : premiers jeux de droite du CM2
+
+2027-01-02, jar construit depuis `55a93e5e`, aux trois fenêtres d'`ADR-0009`. Verdict d'écran : **VALIDE** pour le couple droite au
+CM2, avec `cm2-droite-grands-nombres`, `cm2-droite-fractions` et `cm2-droite-decimaux`. Le refus de `cm2-droite-fractions`, levé
+depuis, portait sur son texte seul. « 2/3 » a autant de caractères que « 1/3 » : la correction DRF2-1 ne demande pas de rejouer l'écran.
+
+- **Joué** : 86 parties, 2 880 écrans passés à `controle-ecran.js`, aucun défaut. À chaque fenêtre, chacune des 35 questions est
+  trouvée du premier coup, essayée sur chacune de ses mauvaises graduations et révélée à la troisième erreur. Un texte élargi
+  exprès est bien signalé. 16 captures relues.
+- **Indice** : il donne le bon côté après chaque première et deuxième erreur.
+- **Vies** (C-7, R12) : 3 cœurs au départ. Une erreur n'en coûte pas, une révélation en coûte un, une réponse du premier coup n'en
+  rend pas. La partie finit après la troisième révélation et « Continuer », sinon à la dixième question.
+- **Fin** : chaque question révélée est relue avec sa droite, le nombre placé et l'explication.
+- **M7j** : colonne la plus étroite, 48,1 px pour 48 exigés (grands nombres à 640 px). « 900 000 000 » tient dans la carte.
+- **M7k**, au plus, en px :
+
+  | Bas limite | Droite, arrivée | « Valider », arrivée | Droite, après une erreur | « Valider », après une erreur | Verdict |
+  |---|---|---|---|---|---|
+  | 1024 | 435 | 499 | 557 | 621 | 269 |
+  | 1133 | 408 | 472 | 503 | 567 | 215 |
+  | 551 | 422 | 164 | 517 | 259 | 215 |
+
+- En paysage, une fois la question finie, le mot « Réponse » descend jusqu'à 553 px pour 551. Le nombre placé, le verdict et
+  « Continuer » sont au-dessus : E4 et E7 sont tenus.
+- **Non rejoué au CM2** : clavier, double appui, rechargement, « Quitter ». Joués à l'audit du sprint 4, au CM1 pour le clavier.
+
 ## Tenu
 
 - M7c, M7g : aucun curseur à l'arrivée ni après une erreur, « Valider » inactif. Un appui à 20 px du centre d'une colonne choisit
