@@ -21,4 +21,4 @@ La consigne « Shell sous Windows » de `CLAUDE.md` n'est pas suivie. Pourquoi :
 
 ## Correction
 
-À faire : action A1 de `sprints/s07.md`.
+Action A1 de `sprints/s07.md` manquée : 9 commandes trop longues au sprint 8. Suite : action A1 de `sprints/s08.md`.
