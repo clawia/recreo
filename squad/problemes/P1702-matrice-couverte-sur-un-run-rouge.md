@@ -22,4 +22,6 @@ La matrice a été écrite pendant le run, et fusionnée à la clôture avant un
 
 Avant le push : porter le lien d'un run vert dans `matrice.md`, ou retirer « couverte ». Puis vérifier S8-7.
 
-La matrice cite le run [53294094215](https://github.com/clawia/recreo/actions/runs/53294094215), vert sur `0e0b83b9`, avant tout push.
+`matrice.md` cite le run [53294094215](https://github.com/clawia/recreo/actions/runs/53294094215), vert sur `0e0b83b9`,
+pour le sprint 8, et le run [53298593138](https://github.com/clawia/recreo/actions/runs/53298593138), vert sur
+`3430490e`, pour le sprint 9.

@@ -1,6 +1,6 @@
 # P1710 - Deux lignes du sprint 9 ne seraient pas servies en entier comme proposé
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 9 (K-1)
 - Propriétaire : `camille-po`
 
@@ -22,5 +22,5 @@ La même que `P1680` : le tableau est écrit avant la liste des parts de chaque 
 
 ## Correction
 
-Section 17 de `criteres-prealables.md` : choix pour `FRA-CM1-35`, les trois parts pour `MAT-CM1-31`. Reste à corriger dans
-`backlog.md` : le tableau et la répartition (choisir 17, classer 6, écrire 5 ; 76 sur 120 au CM1, soit 63,3 %).
+Section 17 de `criteres-prealables.md` : choix pour `FRA-CM1-35`, les trois parts pour `MAT-CM1-31`. `backlog.md`,
+« Sprint 9 » : tableau et répartition mis à jour (choisir 17, classer 6, écrire 5 ; 76 sur 120 au CM1, soit 63,3 %).

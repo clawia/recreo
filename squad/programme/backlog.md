@@ -1367,7 +1367,7 @@ une mécanique de la même liste.
 | `MAT-CM1-24` | saisie (écrire) | multiplier par 4, 5, 8, distributivité | |
 | `FRA-CM1-30` | choix (choisir) | reconnaître une tournure interrogative et passer à une autre | l'intonation |
 | `FRA-CM1-32` | choix (choisir) | complément d'objet direct, indirect ou circonstanciel, par manipulation | |
-| `FRA-CM1-35` | relier (classer) | groupe nominal et pronom qui le remplace, sujet ou complément | |
+| `FRA-CM1-35` | choix (choisir) | pronom sujet ou complément, et pronom qui remplace un groupe nominal | |
 | `FRA-CM1-36` | classer (classer) | déterminant, nom noyau, épithète | |
 | `FRA-CM1-38` | choix (choisir) | groupe nominal transformé en genre et en nombre | la justification rédigée |
 | `FRA-CM1-39` | classer (classer) | même mot, nom ou verbe selon la phrase | |
@@ -1377,11 +1377,11 @@ une mécanique de la même liste.
 | `MAT-CP-23` | choix (choisir) | mètre, centimètre, longueurs de référence | |
 | `MAT-CM1-28` | saisie (écrire) | problèmes « parties-tout » et « comparaison » | |
 | `MAT-CM1-29` | choix (choisir) | problèmes multiplicatifs et de comparaison | |
-| `MAT-CM1-31` | saisie (écrire) | nombre manquant dans une égalité à trou | |
+| `MAT-CM1-31` | saisie (écrire) | égalité à trous, nombre inconnu écrit par une lettre, problèmes algébriques | |
 | `MAT-CM1-50` | choix (choisir) | reconnaître la proportionnalité et résoudre | |
 
-Répartition des 28 : choisir 16, classer 7, écrire 5. Au catalogue final, « choisir » est à 61,8 % au CP (68 sur 110) et à
-62,5 % au CM1 (75 sur 120), sous le plafond de 70 % (`DEC-0003`), si les deux sprints sont servis en entier.
+Répartition des 28 : choisir 17, classer 6, écrire 5. Au catalogue final, « choisir » est à 61,8 % au CP (68 sur 110) et à
+63,3 % au CM1 (76 sur 120), sous le plafond de 70 % (`DEC-0003`), si les deux sprints sont servis en entier.
 
 La saisie ne prend qu'un nombre en chiffres, sans virgule ni signe (F1 du sprint 8).
 
