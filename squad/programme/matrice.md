@@ -382,23 +382,23 @@ Réponses de `nadia-prof`, section 7 de `squad/conformite/criteres-prealables.md
 | FRA-CM1-22 | Produire un oral clair et organisé, et faire vivre un texte par une lecture expressive devant un public. | non couvrable | - | non couverte |
 | FRA-CM1-23 | Participer à un échange en respectant les codes de la communication, en ajustant son propos, et porter un regard critique sur l'oral produit. | non couvrable | - | non couverte |
 | FRA-CM1-24 | Approfondir le vocabulaire du cycle 2, mémoriser des mots et des expressions de toutes les disciplines, et les employer à bon escient. | non couvert | - | non couverte |
-| FRA-CM1-25 | Employer à bon escient un mot polysémique dans différentes disciplines. | non couvert | - | non couverte |
+| FRA-CM1-25 | Employer à bon escient un mot polysémique dans différentes disciplines. | non couvert | cm1-mots-disciplines-choix | non couverte |
 | FRA-CM1-26 | Chercher le sens d'un mot inconnu à l'aide de sa formation et du contexte. | non couvert | - | non couverte |
-| FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | - | non couverte |
+| FRA-CM1-27 | Établir des relations de forme et de sens entre les mots. | non couvert | cm1-formation-mots-associer | non couverte |
 | FRA-CM1-28 | Écrire correctement les mots fréquents en s'appuyant sur les régularités et sur la formation des mots. | non couvert | - | non couverte |
-| FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | - | non couverte |
+| FRA-CM1-29 | Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et les formes négative et exclamative, comprendre leurs effets et passer de l'un à l'autre. | non couvert | cm1-types-phrases-choix | non couverte |
 | FRA-CM1-30 | Distinguer et produire différentes tournures de l'interrogation, avec le point d'interrogation. | non couvert | - | non couverte |
-| FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | - | non couverte |
+| FRA-CM1-31 | Identifier le verbe conjugué et le groupe sujet, dont ses différents types (pronom personnel, groupe nominal, plusieurs noms). | non couvert | cm1-verbe-sujet-choix | non couverte |
 | FRA-CM1-32 | Distinguer le complément d'objet, direct ou indirect, du groupe circonstanciel, à l'aide des manipulations (déplacer, supprimer, remplacer, ajouter, encadrer). | non couvert | - | non couverte |
 | FRA-CM1-33 | Se familiariser avec les notions de nature et de fonction. | non couvert | - | non couverte |
-| FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | - | non couverte |
+| FRA-CM1-34 | Identifier et nommer les déterminants (articles, possessifs, démonstratifs), les conjonctions de coordination et les adverbes fréquents. | non couvert | cm1-classes-mots-classer | non couverte |
 | FRA-CM1-35 | Distinguer les pronoms personnels sujets et compléments, et remplacer un groupe nominal par le pronom qui convient. | non couvert | - | non couverte |
 | FRA-CM1-36 | Repérer un groupe nominal, nommer ses éléments et son nom noyau, et aborder l'épithète. | non couvert | - | non couverte |
 | FRA-CM1-37 | Identifier les classes de mots qui varient, leurs critères de variation (genre, nombre, personne, temps) et les variations des déterminants. | non couvert | - | non couverte |
 | FRA-CM1-38 | Repérer le nom noyau qui commande l'accord, transformer le genre et le nombre d'un groupe nominal et justifier les variations. | non couvert | - | non couverte |
 | FRA-CM1-39 | Distinguer les variations du verbe de celles du nom (tu élèves, des élèves). | non couvert | - | non couverte |
-| FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | - | non couverte |
-| FRA-CM1-41 | Connaître la composition du passé composé, retrouver l'infinitif du verbe et le mettre à la forme négative en plaçant bien la négation. | non couvert | - | non couverte |
+| FRA-CM1-40 | Accorder le participe passé avec le sujet quand l'auxiliaire est être. | non couvert | cm1-participe-etre-puzzle | non couverte |
+| FRA-CM1-41 | Connaître la composition du passé composé, retrouver l'infinitif du verbe et le mettre à la forme négative en plaçant bien la négation. | non couvert | cm1-passe-compose-choix | non couverte |
 | FRA-CM1-42 | Identifier dans la terminaison la marque de temps et la marque de personne, et repérer les variations du radical de certains verbes du premier groupe. | non couvert | - | non couverte |
 
 ## Histoire-géographie CM1

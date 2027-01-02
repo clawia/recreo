@@ -345,3 +345,17 @@ Mêmes règles que les paquets à associer.
 | cp-types-phrases-classer | FRA-CP-35 | validé | cp-types-phrases-classer.md:7 | oui |
 | cp-genre-classer | FRA-CP-36 | validé | cp-genre-classer.md:7 | oui |
 | cp-etre-avoir-associer | FRA-CP-39 | validé | cp-etre-avoir-associer.md:7 | oui |
+
+## Paquets neufs de round-three, CM1 français (S8-6)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cm1-mots-disciplines-choix | FRA-CM1-25 | validé | cm1-mots-disciplines-choix.md:7 | oui |
+| cm1-formation-mots-associer | FRA-CM1-27 | validé | cm1-formation-mots-associer.md:7 | oui |
+| cm1-types-phrases-choix | FRA-CM1-29 | validé | cm1-types-phrases-choix.md:7 | oui |
+| cm1-verbe-sujet-choix | FRA-CM1-31 | validé | cm1-verbe-sujet-choix.md:7 | oui |
+| cm1-classes-mots-classer | FRA-CM1-34 | validé | cm1-classes-mots-classer.md:7 | oui |
+| cm1-participe-etre-puzzle | FRA-CM1-40 | validé | cm1-participe-etre-puzzle.md:7 | oui |
+| cm1-passe-compose-choix | FRA-CM1-41 | validé | cm1-passe-compose-choix.md:7 | oui |

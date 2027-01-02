@@ -15,6 +15,16 @@
 
 Les noms de paquets sont écrits sans leur fin `-puzzle`.
 
+## Sprint 8 à `7cca7597` : tuiles, `cm1-participe-etre-puzzle`
+
+2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut. **Tuiles : VALIDE, maintenu.**
+
+- Les 5 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés.
+- M4i : à l'arrivée, le participe ne se lit pas dans le texte de la page. « parti » n'y est que dans l'infinitif « partir » (section 16).
+- Plateau vide : 496 px sur 1024, 469 sur 1133 et 324 sur 551. Après une erreur : 622, 595 et 423. Verdict : 335, 281 et 281.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 8 à `6a96fb05` : valeur des lettres au CP (S8-5)
 
 2027-01-02, jar construit depuis `6a96fb05`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

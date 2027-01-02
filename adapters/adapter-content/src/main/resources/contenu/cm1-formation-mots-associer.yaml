@@ -1,0 +1,87 @@
+schema: 1
+id: cm1-formation-mots-associer
+type: paires
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Vocabulaire"
+  competence: "Établir des relations de forme et de sens entre les mots"
+lignesDeReferentiel: ["FRA-CM1-27"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-formation-mots-associer.md.
+plateaux:
+  - support: ["Ici, relie chaque mot à un mot de la même famille."]
+    indice: "Les mots d'une même famille ont un radical commun et un sens proche."
+    explication: "Dent et dentiste, terre et terrain : le radical est commun et le sens est proche."
+    paires:
+      - element: "dent"
+        cible: "dentiste"
+      - element: "terre"
+        cible: "terrain"
+      - element: "lait"
+        cible: "laitier"
+      - element: "fleur"
+        cible: "fleuriste"
+      - element: "jardin"
+        cible: "jardinier"
+    cibleEnTrop: "terrible"
+  - support: ["Ici, relie chaque mot à son sens."]
+    indice: "Le début du mot, le préfixe, change le sens du mot qui suit."
+    explication: "Ici, re- veut dire encore, im- veut dire non, dé- défait, pré- veut dire avant, anti- veut dire contre."
+    paires:
+      - element: "relire"
+        cible: "lire encore"
+      - element: "impoli"
+        cible: "pas poli"
+      - element: "découdre"
+        cible: "défaire la couture"
+      - element: "prévoir"
+        cible: "voir à l'avance"
+      - element: "antivol"
+        cible: "contre le vol"
+    cibleEnTrop: "après le vol"
+  - support: ["Ici, relie chaque mot à son sens."]
+    indice: "La fin du mot, le suffixe, dit s'il s'agit d'une action, d'un arbre, d'une personne."
+    explication: "-ette dit que c'est petit, -ier nomme ici l'arbre, -able dit ce qu'on peut faire, -eur celui qui agit, -age l'action."
+    paires:
+      - element: "fillette"
+        cible: "petite fille"
+      - element: "pommier"
+        cible: "arbre à pommes"
+      - element: "mangeable"
+        cible: "on peut le manger"
+      - element: "danseur"
+        cible: "celui qui danse"
+      - element: "lavage"
+        cible: "action de laver"
+    cibleEnTrop: "petit arbre"
+  - support: ["Ici, relie chaque mot au mot plus général."]
+    indice: "Le mot général désigne tout un groupe : un marteau est une sorte de quoi ?"
+    explication: "Le mot général réunit plusieurs mots précis : la tulipe et la rose sont des fleurs."
+    paires:
+      - element: "marteau"
+        cible: "outil"
+      - element: "tulipe"
+        cible: "fleur"
+      - element: "violon"
+        cible: "instrument"
+      - element: "carotte"
+        cible: "légume"
+      - element: "moineau"
+        cible: "oiseau"
+    cibleEnTrop: "meuble"
+  - support: ["Ici, relie chaque mot à un mot de la même famille."]
+    indice: "Les mots d'une même famille ont un radical commun et un sens proche."
+    explication: "Long et allonger, mer et marin : le radical peut changer un peu, le sens reste lié."
+    paires:
+      - element: "long"
+        cible: "allonger"
+      - element: "grand"
+        cible: "agrandir"
+      - element: "mer"
+        cible: "marin"
+      - element: "pied"
+        cible: "piéton"
+      - element: "chant"
+        cible: "chanteuse"
+    cibleEnTrop: "merci"

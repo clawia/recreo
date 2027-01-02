@@ -1,0 +1,75 @@
+schema: 1
+id: cm1-mots-disciplines-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Vocabulaire"
+  competence: "Comprendre le sens d'un mot polysémique selon la discipline"
+lignesDeReferentiel: ["FRA-CM1-25"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-mots-disciplines-choix.md.
+# Sens tirés du dictionnaire Larousse, https://www.larousse.fr/dictionnaires/francais/ :
+#   sommet/73414 (1, 5, 7), produit/64136 (4, 7, 9), milieu/51429 (2, 9, 12), volume/82504 (1, 2, 5),
+#   solide/73313 (adjectif 2 et 7, nom mathématiques 2), opération/56142 (6, 7, 8).
+items:
+  - enonce: "« Le sommet de ce triangle est marqué A. » Que veut dire « sommet » ?"
+    bonneReponse: "un point où deux côtés se rejoignent"
+    distracteurs: ["le point le plus haut d'un relief", "une réunion de chefs d'État"]
+    indice: "Lis toute la phrase : elle dit de quelle matière on parle."
+    explication: "La phrase parle d'un triangle : en géométrie, deux côtés se rejoignent à un sommet."
+  - enonce: "« Les marcheurs atteignent le sommet avant midi. » Que veut dire « sommet » ?"
+    bonneReponse: "le point le plus haut d'un relief"
+    distracteurs: ["un point où deux côtés se rejoignent", "une réunion de chefs d'État"]
+    indice: "Lis toute la phrase : elle dit de quoi on parle."
+    explication: "Des marcheurs montent : le sommet est le haut de la montagne."
+  - enonce: "« Le blé est un produit de cette région. » Que veut dire « produit » ?"
+    bonneReponse: "ce que l'on cultive ou fabrique"
+    distracteurs: ["le résultat d'une multiplication", "une substance pour l'entretien"]
+    indice: "Lis toute la phrase : elle dit de quoi on parle."
+    explication: "Le blé est cultivé dans la région : c'est un produit de son agriculture."
+  - enonce: "« La mare est le milieu de vie de la grenouille. » Que veut dire « milieu » ?"
+    bonneReponse: "le lieu où vit un être vivant"
+    distracteurs: ["le point à égale distance des bouts", "le moment entre le début et la fin"]
+    indice: "Lis toute la phrase : les mots « de vie » t'aident."
+    explication: "La mare est l'endroit où vit la grenouille : c'est son milieu."
+  - enonce: "« Mon oncle a subi une opération du genou. » Que veut dire « opération » ?"
+    bonneReponse: "un acte fait par un chirurgien"
+    distracteurs: ["un calcul, comme une addition", "une action menée par des soldats"]
+    indice: "Lis toute la phrase : elle dit de quoi on parle."
+    explication: "On parle d'un genou : l'opération est faite par un chirurgien pour le soigner."
+  - enonce: "« Baisse le volume de la radio. » Que veut dire « volume » ?"
+    bonneReponse: "la force d'un son"
+    distracteurs: ["la place qu'occupe un objet", "un livre d'une série"]
+    indice: "Lis toute la phrase : elle dit de quoi on parle."
+    explication: "On baisse le volume d'une radio pour qu'elle fasse moins de bruit."
+  - enonce: "« Ce gros carton a un grand volume. » Que veut dire « volume » ?"
+    bonneReponse: "la place qu'occupe un objet"
+    distracteurs: ["la force d'un son", "un livre d'une série"]
+    indice: "Lis toute la phrase : elle dit de quoi on parle."
+    explication: "Un carton prend de la place : son volume mesure l'espace qu'il occupe."
+  - enonce: "« La glace est de l'eau solide. » Que veut dire « solide » ?"
+    bonneReponse: "qui n'est ni liquide ni gazeux"
+    distracteurs: ["qui résiste bien à l'usure", "une figure comme le cube"]
+    indice: "Lis toute la phrase : on parle des états de l'eau."
+    explication: "En sciences, la glace est l'état solide de l'eau : elle n'est ni liquide ni gazeuse."
+  - enonce: "Dans quelle phrase « produit » est-il un mot de mathématiques ?"
+    bonneReponse: "Le produit de 3 par 4 est 12."
+    distracteurs: ["Ce produit ménager sent le citron.", "Le miel est un produit de la ruche."]
+    indice: "En mathématiques, le mot nomme le résultat d'un calcul."
+    explication: "Le produit de 3 par 4 est le résultat de la multiplication 3 × 4."
+  - enonce: "Dans quelle phrase « milieu » est-il un mot de géométrie ?"
+    bonneReponse: "Place le milieu du segment."
+    distracteurs: ["La forêt est un milieu naturel.", "Il se réveille au milieu de la nuit."]
+    indice: "En géométrie, on parle de points et de segments."
+    explication: "Le milieu d'un segment est le point à égale distance de ses deux bouts."
+  - enonce: "Dans quelle phrase « opération » est-il un mot de mathématiques ?"
+    bonneReponse: "La soustraction est une opération."
+    distracteurs: ["L'opération du chien s'est bien passée.", "Les soldats préparent une opération."]
+    indice: "En mathématiques, on parle de calculs."
+    explication: "La soustraction est un calcul : c'est une des quatre opérations."
+  - enonce: "Dans quelle phrase « solide » est-il un mot de géométrie ?"
+    bonneReponse: "Le cube est un solide."
+    distracteurs: ["Ce tissu est très solide.", "La cire froide est solide."]
+    indice: "En géométrie, le mot nomme une figure qui a du volume."
+    explication: "En géométrie, un solide est une figure de l'espace, comme le cube ou la pyramide."

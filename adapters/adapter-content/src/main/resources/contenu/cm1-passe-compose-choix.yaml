@@ -1,0 +1,72 @@
+schema: 1
+id: cm1-passe-compose-choix
+type: question
+descripteur:
+  matiere: "Français"
+  niveau: "CM1"
+  domaine: "Orthographe et grammaire"
+  competence: "Composer le passé composé, retrouver l'infinitif et placer la négation"
+lignesDeReferentiel: ["FRA-CM1-41"]
+#
+# S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-passe-compose-choix.md.
+items:
+  - enonce: "« Les enfants ___ partis tôt. » Quel auxiliaire forme le passé composé ?"
+    bonneReponse: "sont"
+    distracteurs: ["ont", "étaient"]
+    indice: "Au passé composé, l'auxiliaire être ou avoir est au présent."
+    explication: "« Partir » se conjugue avec être, au présent : « ils sont partis »."
+  - enonce: "« Nous ___ mangé une tarte. » Quel auxiliaire forme le passé composé ?"
+    bonneReponse: "avons"
+    distracteurs: ["sommes", "avions"]
+    indice: "Au passé composé, l'auxiliaire être ou avoir est au présent."
+    explication: "« Manger » se conjugue avec avoir, au présent : « nous avons mangé »."
+  - enonce: "Quelle forme du verbe « faire » est au passé composé ?"
+    bonneReponse: "tu as fait"
+    distracteurs: ["tu avais fait", "tu es fait"]
+    indice: "Le passé composé : être ou avoir au présent, puis le participe passé."
+    explication: "« As » est avoir au présent, « fait » est le participe passé."
+  - enonce: "Quelle forme du verbe « aller » est au passé composé ?"
+    bonneReponse: "elle est allée"
+    distracteurs: ["elle a allé", "elle était allée"]
+    indice: "Le passé composé : être ou avoir au présent, puis le participe passé."
+    explication: "« Aller » prend être, au présent, et le participe s'accorde : « elle est allée »."
+  - enonce: "« Elle a pris son sac. » Quel est l'infinitif du verbe ?"
+    bonneReponse: "prendre"
+    distracteurs: ["avoir", "pris"]
+    indice: "Dis « il faut » devant le verbe. L'auxiliaire ne compte pas."
+    explication: "« A pris » est le verbe « prendre » : il faut prendre."
+  - enonce: "« Ils ont vu un renard. » Quel est l'infinitif du verbe ?"
+    bonneReponse: "voir"
+    distracteurs: ["vu", "avoir"]
+    indice: "Dis « il faut » devant le verbe. L'auxiliaire ne compte pas."
+    explication: "« Ont vu » est le verbe « voir » : il faut voir."
+  - enonce: "« Tu es venu avec nous. » Quel est l'infinitif du verbe ?"
+    bonneReponse: "venir"
+    distracteurs: ["être", "venu"]
+    indice: "Dis « il faut » devant le verbe. L'auxiliaire ne compte pas."
+    explication: "« Es venu » est le verbe « venir » : il faut venir."
+  - enonce: "« Nous avons été très sages. » Quel est l'infinitif du verbe ?"
+    bonneReponse: "être"
+    distracteurs: ["avoir", "été"]
+    indice: "Le dernier mot du verbe est le participe passé : de quel verbe vient-il ?"
+    explication: "« Été » est le participe passé du verbe « être ». « Avons » est l'auxiliaire."
+  - enonce: "À l'écrit, quelle phrase est la négation de « J'ai compris. » avec « ne ... pas » ?"
+    bonneReponse: "Je n'ai pas compris."
+    distracteurs: ["Je n'ai compris pas.", "J'ai pas compris."]
+    indice: "Les deux mots de la négation entourent l'auxiliaire."
+    explication: "« N' » se place avant « ai » et « pas » juste après."
+  - enonce: "À l'écrit, quelle phrase est la négation de « Elle est partie. » avec « ne ... pas » ?"
+    bonneReponse: "Elle n'est pas partie."
+    distracteurs: ["Elle n'est partie pas.", "Elle est pas partie."]
+    indice: "Les deux mots de la négation entourent l'auxiliaire."
+    explication: "« N' » se place avant « est » et « pas » juste après."
+  - enonce: "À l'écrit, quelle phrase est la négation de « Tu as perdu. » avec « ne ... jamais » ?"
+    bonneReponse: "Tu n'as jamais perdu."
+    distracteurs: ["Tu n'as perdu jamais.", "Tu as jamais perdu."]
+    indice: "Les deux mots de la négation entourent l'auxiliaire."
+    explication: "« N' » se place avant « as » et « jamais » juste après."
+  - enonce: "À l'écrit, quelle phrase est la négation de « Il a chanté. » avec « ne ... plus » ?"
+    bonneReponse: "Il n'a plus chanté."
+    distracteurs: ["Il n'a chanté plus.", "Il a plus chanté."]
+    indice: "Les deux mots de la négation entourent l'auxiliaire."
+    explication: "« N' » se place avant « a » et « plus » juste après."
