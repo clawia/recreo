@@ -1,0 +1,68 @@
+schema: 1
+id: cm2-double-moitie-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Doubler un décimal, en prendre la moitié, le multiplier par 5 ou par 50"
+lignesDeReferentiel: ["MAT-CM2-15"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-double-moitie-associer.md.
+plateaux:
+  - indice: "Double la partie entière, puis les dixièmes ou les centièmes. Dix dixièmes font une unité."
+    explication: "Le double de 3 est 6, le double de 6 dixièmes est 12 dixièmes. 6 et 12 dixièmes font 7,2."
+    paires:
+      - element: "le double de 3,6"
+        cible: "7,2"
+      - element: "le double de 2,45"
+        cible: "4,9"
+      - element: "le double de 7,5"
+        cible: "15"
+      - element: "le double de 0,35"
+        cible: "0,7"
+      - element: "le double de 12,8"
+        cible: "25,6"
+    cibleEnTrop: "6,12"
+  - indice: "Prends la moitié de la partie entière, puis la moitié de la partie après la virgule, et additionne."
+    explication: "La moitié de 4,5 : la moitié de 4 est 2, la moitié de 0,5 est 0,25. Total : 2,25."
+    paires:
+      - element: "la moitié de 6,8"
+        cible: "3,4"
+      - element: "la moitié de 4,5"
+        cible: "2,25"
+      - element: "la moitié de 0,9"
+        cible: "0,45"
+      - element: "la moitié de 18,4"
+        cible: "9,2"
+      - element: "la moitié de 12,5"
+        cible: "6,25"
+    cibleEnTrop: "2,5"
+  - indice: "Multiplier par 5, c'est multiplier par 10 puis prendre la moitié."
+    explication: "2,4 × 5 : 2,4 × 10 = 24, et la moitié de 24 est 12."
+    paires:
+      - element: "2,4 × 5"
+        cible: "12"
+      - element: "0,6 × 5"
+        cible: "3"
+      - element: "4,2 × 5"
+        cible: "21"
+      - element: "1,5 × 5"
+        cible: "7,5"
+      - element: "8,2 × 5"
+        cible: "41"
+    cibleEnTrop: "10,2"
+  - indice: "Multiplier par 50, c'est multiplier par 100 puis prendre la moitié."
+    explication: "1,2 × 50 : 1,2 × 100 = 120, et la moitié de 120 est 60."
+    paires:
+      - element: "1,2 × 50"
+        cible: "60"
+      - element: "0,4 × 50"
+        cible: "20"
+      - element: "2,5 × 50"
+        cible: "125"
+      - element: "3,6 × 50"
+        cible: "180"
+      - element: "0,08 × 50"
+        cible: "4"
+    cibleEnTrop: "40"

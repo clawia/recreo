@@ -20,6 +20,22 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 7 à `07441886` : élément court au CM2
+
+2027-01-02, jar construit depuis `07441886`, aux trois fenêtres d'`ADR-0009`. **Élément court au CM2 : VALIDE.** Joué côte à côte (`cm2-parentheses`) et en colonne (`cm2-estimer`, `cm2-multiplication-decimale`,
+`cm2-division-decimale`).
+
+- De 21 à 27 parties par jeu et par fenêtre : une erreur par question, que des réponses fausses, sans faute. Les 51 questions sont
+  jouées après une erreur à chaque fenêtre, et révélées à une fenêtre au moins.
+- `controle-ecran.js` à chaque état joué et à la fin, sans défaut. Propositions à l'arrivée : 510 px sur 1024, 348 sur 1133 et 348 sur
+  551. Après une réponse : 706, 348 et 348. Verdict : 300, 300 et 273 px.
+- **Vies au CM2 (R12)**, `cm2-parentheses`, partie mêlée à 1024 x 640 : un cœur perdu par révélation, aucun pour une erreur
+  corrigée, aucun rendu par une réponse du premier coup, fin après la troisième révélation et « Continuer ». V1 à V4 sont tenus.
+- Rejoués à `6f1ee87e` : `cm2-estimer`, `cm2-multiplication-decimale` et `cm2-division-decimale`, 19 à 27 parties par fenêtre. Les
+  37 questions sont jouées après une erreur à chaque fenêtre et révélées à une au moins. Mêmes hauteurs, aucun défaut.
+- **`P1444`, levé** : les 12 opérations de `cm2-estimer` tiennent sur une ligne aux trois fenêtres.
+- Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

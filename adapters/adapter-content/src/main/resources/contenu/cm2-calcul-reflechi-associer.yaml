@@ -1,0 +1,58 @@
+schema: 1
+id: cm2-calcul-reflechi-associer
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM2"
+  domaine: "Nombres et calculs"
+  competence: "Multiplier des dizaines, des centaines et des milliers, utiliser la distributivité, diviser par 4 ou par 8"
+lignesDeReferentiel: ["MAT-CM2-14"]
+#
+# S7-6, contenu neuf. Verdict : squad/conformite/cm2-calcul-reflechi-associer.md.
+plateaux:
+  - indice: "Multiplie d'abord les chiffres qui ne sont pas des zéros, puis cherche l'unité du résultat : centaines, milliers ou dizaines de milliers."
+    explication: "30 × 40, c'est 3 dizaines × 4 dizaines : 12 centaines, soit 1 200."
+    paires:
+      - element: "30 × 40"
+        cible: "1 200"
+      - element: "20 × 500"
+        cible: "10 000"
+      - element: "60 × 70"
+        cible: "4 200"
+      - element: "90 × 300"
+        cible: "27 000"
+      - element: "400 × 600"
+        cible: "240 000"
+      - element: "2 000 × 30"
+        cible: "60 000"
+    cibleEnTrop: "2 400"
+  - indice: "Diviser par 4, c'est prendre la moitié deux fois. Diviser par 8, trois fois."
+    explication: "96 ÷ 8 : la moitié de 96 est 48, puis 24, puis 12."
+    paires:
+      - element: "96 ÷ 4"
+        cible: "24"
+      - element: "96 ÷ 8"
+        cible: "12"
+      - element: "128 ÷ 4"
+        cible: "32"
+      - element: "200 ÷ 8"
+        cible: "25"
+      - element: "340 ÷ 4"
+        cible: "85"
+      - element: "560 ÷ 8"
+        cible: "70"
+    cibleEnTrop: "48"
+  - indice: "Décompose un des deux nombres : 99, c'est 100 moins 1 ; 12, c'est 10 plus 2."
+    explication: "7 × 99, c'est 7 fois 100 moins 7 fois 1 : 700 - 7 = 693."
+    paires:
+      - element: "7 × 99"
+        cible: "693"
+      - element: "6 × 101"
+        cible: "606"
+      - element: "15 × 12"
+        cible: "180"
+      - element: "25 × 11"
+        cible: "275"
+      - element: "8 × 49"
+        cible: "392"
+    cibleEnTrop: "700"
