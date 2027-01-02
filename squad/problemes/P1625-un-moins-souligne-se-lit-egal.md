@@ -1,6 +1,6 @@
 # P1625 - Un « - » placé dans l'énoncé et souligné se lit « = »
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (S8-3)
 - Propriétaire : `marc-dev`, routage par `sofia-sm`
 
@@ -20,5 +20,5 @@ Jar construit depuis `bec79413`, capture à 640 x 1024 de la révélation de « 
 
 ## Correction
 
-À faire. Attendu : la même classe pour « + » et « - ». Un nombre placé reste souligné. Un test sur le HTML servi. `nadia-prof` rejoue la
-confirmation et la révélation des items à signe.
+`supports.html` pose `reponse-placee--signe` pour « + » et « - ». Cas « plus » et « moins » dans `ReponsePlaceeTest`. Reste à
+`nadia-prof` de rejouer la confirmation et la révélation des items à signe.

@@ -2,7 +2,7 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
   <!--/* Ce qu'un item donne à lire ou à voir (E12), commun aux mécaniques et à l'écran de fin. */-->
-  <th:block th:fragment="enonce(segments)"><th:block th:each="s : ${segments}"><span th:if="${s.marque().name() == 'DESIGNEE'}" class="designe" th:text="${s.texte()}"></span><span th:if="${s.marque().name() == 'REPONSE'}" class="reponse-placee" th:classappend="${s.texte() == '&lt;' or s.texte() == '&gt;' or s.texte() == '='} ? 'reponse-placee--signe'" th:text="${s.texte()}"></span><th:block th:if="${s.marque().name() == 'AUCUNE'}" th:text="${s.texte()}"></th:block><th:block th:if="${s.marque().name() == 'TROU'}"><th:block th:replace="~{jeu/texte-a-trou :: trou(${q.propositions()}, ${s.texte()})}"/></th:block></th:block></th:block>
+  <th:block th:fragment="enonce(segments)"><th:block th:each="s : ${segments}"><span th:if="${s.marque().name() == 'DESIGNEE'}" class="designe" th:text="${s.texte()}"></span><span th:if="${s.marque().name() == 'REPONSE'}" class="reponse-placee" th:classappend="${s.texte() == '&lt;' or s.texte() == '&gt;' or s.texte() == '=' or s.texte() == '+' or s.texte() == '-'} ? 'reponse-placee--signe'" th:text="${s.texte()}"></span><th:block th:if="${s.marque().name() == 'AUCUNE'}" th:text="${s.texte()}"></th:block><th:block th:if="${s.marque().name() == 'TROU'}"><th:block th:replace="~{jeu/texte-a-trou :: trou(${q.propositions()}, ${s.texte()})}"/></th:block></th:block></th:block>
 
   <!--/* Le préfixe "oeuvre-" désigne une reproduction, tout autre identifiant un dessin. */-->
   <img th:fragment="image(id, texte, classe)" th:class="${classe}" th:alt="${texte}"

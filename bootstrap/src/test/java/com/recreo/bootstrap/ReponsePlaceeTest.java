@@ -29,13 +29,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
 
-/** P0303 : un signe de comparaison placé dans l'énoncé n'est pas souligné, sinon "&lt;" se lit "≤". */
+/** P0303 et P1625 : un signe placé dans l'énoncé n'est pas souligné, sinon "&lt;" se lit "≤" et "-" se lit "=". */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @Import(ReponsePlaceeTest.Jeux.class)
 class ReponsePlaceeTest {
 
     private static final Map<String, String> REPONSES =
-            Map.of("inferieur", "<", "superieur", ">", "egal", "=", "mot", "et");
+            Map.of("inferieur", "<", "superieur", ">", "egal", "=", "plus", "+", "moins", "-", "mot", "et");
 
     @TestConfiguration(proxyBeanMethods = false)
     static class Jeux {
@@ -75,7 +75,7 @@ class ReponsePlaceeTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"inferieur, none", "superieur, none", "egal, none", "mot, underline"})
+    @CsvSource({"inferieur, none", "superieur, none", "egal, none", "plus, none", "moins, none", "mot, underline"})
     void leSoulignementDependDeLaReponseALaConfirmationEtALaRevelation(String jeu, String trait) {
         for (var reponses : List.of(List.of(REPONSES.get(jeu)), List.of("a", "b"))) {
             try (var page = navigateur.newPage(new Browser.NewPageOptions().setReducedMotion(ReducedMotion.REDUCE))) {
