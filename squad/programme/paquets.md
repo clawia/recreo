@@ -387,3 +387,17 @@ Mêmes règles que les paquets à associer.
 | cm1-calculs-parentheses-choix | MAT-CM1-26 | validé | cm1-calculs-parentheses-choix.md:7 | oui |
 | cm1-programmes-calcul-saisie | MAT-CM1-32 | validé | cm1-programmes-calcul-saisie.md:7 | oui |
 | cm1-suites-regles-choix | MAT-CM1-33 | validé | cm1-suites-regles-choix.md:7 | oui |
+
+## Paquets neufs de round-three, CP et CM1 problèmes et mesures (S9-4)
+
+Mêmes règles que les paquets à associer.
+
+| Paquet | Lignes | Verdict | Preuve | Catalogue |
+|---|---|---|---|---|
+| cp-suites-rang-choix | MAT-CP-14 | validé | cp-suites-rang-choix.md:7 | oui |
+| cp-problemes-multiplicatifs-saisie | MAT-CP-17 | validé | cp-problemes-multiplicatifs-saisie.md:7 | oui |
+| cp-metre-centimetre-choix | MAT-CP-23 | validé | cp-metre-centimetre-choix.md:7 | oui |
+| cm1-problemes-additifs-saisie | MAT-CM1-28 | validé | cm1-problemes-additifs-saisie.md:7 | oui |
+| cm1-problemes-multiplicatifs-choix | MAT-CM1-29 | validé | cm1-problemes-multiplicatifs-choix.md:7 | oui |
+| cm1-egalites-inconnues-saisie | MAT-CM1-31 | validé | cm1-egalites-inconnues-saisie.md:7 | oui |
+| cm1-proportionnalite-choix | MAT-CM1-50 | validé | cm1-proportionnalite-choix.md:7 | oui |
