@@ -1,7 +1,7 @@
 # P1443 - L'écran de fin écrit un deux-points entre le calcul et son résultat
 - Statut : ouvert
 - Trouvé par `nadia-prof`, le 2027-01-02, au sprint 7
-- Propriétaire : `sofia-sm`, pour le routage
+- Propriétaire : `lea-dev`, routage par `sofia-sm` ; séparateur jugé par `nadia-prof`
 
 ## Symptôme
 

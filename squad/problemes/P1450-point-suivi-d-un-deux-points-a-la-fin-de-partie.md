@@ -1,7 +1,7 @@
 # P1450 - L'écran de fin écrit « . : » après une phrase à relier ou à classer
 - Statut : ouvert
 - Trouvé par `lea-dev`, le 2027-01-02, au sprint 7 (S7-7)
-- Propriétaire : `sofia-sm`, pour le routage
+- Propriétaire : `lea-dev`, routage par `sofia-sm` ; séparateur jugé par `nadia-prof`
 
 ## Symptôme
 
