@@ -20,6 +20,19 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
+## Sprint 7 à `73b17394` : français du CM2
+
+2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Élément court et phrase, au CM2 : VALIDE.** Joué sur `cm2-relations-mots`, `cm2-groupes-phrase` et `cm2-accords-nom`.
+
+- Les 37 questions à chaque fenêtre : du premier coup, après chacune des deux erreurs, et révélées.
+- Propositions à l'arrivée : 515 px sur 1024, 348 sur 1133 et 348 sur 551. Après une erreur : 637, 479 et 392. Verdict : 300, 300 et 273.
+- Une proposition de plus de 20 caractères est écrite plus petit que les autres. Dans ces trois paquets, ce n'est jamais la bonne réponse.
+- Ces trois paquets sont refusés pour des textes (voir leurs fiches), pas pour l'écran.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

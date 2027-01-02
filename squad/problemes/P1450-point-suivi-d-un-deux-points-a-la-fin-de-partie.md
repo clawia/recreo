@@ -10,8 +10,9 @@ Quand l'élément d'un plateau est une phrase, la révision de fin colle un deux
 
 ## Preuve
 
-Lecture de `templates/jeu/associer.html`, fragment `revision`, qui écrit ` : ` après chaque élément. Écran non rejoué.
-Concerne six des paquets de S7-7, et des paquets déjà servis comme `cm1-emc-fait-opinion-associer`.
+Lecture de `templates/jeu/associer.html`, fragment `revision`, qui écrit ` : ` après chaque élément. Vu à
+l'écran par `nadia-prof` à `73b17394`, à la fin de `cm2-mots-sens-associer` et de `cm2-nature-mots-classer`. Parmi les paquets de
+S7-7, eux seuls sont concernés : avec 2 ou 3 cibles, un plateau n'est jamais révélé (`P0503`).
 
 ## Cause
 

@@ -16,6 +16,18 @@
 
 Les noms de paquets sont écrits sans leur fin `-glisser`.
 
+## Sprint 7 à `73b17394` : une phrase au CM2
+
+2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+**Ordre, en phrase, au CM2 : VALIDE.** Joué sur `cm2-negation-temps-composes`.
+
+- Les 8 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs, et révélés.
+- L'écran annonce « Il restera 1 étiquette. », sans dire laquelle.
+- Plateau vide : 660 px sur 1024, 525 sur 1133 et 441 sur 551. Après une erreur : 755, 620 et 536. Verdict : 269, 242 et 215.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,

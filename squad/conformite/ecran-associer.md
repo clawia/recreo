@@ -19,6 +19,34 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 7 à `73b17394` : plateaux de phrases au CM2
+
+2027-01-02, jar construit depuis `73b17394`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
+sans défaut.
+
+| Couple au CM2 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories, en phrases | `cm2-attribut-objet`, `cm2-circonstanciels`, `cm2-nature-mots`, `cm2-phrase-simple-complexe`, `cm2-pronoms` (`-classer`) | **VALIDE SOUS RESERVE** (`P1450`) |
+| paires, en phrases | `cm2-mots-sens` | **VALIDE SOUS RESERVE** (`P1450`) |
+
+- Les 18 plateaux à chaque fenêtre : du premier coup, après une erreur, après deux erreurs dès 3 cibles, et révélés dès 4 cibles
+  (`P0503`).
+- **Défilement (T-6) : accepté.** M2m l'admet pour les plateaux de phrases. Bas le plus bas, « Valider » compris :
+
+  | Bas limite | Catégories, à l'arrivée | Catégories, après une erreur | Paires, à l'arrivée | Paires, après une erreur |
+  |---|---|---|---|---|
+  | 1024 | 897 | 1075 | 1160 | 1352 |
+  | 1133 | 837 | 1015 | 1129 | 1294 |
+  | 551 | 485 | 635 | 646 | 776 |
+
+  Les cinq jeux à catégories tiennent sans défiler à l'arrivée. Après une erreur, il faut défiler en paysage, et à 640 px pour le
+  plateau à 4 catégories. `cm2-mots-sens` est le plus long, avec 7 cibles au-dessus de 6 phrases.
+- En paysage, « Valider » reste en haut : 238 px au plus.
+- Verdict : 296 px sur 1024, 269 sur 1133 et 242 sur 551.
+- Réserve, 2027-01-02 : la fin de partie écrit « . : » ou « ? : » après une phrase (`P1450`). Parmi ces six jeux, elle n'apparaît que pour
+  `cm2-mots-sens` et le plateau 3 de `cm2-nature-mots`, les seuls à pouvoir être révélés.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, glissement, clavier.
+
 ## Sprint 7 : premier passage au CM2 (C-7)
 
 2027-01-02, jar construit depuis `0e1fed06`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
