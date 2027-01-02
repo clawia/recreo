@@ -1522,3 +1522,110 @@ Aucune ne bloque : le contenu les évite.
 | Orthographe de 1990 pour les verbes en -eler, -eter et en é | Seulement des formes à une écriture : « appeler », « jeter », et pas de futur des verbes en é |
 
 Les minimums de cette section sont des jugements d'enseignante, pas des mesures. Aucun élève n'a joué ces paquets.
+
+## 18. Sprint 10 : lignes neuves du CP et du CM1
+
+Écrit le 2027-01-02, avant tout contenu de S10-1 à S10-4. Base : « Sprint 10 » de
+[`backlog.md`](../programme/backlog.md), les référentiels et les PDF qu'ils citent, relus ce jour (SHA-256 identiques ;
+maths CM1 p. 7, 17 et 24 ; français CM1 p. 14, 17 et 18 ; sciences cycle 2 p. 5, 6, 8 et 9, cycle 3 p. 4, 5, 10, 11 et 17 ;
+histoire-géographie cycle 2 p. 3 et 6 ; EMC p. 7, 8, 11 et 12 ; musique p. 48 et 49), `Paquet.java`,
+`QuestionAAssocier.java`, `QuestionAOrdonner.java`, `QuestionAChoix.java` et `Tableau.java` à `5ca201fd`. Rien n'est joué.
+Les sections 1 à 5 s'appliquent ; ce qui suit s'y ajoute.
+
+### Mécaniques du sprint 10
+
+Les 28 lignes sont servables. Trois mécaniques changent (`P1860`), les 25 autres sont acceptées.
+
+| Ligne | Proposé | Décision |
+|---|---|---|
+| `MAT-CM1-49` | ranger | **Classer**. Deux évènements de même probabilité n'ont pas d'ordre : ranger ne peut pas servir l'équiprobabilité |
+| `QLM-CP-26` | ranger | **Choix**. Jours et mois sont déjà rangés (`cp-semaine-glisser`, `cp-qlm-saisons-glisser`). Ranger ne sert ni la structure du calendrier, ni l'usage d'un emploi du temps |
+| `QLM-CP-18` | relier | **Classer**. À relier, une cible ne sert qu'une fois : il faudrait 4 milieux différents, sans animal qui vive dans deux. Classer met plusieurs êtres vivants dans le sol et dans la mare, les deux milieux de la ligne |
+
+La répartition devient : choisir 9, classer 18, composer 1. « choisir » est à 71 jeux sur 121 au CP (58,7 %) et à 82 sur
+137 au CM1 (59,9 %), si les sprints 8 à 10 sont servis en entier.
+
+| Mécanique | Accepté par le code | Non vérifié, `theo-archi` n'étant pas passé |
+|---|---|---|
+| Classer, CP | 2 ou 3 catégories, toutes employées, 4 à 6 éléments | Hauteur avec un support, en paysage |
+| Classer, CM1 | 2 à 4 catégories, toutes employées, 6 à 8 éléments ; 6 dès qu'un élément dépasse 20 caractères | La même |
+| Relier | 2 à 4 paires au CP, 2 à 6 au CM1, une cible en trop et une seule | Largeur des cibles : voir CU3 |
+| Puzzle, CM1 | 3 à 8 tuiles à placer, 1 ou 2 en trop, un énoncé qui donne le mot | Rien |
+| Choix | 2 propositions au moins, `tableau` admis | Hauteur d'un tableau de 5 lignes au CP |
+
+Élément : 60 caractères au plus. Support : 2 textes au plus.
+
+### Critères communs aux 28 paquets du sprint 10
+
+| N° | Critère |
+|---|---|
+| CU1 | CT1 à CT8 (section 17) valent ici, sauf CT3 et CT4, sans saisie. CS4 vise aussi les paquets des sprints 8 et 9 |
+| CU2 | Classer : chaque élément n'a qu'une catégorie possible pour un adulte qui discute. Si la réponse est « ça dépend », l'élément est refusé. Aucune catégorie n'a plus des deux tiers des éléments d'un plateau |
+| CU3 | Relier : le texte long est l'élément, le mot court est la cible. Cible de 14 caractères au plus au CP, 17 au CM1 |
+| CU4 | Un élément ne contient ni le mot de sa catégorie, ni un mot de sa famille, sauf si la ligne l'admet |
+| CU5 | EMC et questionner le monde : `EMC-1` à `EMC-9`. Un personnage nommé agit, l'enfant n'est jamais « tu » dans une situation. Les erreurs et les bons gestes viennent autant de filles que de garçons |
+| CU6 | K-11 : une source par fait en commentaire du YAML, ou la page du programme. « Fait connu » n'est pas une source |
+| CU7 | EMC : un distracteur est une réponse qu'un enfant pourrait croire, pas une méchanceté. L'indice et l'explication ne grondent pas |
+
+### S10-1 : mathématiques et français du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `MAT-CM1-25`, choix | Somme, différence, produit : 3 chacun. Quotient : 1. Repérer un résultat impossible sans calculer : 2. 2 items avec des nombres à virgule | Le résultat exact parmi les propositions d'un ordre de grandeur. Deux propositions dans un rapport de moins de 2 pour un produit ou un quotient, ou que deux arrondis corrects donnent toutes les deux. « Combien font... ? » : la question dit « à peu près ». **Exigé** : l'erreur d'un zéro en trop ou en moins (39 × 21, 80 ou 8 000 pour 800) 3 fois ; l'explication donne les nombres arrondis | Rien |
+| `MAT-CM1-34`, relier | 5 plateaux de 4 à 6. Longueur d'un objet : 5 paires. Distance : 3. Masse : 6. Référence (1 litre d'eau, 1 kg) : 4. Unités : mm, cm, m, km, g, kg, t, une fois chacune au moins | Un objet de taille variable (« un chien », « un arbre », « un livre »). Une mesure plausible pour deux éléments du plateau. Convertir : c'est `cm1-mesures`. **Exigé** : 2 plateaux où le même nombre sert avec trois unités (2 mm, 2 m, 2 km), pour que l'unité décide ; une source pour chaque masse ou distance réelle | Rien |
+| `MAT-CM1-48`, classer | 6 plateaux de 6 à 8. « dû au hasard », « pas dû au hasard » : 1. « issue possible », « pas une issue » : 2, l'expérience en `support`, toutes ses issues parmi les éléments. « impossible », « possible, pas certain », « certain » : 1. « peu probable », « une chance sur deux », « probable » : 2. Pièce, dé, sac de boules ou cartes : trois au moins | « possible » et « certain », ou « possible » et « probable », comme catégories d'un plateau : ce qui est certain est possible. « peu probable » pour plus d'une chance sur deux, et l'inverse : le programme fixe ce seuil (p. 24). Un évènement de la vie (« il pleuvra demain »). « pile a plus de chances après trois faces ». **Exigé** : le `support` dit la composition du sac ou les faces du dé ; une issue présente plusieurs fois dans le sac est donnée une seule fois | Rien |
+| `MAT-CM1-49`, classer | 5 plateaux de 6 à 8. Comparer deux issues selon le sac, « rouge a plus de chances », « bleu a plus de chances », « autant de chances » : 2. Comparer des évènements d'un dé à une chance sur deux : 1. « toutes les issues ont la même chance », « pas la même chance » : 2 | Des fractions comme probabilités. Un jeu d'argent. Les mêmes évènements que `MAT-CM1-48`. Une pièce ou un dé truqué sans le dire. **Exigé** : 3 éléments à deux issues seulement sans une chance sur deux (« 1 rouge et 5 bleues ») ; « 1 rouge et 1 bleue » et « 5 rouges et 5 bleues » sur un plateau, même réponse ; l'explication dit « deux issues, mais pas une chance sur deux » 2 fois | Rien |
+| `FRA-CM1-26`, choix | Sens par la formation : 4. Par la phrase : 4. Par les deux : 4. Préfixe 3 fois, suffixe 3 fois, tous différents | Un mot du paquet `FRA-CM1-25` ou `-27`. Un mot courant au CM1 : il n'est pas inconnu. Une phrase qui ne permet pas de trancher. Une formation qui trompe comme bonne réponse. **Exigé** : un dictionnaire cité pour chaque sens ; un distracteur vient d'une mauvaise lecture du mot ; l'explication montre le morceau ou l'indice de la phrase | Rien |
+| `FRA-CM1-28`, puzzle | 8 plateaux. Préfixe, radical, suffixe : 5. Mot à régularité : 3, parmi m devant p ou b, s ou ss entre voyelles, g ou ge, lettre finale muette. Trois suffixes et trois préfixes différents | Un mot rare. Deux mots justes avec les tuiles. Une tuile en trop sans rapport. Un mot d'une seule orthographe possible à l'oreille : rien n'est à savoir. Un mot écrit de deux façons (1990). **Exigé** : la tuile en trop est une erreur d'élève, comme « amment » pour « emment » ; l'énoncé définit le mot sans un mot de sa famille (M4i), et l'explication donne cette famille | Rien |
+| `FRA-CM1-37`, classer | 6 plateaux de 6 à 8. « variable », « invariable » : 2, chaque mot dans une phrase en `support` ou en élément. Critères, « genre et nombre », « personne et temps », « ne varie pas » : 2, avec adjectif, déterminant et verbe. Déterminants, « masculin singulier », « féminin singulier », « pluriel » : 2, articles, possessifs et démonstratifs | Un nom sous « genre et nombre » s'il n'a qu'un genre (« table »). Un possessif ou un pronom sur un plateau de critères : mon et ton changent avec la personne, il et elle avec le genre. « mon amie », « l' », « leur », « notre ». « tout ». Un adverbe qui est aussi un nom ou un adjectif sans contexte. **Exigé** : 2 mots invariables en s (« toujours », « dans ») ; « cet » 1 fois | Rien |
+
+### S10-2 : questionner le monde et EMC du CP
+
+Mots courts, à la portée d'un enfant qui lit encore peu.
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `QLM-CP-18`, classer | 4 plateaux de 4 à 6, catégories « dans le sol », « dans la mare », « dans les arbres ». Sol : 4 êtres vivants. Mare : 6. Arbres : 4. Dont 2 plantes de la mare | Un être qui vit dans deux milieux : grenouille, canard, libellule, fourmi, araignée, escargot. Une plante sous « dans le sol » ou « dans les arbres ». Un abri fait par l'homme. Un animal qui n'est pas de France. **Exigé** : 2 êtres proches de milieux différents, comme le têtard et le ver de terre ; l'explication dit à quoi sert le milieu | La sortie, le dessin d'observation |
+| `QLM-CP-20`, classer | 4 plateaux de 4 à 6. « protège la nature », « abîme la nature » : 2. « seul », « à plusieurs » : 2, l'élément dit qui agit (« Aya ferme le robinet. », « La classe plante une haie. »). Eau, déchets, plantes, animaux : deux gestes chacun | La maison ou la famille d'un enfant. Ramasser du verre ou un objet coupant. Un geste discuté ou sans effet visible. « C'est mal. » **Exigé** : sur les plateaux « seul », « à plusieurs », tous les gestes protègent, et l'explication dit que les deux comptent | Le geste réel |
+| `QLM-CP-22`, classer | 6 plateaux de 4 à 6. Les six groupes du programme (p. 8) : fruits et légumes ; viandes, poissons et œufs ; produits laitiers ; féculents et céréales ; matières grasses ; boissons. 3 aliments chacun, sur 4 plateaux. Origine, « animal », « plante », « minéral » : 2 plateaux, minéral avec l'eau et le sel | Un aliment à sa place dans deux groupes du plateau : lait avec boissons, beurre avec produits laitiers, pomme de terre et légumes secs avec fruits et légumes, jus de fruits avec fruits. Un plat composé. Bon ou mauvais pour la santé. Ce que l'enfant mange. Alcool. **Exigé** : 2 aliments transformés à l'origine moins visible (pain, fromage) | Rien |
+| `QLM-CP-24`, classer | 4 plateaux de 4 à 6, une journée d'un personnage chacun, l'heure ou le moment dans l'élément (« À 10 h, Léo court. »). 3 catégories au plus par plateau. « sommeil », « activité physique », « travail de la tête », « repos » : 3 éléments chacun | La sieste, la lecture pour le plaisir, un écran, un jeu de société : deux catégories. Comparer deux enfants. Une heure de coucher donnée comme règle. Un repas. **Exigé** : sur chaque plateau, les moments viennent d'une seule journée, et l'explication dit que l'on alterne activité et repos | L'observation de sa propre journée |
+| `QLM-CP-26`, choix | 12 items au moins. Structure (12 mois, 7 jours, 24 heures, du plus court au plus long) : 5. Lire un emploi du temps en `tableau`, 5 lignes sur 2 colonnes au plus : 4. Date ou jour à partir d'une date (« Lundi, c'est le 4. Quel jour est le 6 ? ») : 3 | Les questions de `cp-semaine` et de `cp-qlm-saisons`. « Un mois a 4 semaines », « un mois a 30 jours » : c'est faux pour presque tous. La date du jour réel. Un énoncé qui dépend d'un dessin. **Exigé** : 1 item où le 1er du mois n'est pas un lundi ; 2 items où l'on cherche le jour à partir de l'activité, 2 où l'on cherche l'activité | La roue des jours dessinée |
+| `QLM-CP-28`, relier | 4 plateaux de 3 ou 4. L'usage est l'élément (« On y emprunte des livres. »), le lieu la cible. Lieux de l'école : 7 paires, dont cour, couloir, toilettes, cantine, portail. Lieux et repères de la commune : 6 | Un lieu qui a deux des usages du plateau : la cour et le gymnase pour courir. « Dans ton école », « ta commune » (`EMC-6`). Une enseigne ou une marque. Les rôles de `cp-emc-roles-ecole-commune`. **Exigé** : école et commune sur des plateaux séparés | Les repères réels de l'enfant |
+| `EMC-CP-15`, classer | 4 plateaux de 4 à 6. « droit », « devoir » : 2. Ranger un devoir sous le droit qu'il protège, « apprendre », « être en sécurité », « donner son avis » : 2. Un devoir différent par élément | Un devoir donné comme prix du droit : un enfant qui oublie un devoir garde ses droits. Une punition. Un devoir d'adulte. Les phrases de `cp-emc-droits-enfant`. **Exigé** : l'explication relie le devoir au droit des autres (« Je me tais, et les autres peuvent apprendre. ») | Rien |
+
+### S10-3 : EMC du CP et du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `EMC-CP-16`, choix | 12 items. Le besoin est dit par le personnage (« J'ai froid », dit Léo.). Besoin du corps : 3. Aide pour apprendre : 3. Calme ou repos : 3. Compagnie ou réconfort : 3 | Deviner le besoin : il est exprimé. Une situation de danger, ou l'adulte à qui parler : c'est `cp-emc-alerte` et `EMC-CP-03`. Une réponse juste qui exige de l'argent. Deux réponses utiles (`EMC-5`). **Exigé** : 2 items où la personne demande à être seule, et où l'écouter est la bonne réponse ; un distracteur gentil mais à côté du besoin, 4 fois | Le besoin de l'enfant |
+| `EMC-CP-19`, classer | 5 plateaux de 4 à 6. « danger », « pas de danger » : 2. « prudent », « pas prudent », un personnage agit : 3. Rue, eau, électricité ou feu, produits et médicaments, hauteur : deux éléments chacun | Une conséquence racontée : blessure, mort. Une manière de faire que l'enfant pourrait essayer. Un danger tenant à l'allure d'une personne. « Il traverse au feu vert » : dire le bonhomme vert et le regard. Un adulte imprudent. Les situations de `cp-emc-alerte`. **Exigé** : 3 éléments sur le trajet à pied ; l'explication donne le geste prudent | Le comportement réel |
+| `EMC-CP-20`, classer | 4 plateaux de 4 à 6. « à une personne », « à tous » : 2. « les autres peuvent s'en servir », « les autres ne peuvent plus » : 2, après le geste d'un personnage. École et commune : 4 objets chacune | Un objet sans propriétaire clair (« un ballon »). Dire ce que coûte une réparation. Une punition. **Exigé** : 2 paires du même objet, à une personne puis à tous (« le livre de Léo », « le livre de la bibliothèque ») ; une maladresse n'est pas rangée avec un geste fait exprès | Le soin réel |
+| `EMC-CP-21`, choix | 12 items. Respecter l'intimité d'un autre (porte des toilettes, vestiaire, journal) : 4. Dire non pour soi (une bise, une photo) : 4. Adulte à qui parler quand quelque chose gêne : 4, trois adultes différents | Un contact sur le corps décrit, un secret imposé par un adulte, un auteur désigné, même dans un distracteur (`EMC-3`). Une question sur le corps ou la famille de l'enfant. « Il aurait dû dire non. » **Exigé** : dire non est un droit, jamais un devoir ; une explication dit que l'on peut en parler même longtemps après ; garçons et filles dans les trois parts | La conscience de soi |
+| `EMC-CM1-13`, classer | 5 plateaux de 6. « civisme », « pas du civisme » : 2, pour la définition. « agit pour tous », « agit pour soi, sans gêner », « gêne les autres » : 3. Classe, école, vie quotidienne, en ligne, environnement : 4 éléments chacun | Une opinion, un parti, une religion. Un acte civique qui enfreint une règle. Le vote des enfants aux élections. Les phrases de `cm1-emc-regles-vie-collective`. **Exigé** : 3 éléments permis mais sans rapport avec le bien public ; l'explication reprend « pour le bien de tous et dans le respect des règles » | Rien |
+| `EMC-CM1-14`, choix | 12 items. Ce que dit le principe (toute personne, sans condition, sans la mériter ni la perdre) : 4. Ce qu'il demande dans une situation : 5. Ce qui lui est contraire : 3 | Un trait attribué à un groupe, même dans un distracteur (`EMC-4`). Une violence détaillée. La pitié ou la charité comme bonne réponse. Une dignité due à la politesse, au travail ou à l'âge. **Exigé** : un texte cité (Déclaration universelle de 1948, article 1) ; 2 items sur une personne qui a mal agi et garde sa dignité | Rien |
+| `EMC-CM1-15`, choix | 12 items. Ce qu'est l'empathie : 3. Ce qu'un personnage ressent, et l'indice qui le montre : 3. Ce qu'elle implique, écouter et demander : 3. Ce qu'elle permet, aider, apaiser, ne pas blesser : 3 | Nommer seulement une émotion : c'est `cm1-emc-emotion-ressentir-agir`. « Et toi ? » (`EMC-1`). Une émotion ambiguë (`EMC-2`). Dire qu'avoir de l'empathie, c'est être d'accord ou tout accepter. Une fille consolante, un garçon dur, toujours. **Exigé** : 2 items où l'autre ressent autre chose que ce que le personnage ressentirait | L'empathie de l'enfant |
+
+### S10-4 : sciences, musique et grammaire du CM1
+
+| Ligne | Parts et minimum | Refusé, puis exigé | Non servi |
+|---|---|---|---|
+| `SCI-CM1-22`, classer | 5 plateaux de 6 à 8. « se dissout dans l'eau », « ne se dissout pas » : 3, avec sel, sucre, colorant en poudre, sable, café moulu (p. 4). Limite, « tout se dissout », « il en reste au fond » : 2, la mesure en `support` (« Dans 100 mL d'eau, 36 g de sel au plus se dissolvent. ») | « fond » pour « se dissout », « disparaît » : la matière est toujours là. Farine, lait en poudre, cacao : ils troublent l'eau sans se dissoudre vraiment. « café » sans « moulu » : le soluble se dissout. Un liquide. Une quantité à moins de 20 % de la limite. **Exigé** : 3 éléments où le volume d'eau change (« 50 g dans 200 mL ») ; la limite sourcée, avec sa température ; l'explication donne le critère du filtre | L'expérience |
+| `SCI-CM1-24`, classer | 4 plateaux de 6 à 8. Matériaux sous « transparent », « translucide », « opaque » : 3, 4 matériaux différents pour chacun. Ce que l'on voit ou ce que fait la lumière (« On voit une forme floue. ») : 1 | Un matériau sans précision : « plastique », « verre », « papier », « tissu », « eau ». Dire « verre lisse », « papier calque », « eau claire ». « opaque » pour « foncé ». Translucide donné pour « coloré ». **Exigé** : 1 transparent coloré et 1 opaque blanc ; l'explication dit si la lumière passe et si l'on voit nettement | L'observation réelle |
+| `SCI-CM1-27`, choix | 12 items. Définition : 3. Même espèce ou non d'après la descendance donnée dans l'énoncé : 5. Ressemblance qui trompe : 4, deux races d'une espèce, mâle et femelle différents, deux espèces qui se ressemblent | Loup et chien, corneille noire et corneille mantelée, canards, ours : leurs petits peuvent être féconds. « ne peuvent pas avoir de petits » pour deux espèces : l'âne et la jument ont un mulet, presque toujours stérile. Toute race humaine. La reproduction humaine. **Exigé** : le mulet 1 fois ; l'explication dit « des petits qui peuvent se reproduire à leur tour » | Rien |
+| `SCI-CM1-29`, classer | 4 plateaux de 6. « fécondation interne », « fécondation externe » : 1. « ovipare », « vivipare » : 1. Les deux ensemble, « interne, ovipare », « interne, vivipare », « externe, ovipare » : 2. 10 animaux au moins ; l'élément donne le fait qui décide, pas le mot | Requin, vipère, guppy, hippocampe, salamandre, ornithorynque : ovovivipares ou cas à part. L'espèce humaine. « pond, donc fécondation externe ». « poisson » ou « serpent » sans espèce. Une scène d'accouplement. **Exigé** : 3 ovipares à fécondation interne, dont un oiseau et un insecte ; un oiseau et un poisson sur le même plateau ; l'explication dit que tous les vivipares donnés ont une fécondation interne | Rien |
+| `SCI-CM1-35`, relier | 4 plateaux de 4 à 6, un besoin par plateau, dit en `support`. Boire, se déplacer (p. 17), et deux autres. Le contexte est l'élément, l'objet la cible | Un objet qui convient à deux contextes : une gourde va à l'école et en randonnée. Le contexte donne alors sa contrainte (« boire en marchant, sans ouvrir le sac »). Dire qu'un objet, un pays ou une époque est moins bien. Une marque. **Exigé** : l'explication nomme la contrainte qui décide ; 2 contextes opposés par plateau | Rien |
+| `MUS-CM1-12`, relier | 4 plateaux de 4 à 6. Le sens est l'élément, le mot la cible. Les huit mots de la ligne : une fois chacun. Un exemple pour six d'entre eux (« de plus en plus vite » et « tempo ») | « nuances » et « intensité » sur un plateau : les deux parlent de fort et de doux. « tempo » et « durée » si le sens ne les sépare pas. « haut » pour « fort ». Une œuvre à connaître. Les mots de `cp-musique-vocabulaire`. **Exigé** : hauteur et intensité ensemble 1 fois, avec « aigu » et « fort » ; l'explication sépare les deux | L'emploi sur un extrait entendu |
+| `FRA-CM1-33`, choix | 12 items, le mot entre guillemets dans sa phrase. Dire si l'on donne la nature ou la fonction : 4, deux propositions admises. Donner la nature : 3. Donner la fonction : 3. Ce que chaque notion veut dire : 2 | L'attribut : c'est le CM2. Une question qui ne dit pas laquelle des deux elle demande, hors de la première part. Deux natures, ou deux fonctions, justes. Temps, lieu ou cause à nommer. Les phrases de `FRA-CM1-32` et de `-34`. **Exigé** : un même mot avec deux fonctions, 2 fois ; une même fonction avec deux natures (nom, pronom), 1 fois ; une nature sert de distracteur à une fonction, 3 fois | Rien |
+
+### Questions du sprint 10 non posées à l'utilisatrice
+
+Aucune ne bloque : le contenu les évite.
+
+| Question | Choix fait |
+|---|---|
+| `EMC-CP-21` : jusqu'où parler du corps à un enfant de CP ? | La règle d'intimité, le droit de dire non, l'adulte à qui parler. Aucun contact décrit |
+| `QLM-CP-22` : le porc, l'alcool, les régimes | Aucun n'est cité. Une viande est dite par l'animal, poulet ou bœuf |
+| `SCI-CM1-35` : la perfusion, que le programme cite | Évitée : un enfant peut la vivre |
+| `QLM-CP-26` : un emploi du temps en tableau est-il un dessin au sens de K-8 ? | Non : il s'écrit en texte. Si le tableau ne tient pas à l'écran, deux phrases le remplacent |
+
+Les minimums de cette section sont des jugements d'enseignante, pas des mesures. Aucun élève n'a joué ces paquets.
