@@ -1297,3 +1297,45 @@ jeux:
     mecanique: glisser-deposer
     paquet: cm2-negation-temps-composes-glisser
     nombreDeManches: 5
+  - id: saisie-suites-nombres-cp
+    titre: "Continue la suite"
+    consigne: "Écris en chiffres le nombre qui manque."
+    mecanique: saisie
+    paquet: cp-suites-nombres-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-rangs-cp
+    titre: "Premier, deuxième, troisième"
+    consigne: "Lis bien, puis choisis le rang ou le nombre."
+    mecanique: choix
+    paquet: cp-rangs-choix
+    nombreDeManches: 10
+  - id: bandit-manchot-signes-calcul-cp
+    titre: "Plus, moins ou égal"
+    consigne: "Choisis le signe ou le calcul qui convient."
+    mecanique: choix
+    paquet: cp-signes-calcul-choix
+    nombreDeManches: 10
+  - id: associer-dizaines-cp
+    titre: "Ajoute ou retire des dizaines"
+    consigne: "Relie chaque calcul à son résultat."
+    mecanique: associer
+    paquet: cp-dizaines-relier
+    nombreDeManches: 3
+  - id: associer-doubles-moities-cp
+    titre: "Doubles et moitiés"
+    consigne: "Relie chaque double ou moitié à son nombre."
+    mecanique: associer
+    paquet: cp-doubles-moities-relier
+    nombreDeManches: 3
+  - id: saisie-sommes-cp
+    titre: "Calcule la somme"
+    consigne: "Calcule, puis écris le résultat en chiffres."
+    mecanique: saisie
+    paquet: cp-sommes-saisie
+    nombreDeManches: 10
+  - id: bandit-manchot-problemes-deux-etapes-cp
+    titre: "Des problèmes en deux étapes"
+    consigne: "Écoute ou lis le problème, puis choisis la réponse."
+    mecanique: choix
+    paquet: cp-problemes-deux-etapes-choix
+    nombreDeManches: 10

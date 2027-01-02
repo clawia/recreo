@@ -1,0 +1,73 @@
+schema: 1
+id: cp-rangs-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Nombres ordinaux jusqu'à vingtième, rang et nombre d'éléments qui précèdent"
+lignesDeReferentiel: ["MAT-CP-13"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-rangs-choix.md.
+# Distracteurs : nombre de ceux qui precedent, un de trop, mauvais sens, chiffre mal lu.
+items:
+  - enonce: "File, du premier au dernier : Noé, Lila, Sami, Inès. Quel est le rang de Sami ?"
+    bonneReponse: "troisième"
+    distracteurs: ["deuxième", "quatrième"]
+    indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
+    explication: "En comptant depuis le début, Sami est troisième."
+  - enonce: "File, du premier au dernier : Zoé, Karim, Ana, Paul, Jade, Hugo. Quel est le rang de Jade ?"
+    bonneReponse: "cinquième"
+    distracteurs: ["quatrième", "sixième"]
+    indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
+    explication: "En comptant depuis le début, Jade est cinquième."
+  - enonce: "De gauche à droite : A, B, C, D, E, F, G, H. Quel est le rang de G ?"
+    bonneReponse: "septième"
+    distracteurs: ["sixième", "deuxième"]
+    indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
+    explication: "En comptant depuis le début, G est septième."
+  - enonce: "De gauche à droite : rouge, bleu, vert, jaune, noir, blanc, rose, gris, brun. Quel est le rang de gris ?"
+    bonneReponse: "huitième"
+    distracteurs: ["septième", "deuxième"]
+    indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
+    explication: "En comptant depuis le début, gris est huitième."
+  - enonce: "De gauche à droite : A, B, C, D, E, F, G, H, I, J, K, L. Quel est le rang de L ?"
+    bonneReponse: "douzième"
+    distracteurs: ["onzième", "treizième"]
+    indice: "Compte depuis le début : premier, deuxième, et ainsi de suite."
+    explication: "En comptant depuis le début, L est douzième."
+  - enonce: "Tom est juste derrière le quinzième. Quel est son rang ?"
+    bonneReponse: "seizième"
+    distracteurs: ["quatorzième", "quinzième"]
+    indice: "Derrière veut dire après. Quel rang vient juste après ?"
+    explication: "Après le quinzième vient le seizième."
+  - enonce: "Lina est cinquième dans la file. Combien d'enfants sont devant elle ?"
+    bonneReponse: "4"
+    distracteurs: ["5", "6"]
+    indice: "Les enfants devant ont les rangs qui viennent avant. Ne compte pas l'enfant lui-même."
+    explication: "La cinquième a 4 enfants devant elle : un de moins que son rang."
+  - enonce: "Max est neuvième dans la file. Combien d'enfants sont devant lui ?"
+    bonneReponse: "8"
+    distracteurs: ["9", "10"]
+    indice: "Les enfants devant ont les rangs qui viennent avant. Ne compte pas l'enfant lui-même."
+    explication: "Le neuvième a 8 enfants devant lui : un de moins que son rang."
+  - enonce: "Rose est quatorzième dans la file. Combien d'enfants sont devant elle ?"
+    bonneReponse: "13"
+    distracteurs: ["14", "15"]
+    indice: "Les enfants devant ont les rangs qui viennent avant. Ne compte pas l'enfant lui-même."
+    explication: "La quatorzième a 13 enfants devant elle : un de moins que son rang."
+  - enonce: "Adam est vingtième dans la file. Combien d'enfants sont devant lui ?"
+    bonneReponse: "19"
+    distracteurs: ["20", "21"]
+    indice: "Les enfants devant ont les rangs qui viennent avant. Ne compte pas l'enfant lui-même."
+    explication: "Le vingtième a 19 enfants devant lui : un de moins que son rang."
+  - enonce: "Comment lit-on « 12e » ?"
+    bonneReponse: "douzième"
+    distracteurs: ["deuxième", "vingtième"]
+    indice: "Lis d'abord le nombre en entier, puis ajoute la fin « ième »."
+    explication: "12e se lit douzième : c'est douze."
+  - enonce: "Comment écrit-on « dix-septième » avec des chiffres ?"
+    bonneReponse: "17e"
+    distracteurs: ["7e", "107e"]
+    indice: "Dix-sept est un seul nombre à deux chiffres."
+    explication: "Dix-sept s'écrit 17, donc dix-septième s'écrit 17e."

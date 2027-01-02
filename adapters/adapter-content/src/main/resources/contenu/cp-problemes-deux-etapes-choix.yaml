@@ -1,0 +1,73 @@
+schema: 1
+id: cp-problemes-deux-etapes-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CP"
+  domaine: "Nombres et calculs"
+  competence: "Problèmes additifs en deux étapes, nombres jusqu'à 30"
+lignesDeReferentiel: ["MAT-CP-21"]
+#
+# S8-3, contenu neuf. Verdict : squad/conformite/cp-problemes-deux-etapes-choix.md.
+# Distracteurs : resultat apres une seule etape, une operation prise pour l'autre.
+items:
+  - enonce: "Lina a 8 billes. Elle en gagne 5. Puis elle en gagne 4. Combien de billes a-t-elle ?"
+    bonneReponse: "17"
+    distracteurs: ["13", "9"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "8 + 5 = 13, puis 13 + 4 = 17."
+  - enonce: "Sami a 20 images. Il en donne 6. Puis il en perd 3. Combien d'images a-t-il ?"
+    bonneReponse: "11"
+    distracteurs: ["14", "17"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "20 - 6 = 14, puis 14 - 3 = 11."
+  - enonce: "Dans le bus, il y a 7 personnes. 6 montent. Puis 9 montent. Combien de personnes sont dans le bus ?"
+    bonneReponse: "22"
+    distracteurs: ["13", "10"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "7 + 6 = 13, puis 13 + 9 = 22."
+  - enonce: "Zoé a 25 perles. Elle en colle 10. Puis elle en colle 8. Combien de perles lui reste-t-il ?"
+    bonneReponse: "7"
+    distracteurs: ["15", "23"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "25 - 10 = 15, puis 15 - 8 = 7."
+  - enonce: "Hugo a 12 cartes. Il en gagne 9. Puis il en perd 5. Combien de cartes a-t-il ?"
+    bonneReponse: "16"
+    distracteurs: ["21", "26"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "12 + 9 = 21, puis 21 - 5 = 16."
+  - enonce: "Inès a 18 fleurs. Elle en donne 7. Puis elle en cueille 4. Combien de fleurs a-t-elle ?"
+    bonneReponse: "15"
+    distracteurs: ["11", "7"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "18 - 7 = 11, puis 11 + 4 = 15."
+  - enonce: "Dans le car, il y a 14 enfants. 5 descendent. Puis 8 montent. Combien d'enfants sont dans le car ?"
+    bonneReponse: "17"
+    distracteurs: ["9", "27"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "14 - 5 = 9, puis 9 + 8 = 17."
+  - enonce: "Noé a 9 jetons. Il en gagne 11. Puis il en donne 6. Combien de jetons a-t-il ?"
+    bonneReponse: "14"
+    distracteurs: ["20", "26"]
+    indice: "Il y a deux changements. Fais le premier, puis le second."
+    explication: "9 + 11 = 20, puis 20 - 6 = 14."
+  - enonce: "Dans un panier, il y a 15 fruits : 6 pommes, 4 poires et des bananes. Combien y a-t-il de bananes ?"
+    bonneReponse: "5"
+    distracteurs: ["9", "13"]
+    indice: "Retire une partie du tout, puis retire l'autre."
+    explication: "15 - 6 = 9, puis 9 - 4 = 5."
+  - enonce: "La classe a 24 élèves. 10 lisent, 8 dessinent et les autres jouent. Combien d'élèves jouent ?"
+    bonneReponse: "6"
+    distracteurs: ["14", "22"]
+    indice: "Retire une partie du tout, puis retire l'autre."
+    explication: "24 - 10 = 14, puis 14 - 8 = 6."
+  - enonce: "Mia a 20 ballons : 7 rouges, 9 bleus et le reste en vert. Combien de ballons sont verts ?"
+    bonneReponse: "4"
+    distracteurs: ["13", "22"]
+    indice: "Retire une partie du tout, puis retire l'autre."
+    explication: "20 - 7 = 13, puis 13 - 9 = 4."
+  - enonce: "Adam a 30 cubes : 12 rouges, 11 jaunes et le reste en noir. Combien de cubes sont noirs ?"
+    bonneReponse: "7"
+    distracteurs: ["18", "29"]
+    indice: "Retire une partie du tout, puis retire l'autre."
+    explication: "30 - 12 = 18, puis 18 - 11 = 7."
