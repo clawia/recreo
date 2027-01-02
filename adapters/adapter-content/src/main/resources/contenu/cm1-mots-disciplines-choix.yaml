@@ -11,7 +11,7 @@ lignesDeReferentiel: ["FRA-CM1-25"]
 # S8-6, contenu neuf (R9). Verdict : squad/conformite/cm1-mots-disciplines-choix.md.
 # Sens tirés du dictionnaire Larousse, https://www.larousse.fr/dictionnaires/francais/ :
 #   sommet/73414 (1, 5, 7), produit/64136 (4, 7, 9), milieu/51429 (2, 9, 12), volume/82504 (1, 2, 5),
-#   solide/73313 (adjectif 2 et 7, nom mathématiques 2), opération/56142 (7, 8).
+#   solide/73313 (adjectif 2 et 7, nom mathématiques 2), opération/56142 (6, 7, 8).
 items:
   - enonce: "« Le sommet de ce triangle est marqué A. » Que veut dire « sommet » ?"
     bonneReponse: "un point où deux côtés se rejoignent"
@@ -55,7 +55,7 @@ items:
     explication: "En sciences, la glace est l'état solide de l'eau : elle n'est ni liquide ni gazeuse."
   - enonce: "Dans quelle phrase « produit » est-il un mot de mathématiques ?"
     bonneReponse: "Le produit de 3 par 4 est 12."
-    distracteurs: ["Maman range un produit ménager.", "Le miel est un produit de la ruche."]
+    distracteurs: ["Ce produit ménager sent le citron.", "Le miel est un produit de la ruche."]
     indice: "En mathématiques, le mot nomme le résultat d'un calcul."
     explication: "Le produit de 3 par 4 est le résultat de la multiplication 3 × 4."
   - enonce: "Dans quelle phrase « milieu » est-il un mot de géométrie ?"

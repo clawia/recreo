@@ -1,5 +1,5 @@
 # P1652 - Stéréotype, source manquante et définition fausse dans S8-6
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par : `nadia-prof`, 2027-01-02, sprint 8
 - Propriétaire : `lea-dev`
 ## Symptôme
@@ -12,4 +12,5 @@ Deux paquets sur sept sont refusés : `cm1-mots-disciplines-choix` et `cm1-forma
 ## Cause
 Non recherchée.
 ## Correction
-À faire. Textes attendus dans les fiches des deux paquets, `squad/conformite/`.
+Textes des fiches de `squad/conformite/` appliqués par `lea-dev`. Tests ciblés et contrôle d'écran des 2 paquets verts. Le
+rejeu des deux paquets revient à `nadia-prof`.
