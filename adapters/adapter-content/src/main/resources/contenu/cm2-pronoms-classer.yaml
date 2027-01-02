@@ -11,13 +11,13 @@ lignesDeReferentiel: ["FRA-CM2-28"]
 # S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-pronoms-classer.md.
 plateaux:
   - indice: "Le pronom sujet commande l'accord du verbe."
-    explication: "Le sujet fait l'action et commande le verbe. Le pronom complément la reçoit, souvent placé avant le verbe."
+    explication: "Le pronom sujet commande l'accord du verbe. Le pronom complément complète le verbe et se place souvent avant ce verbe."
     categories:
       - nom: "Pronom sujet"
         elements: ["« Tu » chantes juste.", "Demain, viendras-« tu » ?", "« Ils » nous saluent."]
       - nom: "Pronom complément"
         elements: ["Mon frère « me » prête son vélo.", "Papa « nous » attend.", "Le maître « leur » parle."]
-  - indice: "La première personne parle, à la deuxième on parle, de la troisième on parle."
+  - indice: "La 1re personne est celle qui parle, la 2e celle à qui on parle, la 3e celle dont on parle."
     explication: "« Me » et « nous » désignent celui qui parle, « te » et « tu » celui à qui on parle, « lui » et « elles » les autres."
     categories:
       - nom: "1re personne"

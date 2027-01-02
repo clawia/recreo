@@ -1,5 +1,5 @@
 # P1451 - Relecture des douze paquets de français du CM2 : neuf écarts
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, au sprint 7 (S7-7)
 - Propriétaire : `lea-dev`
 
@@ -36,4 +36,9 @@ Non établie.
 
 ## Correction
 
-À faire.
+`lea-dev`, le 2027-01-02 : E1 à E7 et E9 appliqués avec les textes proposés. E8, formulation retenue pour que « lui »
+ne puisse pas se lire comme le pronom : « Le pronom sujet commande l'accord du verbe. Le pronom complément complète le
+verbe et se place souvent avant ce verbe. » Sa première phrase reprend l'indice du même plateau.
+
+Vérification locale : `CatalogueYamlTest` (255), `JeuxJouablesTest` (1 107), `AccueilTest` (26) et `ControleDesItemsTest`
+sur les cinq paquets modifiés, verts. Pas de run CI.

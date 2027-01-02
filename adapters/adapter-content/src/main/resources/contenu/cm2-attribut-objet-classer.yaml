@@ -10,8 +10,8 @@ lignesDeReferentiel: ["FRA-CM2-24"]
 #
 # S7-7, contenu neuf (R9). Verdict : squad/conformite/cm2-attribut-objet-classer.md.
 plateaux:
-  - indice: "Regarde le verbe : le groupe dit-il comment est le sujet, ou sur qui porte l'action, avec ou sans préposition ?"
-    explication: "L'attribut suit un verbe d'état et décrit le sujet. Le COI est relié au verbe par « à » ou « de »."
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
+    explication: "L'attribut suit un verbe d'état et décrit le sujet. Le complément d'objet indirect est relié au verbe par « à » ou « de »."
     categories:
       - nom: "Attribut du sujet"
         elements: ["Ce chien semble « très doux ».", "Mon oncle devient « le maire »."]
@@ -19,7 +19,7 @@ plateaux:
         elements: ["Nora lave « sa trottinette ».", "Le chat guette « l'oiseau »."]
       - nom: "Complément d'objet indirect"
         elements: ["Tom parle « à sa grand-mère ».", "Je me souviens « de ce voyage »."]
-  - indice: "Regarde le verbe : le groupe dit-il comment est le sujet, ou sur qui porte l'action, avec ou sans préposition ?"
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
     explication: "« Rester » et « être » relient l'attribut au sujet. « Appeler » se construit sans préposition, « obéir » avec « à »."
     categories:
       - nom: "Attribut du sujet"
@@ -28,7 +28,7 @@ plateaux:
         elements: ["Hugo appelle « son meilleur ami ».", "Les maçons montent « un mur »."]
       - nom: "Complément d'objet indirect"
         elements: ["Elle obéit « à son père ».", "Nous rêvons « de la mer »."]
-  - indice: "Regarde le verbe : le groupe dit-il comment est le sujet, ou sur qui porte l'action, avec ou sans préposition ?"
+  - indice: "Regarde le verbe : le groupe dit-il ce qu'est ou comment est le sujet, ou bien sur quoi porte l'action, avec ou sans préposition ?"
     explication: "« Ma voisine » désigne la même personne que « cette fille » : c'est un attribut. Dans « des abeilles », « des » contient « de »."
     categories:
       - nom: "Attribut du sujet"

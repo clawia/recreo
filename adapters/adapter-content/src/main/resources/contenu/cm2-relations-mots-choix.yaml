@@ -20,12 +20,12 @@ items:
     distracteurs: ["démolir", "peindre"]
     indice: "Remplace le mot dans la phrase par chaque proposition : le sens doit rester le même."
     explication: "« Bâtir » et « construire » ont le même sens."
-  - enonce: "« Mon voisin est avare. » Quel mot est un antonyme de « avare » ?"
+  - enonce: "« Mon voisin est avare. » Quel mot est un antonyme d'« avare » ?"
     bonneReponse: "généreux"
     distracteurs: ["économe", "bavard"]
     indice: "Cherche le mot qui fait dire le contraire à la phrase."
     explication: "Un avare ne veut rien donner : le contraire est « généreux »."
-  - enonce: "« Nous allons accepter son idée. » Quel mot est un antonyme de « accepter » ?"
+  - enonce: "« Nous allons accepter son idée. » Quel mot est un antonyme d'« accepter » ?"
     bonneReponse: "refuser"
     distracteurs: ["approuver", "écouter"]
     indice: "Cherche le mot qui fait dire le contraire à la phrase."
@@ -34,7 +34,7 @@ items:
     bonneReponse: "ver"
     distracteurs: ["verre", "vert"]
     indice: "Les trois mots se prononcent de la même façon : le sens de la phrase choisit l'écriture."
-    explication: "Le ver est un petit animal. Le verre sert à boire, vert est une couleur."
+    explication: "Le ver est un petit animal. Le verre sert à boire et le vert est une couleur."
   - enonce: "« Le ___ du village a ouvert la fête. » Quel homonyme convient ?"
     bonneReponse: "maire"
     distracteurs: ["mère", "mer"]
@@ -60,7 +60,7 @@ items:
     distracteurs: ["rel-", "-ire"]
     indice: "Le préfixe est un petit morceau ajouté devant le radical."
     explication: "« Relire », c'est lire encore : re- s'ajoute devant « lire »."
-  - enonce: "« Il est impossible de passer. » Quel est le préfixe de « impossible » ?"
+  - enonce: "« Il est impossible de passer. » Quel est le préfixe d'« impossible » ?"
     bonneReponse: "im-"
     distracteurs: ["impo-", "-ible"]
     indice: "Le préfixe est un petit morceau ajouté devant le radical."

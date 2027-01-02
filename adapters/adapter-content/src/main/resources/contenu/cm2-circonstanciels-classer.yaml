@@ -20,7 +20,7 @@ plateaux:
       - nom: "Cause"
         elements: ["Le match est annulé « à cause de l'orage ».", "Elle tremble « de froid »."]
   - indice: "Demande à la phrase « quand ? », « où ? » ou « pourquoi ? »."
-    explication: "Le même petit mot peut changer de sens : « dans une heure » dit quand, « après le pont » dit où."
+    explication: "Un même petit mot peut changer de sens : « après le pont » dit où, « après le repas » dit quand."
     categories:
       - nom: "Temps"
         elements: ["« Pendant le film », Tom a bâillé.", "« Dans une heure », nous partirons."]

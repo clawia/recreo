@@ -1178,7 +1178,7 @@ jeux:
     paquet: cm2-mots-sens-associer
     nombreDeManches: 3
   - id: choix-relations-mots-cm2
-    titre: "La famille des mots"
+    titre: "Les liens entre les mots"
     consigne: "Lis bien, puis choisis la bonne réponse."
     mecanique: choix
     paquet: cm2-relations-mots-choix
