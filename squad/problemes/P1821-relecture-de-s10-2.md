@@ -1,6 +1,6 @@
 # P1821 - Relecture de S10-2 : écarts de langue corrigés, doutes de fond
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par, le, dans quel sprint : `relecteur-pedagogique`, 2027-01-02, sprint 10
 - Propriétaire : `nadia-prof`
 
@@ -19,7 +19,7 @@ Corrigé dans les YAML par le commit qui ajoute cette fiche :
 - EMC : se taire ne met personne en sécurité, « marcher dans le couloir » ;
 - espaces insécables absentes de `cp-qlm-calendrier-choix` et avant « h ».
 
-Reste à décider :
+Doutes soumis à `nadia-prof` :
 
 | Paquet | Écart | Texte proposé |
 |---|---|---|
@@ -33,4 +33,11 @@ Premier jet relu par personne.
 
 ## Correction
 
-Verdict de `nadia-prof` sur les trois lignes du tableau.
+Textes corrigés par `nadia-prof` dans les sept YAML (`305c7584`, `0637d66e`), puis joués :
+
+1. Gomme : proposition acceptée.
+2. Calendrier : deux tableaux en jours, mais pour Léo et Nina. Avec Léo et Zoé, un seul item aurait demandé le jour, le critère en
+   veut deux.
+3. Milieux : les cinq mots sont retirés.
+
+Autres corrections, dans la fiche de chaque paquet de `squad/conformite/`. Les phrases lues par l'enfant font 8 mots au plus (CS7).
