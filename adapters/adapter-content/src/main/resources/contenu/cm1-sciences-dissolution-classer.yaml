@@ -1,0 +1,57 @@
+schema: 1
+id: cm1-sciences-dissolution-classer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "La matière, les mouvements et les signaux"
+  competence: "Savoir que certains solides se dissolvent dans l'eau, et qu'au-delà d'une certaine quantité ils ne se dissolvent plus."
+lignesDeReferentiel: ["SCI-CM1-22"]
+#
+# S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-dissolution-classer.md.
+# Sources :
+# - sel, sucre, colorant en poudre, sable, cafe moulu : programme de sciences du cycle 3, p. 4 ;
+# - gravier, billes de verre, limaille de fer, petits cailloux, trombones : solides mineraux ou metalliques
+#   insolubles dans l'eau ; programme de sciences du cycle 3, p. 4 (critere du filtre) ;
+# - sel : 36 g pour 100 g d'eau a 20 degres, https://fr.wikipedia.org/wiki/Chlorure_de_sodium ;
+# - sucre : environ 200 g pour 100 g d'eau a 20 degres (saccharose, CRC Handbook of Chemistry and Physics,
+#   valeur non relue).
+# Les quantites s'ecartent de la limite de 20 % au moins.
+plateaux:
+  - indice: "Après avoir remué, filtre : ce qui reste sur le filtre ne s'est pas dissous."
+    explication: "Le sel et le sucre se dissolvent : ils passent à travers le filtre avec l'eau. Le sable reste sur le filtre."
+    categories:
+      - nom: "Se dissout dans l'eau"
+        elements: ["sel fin", "sucre en poudre", "gros sel"]
+      - nom: "Ne se dissout pas"
+        elements: ["sable", "gravier", "café moulu", "billes de verre"]
+  - indice: "Après avoir remué, filtre : ce qui reste sur le filtre ne s'est pas dissous."
+    explication: "Le colorant et le sucre passent à travers le filtre avec l'eau. La limaille et les cailloux restent sur le filtre."
+    categories:
+      - nom: "Se dissout dans l'eau"
+        elements: ["colorant en poudre", "sucre en morceaux", "sel de table", "sucre roux"]
+      - nom: "Ne se dissout pas"
+        elements: ["limaille de fer", "petits cailloux", "sable fin"]
+  - indice: "Après avoir remué, filtre : ce qui reste sur le filtre ne s'est pas dissous."
+    explication: "Le café moulu reste sur le filtre, même si l'eau prend sa couleur. Le sel passe avec l'eau."
+    categories:
+      - nom: "Se dissout dans l'eau"
+        elements: ["sel", "sucre", "colorant en poudre"]
+      - nom: "Ne se dissout pas"
+        elements: ["café moulu", "trombones", "sable grossier"]
+  - support: ["Dans 100 mL d'eau à 20 °C, 36 g de sel au plus se dissolvent."]
+    indice: "Avec deux fois plus d'eau, on peut dissoudre deux fois plus de sel."
+    explication: "Dans 200 mL, 72 g de sel au plus se dissolvent : 50 g s'y dissolvent en entier. Ce qui dépasse la limite reste au fond."
+    categories:
+      - nom: "Tout se dissout"
+        elements: ["10 g dans 100 mL", "20 g dans 100 mL", "50 g dans 200 mL", "20 g dans 200 mL"]
+      - nom: "Il en reste au fond"
+        elements: ["50 g dans 100 mL", "90 g dans 100 mL", "60 g dans 50 mL"]
+  - support: ["Dans 100 mL d'eau à 20 °C, environ 200 g de sucre se dissolvent au plus."]
+    indice: "Cherche d'abord la limite pour le volume d'eau : la moitié d'eau, la moitié de sucre."
+    explication: "Dans 200 mL, la limite est d'environ 400 g : 300 g s'y dissolvent. Dans 50 mL, elle est d'environ 100 g."
+    categories:
+      - nom: "Tout se dissout"
+        elements: ["50 g dans 100 mL", "100 g dans 100 mL", "300 g dans 200 mL"]
+      - nom: "Il en reste au fond"
+        elements: ["300 g dans 100 mL", "500 g dans 100 mL", "150 g dans 50 mL"]

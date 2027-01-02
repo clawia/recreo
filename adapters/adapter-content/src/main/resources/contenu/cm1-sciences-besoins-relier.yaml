@@ -1,0 +1,66 @@
+schema: 1
+id: cm1-sciences-besoins-relier
+type: paires
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "Les objets techniques au cœur de la société"
+  competence: "Comparer les réponses à un même besoin dans différents contextes (boire à table, à l'école, en randonnée)."
+lignesDeReferentiel: ["SCI-CM1-35"]
+#
+# S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-besoins-relier.md.
+# Source : programme de sciences du cycle 3, p. 17 (un meme besoin, plusieurs contextes) : usage des objets,
+# sans fait de science.
+plateaux:
+  - support: ["Le besoin : boire."]
+    indice: "Cherche la contrainte : les mains, le sac, l'âge, le lieu."
+    explication: "Marcher sans ouvrir le sac demande un tuyau : la poche à eau. Un bébé qui tète a besoin d'un biberon."
+    paires:
+      - element: "Assis à table, devant son assiette"
+        cible: "un verre"
+      - element: "En marchant, sans ouvrir son sac"
+        cible: "une poche à eau"
+      - element: "Un bébé qui tète et ne tient pas encore un verre"
+        cible: "un biberon"
+      - element: "Dans la cour, sans rien apporter avec soi"
+        cible: "une fontaine"
+    cibleEnTrop: "un arrosoir"
+  - support: ["Le besoin : se déplacer."]
+    indice: "Regarde le sol ou le passage à franchir."
+    explication: "La mer demande un bateau qui porte les voitures. La neige profonde demande de larges raquettes."
+    paires:
+      - element: "Traverser la mer avec sa voiture"
+        cible: "un ferry"
+      - element: "Marcher dans la neige profonde sans s'enfoncer"
+        cible: "des raquettes"
+      - element: "Monter des étages sans prendre l'escalier"
+        cible: "un ascenseur"
+      - element: "Traverser une ville, sur des rails, à beaucoup"
+        cible: "un tramway"
+    cibleEnTrop: "des palmes"
+  - support: ["Le besoin : s'éclairer."]
+    indice: "Où est la lumière, et qui la porte ?"
+    explication: "Pour garder les mains libres, la lampe se porte sur le front. Une rue demande une lampe haute et fixe."
+    paires:
+      - element: "Marcher la nuit en gardant les deux mains libres"
+        cible: "une frontale"
+      - element: "Lire au lit, sur la table à côté, près d'une prise"
+        cible: "lampe de chevet"
+      - element: "Éclairer toute une rue, toute la nuit"
+        cible: "un lampadaire"
+      - element: "Sans électricité, avec une flamme sous verre"
+        cible: "une lanterne"
+    cibleEnTrop: "un miroir"
+  - support: ["Le besoin : transporter."]
+    indice: "Regarde le poids, la distance et ce que font les mains."
+    explication: "Des sacs lourds se poussent sur une roue. Un bébé se porte contre soi, les mains libres."
+    paires:
+      - element: "Porter ses cahiers sur son dos pour l'école"
+        cible: "un cartable"
+      - element: "Déplacer de lourds sacs de ciment sur un chantier"
+        cible: "une brouette"
+      - element: "Tirer ses habits sur des roulettes en voyage"
+        cible: "une valise"
+      - element: "Porter un bébé contre soi, les mains libres"
+        cible: "une écharpe"
+    cibleEnTrop: "un tiroir"

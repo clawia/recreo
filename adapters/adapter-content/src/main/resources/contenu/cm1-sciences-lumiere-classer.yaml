@@ -1,0 +1,54 @@
+schema: 1
+id: cm1-sciences-lumiere-classer
+type: categories
+descripteur:
+  matiere: "Sciences et technologie"
+  niveau: "CM1"
+  domaine: "La matière, les mouvements et les signaux"
+  competence: "Classer des matériaux selon qu'ils sont transparents, translucides ou opaques."
+lignesDeReferentiel: ["SCI-CM1-24"]
+#
+# S10-4, contenu neuf (R9). Verdict : squad/conformite/cm1-sciences-lumiere-classer.md.
+# Sources :
+# - classement des materiaux : programme de sciences du cycle 3, cite au referentiel ;
+# - translucide : definition et exemples (verre depoli, papier calque),
+#   https://fr.wikipedia.org/wiki/Translucidit%C3%A9 ;
+# - transparent : https://fr.wikipedia.org/wiki/Transparence_(physique) ;
+# - opaque : https://fr.wikipedia.org/wiki/Opacit%C3%A9.
+plateaux:
+  - indice: "Imagine un objet derrière : le vois-tu bien, flou, ou pas du tout ?"
+    explication: "À travers le verre lisse, on voit net. À travers le papier calque, la lumière passe mais on voit flou. Le bois arrête la lumière."
+    categories:
+      - nom: "Transparent"
+        elements: ["verre lisse", "eau claire"]
+      - nom: "Translucide"
+        elements: ["papier calque", "verre dépoli"]
+      - nom: "Opaque"
+        elements: ["planche de bois", "carton épais"]
+  - indice: "La couleur ne décide pas : regarde si l'on voit à travers."
+    explication: "Le verre vert lisse est coloré et laisse voir net. Le plâtre est blanc et arrête la lumière."
+    categories:
+      - nom: "Transparent"
+        elements: ["verre vert lisse", "film alimentaire"]
+      - nom: "Translucide"
+        elements: ["papier sulfurisé", "verre givré"]
+      - nom: "Opaque"
+        elements: ["plâtre blanc", "brique", "tôle d'acier"]
+  - indice: "Translucide : la lumière passe, mais les formes sont floues."
+    explication: "À travers l'eau claire ou la vitre lisse, on voit net. À travers le papier huilé, on voit flou. L'ardoise arrête la lumière."
+    categories:
+      - nom: "Transparent"
+        elements: ["vitre lisse", "cellophane incolore", "eau claire"]
+      - nom: "Translucide"
+        elements: ["papier huilé", "verre sablé"]
+      - nom: "Opaque"
+        elements: ["ardoise", "feuille d'aluminium"]
+  - indice: "Demande-toi deux choses : la lumière passe-t-elle ? Voit-on net ?"
+    explication: "La lumière passe et l'on voit net : transparent. Elle passe et l'on voit flou : translucide. Elle ne passe pas : opaque."
+    categories:
+      - nom: "Transparent"
+        elements: ["On voit nettement l'oiseau derrière.", "On lit un titre à travers."]
+      - nom: "Translucide"
+        elements: ["On voit une forme floue.", "La lumière passe, rien n'est net."]
+      - nom: "Opaque"
+        elements: ["La lumière ne passe pas.", "Derrière, tout reste caché."]
