@@ -68,7 +68,7 @@ class PartieParMecaniqueTest {
     /** Sur la droite, le nombre est à la graduation 4 ou plus loin : les erreurs sont à sa gauche. */
     private static final Map<String, String> FAUX_RANGS = Map.of("faux-a", "1", "faux-b", "2", "faux-c", "3");
 
-    /** La saisie et la désignation ne sont ouvertes qu'au CP. */
+    /** La saisie d'un mot et la désignation ne sont ouvertes qu'au CP. */
     private static Stream<Niveau> niveaux(Mecanique mecanique) {
         boolean cpSeul = mecanique == Mecanique.SAISIE || mecanique == Mecanique.DESIGNATION;
         return Stream.of(Niveau.values()).filter(niveau -> !cpSeul || niveau == Niveau.CP);
