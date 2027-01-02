@@ -1,0 +1,64 @@
+schema: 1
+id: cm1-multiples-diviseurs-classer
+type: categories
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Multiples de 2, de 5 et de 10, multiple ou diviseur"
+lignesDeReferentiel: ["MAT-CM1-14"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-multiples-diviseurs-classer.md.
+# Plateaux 1 a 3 : nombres pieges 507, 251, 503, 301, 657.
+plateaux:
+  - indice: "Regarde le chiffre des unités de chaque nombre."
+    explication: "Un multiple de 2 finit par 0, 2, 4, 6 ou 8. Un multiple de 5 finit par 0 ou 5. Un multiple de 10 finit par 0."
+    categories:
+      - nom: "Multiple de 2, pas de 10"
+        elements: ["134", "356", "48"]
+      - nom: "Multiple de 5, pas de 10"
+        elements: ["205", "415"]
+      - nom: "Multiple de 10"
+        elements: ["370"]
+      - nom: "Ni de 2, ni de 5"
+        elements: ["507", "251"]
+  - indice: "Seul le dernier chiffre décide, même si les autres chiffres sont pairs ou valent 5."
+    explication: "503 finit par 3 : il n'est multiple ni de 2 ni de 5, même s'il commence par 5."
+    categories:
+      - nom: "Multiple de 2, pas de 10"
+        elements: ["512", "74", "628"]
+      - nom: "Multiple de 5, pas de 10"
+        elements: ["135", "85"]
+      - nom: "Multiple de 10"
+        elements: ["460", "900"]
+      - nom: "Ni de 2, ni de 5"
+        elements: ["503"]
+  - indice: "Un nombre qui finit par 0 va dans les multiples de 10."
+    explication: "250 et 730 finissent par 0 : ils sont multiples de 10, donc aussi de 2 et de 5."
+    categories:
+      - nom: "Multiple de 2, pas de 10"
+        elements: ["246", "92"]
+      - nom: "Multiple de 5, pas de 10"
+        elements: ["345", "805"]
+      - nom: "Multiple de 10"
+        elements: ["250", "730"]
+      - nom: "Ni de 2, ni de 5"
+        elements: ["301", "657"]
+  - indice: "Un multiple de 8 est dans la table de 8. Un diviseur de 8 partage 8 sans reste."
+    explication: "16 = 2 × 8 : multiple de 8. 8 = 2 × 4 : 2 et 4 sont des diviseurs de 8."
+    categories:
+      - nom: "Multiple de 8"
+        elements: ["16", "40", "56"]
+      - nom: "Diviseur de 8"
+        elements: ["2", "4", "1"]
+      - nom: "Ni l'un ni l'autre"
+        elements: ["6", "20"]
+  - indice: "Un multiple de 6 est dans la table de 6. Un diviseur de 6 partage 6 sans reste."
+    explication: "18 = 3 × 6 : multiple de 6. 6 = 2 × 3 : 2 et 3 sont des diviseurs de 6."
+    categories:
+      - nom: "Multiple de 6"
+        elements: ["18", "30", "42"]
+      - nom: "Diviseur de 6"
+        elements: ["2", "3", "1"]
+      - nom: "Ni l'un ni l'autre"
+        elements: ["4", "16"]

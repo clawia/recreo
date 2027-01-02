@@ -1,0 +1,49 @@
+schema: 1
+id: cm1-decimaux-fois-dix-relier
+type: paires
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Multiplier et diviser un nombre décimal par 10"
+lignesDeReferentiel: ["MAT-CM1-22"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-decimaux-fois-dix-relier.md.
+# Cibles en trop : zero ajoute a droite (4,50), seule la partie entiere multipliee (30,27 et 120,6).
+plateaux:
+  - indice: "Fois 10, chaque chiffre vaut dix fois plus. Divisé par 10, dix fois moins."
+    explication: "Dans 4,5 × 10, les 4 unités deviennent 4 dizaines : 45. Dans 4,5 ÷ 10, elles deviennent 4 dixièmes : 0,45."
+    paires:
+      - element: "4,5 × 10"
+        cible: "45"
+      - element: "4,5 ÷ 10"
+        cible: "0,45"
+      - element: "0,5 × 10"
+        cible: "5"
+      - element: "0,5 ÷ 10"
+        cible: "0,05"
+    cibleEnTrop: "4,50"
+  - indice: "Regarde le signe, puis cherche le rang que prend chaque chiffre."
+    explication: "0,8 ÷ 10 = 0,08 : les 8 dixièmes deviennent 8 centièmes."
+    paires:
+      - element: "3,27 × 10"
+        cible: "32,7"
+      - element: "32,7 ÷ 10"
+        cible: "3,27"
+      - element: "0,8 × 10"
+        cible: "8"
+      - element: "0,8 ÷ 10"
+        cible: "0,08"
+    cibleEnTrop: "30,27"
+  - indice: "Tous les chiffres changent de rang, aussi ceux d'après la virgule."
+    explication: "12,6 × 10 = 126 et 12,6 ÷ 10 = 1,26. Chaque chiffre change d'un rang."
+    paires:
+      - element: "12,6 × 10"
+        cible: "126"
+      - element: "12,6 ÷ 10"
+        cible: "1,26"
+      - element: "7 ÷ 10"
+        cible: "0,7"
+      - element: "6,03 × 10"
+        cible: "60,3"
+    cibleEnTrop: "120,6"

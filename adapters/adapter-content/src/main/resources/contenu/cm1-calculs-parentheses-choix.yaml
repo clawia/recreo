@@ -1,0 +1,74 @@
+schema: 1
+id: cm1-calculs-parentheses-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Effectuer un calcul avec des parenthèses"
+lignesDeReferentiel: ["MAT-CM1-26"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-calculs-parentheses-choix.md.
+# Distracteurs : le resultat sans les parentheses, puis le dernier nombre oublie.
+# Quatre formes, trois items chacune : a - (b + c), a - (b - c), a x (b + c), a / (b x c).
+items:
+  - enonce: "50 - (20 + 10) = ?"
+    bonneReponse: "20"
+    distracteurs: ["40", "30"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 20 + 10 = 30. Puis 50 - 30 = 20."
+  - enonce: "30 - (8 + 7) = ?"
+    bonneReponse: "15"
+    distracteurs: ["29", "22"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 8 + 7 = 15. Puis 30 - 15 = 15."
+  - enonce: "100 - (45 + 25) = ?"
+    bonneReponse: "30"
+    distracteurs: ["80", "55"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 45 + 25 = 70. Puis 100 - 70 = 30."
+  - enonce: "40 - (15 - 5) = ?"
+    bonneReponse: "30"
+    distracteurs: ["20", "25"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 15 - 5 = 10. Puis 40 - 10 = 30."
+  - enonce: "60 - (30 - 12) = ?"
+    bonneReponse: "42"
+    distracteurs: ["18", "30"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 30 - 12 = 18. Puis 60 - 18 = 42."
+  - enonce: "90 - (50 - 20) = ?"
+    bonneReponse: "60"
+    distracteurs: ["20", "40"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 50 - 20 = 30. Puis 90 - 30 = 60."
+  - enonce: "5 × (4 + 6) = ?"
+    bonneReponse: "50"
+    distracteurs: ["26", "20"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 4 + 6 = 10. Puis 5 × 10 = 50."
+  - enonce: "3 × (10 + 2) = ?"
+    bonneReponse: "36"
+    distracteurs: ["32", "30"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 10 + 2 = 12. Puis 3 × 12 = 36."
+  - enonce: "7 × (5 + 3) = ?"
+    bonneReponse: "56"
+    distracteurs: ["38", "35"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 5 + 3 = 8. Puis 7 × 8 = 56."
+  - enonce: "24 ÷ (2 × 3) = ?"
+    bonneReponse: "4"
+    distracteurs: ["36", "12"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 2 × 3 = 6. Puis 24 ÷ 6 = 4."
+  - enonce: "60 ÷ (3 × 4) = ?"
+    bonneReponse: "5"
+    distracteurs: ["80", "20"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 3 × 4 = 12. Puis 60 ÷ 12 = 5."
+  - enonce: "48 ÷ (4 × 2) = ?"
+    bonneReponse: "6"
+    distracteurs: ["24", "12"]
+    indice: "Commence par le calcul entre parenthèses."
+    explication: "La parenthèse d'abord : 4 × 2 = 8. Puis 48 ÷ 8 = 6."

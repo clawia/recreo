@@ -1,0 +1,74 @@
+schema: 1
+id: cm1-suites-regles-choix
+type: question
+descripteur:
+  matiere: "Mathématiques"
+  niveau: "CM1"
+  domaine: "Nombres et calculs"
+  competence: "Trouver la règle d'une suite et la poursuivre"
+lignesDeReferentiel: ["MAT-CM1-33"]
+#
+# S8-4, contenu neuf. Verdict : squad/conformite/cm1-suites-regles-choix.md.
+# Quatre regles, cinq nombres suivants, trois motifs en lettres.
+# "ajouter 3" (3, 6, 12, 24) et "ajouter 8" (2, 10, 50, 250) ne valent que pour les deux premiers termes.
+items:
+  - enonce: "3 ; 6 ; 12 ; 24. Quelle est la règle ?"
+    bonneReponse: "multiplier par 2"
+    distracteurs: ["ajouter 3", "ajouter 12"]
+    indice: "Vérifie ta règle sur tous les passages, pas seulement sur le premier."
+    explication: "3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24. Ajouter 3 ne va que pour le premier passage."
+  - enonce: "5 ; 9 ; 13 ; 17. Quelle est la règle ?"
+    bonneReponse: "ajouter 4"
+    distracteurs: ["soustraire 4", "ajouter 5"]
+    indice: "Les nombres montent-ils ou descendent-ils, et de combien ?"
+    explication: "5 + 4 = 9, 9 + 4 = 13, 13 + 4 = 17."
+  - enonce: "90 ; 83 ; 76 ; 69. Quelle est la règle ?"
+    bonneReponse: "soustraire 7"
+    distracteurs: ["ajouter 7", "soustraire 6"]
+    indice: "Les nombres montent-ils ou descendent-ils, et de combien ?"
+    explication: "90 - 7 = 83, 83 - 7 = 76, 76 - 7 = 69."
+  - enonce: "2 ; 10 ; 50 ; 250. Quelle est la règle ?"
+    bonneReponse: "multiplier par 5"
+    distracteurs: ["ajouter 8", "ajouter 200"]
+    indice: "Vérifie ta règle sur tous les passages, pas seulement sur le premier."
+    explication: "2 × 5 = 10, 10 × 5 = 50, 50 × 5 = 250. Ajouter 8 ne va que pour le premier passage."
+  - enonce: "7 ; 15 ; 23 ; 31. Quel est le nombre suivant ?"
+    bonneReponse: "39"
+    distracteurs: ["38", "23"]
+    indice: "Cherche d'abord comment on passe d'un nombre au suivant."
+    explication: "On ajoute 8 à chaque fois : 31 + 8 = 39."
+  - enonce: "100 ; 91 ; 82 ; 73. Quel est le nombre suivant ?"
+    bonneReponse: "64"
+    distracteurs: ["82", "63"]
+    indice: "Cherche d'abord comment on passe d'un nombre au suivant."
+    explication: "On soustrait 9 à chaque fois : 73 - 9 = 64."
+  - enonce: "4 ; 12 ; 36 ; 108. Quel est le nombre suivant ?"
+    bonneReponse: "324"
+    distracteurs: ["116", "180"]
+    indice: "Vérifie ta règle sur tous les passages, pas seulement sur le premier."
+    explication: "On multiplie par 3 à chaque fois : 108 × 3 = 324."
+  - enonce: "26 ; 38 ; 50 ; 62. Quel est le nombre suivant ?"
+    bonneReponse: "74"
+    distracteurs: ["64", "50"]
+    indice: "Cherche d'abord comment on passe d'un nombre au suivant."
+    explication: "On ajoute 12 à chaque fois : 62 + 12 = 74."
+  - enonce: "1 000 ; 875 ; 750 ; 625. Quel est le nombre suivant ?"
+    bonneReponse: "500"
+    distracteurs: ["525", "750"]
+    indice: "Cherche d'abord comment on passe d'un nombre au suivant."
+    explication: "On soustrait 125 à chaque fois : 625 - 125 = 500."
+  - enonce: "AB ; AABB ; AAABBB. Quel est le motif suivant ?"
+    bonneReponse: "AAAABBBB"
+    distracteurs: ["AAAABBB", "AAABBB"]
+    indice: "Compte les A, puis les B, dans chaque motif."
+    explication: "Il y a un A et un B de plus à chaque motif : quatre A, puis quatre B."
+  - enonce: "AB ; ABB ; ABBB. Quel est le motif suivant ?"
+    bonneReponse: "ABBBB"
+    distracteurs: ["AABBBB", "ABBB"]
+    indice: "Compte les A, puis les B, dans chaque motif."
+    explication: "Le A reste seul et il y a un B de plus à chaque motif : un A, puis quatre B."
+  - enonce: "ABC ; AABBCC ; AAABBBCCC. Quel est le motif suivant ?"
+    bonneReponse: "AAAABBBBCCCC"
+    distracteurs: ["AAAABBBBCCC", "AAABBBCCCD"]
+    indice: "Compte chaque lettre, dans chaque motif."
+    explication: "Chaque lettre est écrite une fois de plus à chaque motif : quatre A, quatre B, quatre C."
