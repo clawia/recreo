@@ -1,12 +1,12 @@
 # P1731 - Relecture de S9-3 : écarts non corrigés
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `relecteur-pedagogique`, le 2027-01-02, sprint 9
 - Propriétaire : `lea-dev`, arbitrage `nadia-prof`
 
 ## Symptôme
 
-Trois écarts de fond restent dans les paquets de S9-3.
+Trois écarts de fond restaient dans les paquets de S9-3 à `ddd30e2a`.
 
 ## Preuve
 
@@ -27,5 +27,10 @@ Les phrases des items 1 à 4 n'ont que deux noms. L'indice vaut pour les verbes 
    - « La couverture des livres de Léo est bleue. » : `livres`, `Léo`.
    - « Un panier de pommes mûres sur la table » : `panier`, `table`.
    - « Les feuilles du chêne de la cour sont jaunes. » : `chêne`, `cour`.
-2. Indice des deux plateaux : « Un verbe change avec le temps : hier, il portait. Un nom ne change pas ainsi. »
-3. Distracteurs : `une pomme`, `Sami`.
+2. Le plateau 3 a le même défaut (« Ouvre les portes. »). Indice des plateaux 1 et 2 : « Un verbe change avec le temps : hier, il
+   chantait. Un nom ne change pas ainsi. » Indice du plateau 3 : « Un verbe change avec le temps : hier, tu chantais. « Les » se
+   place devant un nom ou devant un verbe. »
+3. Question : « Quel groupe peut-on déplacer ? », distracteurs `une pomme`, `Sami`. Avec « mettre au début », « Sami », déjà en
+   tête, se défendait.
+
+Arbitré et appliqué par `nadia-prof` à `11e3c664`, puis rejoué aux trois fenêtres d'`ADR-0009`.

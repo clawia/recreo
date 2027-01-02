@@ -19,6 +19,29 @@
 
 Les noms de paquets sont écrits sans leur fin `-associer`.
 
+## Sprint 9 à `11e3c664` : grammaire du CM1
+
+2027-01-02, jar construit sur les textes de `11e3c664`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la
+fin, sans défaut.
+
+| Couple au CM1 | Jeux joués (paquet) | Verdict |
+|---|---|---|
+| catégories + texte support | `cm1-groupe-nominal-classer`, `cm1-marques-verbe-classer` | **VALIDE** |
+| catégories, en phrases | `cm1-nom-ou-verbe-classer` | **VALIDE** |
+
+- Les 14 plateaux à chaque fenêtre : du premier coup, après une erreur, et avec des erreurs répétées. Avec 2 ou 3 catégories, pas de
+  révélation (`P0503`) : la partie va au bout.
+- Bas le plus bas des éléments, des cibles et de « Valider » :
+
+  | Bas limite | Avec support, à l'arrivée | Après une erreur | En phrases, à l'arrivée | Après une erreur | Verdict |
+  |---|---|---|---|---|---|
+  | 1024 | 742 | 913 | 742 | 913 | 269 |
+  | 1133 | 715 | 859 | 715 | 886 | 242 |
+  | 551 | 602 | 732 | 469 | 619 | 242 |
+
+- En paysage, les plateaux à support dépassent dès l'arrivée : accepté, M2m l'admet, « Valider » et le verdict restent en haut.
+- Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant, clavier.
+
 ## Sprint 8 à `7cca7597` : français du CM1
 
 2027-01-02, jar construit depuis `7cca7597`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin,
