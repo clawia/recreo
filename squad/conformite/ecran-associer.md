@@ -21,27 +21,28 @@ Les noms de paquets sont écrits sans leur fin `-associer`.
 
 ## Sprint 10 à `0637d66e` : questionner le monde et EMC du CP (S10-2)
 
-2027-01-02, jar construit depuis `0637d66e` pour `cp-qlm-proteger-nature`, depuis `305c7584` pour les cinq autres, dont le texte est
-identique à `0637d66e`. Trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
+2027-01-02, jars construits depuis `0637d66e` et `305c7584`, puis depuis `61a69759` pour `cp-qlm-aliments` et `cp-emc-droits-devoirs`,
+corrigés et rejoués en entier. Les quatre autres paquets n'ont pas changé depuis. Trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans défaut.
 
 | Couple au CP | Jeux joués (paquet) | Verdict |
 |---|---|---|
-| catégories | `cp-qlm-milieux`, `cp-qlm-aliments` (`-classer`) | **VALIDE** |
-| catégories, en phrases | `cp-qlm-proteger-nature`, `cp-qlm-rythme-journee`, `cp-emc-droits-devoirs` (`-classer`) | **VALIDE** |
+| catégories, avec et sans texte support | `cp-qlm-milieux`, `cp-qlm-aliments` (`-classer`) | **VALIDE** |
+| catégories, en phrases, avec et sans texte support | `cp-qlm-proteger-nature`, `cp-qlm-rythme-journee`, `cp-emc-droits-devoirs` (`-classer`) | **VALIDE** |
 | paires, en phrases | `cp-qlm-lieux-relier` | **VALIDE** |
 
-- 118 parties. Les 26 plateaux à chaque fenêtre : du premier coup et après une ou plusieurs erreurs. Les 4 plateaux à relier : aussi
+- 118 parties, puis 46 au rejeu. Les 26 plateaux à chaque fenêtre : du premier coup et après une ou plusieurs erreurs. Les 4 plateaux à relier : aussi
   révélés. À trois catégories au plus, pas de révélation (`P0503`).
 - Bas le plus bas, « Valider » compris :
 
   | Bas limite | Catégories, à l'arrivée | Catégories, après une erreur | Paires, à l'arrivée | Paires, après une erreur |
   |---|---|---|---|---|
-  | 1024 | 742 | 886 | 911 | 1055 |
-  | 1133 | 715 | 859 | 884 | 1028 |
-  | 551 | 469 | 592 | 423 | 539 |
+  | 1024 | 793 | 937 | 911 | 1055 |
+  | 1133 | 766 | 910 | 884 | 1028 |
+  | 551 | 650 | 780 | 423 | 539 |
 
-- Deux dépassements, après une erreur seulement : 31 px à relier en portrait étroit, 41 px à classer en paysage. Accepté : tout
-  tient à l'arrivée (M2m), et le verdict et l'indice restent en haut, à 269 px au plus (E7).
+- **Défilement : accepté.** En paysage, les plateaux à support dépassent dès l'arrivée, M2m l'admet. Sans support, tout tient à
+  l'arrivée. Après une erreur : 41 px à classer en paysage, 31 px à relier en portrait étroit. Le verdict et l'indice restent en
+  haut, à 269 px au plus (E7).
 - Une partie des captures relue. Non joué : vraie tablette, autre navigateur que Chromium, lecteur d'écran, enfant.
 
 ## Sprint 9 à `51029d79` : français du CP (S9-1)

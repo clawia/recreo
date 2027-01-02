@@ -20,16 +20,16 @@
 | images au choix | `cp-mot-image-choix` | **VALIDE** | aucune |
 | élément court + lecture par l'adulte | `cp-position-syllabe`, `cp-son-dans-mot`, `cp-lettre-du-son`, `cp-digraphe-du-son`, `cp-voyelle-du-son` | **VALIDE** | aucune |
 
-## Sprint 10 à `305c7584` : calendrier du CP (S10-2)
+## Sprint 10 à `61a69759` : calendrier du CP (S10-2)
 
-2027-01-02, jar construit depuis `305c7584`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans
+2027-01-02, jar construit depuis `61a69759`, aux trois fenêtres d'`ADR-0009`. `controle-ecran.js` à chaque état joué et à la fin, sans
 défaut.
 
 | Couple au CP | Jeu joué (paquet) | Verdict |
 |---|---|---|
 | élément court, avec et sans tableau | `cp-qlm-calendrier-choix` | **VALIDE** |
 
-- 23 parties. Les 13 items à chaque fenêtre : du premier coup, après une erreur et révélés, jusqu'à la fin.
+- 22 parties. Les 13 items à chaque fenêtre : du premier coup, après une erreur et révélés, jusqu'à la fin.
 - Le tableau de 5 lignes tient avec la question et les trois propositions. Propositions à l'arrivée : 613 px sur 1024, 252 sur 1133 et
   252 sur 551. Après une erreur : 863, 315 et 315. Verdict : 273 px au plus.
 - À 0 cœur, la partie continue jusqu'à la dixième question (V4). À la fin, « Revoir le tableau » accompagne les items à tableau.
