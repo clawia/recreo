@@ -1316,7 +1316,7 @@ jeux:
     paquet: cp-accents-classer
     nombreDeManches: 4
   - id: puzzle-valeur-lettres-cp
-    titre: "La bonne lettre"
+    titre: "Les lettres qui changent de son"
     consigne: "Forme avec les tuiles le mot que l'adulte te dit."
     consigneAdulte: "Dites le mot en entier, autant de fois qu'il le demande."
     mecanique: puzzle
