@@ -41,8 +41,8 @@ items:
     indice: "Cherche le mot qu'on dit dans la cour."
     explication: "« Bosser » va entre amis. « Travailler » va partout."
   - enonce: "Tu joues avec ton ami. Tu dis plutôt :"
-    bonneReponse: "On se marre bien !"
-    distracteurs: ["Nous nous amusons beaucoup."]
+    bonneReponse: "On se marre bien avec toi !"
+    distracteurs: ["Nous nous amusons bien."]
     indice: "Pense à la façon de parler en jouant."
     explication: "Entre amis, on peut dire « on se marre »."
   - enonce: "Tu fais un exposé. Tu dis plutôt :"
@@ -55,18 +55,18 @@ items:
     distracteurs: ["J'ai bien rigolé."]
     indice: "Pense aux mots qu'on dit à l'école."
     explication: "À la directrice, on dit plutôt « ri »."
-  - enonce: "Tu montres ton vélo à un copain. Tu dis plutôt :"
+  - enonce: "Tu parles à un copain. Tu dis plutôt :"
     bonneReponse: "Regarde ma super bécane !"
-    distracteurs: ["Regarde ma belle bicyclette."]
+    distracteurs: ["Regarde mon beau vélo."]
     indice: "Entre copains, quel mot choisis-tu ?"
-    explication: "« Bécane » va entre copains. « Bicyclette » va partout."
+    explication: "« Bécane » va entre copains. « Vélo » va partout."
   - enonce: "Tu réponds à la maîtresse. Tu dis plutôt :"
-    bonneReponse: "Oui, j'ai fini mon travail."
+    bonneReponse: "Oui, j'ai fini tout mon travail."
     distracteurs: ["Ouais, j'ai fini mon boulot."]
     indice: "À la maîtresse, choisis les mots de l'école."
     explication: "En classe, on dit plutôt « oui » et « travail »."
   - enonce: "Tu proposes un jeu à un copain. Tu dis plutôt :"
-    bonneReponse: "Tu viens jouer, mon pote ?"
-    distracteurs: ["Souhaites-tu jouer avec moi ?"]
+    bonneReponse: "Tu viens jouer avec nous, mon pote ?"
+    distracteurs: ["Souhaites-tu jouer avec nous ?"]
     indice: "Comment parles-tu dans la cour ?"
     explication: "À un copain, on parle plus simplement."

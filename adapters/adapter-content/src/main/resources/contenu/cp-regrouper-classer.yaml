@@ -10,9 +10,9 @@ lignesDeReferentiel: ["FRA-CP-30"]
 #
 # S9-1, section 17. Un critere par plateau, nomme par le support. Non servi : la justification.
 plateaux:
-  - support: ["Ici, range selon le sujet."]
+  - support: ["Ici, range les animaux et les habits."]
     indice: "Est-ce un animal ou un habit ?"
-    explication: "On range ensemble les mots du même sujet."
+    explication: "On met ensemble les animaux, puis les habits."
     categories:
       - {nom: "Les animaux", elements: ["lapin", "cheval", "renard"]}
       - {nom: "Les habits", elements: ["manteau", "jupe", "bonnet"]}

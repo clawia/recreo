@@ -33,15 +33,15 @@ items:
     distracteurs: ["un dessert froid", "un frigo"]
     indice: "Où peux-tu voir ton visage ?"
     explication: "Ici, la glace est un miroir."
-  - enonce: "« La feuille jaunit. » De quelle feuille parle-t-on ?"
+  - enonce: "« La feuille pousse. » De quelle feuille parle-t-on ?"
     bonneReponse: "celle de l'arbre"
-    distracteurs: ["celle du cahier", "celle du four"]
-    indice: "Qu'est-ce qui change de couleur en automne ?"
-    explication: "En automne, la feuille de l'arbre jaunit."
+    distracteurs: ["celle du cahier", "celle du livre"]
+    indice: "Qu'est-ce qui pousse au printemps ?"
+    explication: "Au printemps, la feuille pousse sur l'arbre."
   - enonce: "« J'écris sur ma feuille. » Quelle feuille est-ce ?"
     bonneReponse: "un papier"
     distracteurs: ["un morceau de plante", "une ardoise"]
-    indice: "Sur quoi écris-tu à l'école ?"
+    indice: "On la trouve dans un cahier."
     explication: "Ici, la feuille est un papier."
   - enonce: "« Léa est verte de peur. » Que veut-on dire ?"
     bonneReponse: "Elle a très peur."
@@ -49,10 +49,10 @@ items:
     indice: "Personne n'a peint Léa."
     explication: "La peur est forte : Léa est très pâle."
   - enonce: "« Tom a un chat dans la gorge. » Que veut-on dire ?"
-    bonneReponse: "Il est enroué."
+    bonneReponse: "Sa voix est cassée."
     distracteurs: ["Un chat est dans sa bouche.", "Il aime les chats."]
-    indice: "Écoute la voix de Tom : est-elle claire ?"
-    explication: "Quand on est enroué, la voix est rauque."
+    indice: "Tom veut chanter. Que se passe-t-il ?"
+    explication: "Avoir un chat dans la gorge : avoir la voix cassée."
   - enonce: "« Papa a la main verte. » Que veut-on dire ?"
     bonneReponse: "Ses plantes poussent bien."
     distracteurs: ["Sa main est peinte en vert.", "Il a mal à la main."]

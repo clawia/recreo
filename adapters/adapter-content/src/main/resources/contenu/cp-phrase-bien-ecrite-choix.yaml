@@ -11,8 +11,8 @@ lignesDeReferentiel: ["FRA-CP-34"]
 # Un seul defaut par distracteur ; la virgule finale sert une fois (item 4).
 items:
   - enonce: "Quelle phrase est bien écrite ?"
-    bonneReponse: "Le chien dort."
-    distracteurs: ["le chien dort.", "Le Chien dort."]
+    bonneReponse: "Le lapin dort."
+    distracteurs: ["le lapin dort.", "Le Lapin dort."]
     indice: "Regarde les majuscules."
     explication: "Une seule majuscule ici : au début."
   - enonce: "Quelle phrase est bien écrite ?"
