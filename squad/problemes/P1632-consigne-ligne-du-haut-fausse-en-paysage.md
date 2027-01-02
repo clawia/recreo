@@ -1,6 +1,6 @@
 # P1632 - La consigne « Lis la ligne du haut » est fausse en paysage
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (S8-4)
 - Propriétaire : `marc-dev`
 
@@ -20,4 +20,4 @@ La consigne décrit la place du support, qui dépend de la fenêtre.
 
 ## Correction
 
-À faire dans `catalogue.yaml`, pour les deux jeux : « Lis la phrase, puis relie. »
+Consigne des deux jeux dans `catalogue.yaml` : « Lis la phrase, puis relie. »

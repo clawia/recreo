@@ -1,6 +1,6 @@
 # P1634 - Le titre « La règle de la suite » ne dit qu'une partie du jeu
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (S8-4)
 - Propriétaire : `marc-dev`
 
@@ -18,4 +18,4 @@ Titre choisi sur la première part de la ligne.
 
 ## Correction
 
-À faire dans `catalogue.yaml` : « Les suites ».
+Titre dans `catalogue.yaml` : « Les suites ».

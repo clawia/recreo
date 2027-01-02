@@ -1,6 +1,6 @@
 # P1633 - Des paires de `cm1-fractions-sommes-relier` se trouvent par le seul dénominateur
 
-- Statut : ouvert
+- Statut : résolu
 - Trouvé par `nadia-prof`, le 2027-01-02, sprint 8 (S8-4)
 - Propriétaire : `marc-dev`
 
@@ -18,4 +18,5 @@ Chaque dénominateur ne sert qu'à un élément du plateau. La section 16 des cr
 
 ## Correction
 
-À faire : textes acceptés d'avance dans le même fichier.
+Paires et cibles en trop des plateaux 1, 2 et 4 remplacées par les textes acceptés d'avance dans
+`squad/conformite/cm1-fractions-sommes-relier.md`.
