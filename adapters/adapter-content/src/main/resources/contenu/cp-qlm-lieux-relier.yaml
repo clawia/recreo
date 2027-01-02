@@ -12,29 +12,29 @@ lignesDeReferentiel: ["QLM-CP-28"]
 # Les plateaux 1 et 2 portent sur l'école, 3 et 4 sur la commune.
 plateaux:
   - indice: "Pense à ce qu'on fait dans chaque lieu."
-    explication: "On joue dehors dans la cour et on mange à la cantine."
+    explication: "On joue dans la cour. On mange à la cantine."
     paires:
       - {element: "On y joue dehors à la récréation.", cible: "la cour"}
       - {element: "On y mange le midi.", cible: "la cantine"}
       - {element: "On y fait pipi.", cible: "les toilettes"}
     cibleEnTrop: "le couloir"
   - indice: "Pense à ce qu'on fait dans chaque lieu."
-    explication: "On passe par le portail, puis par le couloir."
+    explication: "Le portail ouvre l'école. Le couloir mène aux salles."
     paires:
       - {element: "On y marche entre les salles.", cible: "couloir"}
       - {element: "On l'ouvre pour entrer à l'école.", cible: "portail"}
       - {element: "On y apprend avec le maître.", cible: "classe"}
       - {element: "On y emprunte des livres.", cible: "bibliothèque"}
     cibleEnTrop: "cantine"
-  - indice: "Pense à ce qu'on va chercher à cet endroit."
-    explication: "La mairie gère la commune. La gare sert aux trains."
+  - indice: "Que fait-on à cet endroit ?"
+    explication: "On se marie à la mairie. Le train s'arrête à la gare."
     paires:
       - {element: "Des mariés y disent oui.", cible: "la mairie"}
       - {element: "On y prend le train.", cible: "la gare"}
       - {element: "On y achète du pain.", cible: "la boulangerie"}
     cibleEnTrop: "la piscine"
-  - indice: "Pense à ce qu'on va chercher à cet endroit."
-    explication: "On achète les médicaments à la pharmacie."
+  - indice: "Que fait-on à cet endroit ?"
+    explication: "Les pompiers partent de la caserne. Au marché, on vend dehors."
     paires:
       - {element: "On y achète des médicaments.", cible: "la pharmacie"}
       - {element: "Des marchands y vendent dehors.", cible: "le marché"}

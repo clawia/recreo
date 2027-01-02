@@ -11,25 +11,25 @@ lignesDeReferentiel: ["QLM-CP-24"]
 # S10-2. Programme de sciences du cycle 2, p. 9 « Santé et hygiène de vie » (les quatre catégories du rythme).
 plateaux:
   - indice: "Léo dort-il, bouge-t-il, ou réfléchit-il ?"
-    explication: "Dans sa journée, Léo dort, bouge et réfléchit, tour à tour."
+    explication: "Le jour, Léo bouge et réfléchit. La nuit, il dort et se repose."
     categories:
       - {nom: "Sommeil", elements: ["À 3 h du matin, Léo dort."]}
       - {nom: "Activité physique", elements: ["À 10 h, Léo court.", "À 17 h, Léo fait du vélo."]}
       - {nom: "Travail de la tête", elements: ["À 9 h, Léo fait des calculs.", "À 14 h, Léo apprend une poésie."]}
   - indice: "Zoé bouge-t-elle, réfléchit-elle, ou se calme-t-elle ?"
-    explication: "Zoé alterne : elle bouge, réfléchit, puis souffle."
+    explication: "Zoé alterne : elle bouge, puis elle se repose."
     categories:
       - {nom: "Activité physique", elements: ["À 10 h, Zoé saute à la corde."]}
       - {nom: "Travail de la tête", elements: ["À 9 h, Zoé écrit des mots.", "À 15 h, Zoé résout un problème."]}
-      - {nom: "Repos", elements: ["Après la corde, Zoé souffle, assise.", "Le soir, Zoé reste assise sans rien faire."]}
-  - indice: "Regarde ce que fait le corps d'Hugo à chaque moment."
-    explication: "Hugo bouge, se calme et dort dans la même journée."
+      - {nom: "Repos", elements: ["Après la corde, Zoé s'allonge un peu.", "Le soir, Zoé reste assise sans rien faire."]}
+  - indice: "Hugo dort-il, bouge-t-il, ou se calme-t-il ?"
+    explication: "Hugo alterne : il bouge, puis il se repose."
     categories:
       - {nom: "Sommeil", elements: ["La nuit, Hugo dort."]}
       - {nom: "Activité physique", elements: ["À 11 h, Hugo joue au ballon.", "À 16 h, Hugo nage."]}
-      - {nom: "Repos", elements: ["À 13 h, Hugo souffle sur un banc.", "À 18 h, Hugo reste tranquille, sans bouger."]}
+      - {nom: "Repos", elements: ["À 13 h, Hugo s'allonge sur l'herbe.", "À 18 h, Hugo reste tranquille, sans bouger."]}
   - indice: "Nina dort-elle, réfléchit-elle, ou se calme-t-elle ?"
-    explication: "Nina dort, réfléchit et se calme, tour à tour."
+    explication: "Nina alterne : elle réfléchit, puis elle se repose."
     categories:
       - {nom: "Sommeil", elements: ["La nuit, Nina dort."]}
       - {nom: "Travail de la tête", elements: ["À 9 h, Nina compte en classe.", "À 11 h, Nina apprend à lire."]}

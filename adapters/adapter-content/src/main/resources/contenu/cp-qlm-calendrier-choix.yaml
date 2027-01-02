@@ -16,55 +16,68 @@ items:
     bonneReponse: "12"
     distracteurs: ["7", "10"]
     indice: "Récite les mois, de janvier à décembre."
+    explication: "On compte 12 mois, de janvier à décembre."
   - enonce: "Combien y a-t-il d'heures dans un jour entier ?"
     bonneReponse: "24"
-    distracteurs: ["12", "100"]
-    indice: "Le jour entier compte le jour et la nuit."
+    distracteurs: ["12", "60"]
+    indice: "Compte aussi les heures de la nuit."
+    explication: "12 heures, puis encore 12 heures : 24 heures."
   - enonce: "Combien de jours y a-t-il dans deux semaines ?"
     bonneReponse: "14"
     distracteurs: ["10", "7"]
     indice: "Une semaine a sept jours."
+    explication: "7 jours et encore 7 jours : 14 jours."
   - enonce: "Qu'est-ce qui dure le plus longtemps ?"
     bonneReponse: "une année"
     distracteurs: ["une semaine", "un mois"]
     indice: "Pense au temps entre deux anniversaires."
+    explication: "Une année contient 12 mois."
   - enonce: "Qu'est-ce qui dure le moins longtemps ?"
     bonneReponse: "une heure"
     distracteurs: ["une semaine", "un jour"]
     indice: "Un jour entier en contient beaucoup."
-  - enonce: "Quelle liste va du plus court au plus long ?"
+    explication: "Un jour contient 24 heures."
+  - enonce: "Quelle liste est rangée du court au long ?"
     bonneReponse: "jour, semaine, mois"
     distracteurs: ["mois, semaine, jour", "semaine, jour, mois"]
     indice: "Un mois contient plusieurs semaines."
-  - enonce: "À quelle heure Léo a-t-il sport ?"
-    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "lecture"], ["10 h", "sport"], ["11 h", "calcul"], ["14 h", "dessin"], ["15 h", "chant"]]}
-    bonneReponse: "à 10 h"
-    distracteurs: ["à 9 h", "à 14 h"]
-    indice: "Cherche le mot sport, puis l'heure à côté."
-  - enonce: "À quelle heure Nina chante-t-elle ?"
-    tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "calcul"], ["10 h", "dessin"], ["11 h", "chant"], ["14 h", "lecture"], ["15 h", "sport"]]}
-    bonneReponse: "à 11 h"
-    distracteurs: ["à 15 h", "à 10 h"]
-    indice: "Cherche le mot chant, puis l'heure à côté."
+    explication: "Une semaine a 7 jours. Un mois est plus long."
+  - enonce: "Quel jour Léo a-t-il sport ?"
+    tableauSupport: {enTete: ["Jour", "Activité"], lignes: [["lundi", "lecture"], ["mardi", "sport"], ["mercredi", "calcul"], ["jeudi", "dessin"], ["vendredi", "chant"]]}
+    bonneReponse: "mardi"
+    distracteurs: ["lundi", "jeudi"]
+    indice: "Cherche « sport », puis lis le jour à côté."
+    explication: "Sur la ligne du sport, on lit mardi."
+  - enonce: "Quel jour Nina chante-t-elle ?"
+    tableauSupport: {enTete: ["Jour", "Activité"], lignes: [["lundi", "calcul"], ["mardi", "dessin"], ["mercredi", "lecture"], ["jeudi", "chant"], ["vendredi", "sport"]]}
+    bonneReponse: "jeudi"
+    distracteurs: ["vendredi", "mercredi"]
+    indice: "Cherche « chant », puis lis le jour à côté."
+    explication: "Sur la ligne du chant, on lit jeudi."
   - enonce: "Que fait Zoé à 14 h ?"
     tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "sport"], ["10 h", "lecture"], ["11 h", "calcul"], ["14 h", "chant"], ["15 h", "dessin"]]}
     bonneReponse: "chant"
     distracteurs: ["dessin", "lecture"]
     indice: "Trouve 14 h, puis lis à côté."
+    explication: "À côté de 14 h, on lit chant."
   - enonce: "Que fait Hugo à 9 h ?"
     tableauSupport: {enTete: ["Heure", "Activité"], lignes: [["9 h", "dessin"], ["10 h", "calcul"], ["11 h", "sport"], ["14 h", "lecture"], ["15 h", "chant"]]}
     bonneReponse: "dessin"
     distracteurs: ["calcul", "lecture"]
     indice: "Trouve 9 h, puis lis à côté."
+    explication: "À côté de 9 h, on lit dessin."
   - enonce: "Lundi, c'est le 4. Quel jour est le 6 ?"
     bonneReponse: "mercredi"
     distracteurs: ["mardi", "jeudi"]
     indice: "Compte un jour pour chaque nombre."
+    explication: "Le 5, c'est mardi. Le 6, c'est mercredi."
   - enonce: "Jeudi, c'est le 1er. Quel jour est le 3 ?"
     bonneReponse: "samedi"
     distracteurs: ["vendredi", "dimanche"]
     indice: "Après jeudi, avance d'un jour à la fois."
+    explication: "Le 2, c'est vendredi. Le 3, c'est samedi."
   - enonce: "Mardi, c'est le 10. Quelle est la date de vendredi ?"
     bonneReponse: "le 13"
     distracteurs: ["le 12", "le 14"]
     indice: "Compte les jours après mardi."
+    explication: "Mercredi, c'est le 11. Jeudi, c'est le 12. Vendredi, c'est le 13."

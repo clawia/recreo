@@ -12,24 +12,24 @@ lignesDeReferentiel: ["EMC-CP-15"]
 # (les droits de l'élève, dont la sécurité et le droit d'apprendre, impliquent des devoirs).
 plateaux:
   - indice: "Un droit : on peut l'avoir. Un devoir : on doit le faire."
-    explication: "Les autres sont écoutés quand on ne leur coupe pas la parole."
+    explication: "Je ne coupe pas la parole. Les autres sont écoutés."
     categories:
-      - {nom: "Droit", elements: ["être écouté", "être aidé quand c'est difficile", "jouer à la récréation"]}
+      - {nom: "Droit", elements: ["être écouté", "être aidé quand c'est difficile", "poser une question"]}
       - {nom: "Devoir", elements: ["lever la main pour parler", "ne pas couper la parole", "ranger les jeux après la récréation"]}
   - indice: "Un droit : on peut l'avoir. Un devoir : on doit le faire."
-    explication: "Quand on ne pousse pas, les autres restent à l'abri."
+    explication: "Je ne pousse pas, et personne ne tombe."
     categories:
       - {nom: "Droit", elements: ["être à l'abri des coups", "donner son idée"]}
       - {nom: "Devoir", elements: ["ne pas pousser les autres", "respecter les affaires des autres"]}
-  - indice: "Pense à ce que le geste protège chez les autres."
-    explication: "Si je me tais, les autres apprennent. Si je ne lance rien, ils sont en sécurité."
+  - indice: "Ce geste protège quel droit des autres ?"
+    explication: "Je me tais, et les autres apprennent. Je marche, et personne n'est bousculé."
     categories:
       - {nom: "Apprendre", elements: ["se taire quand la maîtresse explique", "laisser son voisin travailler"]}
       - {nom: "Être en sécurité", elements: ["marcher sans courir dans le couloir", "ne pas lancer de cailloux"]}
       - {nom: "Donner son avis", elements: ["ne pas rire d'une idée", "laisser chacun parler à son tour"]}
-  - indice: "Pense à ce que le geste permet aux autres."
-    explication: "Quand chacun fait son devoir, les autres gardent leurs droits."
+  - indice: "Grâce à ce geste, que peuvent les autres ?"
+    explication: "J'écoute, et l'autre peut donner son avis. Je range, et personne ne trébuche."
     categories:
-      - {nom: "Apprendre", elements: ["ne pas déranger pendant la leçon", "prêter sa gomme à son voisin"]}
+      - {nom: "Apprendre", elements: ["ne pas déranger pendant la leçon", "ne pas faire de bruit avec sa chaise"]}
       - {nom: "Être en sécurité", elements: ["ne pas courir dans l'escalier", "ranger son cartable hors du passage"]}
-      - {nom: "Donner son avis", elements: ["écouter sans se moquer", "attendre que l'autre ait fini"]}
+      - {nom: "Donner son avis", elements: ["écouter sans se moquer", "attendre que l'autre ait fini de parler"]}
