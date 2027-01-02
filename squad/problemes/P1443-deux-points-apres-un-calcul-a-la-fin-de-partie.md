@@ -19,5 +19,6 @@ Le fragment écrit le même séparateur pour toutes les paires.
 
 ## Correction
 
-À faire : un séparateur qui n'est pas un signe d'opération. « = » ne convient pas aux paires qui ne sont pas des égalités.
-Ne bloque pas S7-6.
+Correction faite : `templates/jeu/associer.html`, fragment `revision`, dessine la flèche `droite` de `commun/icones.html` à la
+place du deux-points, lue « va avec », et la garde sur la ligne du premier mot de la cible. Test dans `AssocierTest`
+(ES1 à ES3). Reste ES4, verdict de `nadia-prof` dans `ecran-associer.md`.
